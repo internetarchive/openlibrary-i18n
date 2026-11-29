@@ -33,6 +33,7 @@ _fix_format_errors = _mod._fix_format_errors
 _fix_format_type_mismatch = _mod._fix_format_type_mismatch
 _fix_header_fuzzy = _mod._fix_header_fuzzy
 _fix_html_attrs = _mod._fix_html_attrs
+_fix_html_structure = _mod._fix_html_structure
 _fix_plural_placeholder_defects = _mod._fix_plural_placeholder_defects
 _repair_plural_form = _mod._repair_plural_form
 _did_translation_work = _mod._did_translation_work
@@ -382,6 +383,45 @@ class TestDeRegress:
         assert _english_copy_or_empty(("", ""), ("one", "many")) is True
         assert _english_copy_or_empty(("one", "many"), ("one", "many")) is True
         assert _english_copy_or_empty(("uno", "muchos"), ("one", "many")) is False
+
+
+# ---------------------------------------------------------------------------
+# _fix_html_structure
+# ---------------------------------------------------------------------------
+
+class TestFixHtmlStructure:
+    """Clears what tests/test_po_files.py::test_html_format rejects, so one broken
+    string no longer blocks a whole Weblate PR (#434)."""
+
+    def test_clears_html_that_does_not_parse(self):
+        cat = _catalog(_po('msgid "For example: <i>23, xi or 433-434</i>"\nmsgstr "Npr. <23, xi ali 433-434</i>"'))
+        assert _fix_html_structure(cat) == ["For example: <i>23, xi or 433-434</i>"]
+        assert cat["For example: <i>23, xi or 433-434</i>"].string == ""
+
+    def test_clears_a_missing_tag(self):
+        cat = _catalog(_po('msgid "Read <b>now</b>"\nmsgstr "Lies jetzt"'))
+        assert _fix_html_structure(cat) == ["Read <b>now</b>"]
+
+    def test_keeps_matching_html(self):
+        cat = _catalog(_po('msgid "For example: <i>23, xi or 433-434</i>"\nmsgstr "Npr. <i>23, xi ali 433-434</i>"'))
+        assert _fix_html_structure(cat) == []
+        assert cat["For example: <i>23, xi or 433-434</i>"].string == "Npr. <i>23, xi ali 433-434</i>"
+
+    def test_respects_the_no_tree_order_marker(self):
+        msgstr = "<!-- i18n-lint no-tree-order --><b>B</b> <i>A</i>"
+        cat = _catalog(_po(f'msgid "<i>A</i> <b>B</b>"\nmsgstr "{msgstr}"'))
+        assert _fix_html_structure(cat) == []
+
+    def test_clears_a_plural_when_either_form_is_broken(self):
+        cat = _catalog(_po(
+            'msgid "<b>%(n)s</b> book"\nmsgid_plural "<b>%(n)s</b> books"\n'
+            'msgstr[0] "<b>%(n)s</b> knjiga"\nmsgstr[1] "<b>%(n)s knjige"'))
+        assert _fix_html_structure(cat) == ["<b>%(n)s</b> book"]
+        assert cat["<b>%(n)s</b> book"].string == ("", "")
+
+    def test_skips_english_that_does_not_parse(self):
+        cat = _catalog(_po('msgid "a < b </i>"\nmsgstr "a < b </i>"'))
+        assert _fix_html_structure(cat) == []
 
 
 # ---------------------------------------------------------------------------

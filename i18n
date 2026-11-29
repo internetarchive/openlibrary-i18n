@@ -16,7 +16,8 @@ Open Library i18n toolbox — ./i18n <command>
   apply <lang> <json>    Apply {msgid: msgstr} translations file to .po.
   resolve <lang> <po>    Auto-heal a conflicting PR: overlay an incoming .po's
     [--base REF]         translations onto the base catalog, losing nothing.
-  fix <lang>             Fix HTML attrs and format-string errors in .po.
+  fix <lang>             Fix HTML attrs; clear entries with format-string errors
+                         or broken HTML (they become untranslated again).
   validate <lang>        Validate format strings; exits non-zero on error.
   isolate <lang>...      Reset every OTHER language and messages.pot to the branch
     [--base REF]         point off origin/main, so a commit carries only the
@@ -535,6 +536,59 @@ def _fix_validator_failures(catalog) -> list[str]:
     return cleared
 
 
+def _fix_html_structure(catalog) -> list[str]:
+    """
+    Clear any msgstr that fails tests/test_po_files.py::test_html_format: HTML that
+    doesn't parse ("<23, xi</i>") or whose tags differ from the msgid's. Uses that
+    test's own trees_equal, so fix and the PO tests always agree. Returns cleared msgids.
+    """
+    import xml.etree.ElementTree as ET
+    html_test = _po_files_test()
+    entities = '<!DOCTYPE text [ <!ENTITY nbsp "&#160;"> ]>'
+
+    def broken(msgid: str, msgstr: str) -> bool:
+        if not msgstr or "</" not in msgid or msgstr.startswith("<!-- i18n-lint no-tree-equal -->"):
+            return False
+        try:
+            id_tree = ET.fromstring(f"{entities}<root>{msgid}</root>")
+        except ET.ParseError:
+            return False  # the English itself doesn't parse; not the translation's fault
+        try:
+            str_tree = ET.fromstring(f"{entities}<root>{msgstr}</root>")
+        except ET.ParseError:
+            return True
+        ordered = not msgstr.startswith("<!-- i18n-lint no-tree-order -->")
+        return not html_test.trees_equal(id_tree, str_tree, error=False, ordered=ordered)
+
+    cleared = []
+    for msg in catalog:
+        if not msg.id or not msg.string:
+            continue
+        # Same pairing as the test: msgstr[0] with msgid, msgstr[1] with msgid_plural
+        pairs = zip(msg.id, msg.string) if isinstance(msg.id, tuple) else [(msg.id, msg.string)]
+        if any(broken(i, s) for i, s in pairs):
+            msg.string = ('',) * len(msg.string) if isinstance(msg.id, tuple) else ''
+            msg.flags.discard('fuzzy')
+            cleared.append(msg.id[0] if isinstance(msg.id, tuple) else msg.id)
+    return cleared
+
+
+_po_files_test_mod = None
+
+
+def _po_files_test():
+    """Lazy-load tests/test_po_files.py, so _fix_html_structure uses the PO test's exact check."""
+    global _po_files_test_mod
+    if _po_files_test_mod is None:
+        import importlib.util
+        path = REPO_ROOT / "tests" / "test_po_files.py"
+        spec = importlib.util.spec_from_file_location("test_po_files", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _po_files_test_mod = mod
+    return _po_files_test_mod
+
+
 def _fix_header_fuzzy(catalog) -> int:
     """Remove fuzzy flag from the catalog header (empty msgid). Returns 1 if fixed."""
     if catalog.fuzzy:
@@ -857,7 +911,7 @@ def _fix_plural_placeholder_defects(catalog, lang: str) -> tuple[list[str], list
 
 
 def fix(lang: str) -> tuple[int, int]:
-    """Fix HTML attrs, format-string errors, type mismatches, and header fuzzy flag.
+    """Fix HTML attrs, format-string errors, type mismatches, broken HTML, and header fuzzy flag.
     Returns (html_fixed, format_cleared_count)."""
     catalog = _read_po(lang)
     _fix_header_fuzzy(catalog)
@@ -866,6 +920,7 @@ def fix(lang: str) -> tuple[int, int]:
     cleared_ids = _fix_format_errors(catalog)
     validator_cleared = _fix_validator_failures(catalog)
     plural_repaired, plural_cleared = _fix_plural_placeholder_defects(catalog, lang)
+    html_cleared = _fix_html_structure(catalog)
     _write_po(lang, catalog)
     # Print details for any cleared, repaired, or type-fixed entries so runs are auditable.
     for msgid in type_fixed:
@@ -874,9 +929,11 @@ def fix(lang: str) -> tuple[int, int]:
         print(f"  plural-placeholder-repaired: {msgid!r}")
     for msgid in cleared_ids + validator_cleared + plural_cleared:
         print(f"  cleared: {msgid!r}")
+    for msgid in html_cleared:
+        print(f"  cleared (HTML): {msgid!r}")
     # Repaired entries are done; only cleared ones become untranslated and need
     # another translate->apply->fix loop, so only they count toward the re-loop.
-    return html, len(cleared_ids) + len(validator_cleared) + len(plural_cleared)
+    return html, len(cleared_ids) + len(validator_cleared) + len(plural_cleared) + len(html_cleared)
 
 
 def _get_validate_fn():
@@ -1094,7 +1151,7 @@ def main() -> None:
 
     elif args.cmd == "fix":
         html, fmt = fix(args.lang)
-        print(f"{args.lang}: {html} HTML attr fixed, {fmt} format errors cleared")
+        print(f"{args.lang}: {html} HTML attr fixed, {fmt} format/HTML errors cleared")
 
     elif args.cmd == "validate":
         errors = validate(args.lang)

@@ -114,11 +114,11 @@ jobs:
           # powerless token instead.)
           github_token: ${{ github.token }}
 
-      - name: Fail closed if the agent produced no verdict
+      - name: Record "unknown" if the agent produced no verdict
         if: always()
         run: |
           if [ ! -f review-verdict.json ]; then
-            echo '{"verdict":"unknown","summary":"The review agent did not produce a verdict; failing closed (no auto-merge)."}' > review-verdict.json
+            echo '{"verdict":"unknown","summary":"The review agent did not produce a verdict."}' > review-verdict.json
           fi
           echo "verdict file:"; cat review-verdict.json
 
@@ -168,10 +168,10 @@ jobs:
           name: weblate-review-verdict
         continue-on-error: true
 
-      - name: Fail closed if no verdict artifact
+      - name: Record "unknown" if there is no verdict artifact
         run: |
           if [ ! -f review-verdict.json ]; then
-            echo '{"verdict":"unknown","summary":"No verdict artifact was produced; failing closed (no auto-merge)."}' > review-verdict.json
+            echo '{"verdict":"unknown","summary":"No verdict artifact was produced."}' > review-verdict.json
           fi
           echo "verdict:"; cat review-verdict.json
 
@@ -200,8 +200,11 @@ jobs:
                   lines.append(f"- `{it.get('lang','?')}` {it.get('msgid','')}: {it.get('problem','')}")
           if os.environ.get("AUTO_LAND") != "true":
               lines += ["", "_Only Weblate's sync PR is merged automatically. A maintainer will review and merge this one._"]
-          elif verdict != "safe":
+          elif verdict == "reject":
               lines += ["", "_This PR stays open for human review until the issues above are resolved._"]
+          elif verdict != "safe":
+              # The agent is an abuse filter, not the merge gate: only "reject" holds the PR
+              lines += ["", "_No verdict doesn't hold the PR. It lands if the automatic checks pass (translation-only diff, validate, PO tests, check-scope, deploy check); otherwise it stays open and the failed check or a comment here says why._"]
           body = "\n".join(l for l in lines if l is not None)
           subprocess.run(["gh", "pr", "comment", os.environ["PR"], "--body", body], check=False)
           PY

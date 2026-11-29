@@ -269,7 +269,7 @@ gh pr comment "$PR_NUMBER" --body "$(cat <<'EOF'
 ### Issues encountered
 - **`./i18n` not on `main`** — toolbox only exists on `i18n/pipeline-scripts` (PR #1 not merged). Recovered by `git show i18n/pipeline-scripts:i18n ...`. In production Actions this will fail; PR #1 must merge before translate jobs can run.
 - **`\x08` in msgid** — 1 entry skipped (backspace control char in source `.pot`). Source bug, not a translation issue.
-- **10 format errors cleared** — pre-existing bad entries in `as/messages.po` (broken before this run). Now back in untranslated pool; a follow-up run is needed to fill them.
+- **10 format/HTML errors cleared** — pre-existing bad entries in `as/messages.po` (broken before this run). Now back in untranslated pool; a follow-up run is needed to fill them.
 
 ### Commands that failed
 - `git checkout -b "$BRANCH" origin/main` — initially failed because untracked files (`i18n`, `tests/validators.py`) blocked the checkout; resolved by removing them first.
