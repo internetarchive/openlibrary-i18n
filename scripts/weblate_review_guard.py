@@ -62,7 +62,7 @@ def parse_verdict(raw: str) -> str:
 
     Expected shape: ``{"verdict": "safe"|"reject", "summary": "..."}``. Anything
     unparseable, missing the field, or not a recognised value returns
-    ``"unknown"`` -- which is NOT ``safe`` and therefore blocks auto-merge.
+    ``"unknown"``, which ``decide`` lets through: only ``"reject"`` blocks.
     """
     try:
         data = json.loads(raw)
