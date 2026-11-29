@@ -760,7 +760,7 @@ class TestScopeGuardIntegration:
         })
         (root / "locale" / "de" / "messages.po").write_bytes(_po('msgid "A"\nmsgstr "neu"'))
         (root / "locale" / "it" / "messages.po").write_bytes(_po('msgid "A"\nmsgstr "STRAY"'))
-        isolate(["de"], base=sha)
+        isolate(["de"], ref=sha)
         it = (root / "locale" / "it" / "messages.po").read_bytes()
         de = (root / "locale" / "de" / "messages.po").read_bytes()
         assert b"STRAY" not in it and b"vecchio" in it  # it reset to base
@@ -781,7 +781,7 @@ class TestScopeGuardIntegration:
     def test_isolate_resets_the_pot(self, tmp_path, monkeypatch):
         root, sha = self._setup(tmp_path, monkeypatch, {"de": _po('msgid "A"\nmsgstr "alt"')})
         (root / "messages.pot").write_bytes(_po('msgid "A"\nmsgstr ""', 'msgid "NEW"\nmsgstr ""'))
-        isolate(["de"], base=sha)
+        isolate(["de"], ref=sha)
         assert b"NEW" not in (root / "messages.pot").read_bytes()
 
     def test_flags_a_stray_even_when_main_advanced_it_meanwhile(self, tmp_path, monkeypatch, capsys):
@@ -822,6 +822,54 @@ class TestScopeGuardIntegration:
         out = capsys.readouterr().out
         assert "it" in out  # it flagged as a stray despite main advancing it
 
+
+    def test_isolate_resets_the_pot_to_the_merge_base_not_the_tip(self, tmp_path, monkeypatch):
+        """#426: main moved on (a newer sync-pot commit) after this branch left it.
+        Resetting the pot to main's tip would itself be a pot change; isolate must
+        reset to the branch point, so check-scope then passes."""
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+        }
+        root, base_sha = self._setup(tmp_path, monkeypatch, {"de": _po('msgid "A"\nmsgstr ""')})
+
+        def git(*a):
+            return subprocess.run(["git", *a], cwd=root, env=env, check=True,
+                                  capture_output=True, text=True)
+
+        git("checkout", "-qb", "mainline")
+        (root / "messages.pot").write_bytes(_po('msgid "A"\nmsgstr ""', 'msgid "MAIN"\nmsgstr ""'))
+        git("commit", "-qam", "sync-pot")
+        main_tip = git("rev-parse", "HEAD").stdout.strip()
+
+        git("checkout", "-qb", "pr", base_sha)
+        (root / "locale" / "de" / "messages.po").write_bytes(_po('msgid "A"\nmsgstr "neu"'))
+        (root / "messages.pot").write_bytes(_po('msgid "A"\nmsgstr ""', 'msgid "LOCAL"\nmsgstr ""'))
+        isolate(["de"], ref=main_tip)
+        pot = (root / "messages.pot").read_bytes()
+        assert b"LOCAL" not in pot and b"MAIN" not in pot
+        assert check_scope(ref=main_tip) == 0
+
+    def test_errors_instead_of_falling_back_when_there_is_no_merge_base(self, tmp_path, monkeypatch, capsys):
+        """#388: with no common ancestor (as in a shallow clone), comparing against
+        the ref's tip gave a false 'messages.pot changed'. Fail loudly instead."""
+        env = {
+            **os.environ,
+            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+            "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+        }
+        root, _ = self._setup(tmp_path, monkeypatch, {"de": _po('msgid "A"\nmsgstr ""')})
+        git = lambda *a: subprocess.run(["git", *a], cwd=root, env=env, check=True,
+                                        capture_output=True, text=True)
+        home = git("branch", "--show-current").stdout.strip()
+        git("checkout", "-q", "--orphan", "unrelated")
+        git("commit", "-qm", "unrelated root")
+        unrelated = git("rev-parse", "HEAD").stdout.strip()
+        git("checkout", "-q", home)
+        with pytest.raises(SystemExit) as exc:
+            check_scope(ref=unrelated)
+        assert "no merge-base" in str(exc.value)
 
 # ---------------------------------------------------------------------------
 # _fix_format_type_mismatch
