@@ -232,7 +232,7 @@ batch became un-mergeable. If you are ever unsure what is staged, reset every
 other language back to main first:
 
 ```bash
-./i18n isolate <all your batch languages>   # resets messages.pot and locale/<other-langs> to origin/main
+./i18n isolate <all your batch languages>   # resets messages.pot and locale/<other-langs> to where this branch left main
 git add locale/{lang}/messages.po locale/{lang}/messages.mo
 git commit -m "i18n({lang}): batch {N} — AI translations (claude-sonnet-5)"
 git push origin "$BRANCH"

@@ -18,8 +18,9 @@ Open Library i18n toolbox — ./i18n <command>
     [--base REF]         translations onto the base catalog, losing nothing.
   fix <lang>             Fix HTML attrs and format-string errors in .po.
   validate <lang>        Validate format strings; exits non-zero on error.
-  isolate <lang>...      Reset every OTHER language to origin/main, so a commit
-                         carries only the batch's own languages. Run before commit.
+  isolate <lang>...      Reset every OTHER language and messages.pot to the branch
+    [--base REF]         point off origin/main, so a commit carries only the
+                         batch's own languages. Run before commit.
   check-scope            CI gate: exit 1 if any changed language did no real
     [--base REF]         translation work (the stray-stub signature from #188).
   test <lang>            Run pytest tests/test_po_files.py -k <lang>.
@@ -130,10 +131,16 @@ def _base_catalog(base: str, lang: str):
     return read_po(io.BytesIO(proc.stdout))
 
 
-def isolate(batch: list[str], base: str = "origin/main") -> None:
-    """Reset every language NOT in `batch`, and messages.pot, back to `base`, so a
-    commit cannot carry a language that belongs to another PR or a pot snapshot
-    (sync-pot.yml commits the pot). Run this before `git add` / commit."""
+def isolate(batch: list[str], ref: str = "origin/main") -> None:
+    """Reset every language NOT in `batch`, and messages.pot, back to this branch's
+    merge-base with `ref`, so a commit cannot carry a language that belongs to
+    another PR or a pot snapshot (sync-pot.yml commits the pot). Run this before
+    `git add` / commit.
+
+    The merge-base, not `ref`'s tip, because that is what check_scope compares
+    against: on a branch that main has moved past, resetting the pot to main's tip
+    would itself be a pot change and fail check-scope (#426)."""
+    base = _merge_base(ref)
     keep = set(batch)
     strays = [f"locale/{lang}" for lang in known_langs() if lang not in keep]
     _git("checkout", base, "--", "messages.pot", *strays)
@@ -147,10 +154,18 @@ def _merge_base(ref: str) -> str:
     a language on main while this PR is open: #188's strays carried their
     branch-point translations plus re-sync noise, so against the tip they looked
     'changed' and escaped; against the branch point they correctly show no work.
-    Falls back to `ref` if there is no common ancestor (e.g. a shallow checkout)."""
+    Exits with an error if git finds no common ancestor. It used to fall back to
+    `ref`'s tip, which on a shallow clone made check-scope report a pot change the
+    branch never made (#388)."""
     proc = subprocess.run(["git", "merge-base", ref, "HEAD"],
                           cwd=REPO_ROOT, capture_output=True, text=True)
-    return proc.stdout.strip() if proc.returncode == 0 and proc.stdout.strip() else ref
+    if proc.returncode == 0 and proc.stdout.strip():
+        return proc.stdout.strip()
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
+                             cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
+    hint = ("this clone is shallow; run `git fetch --unshallow origin` and retry"
+            if shallow == "true" else f"is `{ref}` fetched and related to this branch?")
+    sys.exit(f"error: no merge-base between {ref} and HEAD: {hint}")
 
 
 def check_scope(ref: str = "origin/main") -> int:
@@ -1018,7 +1033,7 @@ def main() -> None:
     p = sub.add_parser("validate", help="Validate format strings (exits non-zero on error)")
     p.add_argument("lang")
 
-    p = sub.add_parser("isolate", help="Reset other languages to origin/main before commit")
+    p = sub.add_parser("isolate", help="Reset other languages to the branch point off origin/main before commit")
     p.add_argument("langs", nargs="+", help="The batch's language codes to keep")
     p.add_argument("--base", default="origin/main")
 
@@ -1092,7 +1107,7 @@ def main() -> None:
         print(f"{args.lang}: OK")
 
     elif args.cmd == "isolate":
-        isolate(args.langs, base=args.base)
+        isolate(args.langs, ref=args.base)
 
     elif args.cmd == "check-scope":
         sys.exit(check_scope(ref=args.base))
