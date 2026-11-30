@@ -105,7 +105,10 @@ jobs:
 
   report:
     needs: check
-    if: always() && needs.check.result != 'skipped' && needs.check.outputs.count != '0'
+    # !cancelled(), not always(): a run cancelled by a newer push (cancel-in-progress
+    # above) has nothing to report, and the newer run posts its own comment. A check
+    # that fails or writes no findings still reports "did not finish".
+    if: ${{ !cancelled() && needs.check.result != 'skipped' && needs.check.outputs.count != '0' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
