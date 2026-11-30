@@ -277,9 +277,24 @@ class TestPortCatalog:
         ol = _cat(f'msgid "{name}"\nmsgstr "{name}"')
         assert _port(here, ol)[name].action == "copy"
 
-    def test_fix_alters_sees_a_flag_only_change(self):
+    def test_fix_alters_sees_a_flag_only_change(self, monkeypatch):
+        # A stand-in step that only drops `fuzzy`: no real step does that today
+        # (#360 stopped _fix_format_errors from touching untranslated plurals), but
+        # fix_alters must still report one that does
+        def drop_fuzzy(catalog):
+            for m in catalog:
+                m.flags.discard("fuzzy")
+
+        monkeypatch.setattr(port.toolbox(), "_drop_fuzzy", drop_fuzzy, raising=False)
+        monkeypatch.setattr(port, "FIX_STEPS", ("_fix_html_attrs", "_drop_fuzzy"))
+        cat = _cat('#, fuzzy\nmsgid "a"\nmsgstr "b"')
+        assert port.fix_alters(cat, {(None, "a")}) == {(None, "a"): "_drop_fuzzy"}
+        assert cat["a"].fuzzy  # fix_alters works on a copy
+
+    def test_fix_alters_leaves_an_untranslated_fuzzy_plural_alone(self):
+        # #360: the daily fix no longer "clears" a plural that has no text
         cat = _cat('#, fuzzy\nmsgid "a"\nmsgid_plural "as"\nmsgstr[0] ""\nmsgstr[1] ""')
-        assert port.fix_alters(cat, {(None, "a")}) == {(None, "a"): "_fix_format_errors"}
+        assert port.fix_alters(cat, {(None, "a")}) == {}
 
     def test_clean_copy_is_not_excluded(self):
         here = _cat('#, python-format\nmsgid "Hi %(name)s"\nmsgstr ""')
