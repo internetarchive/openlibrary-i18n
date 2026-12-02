@@ -724,6 +724,26 @@ msgstr "ডাউনলোড লিঙ্ক"
 msgid "Next"
 msgstr "পরবর্তী"
 
+#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+msgid "Snippets"
+msgstr "স্নিপেট"
+
+#: snippets.html.jinja
+msgid "Recently shared highlights from Internet Archive books."
+msgstr "Internet Archive বই থেকে সম্প্রতি শেয়ার করা হাইলাইট।"
+
+#: snippets.html.jinja
+msgid "Loading snippets…"
+msgstr "স্নিপেট লোড হচ্ছে…"
+
+#: solr_unavailable.html.jinja
+msgid "Temporarily unavailable"
+msgstr "সাময়িকভাবে অনুপলব্ধ"
+
+#: solr_unavailable.html.jinja
+msgid "Search is temporarily unavailable. Please try again in a few minutes."
+msgstr "সার্চ সাময়িকভাবে অনুপলব্ধ। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
 #: status.html.jinja
 msgid "Server status"
 msgstr "সার্ভার স্ট্যাটাস"
@@ -817,7 +837,7 @@ msgstr "পড়তে চাই"
 msgid "Currently Reading"
 msgstr "বর্তমানে পড়ছি"
 
-#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html trending.html type/list/embed.html widget.html
+#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
 msgid "Read"
 msgstr "পঠিত"
 
@@ -2417,7 +2437,7 @@ msgstr "%(username)s নির্বাচন করুন"
 msgid "Blocked, edits reverted"
 msgstr "ব্লক করা হয়েছে, এডিট প্রত্যাহার করা হয়েছে"
 
-#: admin/new_accounts.html.jinja
+#: admin/new_accounts.html.jinja type/user/view.html
 msgid "Blocked"
 msgstr "ব্লক করা হয়েছে"
 
@@ -3623,6 +3643,14 @@ msgstr "কল্পকাহিনী নাকি অকল্পকাহি�
 msgid "Not sure"
 msgstr "নিশ্চিত নই"
 
+#: books/edit/about.html openlibrary/contribute/field_guides.py
+msgid "Genres"
+msgstr "ধরনসমূহ"
+
+#: books/edit/about.html
+msgid "Pick any that fit. Genres are only specified for fiction books at this time."
+msgstr "যেগুলো মানানসই সেগুলো বেছে নিন। বর্তমানে জঁর কেবল কল্পকাহিনীমূলক বইয়ের জন্য নির্দিষ্ট করা হয়।"
+
 #: books/edit/about.html
 msgid "Subject keywords?"
 msgstr "বিষয় কীওয়ার্ড?"
@@ -3694,6 +3722,22 @@ msgstr "সাধারণত ভিন্ন বা ছোট টাইপ দ�
 #: books/edit/edition.html
 msgid "For example: <i>envisioning the next 50 years</i>"
 msgstr "যেমন: <i>আগামী ৫০ বছরের কল্পনা</i>"
+
+#: books/edit/edition.html
+msgid "Genre:"
+msgstr "জঁর:"
+
+#: books/edit/edition.html
+msgid "Not set"
+msgstr "নির্ধারিত নয়"
+
+#: books/edit/edition.html
+msgid "Applies to all editions"
+msgstr "সব সংস্করণে প্রযোজ্য"
+
+#: books/edit/edition.html
+msgid "Edit in Work Details"
+msgstr "ওয়ার্ক ডিটেইলস-এ বদল করুন"
 
 #: books/edit/edition.html
 msgid "Publishing Info"
@@ -4908,6 +4952,14 @@ msgstr "অনুসরণ করুন"
 msgid "Unfollow"
 msgstr "অনুসরণ বাতিল করুন"
 
+#: forms/tag_chips.html.jinja
+msgid "Other genres"
+msgstr "অন্যান্য ধরন"
+
+#: forms/tag_chips.html.jinja
+msgid "Suggested by the subjects"
+msgstr "বিষয় দ্বারা প্রস্তাবিত"
+
 #: history/sources.html
 msgid "record"
 msgstr "রেকর্ড"
@@ -5033,8 +5085,16 @@ msgid "Ready to Borrow"
 msgstr "ধার নেওয়ার জন্য প্রস্তুত"
 
 #: home/member.html.jinja
+msgid "Recently Borrowed"
+msgstr "সম্প্রতি ধার নেওয়া"
+
+#: home/member.html.jinja
 msgid "Loans and Holds"
 msgstr "ঋণ ও সংরক্ষণ"
+
+#: home/member.html.jinja
+msgid "Your Loans"
+msgstr "আপনার ধার নেওয়া বই"
 
 #: LoanStatus.html home/member.html.jinja
 msgid "Checked Out"
@@ -7820,10 +7880,6 @@ msgstr "Internet Archive থেকে ইবুক পড়ুন"
 msgid "More reading options"
 msgstr "আরও পড়ার অপশন"
 
-#: RecentChanges.html
-msgid "View MARC"
-msgstr "MARC দেখুন"
-
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "সম্পর্কিত..."
@@ -8157,14 +8213,6 @@ msgstr "প্রতিটি সংস্করণ দেখুন"
 #, python-format
 msgid "And %(count)s more."
 msgstr "এবং আরও %(count)s টি।"
-
-#: contribute/parts.html.jinja
-msgid "Suggested by the subjects"
-msgstr "বিষয় দ্বারা প্রস্তাবিত"
-
-#: contribute/parts.html.jinja
-msgid "Other genres"
-msgstr "অন্যান্য ধরন"
 
 #: contribute/parts.html.jinja
 msgid "Click again to save and continue"
@@ -9409,6 +9457,18 @@ msgstr "%(title)s-এর জন্য আরও অপশন"
 msgid "Add %(title)s to a list"
 msgstr "%(title)s একটি তালিকায় যুক্ত করুন"
 
+#: lit/OlSnippetCard.js openlibrary/plugins/openlibrary/home_member.py search-modal/constants.js snippets.js
+msgid "Untitled"
+msgstr "শিরোনামহীন"
+
+#: lit/OlSnippetCard.js
+msgid "A highlighted snippet from a book"
+msgstr "একটি বই থেকে হাইলাইট করা স্নিপেট"
+
+#: lit/OlSnippetCard.js
+msgid "Delete snippet"
+msgstr "স্নিপেট মুছুন"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
@@ -9711,6 +9771,18 @@ msgstr "একটি বৈধ ইমেইল ঠিকানা হতে হ�
 #: signup.js
 msgid "A qualifying program must be selected"
 msgstr "একটি যোগ্যতাসম্পন্ন প্রোগ্রাম নির্বাচন করতে হবে"
+
+#: snippets.js
+msgid "Sorry, snippets could not be loaded right now."
+msgstr "দুঃখিত, এখন স্নিপেট লোড করা যায়নি।"
+
+#: snippets.js
+msgid "No snippets have been shared recently."
+msgstr "সম্প্রতি কোনো স্নিপেট শেয়ার করা হয়নি।"
+
+#: snippets.js
+msgid "Delete this snippet? This cannot be undone."
+msgstr "এই স্নিপেটটি মুছবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।"
 
 #: subject-rows.js
 #, python-format
@@ -10128,10 +10200,6 @@ msgstr "কোনো ফলাফল পাওয়া যায়নি"
 msgid "Showing %(shown)s of %(total)s results"
 msgstr "%(total)s টি ফলাফলের মধ্যে %(shown)s টি দেখানো হচ্ছে"
 
-#: openlibrary/plugins/openlibrary/home_member.py search-modal/constants.js
-msgid "Untitled"
-msgstr "শিরোনামহীন"
-
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "পাঠযোগ্য"
@@ -10214,7 +10282,7 @@ msgstr "পর্তুগিজ"
 msgid "Italian"
 msgstr "ইতালীয়"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Russian"
 msgstr "রুশ"
 
@@ -10222,7 +10290,7 @@ msgstr "রুশ"
 msgid "Chinese"
 msgstr "চীনা"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Japanese"
 msgstr "জাপানি"
 
@@ -10230,11 +10298,11 @@ msgstr "জাপানি"
 msgid "Arabic"
 msgstr "আরবি"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Dutch"
 msgstr "ডাচ"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Polish"
 msgstr "পোলিশ"
 
@@ -10242,7 +10310,7 @@ msgstr "পোলিশ"
 msgid "Swedish"
 msgstr "সুইডিশ"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Turkish"
 msgstr "তুর্কি"
 
@@ -10266,7 +10334,7 @@ msgstr "ফার্সি"
 msgid "Hebrew"
 msgstr "হিব্রু"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Bengali"
 msgstr "বাংলা"
 
@@ -10444,10 +10512,6 @@ msgstr "অকল্পকাহিনী গল্পের মতো পড়
 #: openlibrary/contribute/field_guides.py
 msgid "Anthologies and collections take the form of what's inside. A book of essays about novels is nonfiction."
 msgstr "সংকলন ও সংগ্রহ ভিতরের বিষয়বস্তুর রূপ নেয়। উপন্যাস নিয়ে প্রবন্ধের একটি বই অকল্পকাহিনী।"
-
-#: openlibrary/contribute/field_guides.py
-msgid "Genres"
-msgstr "ধরনসমূহ"
 
 #: openlibrary/contribute/field_guides.py
 msgid "Pick genres"
@@ -10977,6 +11041,11 @@ msgstr "ইতিহাস, জীবনী, স্মৃতিকথা, প্
 #: openlibrary/core/tags.py
 msgid "Hard to call, like a book based on a true story or a collection that mixes fiction and nonfiction."
 msgstr "সিদ্ধান্ত নেওয়া কঠিন, যেমন সত্য ঘটনা অবলম্বনে লেখা বই বা কল্পকাহিনী ও অকল্পকাহিনী মেশানো একটি সংকলন।"
+
+#: openlibrary/core/tags.py
+#, python-format
+msgid "Subjects mention %(subjects)s"
+msgstr "বিষয়গুলোতে %(subjects)s উল্লেখ আছে"
 
 #: openlibrary/edition_scorecard.py
 msgid "Can be accessed in full online (read / borrowed)"
@@ -11558,8 +11627,16 @@ msgstr[0] "অপেক্ষমাণ আইটেম %(count)d টি সা�
 msgstr[1] "অপেক্ষমাণ আইটেম %(count)d টি সাময়িকভাবে বিরতি দেওয়া হয়েছে।"
 
 #: openlibrary/plugins/openlibrary/code.py
+msgid "Assamese"
+msgstr "অসমীয়া"
+
+#: openlibrary/plugins/openlibrary/code.py
 msgid "Azerbaijani"
 msgstr "আজারবাইজানি"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Catalan"
+msgstr "কাতালান"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Czech"
@@ -11570,12 +11647,32 @@ msgid "Croatian"
 msgstr "ক্রোয়েশীয়"
 
 #: openlibrary/plugins/openlibrary/code.py
+msgid "Indonesian"
+msgstr "ইন্দোনেশীয়"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Kannada"
+msgstr "কন্নড়"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Marathi"
+msgstr "মারাঠি"
+
+#: openlibrary/plugins/openlibrary/code.py
 msgid "Romanian"
 msgstr "রোমানীয়"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Sardinian"
 msgstr "সার্ডিনীয়"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Slovenian"
+msgstr "স্লোভেনীয়"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Albanian"
+msgstr "আলবেনীয়"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Telugu"
@@ -11657,11 +11754,6 @@ msgid "Editions"
 msgstr "সংস্করণ"
 
 #: openlibrary/plugins/openlibrary/contribute.py
-#, python-format
-msgid "Subjects mention %(subjects)s"
-msgstr "বিষয়গুলোতে %(subjects)s উল্লেখ আছে"
-
-#: openlibrary/plugins/openlibrary/contribute.py
 msgid "Your answer applies to every edition of this book, not just this one."
 msgstr "আপনার উত্তর শুধু এই সংস্করণের জন্য নয়, এই বইয়ের প্রতিটি সংস্করণের জন্য প্রযোজ্য।"
 
@@ -11683,6 +11775,11 @@ msgstr "%(percent)s%% সম্পন্ন, লক্ষ্য অর্জি�
 #, python-format
 msgid "%(percent)s%% done, goal %(goal)s"
 msgstr "%(percent)s%% সম্পন্ন, লক্ষ্য %(goal)s"
+
+#: openlibrary/plugins/openlibrary/contribute.py
+#, python-format
+msgid "Goal reached · %(date)s"
+msgstr "লক্ষ্য পূরণ হয়েছে · %(date)s"
 
 #: openlibrary/plugins/openlibrary/contribute.py
 #, python-format
@@ -12014,6 +12111,15 @@ msgstr[0] "%(count)d দিনের মধ্যে ফেরত দিতে �
 msgstr[1] "%(count)d দিনের মধ্যে ফেরত দিতে হবে"
 
 #: openlibrary/plugins/openlibrary/home_member.py
+msgid "Borrowed before"
+msgstr "আগে ধার নেওয়া হয়েছে"
+
+#: openlibrary/plugins/openlibrary/home_member.py
+#, python-format
+msgid "Borrowed %(when)s"
+msgstr "%(when)s ধার নেওয়া হয়েছে"
+
+#: openlibrary/plugins/openlibrary/home_member.py
 msgid "Borrow it soon, or it goes to the next reader."
 msgstr "শীঘ্রই ধার নিন, নইলে এটি পরবর্তী পাঠকের কাছে চলে যাবে।"
 
@@ -12039,6 +12145,18 @@ msgstr "আপনি সারিতে পরবর্তী"
 #, python-format
 msgid "You're number %(position)d of %(size)d in line"
 msgstr "আপনি সারিতে %(size)d জনের মধ্যে %(position)d নম্বরে আছেন"
+
+#: openlibrary/plugins/openlibrary/home_member.py
+msgid "Borrow again"
+msgstr "আবার ধার নিন"
+
+#: openlibrary/plugins/openlibrary/home_member.py
+msgid "Join waitlist"
+msgstr "অপেক্ষা তালিকায় যোগ দিন"
+
+#: openlibrary/plugins/openlibrary/home_member.py
+msgid "View book"
+msgstr "বই দেখুন"
 
 #: openlibrary/plugins/openlibrary/home_member.py
 msgid "On loan"
@@ -12234,6 +12352,10 @@ msgstr "আপনাকে Internet Archive ID যোগ করার অনু�
 #: openlibrary/plugins/upstream/addbook.py
 msgid "You are not allowed to add a Book URL."
 msgstr "আপনাকে বইয়ের URL যোগ করার অনুমতি নেই।"
+
+#: openlibrary/plugins/upstream/addbook.py
+msgid "Choose genres from the list."
+msgstr "তালিকা থেকে জঁর বেছে নিন।"
 
 #: openlibrary/plugins/upstream/borrow.py
 msgid "this book"
@@ -14482,4 +14604,7 @@ msgstr[1] "<b>%(count)s</b> জন সাহায্য করেছেন"
 
 #~ msgid "<strong>Type:</strong> %(tag_type)s"
 #~ msgstr "<strong>ধরন:</strong> %(tag_type)s"
+
+#~ msgid "View MARC"
+#~ msgstr "MARC দেখুন"
 
