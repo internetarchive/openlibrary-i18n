@@ -16,11 +16,11 @@ The default branch is `main`.
 
 ## Language coverage
 
-29 languages: ar, as, az, bn, ca, cs, de, es, fr, hi, hr, id, it, ja, kn, ko, mr, nl, pl, pt, ro, ru, sc, sq, te, tl, tr, uk, zh.
+31 languages: ar, as, az, bn, ca, cs, de, es, fr, hi, hr, id, it, ja, kn, ko, mr, nl, pl, pt, ro, ru, sc, sl, sq, sv, te, tl, tr, uk, zh.
 
-Kannada (`kn`) and Marathi (`mr`) were added in #329, starting empty; the AI translation run fills them.
+Kannada (`kn`) and Marathi (`mr`) were added in #329, and Swedish (`sv`) later, each starting empty; the AI translation run fills them.
 
-Every language here is installed into the site and reachable with `?lang=<code>`, but the site's language menu is a separate, hand-written list: `get_supported_languages()` in the main repository's `openlibrary/plugins/openlibrary/code.py`. Today it lists ar, az, cs, de, en, es, fr, hi, hr, it, ko, pt, ro, sc, te, tl, uk and zh, so the other languages here are translated but not offered in the menu.
+Every language here is installed into the site and reachable with `?lang=<code>`, but the site's language menu is a separate, hand-written list: `get_supported_languages()` in the main repository's `openlibrary/plugins/openlibrary/code.py`. Its `openlibrary/i18n/test_language_menu.py` fails when a language here is missing from that list, or when the list names a language that has no catalog here, so add a new language here first and to the menu after.
 
 ## Repository structure
 
