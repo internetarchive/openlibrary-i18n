@@ -174,7 +174,7 @@ msgstr[1] "%(count)s আইটেম"
 msgid "Status:"
 msgstr "অবস্থা:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "সব"
 
@@ -1758,7 +1758,7 @@ msgstr "রিডিং লগ"
 msgid "My lists"
 msgstr "আমার তালিকা"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "তালিকা"
 
@@ -2682,7 +2682,7 @@ msgstr "কী"
 msgid "Query"
 msgstr "প্রশ্ন"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "ধরন"
 
@@ -2917,7 +2917,7 @@ msgstr "%(num)d টি সম্পাদনা"
 msgid "Search for an Author"
 msgstr "একজন লেখক অনুসন্ধান করুন"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "অনুসন্ধান করুন"
 
@@ -3353,7 +3353,7 @@ msgstr "চালিয়ে যান"
 msgid "See all %(title)s"
 msgstr "সব %(title)s দেখুন"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "সব দেখুন"
 
@@ -3406,7 +3406,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> ১০ লক্ষের
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Open Library-তে দুই ধরনের DAISY আছে: <i>উন্মুক্ত</i> এবং <i>সুরক্ষিত</i>। উন্মুক্ত DAISY বিশ্বের যে কেউ অনেক ডিভাইসে পড়তে পারেন। সুরক্ষিত DAISY শুধুমাত্র <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS প্রোগ্রাম</a> প্রদত্ত কী দিয়ে খোলা যায়।"
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "উপভোগ করুন!"
 
@@ -3513,8 +3513,8 @@ msgid "Work Series"
 msgstr "কাজের সিরিজ"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "সিরিজ বর্তমানে বেটাতে রয়েছে, এবং এই অংশটি শুধুমাত্র সুপার লাইব্রেরিয়ান এবং অ্যাডমিনদের কাছে দৃশ্যমান, যেমন আপনি।"
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "নতুন: এখন থেকে গ্রন্থাগারিকরা রচনা সিরিজে যুক্ত করতে পারবেন! সিরিজ এখনও নতুন বৈশিষ্ট্য, তাই কোনো সমস্যা দেখা দিলে Slack বা GitHub-এ জানান।"
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3523,6 +3523,10 @@ msgstr "এই কাজটি কি একটি বড় সিরিজে�
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "যেমন, হ্যারি পটার, দ্য সোর্ড অফ ট্রুথ"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "সাহায্য"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3966,10 +3970,6 @@ msgstr "পৃষ্ঠাসংখ্যা?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "প্রতিটি পৃষ্ঠা সংখ্যায়নের প্যাটার্নে সর্বোচ্চ সংখ্যাটি নোট করুন।"
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "সাহায্য"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4907,7 +4907,7 @@ msgstr "প্রচ্ছদ পরিচালনা করুন"
 msgid "Add Cover Image"
 msgstr "প্রচ্ছদ ছবি যোগ করুন"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "পরিচালনা করুন"
 
@@ -5354,51 +5354,62 @@ msgstr[1] "এই বিষয় <strong>%(count)s টি তালিকা</s
 msgid "Hm. Can't find it."
 msgstr "উহু। এটি খুঁজে পাওয়া যায়নি।"
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "যেকোনো বিষয়, লেখক, রচনা বা নির্দিষ্ট সংস্করণের একটি তালিকা তৈরি করুন।"
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "একবার আপনি একটি তালিকা তৈরি করলে, আপনি <strong>আপডেটের জন্য নজর রাখতে পারেন</strong> বা তালিকার সব সংস্করণ HTML, BibTeX বা JSON হিসেবে <strong>এক্সপোর্ট</strong> করতে পারেন। আপনার অ্যাকাউন্ট পৃষ্ঠায় \"তালিকা\" লিঙ্ক ব্যবহার করে আপনার সব তালিকা ও কার্যকলাপ দেখুন।"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "ক্যালিফোর্নিয়ায় মুদ্রণ-প্রতিবন্ধীদের জন্য সবচেয়ে বেশি অনুরোধকৃত শীর্ষ 2000+ ইবুকের জন্য <a href=\"%(url)s\">এখানে ক্লিক করুন</a>।"
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d বই"
+msgstr[1] "%(count)d বই"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "নাম দিয়ে একটি তালিকা খুঁজুন"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "সক্রিয় তালিকা"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "<a href=\"%(key)s\">%(owner)s</a> থেকে"
+msgid "By %(name)s"
+msgstr "%(name)s দ্বারা"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "সকল পাঠকের তালিকা অনুসন্ধান করুন"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "একটি তালিকা যেকোনো কিছু হতে পারে: যে বইগুলো আপনাকে গড়ে তুলেছে, একটি কোর্সের পাঠ্যতালিকা, দীর্ঘ ফ্লাইটের জন্য দশটি রহস্য উপন্যাস।"
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "আপনার তালিকা"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d আইটেম"
-msgstr[1] "%(count)d আইটেম"
+msgid "See all %(count)d"
+msgstr "সব %(count)d দেখুন"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "সর্বশেষ পরিবর্তিত %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "আপনি এখনও কোনো তালিকা তৈরি করেননি।"
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "কোনো বিবরণ নেই।"
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "এখানে নিজের তালিকা রাখুন এবং যে কারো সাথে শেয়ার করুন।"
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "সাম্প্রতিক কার্যকলাপ"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "নতুন তালিকা"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "আপনার প্রথম তালিকা তৈরি করুন"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "পাঠকদের বাছাই করা তালিকা"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "সম্প্রদায় থেকে আরও"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "অন্য কিছু খুঁজছেন?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5462,6 +5473,10 @@ msgstr "আপনি এখনও কোনো তালিকা তৈরি �
 msgid "Learn how to create your first list."
 msgstr "আপনার প্রথম তালিকা তৈরি করতে শিখুন।"
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "সাম্প্রতিক কার্যকলাপ"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5472,6 +5487,18 @@ msgstr "<a href=\"%(key)s\">আপনার</a> দ্বারা"
 msgid "by %(name)s"
 msgstr "%(name)s দ্বারা"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d আইটেম"
+msgstr[1] "%(count)d আইটেম"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "সর্বশেষ পরিবর্তিত %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5480,6 +5507,10 @@ msgstr "আমার তালিকা (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "আপনার কোনো তালিকা নেই।"
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "কোনো বিবরণ নেই।"
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6138,8 +6169,8 @@ msgid "Grid"
 msgstr "গ্রিড"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "তালিকা অনুসন্ধান করুন"
+msgid "Search Lists & Series"
+msgstr "তালিকা ও সিরিজ অনুসন্ধান করুন"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7014,7 +7045,7 @@ msgstr "সংস্করণের নোট"
 msgid "Published in"
 msgstr "প্রকাশিত হয়েছিল"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "সিরিজ"
 
@@ -7133,6 +7164,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "তালিকা সম্পাদনা করা হচ্ছে: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "একটি সম্প্রদায় তালিকা তৈরি করুন"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "সিরিজ সম্পাদনা করুন"
 
@@ -7171,6 +7206,10 @@ msgstr "সিরিজের নাম"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "বিবরণ (ঐচ্ছিক)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "১, ২, ৩, ... ক্রমানুসারে সাজান"
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7883,6 +7922,10 @@ msgstr "আরও পড়ার অপশন"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "সম্পর্কিত..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "তালিকা ও সিরিজ"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9372,10 +9415,6 @@ msgid "Filter lists…"
 msgstr "তালিকা ফিল্টার করুন…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "আপনার প্রথম তালিকা তৈরি করুন"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "কোনো তালিকা মেলেনি।"
 
@@ -9390,7 +9429,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s তালিকায়"
 msgstr[1] "%(count)s তালিকায়"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "সম্প্রতি ব্যবহৃত"
 
@@ -9649,6 +9688,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "আপনাকে %(name)s-এ একটি মান দিতে হবে।"
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "অনুগ্রহ করে পরামর্শ থেকে একজন লেখক নির্বাচন করুন, অথবা যোগ করতে \"এর জন্য একটি নতুন রেকর্ড তৈরি করুন\" নির্বাচন করুন।"
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "অনুগ্রহ করে পরামর্শ থেকে একটি সিরিজ নির্বাচন করুন, অথবা যোগ করতে \"এর জন্য একটি নতুন রেকর্ড তৈরি করুন\" নির্বাচন করুন।"
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "একটি অংশবিশেষ প্রদান করুন।"
 
@@ -9755,6 +9802,13 @@ msgstr "%(year)s সালে প্রকাশিত"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "%(first)s ও %(last)s-এর মধ্যে প্রকাশিত।"
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "এটি %(count)s টি বিদ্যমান অবস্থান প্রতিস্থাপন করবে। চালিয়ে যাবেন?"
+msgstr[1] "এটি %(count)s টি বিদ্যমান অবস্থান প্রতিস্থাপন করবে। চালিয়ে যাবেন?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10027,8 +10081,20 @@ msgid "Tag Works"
 msgstr "কাজ ট্যাগ করুন"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "তালিকা তৈরি করুন..."
+msgid "Add to..."
+msgstr "এতে যোগ করুন..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "নতুন ব্যবহারকারী তালিকা"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "নতুন সম্প্রদায় তালিকা"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "নতুন সিরিজ"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10306,7 +10372,7 @@ msgstr "ডাচ"
 msgid "Polish"
 msgstr "পোলিশ"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "সুইডিশ"
 
@@ -12511,6 +12577,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "জন্মতারিখ (সবচেয়ে কম বয়সী) (বেটা: শুধুমাত্র লাইব্রেরিয়ান)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "সম্প্রতি পরিবর্তিত"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "ব্যবহারকারীর তালিকা"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "সম্প্রদায় তালিকা"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "তালিকার ক্রম"
 
@@ -14607,4 +14685,31 @@ msgstr[1] "<b>%(count)s</b> জন সাহায্য করেছেন"
 
 #~ msgid "View MARC"
 #~ msgstr "MARC দেখুন"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "সিরিজ বর্তমানে বেটাতে রয়েছে, এবং এই অংশটি শুধুমাত্র সুপার লাইব্রেরিয়ান এবং অ্যাডমিনদের কাছে দৃশ্যমান, যেমন আপনি।"
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "যেকোনো বিষয়, লেখক, রচনা বা নির্দিষ্ট সংস্করণের একটি তালিকা তৈরি করুন।"
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "একবার আপনি একটি তালিকা তৈরি করলে, আপনি <strong>আপডেটের জন্য নজর রাখতে পারেন</strong> বা তালিকার সব সংস্করণ HTML, BibTeX বা JSON হিসেবে <strong>এক্সপোর্ট</strong> করতে পারেন। আপনার অ্যাকাউন্ট পৃষ্ঠায় \"তালিকা\" লিঙ্ক ব্যবহার করে আপনার সব তালিকা ও কার্যকলাপ দেখুন।"
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "ক্যালিফোর্নিয়ায় মুদ্রণ-প্রতিবন্ধীদের জন্য সবচেয়ে বেশি অনুরোধকৃত শীর্ষ 2000+ ইবুকের জন্য <a href=\"%(url)s\">এখানে ক্লিক করুন</a>।"
+
+#~ msgid "Find a list by name"
+#~ msgstr "নাম দিয়ে একটি তালিকা খুঁজুন"
+
+#~ msgid "Active Lists"
+#~ msgstr "সক্রিয় তালিকা"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "<a href=\"%(key)s\">%(owner)s</a> থেকে"
+
+#~ msgid "Search Lists"
+#~ msgstr "তালিকা অনুসন্ধান করুন"
+
+#~ msgid "Create list..."
+#~ msgstr "তালিকা তৈরি করুন..."
 
