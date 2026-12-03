@@ -170,7 +170,7 @@ msgstr[0] "%(count)s项"
 msgid "Status:"
 msgstr "状态:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "全部"
 
@@ -1740,7 +1740,7 @@ msgstr "阅读日志"
 msgid "My lists"
 msgstr "我的清单"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "清单"
 
@@ -2659,7 +2659,7 @@ msgstr "键"
 msgid "Query"
 msgstr "查询"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "类型"
 
@@ -2894,7 +2894,7 @@ msgstr "%(num)d次编辑"
 msgid "Search for an Author"
 msgstr "搜索作者"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "搜索"
 
@@ -3328,7 +3328,7 @@ msgstr "继续"
 msgid "See all %(title)s"
 msgstr "查看全部%(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "查看全部"
 
@@ -3380,7 +3380,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a>很自豪能够以名为DA
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Open Library上有两种类型的DAISY：<i>开放型</i>和<i>受保护型</i>。开放型DAISY可供世界各地的任何人在多种设备上阅读。受保护型DAISY只能使用<a href=\"http://www.loc.gov/nls/\">美国国会图书馆NLS计划</a>颁发的密钥打开。"
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "尽情享受吧！"
 
@@ -3487,8 +3487,8 @@ msgid "Work Series"
 msgstr "作品系列"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "系列功能目前处于测试阶段，此部分仅对超级馆员和管理员可见，例如您！您添加的任何系列都将在审核后公开显示。"
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "新功能：馆员现在可以将作品添加到系列中！系列功能仍是新功能，如遇到任何问题，请在 Slack 或 GitHub 上报告。"
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3497,6 +3497,10 @@ msgstr "此作品是否为较大系列的一部分？"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "例如：哈利·波特，真理之剑"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "帮助"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3940,10 +3944,6 @@ msgstr "编页码是？"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "留意每个分页样式的最高编号。"
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "帮助"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4881,7 +4881,7 @@ msgstr "管理封面"
 msgid "Add Cover Image"
 msgstr "添加封面图片"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "管理"
 
@@ -5320,50 +5320,61 @@ msgstr[0] "此主题在<strong>%(count)s 个清单里</strong>。"
 msgid "Hm. Can't find it."
 msgstr "唔，找不到。"
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "为任何主题，作者，作品，或者特定版本创建一个清单。"
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "一旦您创建了一个清单，您可以<strong>关注更新情况</strong>或者以HTML, BibTeX 或 JSON的格式<strong>导出</strong>清单中的所有版本。使用您账号页面上的\"清单\"链接来查看您所有的清单和任何活动。"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "关于加州前2000多本最被需求的，给有阅读障碍读者的电子书，请<a href=\"%(url)s\">点击这里</a>。"
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d 本书"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "按名称查找清单"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "活跃请单"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "来自<a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "作者：%(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "搜索所有读者的清单"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "清单可以是任何内容：塑造了你的书籍、课程阅读清单、长途飞行用的十本悬疑小说。"
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "你的清单"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d 个项目"
+msgid "See all %(count)d"
+msgstr "查看全部 %(count)d 个"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "最后一次修改于%(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "你还没有创建清单。"
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "没有描述。"
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "在这里保存你自己的清单，并与任何人分享。"
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "近期的活动"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "新建清单"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "创建您的第一个清单"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "读者精选清单"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "来自社区的更多内容"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "在找别的东西吗？"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5427,6 +5438,10 @@ msgstr "您还没有创建任何书单。"
 msgid "Learn how to create your first list."
 msgstr "了解如何创建您的第一个书单。"
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "近期的活动"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5437,6 +5452,17 @@ msgstr "由<a href=\"%(key)s\">您</a>"
 msgid "by %(name)s"
 msgstr "来自%(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d 个项目"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "最后一次修改于%(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5445,6 +5471,10 @@ msgstr "我的清单 (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "您没有任何清单。"
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "没有描述。"
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6096,8 +6126,8 @@ msgid "Grid"
 msgstr "网格"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "搜索清单"
+msgid "Search Lists & Series"
+msgstr "搜索清单与系列"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -6971,7 +7001,7 @@ msgstr "版本说明"
 msgid "Published in"
 msgstr "出版于"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "系列"
 
@@ -7090,6 +7120,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "编辑书单：%(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "创建社区清单"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "编辑系列"
 
@@ -7128,6 +7162,10 @@ msgstr "系列名称"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "描述（可选）"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "按 1、2、3……编号"
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7832,6 +7870,10 @@ msgstr "更多阅读选项"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "相关的..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "清单与系列"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9310,10 +9352,6 @@ msgid "Filter lists…"
 msgstr "筛选清单…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "创建您的第一个清单"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "没有匹配的清单。"
 
@@ -9327,7 +9365,7 @@ msgid "On %(count)s list"
 msgid_plural "On %(count)s lists"
 msgstr[0] "在%(count)s个清单中"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "最近使用"
 
@@ -9585,6 +9623,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "您需要为 %(name)s 指定一个值。"
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "请从建议中选择一位作者，或选择\"为此创建一份新的记录\"来添加。"
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "请从建议中选择一个系列，或选择\"为此创建一份新的记录\"来添加。"
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "请提供摘录。"
 
@@ -9688,6 +9734,12 @@ msgstr "出版于 %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "出版于 %(first)s 至 %(last)s 之间。"
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "这将替换 %(count)s 个现有位置。是否继续？"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -9958,8 +10010,20 @@ msgid "Tag Works"
 msgstr "为作品添加标签"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "创建列表..."
+msgid "Add to..."
+msgstr "添加到..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "新建用户清单"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "新建社区清单"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "新建系列"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10233,7 +10297,7 @@ msgstr "荷兰语"
 msgid "Polish"
 msgstr "波兰语"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "瑞典语"
 
@@ -12420,6 +12484,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "出生日期（最近）（测试版：仅限馆员）"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "最近修改"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "用户清单"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "社区清单"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "清单顺序"
 
@@ -14421,4 +14497,31 @@ msgstr[0] "<b>%(count)s</b> 人提供了帮助"
 
 #~ msgid "View MARC"
 #~ msgstr "查看 MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "系列功能目前处于测试阶段，此部分仅对超级馆员和管理员可见，例如您！您添加的任何系列都将在审核后公开显示。"
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "为任何主题，作者，作品，或者特定版本创建一个清单。"
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "一旦您创建了一个清单，您可以<strong>关注更新情况</strong>或者以HTML, BibTeX 或 JSON的格式<strong>导出</strong>清单中的所有版本。使用您账号页面上的\"清单\"链接来查看您所有的清单和任何活动。"
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "关于加州前2000多本最被需求的，给有阅读障碍读者的电子书，请<a href=\"%(url)s\">点击这里</a>。"
+
+#~ msgid "Find a list by name"
+#~ msgstr "按名称查找清单"
+
+#~ msgid "Active Lists"
+#~ msgstr "活跃请单"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "来自<a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "搜索清单"
+
+#~ msgid "Create list..."
+#~ msgstr "创建列表..."
 
