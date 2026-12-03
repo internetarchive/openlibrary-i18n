@@ -171,7 +171,7 @@ msgstr[1] "%(count)s item"
 msgid "Status:"
 msgstr "Katayuan:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Lahat"
 
@@ -1755,7 +1755,7 @@ msgstr "Log ng Pagbasa"
 msgid "My lists"
 msgstr "Aking mga listahan"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Mga Listahan"
 
@@ -2679,7 +2679,7 @@ msgstr "Susi"
 msgid "Query"
 msgstr "Query"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Uri"
 
@@ -2914,7 +2914,7 @@ msgstr "%(num)d mga pagbabago"
 msgid "Search for an Author"
 msgstr "Maghanap ng May-akda"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Maghanap"
 
@@ -3350,7 +3350,7 @@ msgstr "Magpatuloy"
 msgid "See all %(title)s"
 msgstr "Tingnan lahat ng %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Tingnan ang lahat"
 
@@ -3403,7 +3403,7 @@ msgstr "Ipinagmamalaki ng <a href=\"//archive.org\">Internet Archive</a> na mama
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Mayroong dalawang uri ng DAISYs sa Open Library: <i>bukas</i> at <i>naka-protektado</i>. Ang mga Bukas na DAISY ay maaaring basahin ng sinuman sa mundo sa maraming iba't ibang aparato. Ang mga Naka-protektadong DAISY ay maaari lamang buksan gamit ang isang susi na ibinigay ng <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Mag-enjoy!"
 
@@ -3510,8 +3510,8 @@ msgid "Work Series"
 msgstr "Serye ng Trabaho"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Ang mga serye ay kasalukuyang nasa beta, at ang seksyong ito ay makikita lamang sa mga super librarian at admin, tulad mo! Anumang serye na itatakda mo ay makikita ng lahat, gayunpaman. Mangyaring i-report ang anumang problema sa Slack o GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Bago: maaari na ngayong idagdag ng mga librarian ang mga akda sa mga serye! Bago pa lang ang mga serye, kaya mangyaring iulat ang anumang isyu na iyong makakaharap sa Slack o GitHub."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3520,6 +3520,10 @@ msgstr "Bahagi ba ng mas malaking serye ang trabahong ito?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Hal. Harry Potter, The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Tulong"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3963,10 +3967,6 @@ msgstr "Pagpa-pahina?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Tandaan ang pinakamataas na numero sa bawat pattern ng pagpa-pahina."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Tulong"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4904,7 +4904,7 @@ msgstr "Pamahalaan ang mga Pabalat"
 msgid "Add Cover Image"
 msgstr "Magdagdag ng Larawan ng Pabalat"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Pamahalaan"
 
@@ -5351,51 +5351,62 @@ msgstr[1] "Nasa <strong>%(count)s listahan</strong> ang paksang ito."
 msgid "Hm. Can't find it."
 msgstr "Hm. Hindi ito matagpuan."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Lumikha ng listahan ng anumang Mga Paksa, May-akda, Gawa o partikular na Edisyon."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Kapag nakagawa ka na ng listahan, maaari mong <strong>bantayan ang mga update</strong> o <strong>i-export</strong> ang lahat ng mga edisyon sa isang listahan bilang HTML, BibTeX o JSON. Tingnan ang lahat ng iyong mga listahan at anumang aktibidad gamit ang \"Lists\" na link sa iyong Pahina ng Account."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Para sa nangungunang 2000+ pinaka hinihinging eBooks sa California para sa mga may print disability <a href=\"%(url)s\">mag-click dito</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d aklat"
+msgstr[1] "%(count)d mga aklat"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Maghanap ng listahan ayon sa pangalan"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Aktibong Mga Listahan"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "mula sa <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Ni %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Maghanap ng mga listahan mula sa lahat ng mambabasa"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Ang listahan ay maaaring kahit ano: ang mga aklat na humubog sa iyo, isang reading list para sa isang kurso, sampung misteryo para sa mahabang paglipad."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Ang iyong mga listahan"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d item"
-msgstr[1] "%(count)d mga item"
+msgid "See all %(count)d"
+msgstr "Tingnan lahat ng %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Huling binago %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Wala ka pang nagawang listahan."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Walang paglalarawan."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Itago dito ang iyong sariling mga listahan, at ibahagi ang mga ito sa kahit kanino."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Kam recent na Gawain"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Bagong listahan"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Gumawa ng iyong unang listahan"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Mga itinatampok na listahan mula sa mga mambabasa"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Higit pa mula sa komunidad"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Naghahanap ng iba pa?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5459,6 +5470,10 @@ msgstr "Wala ka pang nagawang mga listahan."
 msgid "Learn how to create your first list."
 msgstr "Alamin kung paano gumawa ng iyong unang listahan."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Kam recent na Gawain"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5469,6 +5484,18 @@ msgstr "ni <a href=\"%(key)s\">Ikaw</a>"
 msgid "by %(name)s"
 msgstr "ni %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d item"
+msgstr[1] "%(count)d mga item"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Huling binago %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5477,6 +5504,10 @@ msgstr "Aking Mga Listahan (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Wala kang mga listahan."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Walang paglalarawan."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6135,8 +6166,8 @@ msgid "Grid"
 msgstr "Grid"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Maghanap ng Mga Listahan"
+msgid "Search Lists & Series"
+msgstr "Maghanap ng mga Listahan at Serye"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7011,7 +7042,7 @@ msgstr "Mga Tala ng Edisyon"
 msgid "Published in"
 msgstr "Nai-publish sa"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Serye"
 
@@ -7130,6 +7161,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Nag-eedit ng listahan: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Gumawa ng listahan ng komunidad"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "I-edit ang Serye"
 
@@ -7168,6 +7203,10 @@ msgstr "Pangalan ng Serye"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Deskripsyon (opsyonal)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Numerahan 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7880,6 +7919,10 @@ msgstr "Higit pang mga opsyon sa pagbasa"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Kaugnay..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Mga Listahan at Serye"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9369,10 +9412,6 @@ msgid "Filter lists…"
 msgstr "I-filter ang mga listahan…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Gumawa ng iyong unang listahan"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Walang tumutugmang listahan."
 
@@ -9387,7 +9426,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "Sa %(count)s listahan"
 msgstr[1] "Sa %(count)s listahan"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Kagagamit lang"
 
@@ -9646,6 +9685,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Kailangan mong magbigay ng halaga sa %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Mangyaring pumili ng may-akda mula sa mga mungkahi, o piliin ang \"Gumawa ng bagong record para sa\" upang idagdag ito."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Mangyaring pumili ng serye mula sa mga mungkahi, o piliin ang \"Gumawa ng bagong record para sa\" upang idagdag ito."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Mangyaring magbigay ng sipi."
 
@@ -9752,6 +9799,13 @@ msgstr "Inilathala noong %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Inilathala sa pagitan ng %(first)s at %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Papalitan nito ang %(count)s umiiral na posisyon. Magpatuloy?"
+msgstr[1] "Papalitan nito ang %(count)s mga umiiral na posisyon. Magpatuloy?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10024,8 +10078,20 @@ msgid "Tag Works"
 msgstr "I-tag ang mga Akda"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Gumawa ng listahan..."
+msgid "Add to..."
+msgstr "Idagdag sa..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Bagong listahan ng user"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Bagong listahan ng komunidad"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Bagong serye"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10303,7 +10369,7 @@ msgstr "Olandes"
 msgid "Polish"
 msgstr "Polish"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Swedish"
 
@@ -12508,6 +12574,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Petsa ng Kapanganakan (pinakabata) (beta: Para lamang sa Librarian)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Kamakailang Binago"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Mga Listahan ng User"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Mga Listahan ng Komunidad"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Kaayusan ng Listahan"
 
@@ -14548,4 +14626,31 @@ msgstr[1] "<b>%(count)s</b> tao ang tumulong"
 
 #~ msgid "View MARC"
 #~ msgstr "Tingnan ang MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Ang mga serye ay kasalukuyang nasa beta, at ang seksyong ito ay makikita lamang sa mga super librarian at admin, tulad mo! Anumang serye na itatakda mo ay makikita ng lahat, gayunpaman. Mangyaring i-report ang anumang problema sa Slack o GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Lumikha ng listahan ng anumang Mga Paksa, May-akda, Gawa o partikular na Edisyon."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Kapag nakagawa ka na ng listahan, maaari mong <strong>bantayan ang mga update</strong> o <strong>i-export</strong> ang lahat ng mga edisyon sa isang listahan bilang HTML, BibTeX o JSON. Tingnan ang lahat ng iyong mga listahan at anumang aktibidad gamit ang \"Lists\" na link sa iyong Pahina ng Account."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Para sa nangungunang 2000+ pinaka hinihinging eBooks sa California para sa mga may print disability <a href=\"%(url)s\">mag-click dito</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Maghanap ng listahan ayon sa pangalan"
+
+#~ msgid "Active Lists"
+#~ msgstr "Aktibong Mga Listahan"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "mula sa <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Maghanap ng Mga Listahan"
+
+#~ msgid "Create list..."
+#~ msgstr "Gumawa ng listahan..."
 
