@@ -172,7 +172,7 @@ msgstr[2] "%(count)s de articole"
 msgid "Status:"
 msgstr "Stare:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Toate"
 
@@ -1770,7 +1770,7 @@ msgstr "Jurnal de citire"
 msgid "My lists"
 msgstr "Listele mele"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Liste"
 
@@ -2699,7 +2699,7 @@ msgstr "Cheie"
 msgid "Query"
 msgstr "Interogare"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Tip"
 
@@ -2934,7 +2934,7 @@ msgstr "%(num)d modificări"
 msgid "Search for an Author"
 msgstr "Caută un autor"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Căutare"
 
@@ -3372,7 +3372,7 @@ msgstr "Continuă"
 msgid "See all %(title)s"
 msgstr "Vezi toate %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Vezi tot"
 
@@ -3426,7 +3426,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> este mândru să distribu
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Există două tipuri de DAISY pe Open Library: <i>deschis</i> și <i>protejat</i>. DAISY-urile deschise pot fi citite de oricine din lume pe multe dispozitive diferite. DAISY-urile protejate pot fi deschise numai folosind o cheie emisă de <a href=\"http://www.loc.gov/nls/\">Programul NLS al Bibliotecii Congresului</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Bucurați-vă!"
 
@@ -3533,8 +3533,8 @@ msgid "Work Series"
 msgstr "Serie de opere"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Seriile sunt în prezent în versiune beta și această secțiune este vizibilă numai pentru super-bibliotecari și administratori, ca tine! Orice serie setată va fi vizibilă pentru toată lumea. Vă rugăm să raportați orice probleme pe Slack sau GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Nou: bibliotecarii pot acum adăuga opere în serii! Seriile sunt încă o funcție nouă, așa că raportați orice problemă întâlnită pe Slack sau GitHub."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3543,6 +3543,10 @@ msgstr "Această operă face parte dintr-o serie mai mare?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Ex. Harry Potter, The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Ajutor"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3986,10 +3990,6 @@ msgstr "Paginație?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Notați cel mai mare număr din fiecare model de paginație."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Ajutor"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4927,7 +4927,7 @@ msgstr "Gestionați copertele"
 msgid "Add Cover Image"
 msgstr "Adaugă imagine de copertă"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Gestionează"
 
@@ -5382,52 +5382,63 @@ msgstr[2] "Acest subiect este pe <strong>%(count)s de liste</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hmm. Nu pot găsi."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Creați o listă cu orice Subiecte, Autori, Opere sau Ediții specifice."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Odată ce ai creat o listă, poți <strong>urmări actualizările</strong> sau <strong>exporta</strong> toate edițiile dintr-o listă ca HTML, BibTeX sau JSON. Vizualizați toate listele și activitatea dvs. folosind linkul \"Liste\" de pe pagina contului."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Pentru primele 2000+ e-books cel mai solicitate în California pentru persoanele cu dizabilități de tipărire <a href=\"%(url)s\">faceți clic aici</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d carte"
+msgstr[1] "%(count)d cărți"
+msgstr[2] "%(count)d de cărți"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Găsiți o listă după nume"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Liste active"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "de la <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "De %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Caută liste de la toți cititorii"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "O listă poate fi orice: cărțile care te-au format, o listă de lectură pentru un curs, zece mistere pentru un zbor lung."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Listele tale"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d articol"
-msgstr[1] "%(count)d articole"
-msgstr[2] "%(count)d de articole"
+msgid "See all %(count)d"
+msgstr "Vezi toate %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Modificat ultima dată %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Nu ai creat încă nicio listă."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Fără descriere."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Păstrează-ți propriile liste aici și distribuie-le oricui."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Activitate recentă"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Listă nouă"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Creează prima ta listă"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Liste recomandate de cititori"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Mai multe de la comunitate"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Cauți altceva?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5491,6 +5502,10 @@ msgstr "Nu ați creat nicio listă încă."
 msgid "Learn how to create your first list."
 msgstr "Aflați cum puteți să creați prima dumneavoastră listă."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Activitate recentă"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5501,6 +5516,19 @@ msgstr "de <a href=\"%(key)s\">tine</a>"
 msgid "by %(name)s"
 msgstr "de %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d articol"
+msgstr[1] "%(count)d articole"
+msgstr[2] "%(count)d de articole"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Modificat ultima dată %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5509,6 +5537,10 @@ msgstr "Listele mele (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Nu aveți nicio listă."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Fără descriere."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6174,8 +6206,8 @@ msgid "Grid"
 msgstr "Grilă"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Căutați liste"
+msgid "Search Lists & Series"
+msgstr "Caută liste și serii"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7051,7 +7083,7 @@ msgstr "Note ediție"
 msgid "Published in"
 msgstr "Publicată în"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Serie"
 
@@ -7170,6 +7202,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Editare listă: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Creează o listă a comunității"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Editează seria"
 
@@ -7208,6 +7244,10 @@ msgstr "Numele seriei"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Descriere (opțional)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Enumeră 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7928,6 +7968,10 @@ msgstr "Mai multe opțiuni de citire"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Similare..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Liste și serii"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9428,10 +9472,6 @@ msgid "Filter lists…"
 msgstr "Filtrează listele…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Creează prima ta listă"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Nicio listă nu se potrivește."
 
@@ -9447,7 +9487,7 @@ msgstr[0] "Pe %(count)s listă"
 msgstr[1] "Pe %(count)s liste"
 msgstr[2] "Pe %(count)s de liste"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Folosite recent"
 
@@ -9707,6 +9747,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Trebuie să dai o valoare lui %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Alege un autor dintre sugestii, sau alege \"Creează o înregistrare nouă pentru\" pentru a-l adăuga."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Alege o serie dintre sugestii, sau alege \"Creează o înregistrare nouă pentru\" pentru a o adăuga."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Introduceți un fragment."
 
@@ -9816,6 +9864,14 @@ msgstr "Publicat în %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Publicat între %(first)s și %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Aceasta va înlocui %(count)s poziție existentă. Continuați?"
+msgstr[1] "Aceasta va înlocui %(count)s poziții existente. Continuați?"
+msgstr[2] "Aceasta va înlocui %(count)s de poziții existente. Continuați?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10090,8 +10146,20 @@ msgid "Tag Works"
 msgstr "Etichetează operele"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Creează listă..."
+msgid "Add to..."
+msgstr "Adaugă la..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Listă nouă de utilizator"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Listă nouă a comunității"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Serie nouă"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10373,7 +10441,7 @@ msgstr "Olandeză"
 msgid "Polish"
 msgstr "Poloneză"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Suedeză"
 
@@ -12596,6 +12664,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Data nașterii (cel mai tânăr) (beta: doar bibliotecar)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Modificate recent"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Liste de utilizatori"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Liste ale comunității"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Ordinea listei"
 
@@ -14475,4 +14555,31 @@ msgstr[2] "<b>%(count)s</b> de persoane au ajutat"
 
 #~ msgid "View MARC"
 #~ msgstr "Vizualizați MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Seriile sunt în prezent în versiune beta și această secțiune este vizibilă numai pentru super-bibliotecari și administratori, ca tine! Orice serie setată va fi vizibilă pentru toată lumea. Vă rugăm să raportați orice probleme pe Slack sau GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Creați o listă cu orice Subiecte, Autori, Opere sau Ediții specifice."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Odată ce ai creat o listă, poți <strong>urmări actualizările</strong> sau <strong>exporta</strong> toate edițiile dintr-o listă ca HTML, BibTeX sau JSON. Vizualizați toate listele și activitatea dvs. folosind linkul \"Liste\" de pe pagina contului."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Pentru primele 2000+ e-books cel mai solicitate în California pentru persoanele cu dizabilități de tipărire <a href=\"%(url)s\">faceți clic aici</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Găsiți o listă după nume"
+
+#~ msgid "Active Lists"
+#~ msgstr "Liste active"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "de la <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Căutați liste"
+
+#~ msgid "Create list..."
+#~ msgstr "Creează listă..."
 
