@@ -171,7 +171,7 @@ msgstr[1] "%(count)s అంశాలు"
 msgid "Status:"
 msgstr "స్థితి:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "అన్నీ"
 
@@ -1755,7 +1755,7 @@ msgstr "చదివే ప్రదేశం "
 msgid "My lists"
 msgstr "నా జాబితాలు"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "జాబితాలు"
 
@@ -2679,7 +2679,7 @@ msgstr "కీ"
 msgid "Query"
 msgstr "ప్రశ్న"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "రకం"
 
@@ -2914,7 +2914,7 @@ msgstr "%(num)d సవరణలు"
 msgid "Search for an Author"
 msgstr "రచయిత కోసం శోధించండి"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "వెతుకు"
 
@@ -3350,7 +3350,7 @@ msgstr "కొనసాగించండి"
 msgid "See all %(title)s"
 msgstr "%(title)s అన్నీ చూడండి"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "అన్నీ చూడండి"
 
@@ -3403,7 +3403,7 @@ msgstr "సాధారణ ముద్రిత మాధ్యమాలను 
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Open Library లో DAISY రెండు రకాలు ఉన్నాయి: <i>ఓపెన్</i> మరియు <i>రక్షిత</i>. ఓపెన్ DAISY లు ప్రపంచంలో ఎవరైనా అనేక వేర్వేరు పరికరాలపై చదవగలరు. రక్షిత DAISY లు <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS కార్యక్రమం</a> జారీ చేసిన కీతో మాత్రమే తెరవగలరు."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "ఆనందించండి!"
 
@@ -3510,8 +3510,8 @@ msgid "Work Series"
 msgstr "వర్క్ సిరీస్"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "సిరీస్ ప్రస్తుతం బీటాలో ఉన్నాయి, మరియు ఈ విభాగం మీవంటి సూపర్ లైబ్రేరియన్లు మరియు అడ్మిన్లకు మాత్రమే కనిపిస్తుంది! అయితే, మీరు నిర్ణయించే సిరీస్ అందరికీ కనిపిస్తుంది. దయచేసి Slack లేదా GitHub లో మీకు ఉన్న సమస్యలు నివేదించండి."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "కొత్తది: గ్రంథాలయ నిర్వాహకులు ఇప్పుడు రచనలను సిరీస్‌లకు జోడించవచ్చు! సిరీస్ ఇంకా కొత్త ఫీచర్ కావడంతో, మీకు ఎదురయ్యే ఏవైనా సమస్యలను దయచేసి Slack లేదా GitHub లో నివేదించండి."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3520,6 +3520,10 @@ msgstr "ఈ వర్క్ పెద్ద సిరీస్‌లో భా�
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "ఉదా. హ్యారీ పాటర్, The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "సహాయం"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3963,10 +3967,6 @@ msgstr "పేజీ వరుస?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "ప్రతి పేజీ నమూనాలో అధిక సంఖ్యను గమనించండి."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "సహాయం"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4904,7 +4904,7 @@ msgstr "కవర్లు నిర్వహించండి"
 msgid "Add Cover Image"
 msgstr "కవర్ చిత్రాన్ని జోడించండి"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "నిర్వహించండి"
 
@@ -5351,51 +5351,62 @@ msgstr[1] "ఈ అంశం <strong>%(count)s జాబితాల</strong>ల�
 msgid "Hm. Can't find it."
 msgstr "అయ్యో. కనుగొనలేకపోయాము."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "ఏదైనా అంశాలు, రచయితలు, రచనలు లేదా నిర్దిష్ట ఎడిషన్ల జాబితా సృష్టించండి."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "మీరు జాబితా సృష్టించిన తర్వాత, మీరు <strong>నవీకరణల కోసం వీక్షించవచ్చు</strong> లేదా జాబితాలోని అన్ని ఎడిషన్లను HTML, BibTeX లేదా JSON గా <strong>ఎగుమతి చేయవచ్చు</strong>. మీ అన్ని జాబితాలు మరియు ఏదైనా కార్యకలాపాలు చూడడానికి మీ ఖాతా పేజీలో \"Lists\" లింక్ ఉపయోగించండి."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "కాలిఫోర్నియాలో ముద్రణ వైకల్యం కలిగినవారికి అత్యంత అభ్యర్థించిన 2000+ eBooks కోసం <a href=\"%(url)s\">ఇక్కడ క్లిక్ చేయండి</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d పుస్తకం"
+msgstr[1] "%(count)d పుస్తకాలు"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "పేరు ద్వారా జాబితా కనుగొనండి"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "క్రియాశీల జాబితాలు"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "<a href=\"%(key)s\">%(owner)s</a> నుండి"
+msgid "By %(name)s"
+msgstr "%(name)s ద్వారా"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "అందరు పాఠకుల జాబితాలను శోధించండి"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "జాబితా ఏదైనా కావచ్చు: మిమ్మల్ని తీర్చిదిద్దిన పుస్తకాలు, ఒక కోర్సు చదవవలసిన జాబితా, సుదీర్ఘ విమాన ప్రయాణానికి పది రహస్య నవలలు."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "మీ జాబితాలు"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d అంశం"
-msgstr[1] "%(count)d అంశాలు"
+msgid "See all %(count)d"
+msgstr "అన్ని %(count)d చూడండి"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "చివరిగా సవరించింది %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "మీరు ఇంకా జాబితాను సృష్టించలేదు."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "వివరణ లేదు."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "మీ స్వంత జాబితాలను ఇక్కడ ఉంచండి మరియు ఎవరితోనైనా పంచుకోండి."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "ఇటీవలి కార్యాచరణ"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "కొత్త జాబితా"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "మీ మొదటి జాబితాను సృష్టించండి"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "పాఠకుల ప్రత్యేక జాబితాలు"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "కమ్యూనిటీ నుండి మరిన్ని"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "వేరే దేనికోసం చూస్తున్నారా?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5459,6 +5470,10 @@ msgstr "మీరు ఇంకా ఏ జాబితాలూ సృష్ట�
 msgid "Learn how to create your first list."
 msgstr "మీ మొదటి జాబితా ఎలా సృష్టించాలో తెలుసుకోండి."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "ఇటీవలి కార్యాచరణ"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5469,6 +5484,18 @@ msgstr "<a href=\"%(key)s\">మీ</a> ద్వారా"
 msgid "by %(name)s"
 msgstr "%(name)s చేత"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d అంశం"
+msgstr[1] "%(count)d అంశాలు"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "చివరిగా సవరించింది %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5477,6 +5504,10 @@ msgstr "నా జాబితాలు (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "మీకు జాబితాలు లేవు."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "వివరణ లేదు."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6135,8 +6166,8 @@ msgid "Grid"
 msgstr "గ్రిడ్"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "జాబితాలను శోధించండి"
+msgid "Search Lists & Series"
+msgstr "జాబితాలు మరియు సిరీస్‌లను శోధించండి"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7011,7 +7042,7 @@ msgstr "ఎడిషన్ గమనికలు"
 msgid "Published in"
 msgstr "లో ప్రచురించబడింది"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "శ్రేణి"
 
@@ -7130,6 +7161,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "జాబితా సవరించడం: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "కమ్యూనిటీ జాబితాను సృష్టించండి"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "సిరీస్‌ను సవరించండి"
 
@@ -7168,6 +7203,10 @@ msgstr "సిరీస్ పేరు"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "వివరణ (ఐచ్ఛికం)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "1, 2, 3, ... అని సంఖ్యలు ఇవ్వండి"
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7880,6 +7919,10 @@ msgstr "మరిన్ని చదివే ఎంపికలు"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "సంబంధిత..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "జాబితాలు మరియు సిరీస్‌లు"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9369,10 +9412,6 @@ msgid "Filter lists…"
 msgstr "జాబితాలను ఫిల్టర్ చేయండి…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "మీ మొదటి జాబితాను సృష్టించండి"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "ఏ జాబితా సరిపోలలేదు."
 
@@ -9387,7 +9426,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s జాబితాలో"
 msgstr[1] "%(count)s జాబితాల్లో"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "ఇటీవల ఉపయోగించినవి"
 
@@ -9646,6 +9685,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "మీరు %(name)sకి ఒక విలువను ఇవ్వాలి."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "దయచేసి సూచనల నుండి ఒక రచయితను ఎంచుకోండి, లేదా దానిని జోడించడానికి \"దీని కోసం కొత్త రికార్డును సృష్టించండి\" ఎంచుకోండి."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "దయచేసి సూచనల నుండి ఒక సిరీస్‌ను ఎంచుకోండి, లేదా దానిని జోడించడానికి \"దీని కోసం కొత్త రికార్డును సృష్టించండి\" ఎంచుకోండి."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "దయచేసి ఒక భాగం అందించండి."
 
@@ -9752,6 +9799,13 @@ msgstr "%(year)sలో ప్రచురించబడింది"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "%(first)s మరియు %(last)s మధ్య ప్రచురించబడింది."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "ఇది %(count)s ఇప్పటికే ఉన్న స్థానాన్ని భర్తీ చేస్తుంది. కొనసాగించాలా?"
+msgstr[1] "ఇది %(count)s ఇప్పటికే ఉన్న స్థానాలను భర్తీ చేస్తుంది. కొనసాగించాలా?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10024,8 +10078,20 @@ msgid "Tag Works"
 msgstr "రచనలను ట్యాగ్ చేయండి"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "జాబితాను సృష్టించండి..."
+msgid "Add to..."
+msgstr "ఇందులో జోడించు..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "కొత్త వినియోగదారు జాబితా"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "కొత్త కమ్యూనిటీ జాబితా"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "కొత్త సిరీస్"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10303,7 +10369,7 @@ msgstr "డచ్"
 msgid "Polish"
 msgstr "పోలిష్"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "స్వీడిష్"
 
@@ -12508,6 +12574,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "జన్మ తేదీ (కొత్తది) (బీటా: లైబ్రేరియన్లకు మాత్రమే)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "ఇటీవల సవరించినవి"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "వినియోగదారు జాబితాలు"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "కమ్యూనిటీ జాబితాలు"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "జాబితా క్రమం"
 
@@ -14402,4 +14480,31 @@ msgstr[1] "<b>%(count)s</b> మంది సహాయం చేశారు"
 
 #~ msgid "View MARC"
 #~ msgstr "MARC చూడండి"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "సిరీస్ ప్రస్తుతం బీటాలో ఉన్నాయి, మరియు ఈ విభాగం మీవంటి సూపర్ లైబ్రేరియన్లు మరియు అడ్మిన్లకు మాత్రమే కనిపిస్తుంది! అయితే, మీరు నిర్ణయించే సిరీస్ అందరికీ కనిపిస్తుంది. దయచేసి Slack లేదా GitHub లో మీకు ఉన్న సమస్యలు నివేదించండి."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "ఏదైనా అంశాలు, రచయితలు, రచనలు లేదా నిర్దిష్ట ఎడిషన్ల జాబితా సృష్టించండి."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "మీరు జాబితా సృష్టించిన తర్వాత, మీరు <strong>నవీకరణల కోసం వీక్షించవచ్చు</strong> లేదా జాబితాలోని అన్ని ఎడిషన్లను HTML, BibTeX లేదా JSON గా <strong>ఎగుమతి చేయవచ్చు</strong>. మీ అన్ని జాబితాలు మరియు ఏదైనా కార్యకలాపాలు చూడడానికి మీ ఖాతా పేజీలో \"Lists\" లింక్ ఉపయోగించండి."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "కాలిఫోర్నియాలో ముద్రణ వైకల్యం కలిగినవారికి అత్యంత అభ్యర్థించిన 2000+ eBooks కోసం <a href=\"%(url)s\">ఇక్కడ క్లిక్ చేయండి</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "పేరు ద్వారా జాబితా కనుగొనండి"
+
+#~ msgid "Active Lists"
+#~ msgstr "క్రియాశీల జాబితాలు"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "<a href=\"%(key)s\">%(owner)s</a> నుండి"
+
+#~ msgid "Search Lists"
+#~ msgstr "జాబితాలను శోధించండి"
+
+#~ msgid "Create list..."
+#~ msgstr "జాబితాను సృష్టించండి..."
 
