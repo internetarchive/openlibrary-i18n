@@ -170,7 +170,7 @@ msgstr[0] "%(count)s item"
 msgid "Status:"
 msgstr "Status:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Semua"
 
@@ -1740,7 +1740,7 @@ msgstr "Log Membaca"
 msgid "My lists"
 msgstr "Daftar saya"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Daftar"
 
@@ -2659,7 +2659,7 @@ msgstr "Kunci"
 msgid "Query"
 msgstr "Kueri"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Tipe"
 
@@ -2894,7 +2894,7 @@ msgstr "%(num)d suntingan"
 msgid "Search for an Author"
 msgstr "Cari Penulis"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Cari"
 
@@ -3328,7 +3328,7 @@ msgstr "Lanjutkan"
 msgid "See all %(title)s"
 msgstr "Lihat semua %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Lihat semua"
 
@@ -3380,7 +3380,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> dengan bangga mendistribu
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Ada dua jenis DAISY di Open Library: <i>terbuka</i> dan <i>dilindungi</i>. DAISY terbuka dapat dibaca oleh siapa saja di seluruh dunia di berbagai perangkat. DAISY yang dilindungi hanya dapat dibuka menggunakan kunci yang diterbitkan oleh <a href=\"http://www.loc.gov/nls/\">program Library of Congress NLS</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Selamat menikmati!"
 
@@ -3487,8 +3487,8 @@ msgid "Work Series"
 msgstr "Seri Karya"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Seri saat ini masih dalam beta, dan bagian ini hanya terlihat oleh super librarian dan admin, seperti Anda! Namun, seri apa pun yang Anda tetapkan akan terlihat oleh semua orang. Mohon laporkan masalah apa pun di Slack atau GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Baru: pustakawan kini dapat menambahkan karya ke dalam seri! Seri masih merupakan fitur baru, jadi silakan laporkan masalah apa pun yang Anda temui di Slack atau GitHub."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3497,6 +3497,10 @@ msgstr "Apakah karya ini merupakan bagian dari seri yang lebih besar?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Mis. Harry Potter, The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Bantuan"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3940,10 +3944,6 @@ msgstr "Penomoran halaman?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Catat angka tertinggi dalam setiap pola penomoran halaman."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Bantuan"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4881,7 +4881,7 @@ msgstr "Kelola Sampul"
 msgid "Add Cover Image"
 msgstr "Tambahkan Gambar Sampul"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Kelola"
 
@@ -5320,50 +5320,61 @@ msgstr[0] "Subjek ini ada di <strong>%(count)s daftar</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hmm. Tidak dapat ditemukan."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Buat daftar Subjek, Penulis, Karya, atau Edisi tertentu apa pun."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Setelah Anda membuat daftar, Anda dapat <strong>memantau pembaruan</strong> atau <strong>mengekspor</strong> semua edisi dalam daftar sebagai HTML, BibTeX atau JSON. Lihat semua daftar Anda dan aktivitas menggunakan tautan \"Daftar\" di halaman Akun Anda."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Untuk 2000+ eBook yang paling banyak diminta di California untuk penyandang disabilitas cetak <a href=\"%(url)s\">klik di sini</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d Buku"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Temukan daftar berdasarkan nama"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Daftar Aktif"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "dari <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Oleh %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Cari daftar dari semua pembaca"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Daftar bisa berupa apa saja: buku-buku yang membentuk Anda, daftar bacaan kuliah, sepuluh misteri untuk penerbangan panjang."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Daftar Anda"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d item"
+msgid "See all %(count)d"
+msgstr "Lihat semua %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Terakhir diubah %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Anda belum membuat daftar."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Tidak ada deskripsi."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Simpan daftar Anda sendiri di sini, dan bagikan dengan siapa saja."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Aktivitas Terbaru"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Daftar baru"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Buat daftar pertama Anda"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Daftar unggulan dari pembaca"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Lainnya dari komunitas"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Mencari yang lain?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5427,6 +5438,10 @@ msgstr "Anda belum membuat daftar apa pun."
 msgid "Learn how to create your first list."
 msgstr "Pelajari cara membuat daftar pertama Anda."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Aktivitas Terbaru"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5437,6 +5452,17 @@ msgstr "oleh <a href=\"%(key)s\">Anda</a>"
 msgid "by %(name)s"
 msgstr "oleh %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d item"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Terakhir diubah %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5445,6 +5471,10 @@ msgstr "Daftar Saya (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Anda tidak memiliki daftar."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Tidak ada deskripsi."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6096,8 +6126,8 @@ msgid "Grid"
 msgstr "Kisi"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Cari Daftar"
+msgid "Search Lists & Series"
+msgstr "Cari Daftar & Seri"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -6971,7 +7001,7 @@ msgstr "Catatan Edisi"
 msgid "Published in"
 msgstr "Diterbitkan di"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Seri"
 
@@ -7090,6 +7120,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Mengedit daftar: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Buat daftar komunitas"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Sunting Seri"
 
@@ -7128,6 +7162,10 @@ msgstr "Nama Seri"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Deskripsi (opsional)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Beri nomor 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7832,6 +7870,10 @@ msgstr "Opsi membaca lainnya"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Terkait..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Daftar & Seri"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9310,10 +9352,6 @@ msgid "Filter lists…"
 msgstr "Filter daftar…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Buat daftar pertama Anda"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Tidak ada daftar yang cocok."
 
@@ -9327,7 +9365,7 @@ msgid "On %(count)s list"
 msgid_plural "On %(count)s lists"
 msgstr[0] "Di %(count)s daftar"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Baru digunakan"
 
@@ -9585,6 +9623,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Anda perlu memberi nilai untuk %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Silakan pilih penulis dari saran, atau pilih \"Buat entri baru untuk\" untuk menambahkannya."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Silakan pilih seri dari saran, atau pilih \"Buat entri baru untuk\" untuk menambahkannya."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Harap berikan kutipan."
 
@@ -9688,6 +9734,12 @@ msgstr "Diterbitkan pada %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Diterbitkan antara %(first)s & %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Ini akan mengganti %(count)s posisi yang ada. Lanjutkan?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -9958,8 +10010,20 @@ msgid "Tag Works"
 msgstr "Tandai Karya"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Buat daftar..."
+msgid "Add to..."
+msgstr "Tambahkan ke..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Daftar pengguna baru"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Daftar komunitas baru"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Seri baru"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10233,7 +10297,7 @@ msgstr "Belanda"
 msgid "Polish"
 msgstr "Polandia"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Swedia"
 
@@ -12420,6 +12484,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Tanggal Lahir (termuda) (beta: Hanya Pustakawan)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Baru Diubah"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Daftar Pengguna"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Daftar Komunitas"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Urutan Daftar"
 
@@ -14598,4 +14674,31 @@ msgstr[0] "<b>%(count)s</b> orang telah membantu"
 
 #~ msgid "View MARC"
 #~ msgstr "Lihat MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Seri saat ini masih dalam beta, dan bagian ini hanya terlihat oleh super librarian dan admin, seperti Anda! Namun, seri apa pun yang Anda tetapkan akan terlihat oleh semua orang. Mohon laporkan masalah apa pun di Slack atau GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Buat daftar Subjek, Penulis, Karya, atau Edisi tertentu apa pun."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Setelah Anda membuat daftar, Anda dapat <strong>memantau pembaruan</strong> atau <strong>mengekspor</strong> semua edisi dalam daftar sebagai HTML, BibTeX atau JSON. Lihat semua daftar Anda dan aktivitas menggunakan tautan \"Daftar\" di halaman Akun Anda."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Untuk 2000+ eBook yang paling banyak diminta di California untuk penyandang disabilitas cetak <a href=\"%(url)s\">klik di sini</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Temukan daftar berdasarkan nama"
+
+#~ msgid "Active Lists"
+#~ msgstr "Daftar Aktif"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "dari <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Cari Daftar"
+
+#~ msgid "Create list..."
+#~ msgstr "Buat daftar..."
 

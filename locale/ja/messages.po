@@ -170,7 +170,7 @@ msgstr[0] "%(count)s件"
 msgid "Status:"
 msgstr "ステータス:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "すべて"
 
@@ -1740,7 +1740,7 @@ msgstr "読書記録"
 msgid "My lists"
 msgstr "私のリスト"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "リスト"
 
@@ -2659,7 +2659,7 @@ msgstr "キー"
 msgid "Query"
 msgstr "クエリ"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "タイプ"
 
@@ -2894,7 +2894,7 @@ msgstr "%(num)d件の編集"
 msgid "Search for an Author"
 msgstr "著者を検索"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "検索"
 
@@ -3328,7 +3328,7 @@ msgstr "続ける"
 msgid "See all %(title)s"
 msgstr "%(title)sをすべて見る"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "すべて見る"
 
@@ -3380,7 +3380,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a>は、通常の印刷媒�
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Open LibraryにはDAISYが2種類あります：<i>オープン</i>と<i>保護付き</i>。オープンDAISYは世界中の誰でも様々なデバイスで読めます。保護付きDAISYは<a href=\"http://www.loc.gov/nls/\">米国議会図書館NLSプログラム</a>が発行したキーでのみ開けます。"
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "お楽しみください！"
 
@@ -3487,8 +3487,8 @@ msgid "Work Series"
 msgstr "作品シリーズ"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "シリーズは現在ベータ版です。このセクションはスーパーライブラリアンや管理者にのみ表示されます。ただし、設定したシリーズはすべてのユーザーに表示されます。問題があればSlackまたはGitHubでご報告ください。"
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "新機能: 図書館員は作品をシリーズに追加できるようになりました。シリーズ機能はまだ新しいため、問題が発生した場合はSlackまたはGitHubでご報告ください。"
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3497,6 +3497,10 @@ msgstr "この作品はより大きなシリーズの一部ですか？"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "例：Harry Potter、The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "ヘルプ"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3940,10 +3944,6 @@ msgstr "ページ付け？"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "各ページ付けパターンの最大番号を記入してください。"
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "ヘルプ"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4881,7 +4881,7 @@ msgstr "表紙を管理"
 msgid "Add Cover Image"
 msgstr "表紙画像を追加"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "管理"
 
@@ -5320,50 +5320,61 @@ msgstr[0] "このサブジェクトは<strong>%(count)s件のリスト</strong>�
 msgid "Hm. Can't find it."
 msgstr "うーん。見つかりません。"
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "サブジェクト、著者、作品、または特定の版のリストを作成できます。"
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "リストを作成したら、<strong>更新を監視</strong>したり、リスト内のすべての版をHTML、BibTeX、またはJSON形式で<strong>エクスポート</strong>できます。アカウントページの「リスト」リンクからすべてのリストと活動を確認できます。"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "カリフォルニア州の印刷障害者向けに最も要望の多い電子書籍トップ2000以上は<a href=\"%(url)s\">こちら</a>。"
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d 冊の本"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "リストを名前で検索"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "アクティブなリスト"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "<a href=\"%(key)s\">%(owner)s</a>より"
+msgid "By %(name)s"
+msgstr "%(name)s による"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "すべての読者のリストを検索"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "リストには何でも入れられます。あなたを形作った本、授業の読書リスト、長時間のフライト用の10冊のミステリーなど。"
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "あなたのリスト"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d件のアイテム"
+msgid "See all %(count)d"
+msgstr "%(count)d 件すべてを見る"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "%(date)sに最終更新"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "まだリストを作成していません。"
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "説明なし。"
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "ここで自分のリストを管理し、誰とでも共有できます。"
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "最近の活動"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "新しいリスト"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "最初のリストを作成"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "読者のおすすめリスト"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "コミュニティからさらに表示"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "他のものをお探しですか?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5427,6 +5438,10 @@ msgstr "まだリストを作成していません。"
 msgid "Learn how to create your first list."
 msgstr "最初のリストの作り方を学ぶ。"
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "最近の活動"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5437,6 +5452,17 @@ msgstr "<a href=\"%(key)s\">あなた</a>による"
 msgid "by %(name)s"
 msgstr "%(name)s著"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d件のアイテム"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "%(date)sに最終更新"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5445,6 +5471,10 @@ msgstr "マイリスト (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "リストがありません。"
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "説明なし。"
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6096,8 +6126,8 @@ msgid "Grid"
 msgstr "グリッド"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "リストを検索"
+msgid "Search Lists & Series"
+msgstr "リストとシリーズを検索"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -6971,7 +7001,7 @@ msgstr "版のノート"
 msgid "Published in"
 msgstr "出版地："
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "シリーズ"
 
@@ -7090,6 +7120,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "リストを編集中：%(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "コミュニティリストを作成"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "シリーズを編集"
 
@@ -7128,6 +7162,10 @@ msgstr "シリーズ名"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "説明（任意）"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "1, 2, 3, ... と番号を振る"
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7832,6 +7870,10 @@ msgstr "その他の読書オプション"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "関連..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "リストとシリーズ"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9310,10 +9352,6 @@ msgid "Filter lists…"
 msgstr "リストを絞り込む…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "最初のリストを作成"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "一致するリストがありません。"
 
@@ -9327,7 +9365,7 @@ msgid "On %(count)s list"
 msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s件のリストに登録"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "最近使用したリスト"
 
@@ -9585,6 +9623,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "%(name)sに値を指定する必要があります。"
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "候補から著者を選択するか、「新しいレコードを作成」を選んで追加してください。"
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "候補からシリーズを選択するか、「新しいレコードを作成」を選んで追加してください。"
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "抜粋を入力してください。"
 
@@ -9688,6 +9734,12 @@ msgstr "%(year)s年に出版"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "%(first)s年から%(last)s年の間に出版。"
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "既存の %(count)s 件の位置が置き換えられます。続けますか?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -9958,8 +10010,20 @@ msgid "Tag Works"
 msgstr "作品にタグ付け"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "リストを作成..."
+msgid "Add to..."
+msgstr "追加先..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "新しいユーザーリスト"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "新しいコミュニティリスト"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "新しいシリーズ"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10233,7 +10297,7 @@ msgstr "オランダ語"
 msgid "Polish"
 msgstr "ポーランド語"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "スウェーデン語"
 
@@ -12420,6 +12484,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "生年月日（新しい順）（ベータ：司書専用）"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "最近更新された"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "ユーザーリスト"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "コミュニティリスト"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "リスト順"
 
@@ -14530,4 +14606,31 @@ msgstr[0] "<b>%(count)s</b>人が協力しました"
 
 #~ msgid "View MARC"
 #~ msgstr "MARCを表示"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "シリーズは現在ベータ版です。このセクションはスーパーライブラリアンや管理者にのみ表示されます。ただし、設定したシリーズはすべてのユーザーに表示されます。問題があればSlackまたはGitHubでご報告ください。"
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "サブジェクト、著者、作品、または特定の版のリストを作成できます。"
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "リストを作成したら、<strong>更新を監視</strong>したり、リスト内のすべての版をHTML、BibTeX、またはJSON形式で<strong>エクスポート</strong>できます。アカウントページの「リスト」リンクからすべてのリストと活動を確認できます。"
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "カリフォルニア州の印刷障害者向けに最も要望の多い電子書籍トップ2000以上は<a href=\"%(url)s\">こちら</a>。"
+
+#~ msgid "Find a list by name"
+#~ msgstr "リストを名前で検索"
+
+#~ msgid "Active Lists"
+#~ msgstr "アクティブなリスト"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "<a href=\"%(key)s\">%(owner)s</a>より"
+
+#~ msgid "Search Lists"
+#~ msgstr "リストを検索"
+
+#~ msgid "Create list..."
+#~ msgstr "リストを作成..."
 

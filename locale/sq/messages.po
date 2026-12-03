@@ -171,7 +171,7 @@ msgstr[1] "%(count)s artikuj"
 msgid "Status:"
 msgstr "Statusi:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Të gjitha"
 
@@ -1755,7 +1755,7 @@ msgstr "Regjistri i Leximit"
 msgid "My lists"
 msgstr "Listat e mia"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Listat"
 
@@ -2679,7 +2679,7 @@ msgstr "Çelësi"
 msgid "Query"
 msgstr "Kërkesa"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Lloji"
 
@@ -2914,7 +2914,7 @@ msgstr "%(num)d modifikime"
 msgid "Search for an Author"
 msgstr "Kërko për një Autor"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Kërko"
 
@@ -3350,7 +3350,7 @@ msgstr "Vazhdo"
 msgid "See all %(title)s"
 msgstr "Shiko të gjitha %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Shiko të gjitha"
 
@@ -3403,7 +3403,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> është krenar që shpër
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Ka dy lloje DAISY-sh në Open Library: <i>të hapura</i> dhe <i>të mbrojtura</i>. DAISY-t e hapura mund të lexohen nga kushdo në botë në shumë pajisje të ndryshme. DAISY-t e mbrojtura mund të hapen vetëm duke përdorur një çelës të lëshuar nga <a href=\"http://www.loc.gov/nls/\">programi NLS i Library of Congress</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Shijoni!"
 
@@ -3510,8 +3510,8 @@ msgid "Work Series"
 msgstr "Seritë e Veprës"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Seritë janë aktualisht në beta, dhe ky seksion është i dukshëm vetëm për super-bibliotekarët dhe administratorët, si ju! Çdo seri që caktoni do të jetë e dukshme për të gjithë, megjithatë. Ju lutemi raportoni çdo problem që hasni në Slack ose GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "E re: bibliotekarët tani mund të shtojnë vepra në seri! Seritë janë ende të reja, prandaj ju lutemi raportoni çdo problem që hasni në Slack ose GitHub."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3520,6 +3520,10 @@ msgstr "A është kjo vepër pjesë e një serie më të madhe?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "P.sh. Harry Potter, The Sword of Truth"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Ndihmë"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3963,10 +3967,6 @@ msgstr "Numërimi i faqeve?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Shënoni numrin më të lartë në çdo model numërimi faqesh."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Ndihmë"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4904,7 +4904,7 @@ msgstr "Menaxho Kopertinat"
 msgid "Add Cover Image"
 msgstr "Shto Imazh Kopertine"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Menaxho"
 
@@ -5351,51 +5351,62 @@ msgstr[1] "Ky subjekt është në <strong>%(count)s lista</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hmm. Nuk mund ta gjej."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Krijo një listë me çfarëdo Subjektesh, Autorësh, Veprash apo Edicionesh specifike."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Pasi të keni krijuar një listë, mund <strong>të ndiqni përditësimet</strong> ose <strong>të eksportoni</strong> të gjitha edicionet në një listë si HTML, BibTeX ose JSON. Shikoni të gjitha listat tuaja dhe çdo aktivitet duke përdorur lidhjen \"Listat\" në faqen tuaj të Llogarisë."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Për 2000+ e-librat më të kërkuar në Kaliforni për personat me aftësi të kufizuar në lexim <a href=\"%(url)s\">kliko këtu</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d libër"
+msgstr[1] "%(count)d libra"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Gjej një listë sipas emrit"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Listat Aktive"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "nga <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Nga %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Kërko listat e të gjithë lexuesve"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Një listë mund të jetë çdo gjë: librat që ju kanë formuar, një listë leximesh për një kurs, dhjetë mistere për një fluturim të gjatë."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Listat tuaja"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d artikull"
-msgstr[1] "%(count)d artikuj"
+msgid "See all %(count)d"
+msgstr "Shiko të gjitha %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Modifikuar së fundmi %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Ende nuk keni krijuar asnjë listë."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Pa përshkrim."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Mbani këtu listat tuaja dhe ndajini me këdo."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Aktiviteti i Fundit"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Listë e re"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Krijoni listën tuaj të parë"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Lista të zgjedhura nga lexuesit"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Më shumë nga komuniteti"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Po kërkoni diçka tjetër?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5459,6 +5470,10 @@ msgstr "Nuk keni krijuar ende asnjë listë."
 msgid "Learn how to create your first list."
 msgstr "Mësoni si të krijoni listën tuaj të parë."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Aktiviteti i Fundit"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5469,6 +5484,18 @@ msgstr "nga <a href=\"%(key)s\">ju</a>"
 msgid "by %(name)s"
 msgstr "nga %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d artikull"
+msgstr[1] "%(count)d artikuj"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Modifikuar së fundmi %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5477,6 +5504,10 @@ msgstr "Listat e Mia (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Nuk keni asnjë listë."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Pa përshkrim."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6135,8 +6166,8 @@ msgid "Grid"
 msgstr "Rrjetë"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Kërko Listat"
+msgid "Search Lists & Series"
+msgstr "Kërko lista dhe seri"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7011,7 +7042,7 @@ msgstr "Shënimet e Edicionit"
 msgid "Published in"
 msgstr "Botuar në"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Seritë"
 
@@ -7130,6 +7161,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Duke modifikuar listën: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Krijo një listë të komunitetit"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Modifiko Serinë"
 
@@ -7168,6 +7203,10 @@ msgstr "Emri i Serisë"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Përshkrimi (opsionale)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Numëro 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7880,6 +7919,10 @@ msgstr "Më shumë opsione leximi"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Të ngjashme..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Lista dhe seri"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9369,10 +9412,6 @@ msgid "Filter lists…"
 msgstr "Filtro listat…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Krijoni listën tuaj të parë"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Asnjë listë nuk përputhet."
 
@@ -9387,7 +9426,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "Në %(count)s listë"
 msgstr[1] "Në %(count)s lista"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Përdorur së fundmi"
 
@@ -9646,6 +9685,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Duhet t'i japësh një vlerë %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Ju lutemi zgjidhni një autor nga sugjerimet, ose zgjidhni \"Krijo një regjistrim të ri për\" për ta shtuar."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Ju lutemi zgjidhni një seri nga sugjerimet, ose zgjidhni \"Krijo një regjistrim të ri për\" për ta shtuar."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Ju lutemi jepni një fragment."
 
@@ -9752,6 +9799,13 @@ msgstr "Botuar në %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Botuar midis %(first)s dhe %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Kjo do të zëvendësojë %(count)s pozicion ekzistues. Të vazhdoj?"
+msgstr[1] "Kjo do të zëvendësojë %(count)s pozicione ekzistuese. Të vazhdoj?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10024,8 +10078,20 @@ msgid "Tag Works"
 msgstr "Etiketo Veprat"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Krijo listë..."
+msgid "Add to..."
+msgstr "Shto në..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Listë e re përdoruesi"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Listë e re e komunitetit"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Seri e re"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10303,7 +10369,7 @@ msgstr "Holandisht"
 msgid "Polish"
 msgstr "Polonisht"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Suedisht"
 
@@ -12508,6 +12574,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Data e Lindjes (më e reja) (beta: vetëm Bibliotekarë)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Modifikuar së fundmi"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Listat e përdoruesve"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Listat e komunitetit"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Rendi i Listës"
 
@@ -13245,4 +13323,31 @@ msgstr[1] "<b>%(count)s</b> persona kanë ndihmuar"
 
 #~ msgid "View MARC"
 #~ msgstr "Shiko MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Seritë janë aktualisht në beta, dhe ky seksion është i dukshëm vetëm për super-bibliotekarët dhe administratorët, si ju! Çdo seri që caktoni do të jetë e dukshme për të gjithë, megjithatë. Ju lutemi raportoni çdo problem që hasni në Slack ose GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Krijo një listë me çfarëdo Subjektesh, Autorësh, Veprash apo Edicionesh specifike."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Pasi të keni krijuar një listë, mund <strong>të ndiqni përditësimet</strong> ose <strong>të eksportoni</strong> të gjitha edicionet në një listë si HTML, BibTeX ose JSON. Shikoni të gjitha listat tuaja dhe çdo aktivitet duke përdorur lidhjen \"Listat\" në faqen tuaj të Llogarisë."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Për 2000+ e-librat më të kërkuar në Kaliforni për personat me aftësi të kufizuar në lexim <a href=\"%(url)s\">kliko këtu</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Gjej një listë sipas emrit"
+
+#~ msgid "Active Lists"
+#~ msgstr "Listat Aktive"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "nga <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Kërko Listat"
+
+#~ msgid "Create list..."
+#~ msgstr "Krijo listë..."
 

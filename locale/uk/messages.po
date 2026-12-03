@@ -172,7 +172,7 @@ msgstr[2] "%(count)s елементів"
 msgid "Status:"
 msgstr "Статус:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Усе"
 
@@ -1770,7 +1770,7 @@ msgstr "Читацький журнал"
 msgid "My lists"
 msgstr "Мої списки"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Списки"
 
@@ -2699,7 +2699,7 @@ msgstr "Ключ"
 msgid "Query"
 msgstr "Запит"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Тип"
 
@@ -2934,7 +2934,7 @@ msgstr "%(num)d правок"
 msgid "Search for an Author"
 msgstr "Шукати автора"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Шукати"
 
@@ -3372,7 +3372,7 @@ msgstr "Продовжити"
 msgid "See all %(title)s"
 msgstr "Переглянути всі %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Побачити всі"
 
@@ -3426,7 +3426,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> пишається тим
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "На Open Library є два типи DAISY: <i>відкриті</i> та <i>захищені</i>. Відкриті DAISY може читати будь-хто у світі на різних пристроях. Захищені DAISY можна відкрити лише за допомогою ключа, виданого програмою <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Насолоджуйтесь!"
 
@@ -3533,8 +3533,8 @@ msgid "Work Series"
 msgstr "Серія твору"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Серії наразі перебувають у бета-версії, і цей розділ видимий лише суперліброріаням та адміністраторам, як-от ви! Проте будь-яка серія, яку ви встановите, буде видима для всіх. Повідомляйте про будь-які проблеми в Slack або GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Нове: бібліотекарі тепер можуть додавати твори до серій! Серії ще нова функція, тож повідомляйте про будь-які проблеми в Slack або на GitHub."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3543,6 +3543,10 @@ msgstr "Чи є цей твір частиною більшої серії?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Напр.: Гаррі Поттер, Меч Правди"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Допомога"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3986,10 +3990,6 @@ msgstr "Нумерація?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Введіть найвище число у кожній схемі нумерації."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Допомога"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4927,7 +4927,7 @@ msgstr "Керувати обкладинками"
 msgid "Add Cover Image"
 msgstr "Додати зображення обкладинки"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Керувати"
 
@@ -5382,52 +5382,63 @@ msgstr[2] "Ця тема є в <strong>%(count)s списках</strong>."
 msgid "Hm. Can't find it."
 msgstr "Хм. Не можемо знайти."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Створіть список для будь-яких тем, авторів, робіт або видань."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Як тільки ви створили список, ви зможете <strong>слідкувати за оновленнями</strong> або <strong>експортувати</strong> усі видання в ньому як HTML, BibTeX або JSON. Перегляньте всі свої списки використовуючи покликання «Списки» на своїй сторінці."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Щоб побачити топ 2000+ найбільш запитуваних електронних книг в Каліфорнії <a href=\"%(url)s\">натисніть тут</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d книга"
+msgstr[1] "%(count)d книги"
+msgstr[2] "%(count)d книг"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Знайти список за назвою"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Активні списки"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "від <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Автор: %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Пошук списків усіх читачів"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Список може бути чим завгодно: книги, які вас сформували, список літератури для курсу, десять детективів для довгого перельоту."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Ваші списки"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d елемент"
-msgstr[1] "%(count)d елементи"
-msgstr[2] "%(count)d елементів"
+msgid "See all %(count)d"
+msgstr "Переглянути всі %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Востаннє змінено %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Ви ще не створили жодного списку."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Немає опису."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Зберігайте тут свої списки та діліться ними з ким завгодно."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Остання активність"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Новий список"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Створіть свій перший список"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Рекомендовані списки читачів"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Більше від спільноти"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Шукаєте щось інше?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5491,6 +5502,10 @@ msgstr "Ви ще не створили жодного списку."
 msgid "Learn how to create your first list."
 msgstr "Дізнайтеся як створити перший список."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Остання активність"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5501,6 +5516,19 @@ msgstr "від <a href=\"%(key)s\">вас</a>"
 msgid "by %(name)s"
 msgstr "від %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d елемент"
+msgstr[1] "%(count)d елементи"
+msgstr[2] "%(count)d елементів"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Востаннє змінено %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5509,6 +5537,10 @@ msgstr "Мої списки (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "У вас немає жодного списку."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Немає опису."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6174,8 +6206,8 @@ msgid "Grid"
 msgstr "Сітка"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Шукати списки"
+msgid "Search Lists & Series"
+msgstr "Пошук списків і серій"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7051,7 +7083,7 @@ msgstr "Нотатки видання"
 msgid "Published in"
 msgstr "Опубліковано в"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Серія"
 
@@ -7170,6 +7202,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Редагування списку: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Створити список спільноти"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Редагувати серію"
 
@@ -7208,6 +7244,10 @@ msgstr "Назва серії"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Опис (необов'язково)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Пронумерувати 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7928,6 +7968,10 @@ msgstr "Більше варіантів читання"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Пов'язане..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Списки і серії"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9428,10 +9472,6 @@ msgid "Filter lists…"
 msgstr "Фільтрувати списки…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Створіть свій перший список"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Немає відповідних списків."
 
@@ -9447,7 +9487,7 @@ msgstr[0] "У %(count)s списку"
 msgstr[1] "У %(count)s списках"
 msgstr[2] "У %(count)s списках"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Недавно використані"
 
@@ -9707,6 +9747,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Вам потрібно надати значення %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Виберіть автора з пропозицій або виберіть «Створити новий запис для», щоб додати його."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Виберіть серію з пропозицій або виберіть «Створити новий запис для», щоб додати її."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Будь ласка, надайте уривок."
 
@@ -9816,6 +9864,14 @@ msgstr "Опубліковано в %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Опубліковано між %(first)s і %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Це замінить %(count)s наявну позицію. Продовжити?"
+msgstr[1] "Це замінить %(count)s наявні позиції. Продовжити?"
+msgstr[2] "Це замінить %(count)s наявних позицій. Продовжити?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10090,8 +10146,20 @@ msgid "Tag Works"
 msgstr "Позначити твори"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Створити список..."
+msgid "Add to..."
+msgstr "Додати до..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Новий список користувача"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Новий список спільноти"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Нова серія"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10373,7 +10441,7 @@ msgstr "Нідерландська"
 msgid "Polish"
 msgstr "Польська"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Шведська"
 
@@ -12596,6 +12664,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Дата народження (наймолодший) (бета: лише для бібліотекарів)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Нещодавно змінені"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Списки користувачів"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Списки спільноти"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Порядок списку"
 
@@ -14637,4 +14717,31 @@ msgstr[2] "<b>%(count)s</b> людей допомогли"
 
 #~ msgid "View MARC"
 #~ msgstr "Показати MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Серії наразі перебувають у бета-версії, і цей розділ видимий лише суперліброріаням та адміністраторам, як-от ви! Проте будь-яка серія, яку ви встановите, буде видима для всіх. Повідомляйте про будь-які проблеми в Slack або GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Створіть список для будь-яких тем, авторів, робіт або видань."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Як тільки ви створили список, ви зможете <strong>слідкувати за оновленнями</strong> або <strong>експортувати</strong> усі видання в ньому як HTML, BibTeX або JSON. Перегляньте всі свої списки використовуючи покликання «Списки» на своїй сторінці."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Щоб побачити топ 2000+ найбільш запитуваних електронних книг в Каліфорнії <a href=\"%(url)s\">натисніть тут</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Знайти список за назвою"
+
+#~ msgid "Active Lists"
+#~ msgstr "Активні списки"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "від <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Шукати списки"
+
+#~ msgid "Create list..."
+#~ msgstr "Створити список..."
 
