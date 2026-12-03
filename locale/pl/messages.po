@@ -172,7 +172,7 @@ msgstr[2] "%(count)s elementów"
 msgid "Status:"
 msgstr "Status:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Wszystkie"
 
@@ -1770,7 +1770,7 @@ msgstr "Dziennik Lektur"
 msgid "My lists"
 msgstr "Moje listy"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Listy"
 
@@ -2699,7 +2699,7 @@ msgstr "Klucz"
 msgid "Query"
 msgstr "Zapytanie"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Typ"
 
@@ -2934,7 +2934,7 @@ msgstr "%(num)d edycji"
 msgid "Search for an Author"
 msgstr "Wyszukaj autora"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Szukaj"
 
@@ -3372,7 +3372,7 @@ msgstr "Kontynuuj"
 msgid "See all %(title)s"
 msgstr "Zobacz wszystkie %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Zobacz wszystkie"
 
@@ -3426,7 +3426,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> z dumą rozpowszechnia po
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "W Open Library dostępne są dwa typy DAISY: <i>otwarte</i> i <i>chronione</i>. Otwarte DAISY mogą być czytane przez każdego na świecie na wielu urządzeniach. Chronione DAISY można otwierać tylko przy użyciu klucza wydanego przez <a href=\"http://www.loc.gov/nls/\">program NLS Biblioteki Kongresu</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Baw się dobrze"
 
@@ -3533,8 +3533,8 @@ msgid "Work Series"
 msgstr "Seria"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Serie są obecnie w fazie beta i ta sekcja jest widoczna tylko dla super bibliotekarzy i administratorów, takich jak Ty! Jednak wszystkie ustawione serie będą widoczne dla wszystkich. Zgłaszaj wszelkie problemy na Slacku lub GitHub."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Nowość: bibliotekarze mogą teraz dodawać dzieła do serii! Serie są jeszcze nowe, więc prosimy o zgłaszanie wszelkich problemów na Slacku lub GitHubie."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3543,6 +3543,10 @@ msgstr "Czy to dzieło jest częścią większej serii?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Np. Harry Potter, Miecz Prawdy"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Pomoc"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3986,10 +3990,6 @@ msgstr "Paginacja?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Zanotuj najwyższą liczbę w każdym wzorze paginacji."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Pomoc"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4927,7 +4927,7 @@ msgstr "Zarządzaj okładkami"
 msgid "Add Cover Image"
 msgstr "Dodaj okładkę"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Zarządzaj"
 
@@ -5382,52 +5382,63 @@ msgstr[2] "Ten temat znajduje się na <strong>%(count)s listach</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hm. Nie możemy tego znaleźć."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Stwórz listę dowolnych tematów, autorów, książek lub wydań."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Po utworzeniu listy możesz <strong>obserwować aktualizacje</strong> lub <strong>eksportować</strong> wszystkie wydania z listy jako HTML, BibTeX lub JSON. Zobacz wszystkie swoje listy i wszelkie działania za pomocą linku \"Lists\" na stronie Twojego konta."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Aby zapoznać się z ponad 2000 najczęściej żądanych e-booków w Kalifornii dla osób z niepełnosprawnością druku, <a href=\"%(url)s\">kliknij tutaj</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d książka"
+msgstr[1] "%(count)d książki"
+msgstr[2] "%(count)d książek"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Wyszukaj nazwę listy"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Aktywne Listy"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "<a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Od %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Szukaj list wszystkich czytelników"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Lista może być czymkolwiek: książki, które cię ukształtowały, lista lektur na kurs, dziesięć kryminałów na długi lot."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Twoje listy"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d pozycja"
-msgstr[1] "%(count)d pozycje"
-msgstr[2] "%(count)d pozycji"
+msgid "See all %(count)d"
+msgstr "Zobacz wszystkie %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Ostatnio zmodyfikowany %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Nie utworzyłeś jeszcze żadnej listy."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Brak opisu."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Trzymaj tutaj swoje własne listy i udostępniaj je każdemu."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Ostatnia aktywność"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Nowa lista"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Utwórz swoją pierwszą listę"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Polecane listy czytelników"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Więcej od społeczności"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Szukasz czegoś innego?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5491,6 +5502,10 @@ msgstr "Nie utworzyłeś/aś jeszcze żadnych list."
 msgid "Learn how to create your first list."
 msgstr "Dowiedz się, jak utworzyć swoją pierwszą listę."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Ostatnia aktywność"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5501,6 +5516,19 @@ msgstr "przez <a href=\"%(key)s\">Ciebie</a>"
 msgid "by %(name)s"
 msgstr "autor: %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d pozycja"
+msgstr[1] "%(count)d pozycje"
+msgstr[2] "%(count)d pozycji"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Ostatnio zmodyfikowany %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5509,6 +5537,10 @@ msgstr "Moje listy (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Nie masz żadnych list."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Brak opisu."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6174,8 +6206,8 @@ msgid "Grid"
 msgstr "Siatka"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Szukaj list"
+msgid "Search Lists & Series"
+msgstr "Szukaj list i serii"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7051,7 +7083,7 @@ msgstr "Uwagi do wydania"
 msgid "Published in"
 msgstr "Opublikowano w"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Seria"
 
@@ -7170,6 +7202,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Edytowanie listy: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Utwórz listę społeczności"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Edytuj serię"
 
@@ -7208,6 +7244,10 @@ msgstr "Nazwa serii"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Opis (opcjonalnie)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Numeruj 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7928,6 +7968,10 @@ msgstr "Więcej opcji czytania"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Powiązane..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Listy i serie"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9428,10 +9472,6 @@ msgid "Filter lists…"
 msgstr "Filtruj listy…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Utwórz swoją pierwszą listę"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Brak odpowiadających list."
 
@@ -9447,7 +9487,7 @@ msgstr[0] "Na %(count)s liście"
 msgstr[1] "Na %(count)s listach"
 msgstr[2] "Na %(count)s listach"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Ostatnio używane"
 
@@ -9707,6 +9747,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Musisz podać wartość dla %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Wybierz autora z sugestii lub wybierz \"Utwórz nowy rekord dla\", aby go dodać."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Wybierz serię z sugestii lub wybierz \"Utwórz nowy rekord dla\", aby ją dodać."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Proszę wpisać fragment."
 
@@ -9816,6 +9864,14 @@ msgstr "Opublikowano w %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Opublikowano między %(first)s a %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Spowoduje to zastąpienie %(count)s istniejącej pozycji. Kontynuować?"
+msgstr[1] "Spowoduje to zastąpienie %(count)s istniejących pozycji. Kontynuować?"
+msgstr[2] "Spowoduje to zastąpienie %(count)s istniejących pozycji. Kontynuować?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10090,8 +10146,20 @@ msgid "Tag Works"
 msgstr "Oznacz dzieła tagami"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Utwórz listę..."
+msgid "Add to..."
+msgstr "Dodaj do..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Nowa lista użytkownika"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Nowa lista społeczności"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Nowa seria"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10373,7 +10441,7 @@ msgstr "Niderlandzki"
 msgid "Polish"
 msgstr "Polski"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Szwedzki"
 
@@ -12596,6 +12664,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Data urodzenia (najmłodszy) (beta: tylko dla bibliotekarzy)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Ostatnio zmodyfikowane"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Listy użytkowników"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Listy społeczności"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Kolejność listy"
 
@@ -14667,4 +14747,31 @@ msgstr[2] "<b>%(count)s</b> osób pomogło"
 
 #~ msgid "View MARC"
 #~ msgstr "Zobacz MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Serie są obecnie w fazie beta i ta sekcja jest widoczna tylko dla super bibliotekarzy i administratorów, takich jak Ty! Jednak wszystkie ustawione serie będą widoczne dla wszystkich. Zgłaszaj wszelkie problemy na Slacku lub GitHub."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Stwórz listę dowolnych tematów, autorów, książek lub wydań."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Po utworzeniu listy możesz <strong>obserwować aktualizacje</strong> lub <strong>eksportować</strong> wszystkie wydania z listy jako HTML, BibTeX lub JSON. Zobacz wszystkie swoje listy i wszelkie działania za pomocą linku \"Lists\" na stronie Twojego konta."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Aby zapoznać się z ponad 2000 najczęściej żądanych e-booków w Kalifornii dla osób z niepełnosprawnością druku, <a href=\"%(url)s\">kliknij tutaj</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Wyszukaj nazwę listy"
+
+#~ msgid "Active Lists"
+#~ msgstr "Aktywne Listy"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "<a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Szukaj list"
+
+#~ msgid "Create list..."
+#~ msgstr "Utwórz listę..."
 
