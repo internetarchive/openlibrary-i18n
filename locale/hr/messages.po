@@ -173,7 +173,7 @@ msgstr[2] "%(count)s stavki"
 msgid "Status:"
 msgstr "Stanje:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Sve"
 
@@ -1771,7 +1771,7 @@ msgstr "Dnevnik čitanja"
 msgid "My lists"
 msgstr "Moji popisi"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Popisi"
 
@@ -2700,7 +2700,7 @@ msgstr "Ključ"
 msgid "Query"
 msgstr "Upit"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Vrsta"
 
@@ -2935,7 +2935,7 @@ msgstr "%(num)d uređivanja"
 msgid "Search for an Author"
 msgstr "Traži autora"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Traži"
 
@@ -3373,7 +3373,7 @@ msgstr "Nastavi"
 msgid "See all %(title)s"
 msgstr "Pogledaj sve %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Pogledaj sve"
 
@@ -3427,7 +3427,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> ponosno besplatno distrib
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Postoje dvije vrste DAISY-a na Open Library: <i>otvoreni</i> i <i>zaštićeni</i>. Otvorene DAISY datoteke može čitati svatko na svijetu na različitim uređajima. Zaštićene DAISY datoteke se mogu otvoriti samo pomoću ključa koji je izdao <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Uživaj!"
 
@@ -3534,8 +3534,8 @@ msgid "Work Series"
 msgstr "Radna serija"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Serije su trenutačno u beta fazi, a ovaj je odjeljak vidljiv samo super knjižničarima i administratorima, poput tebe! Međutim, svaka od tebe postavljena serija će svi vidjeti. Prijavi sve probleme koje imaš na Slacku ili GitHubu."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Novost: knjižničari sada mogu dodavati djela u serijale! Serijali su još uvijek novi, pa prijavite sve probleme na koje naiđete na Slacku ili GitHubu."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3544,6 +3544,10 @@ msgstr "Je li ovo djelo dio veće serije?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Npr. Harry Potter, Mač istine"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Pomoć"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3987,10 +3991,6 @@ msgstr "Paginacija?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Zabilježi najveći broj u svakom obliku paginacije."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Pomoć"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4928,7 +4928,7 @@ msgstr "Upravljaj koricama"
 msgid "Add Cover Image"
 msgstr "Dodaj sliku korice"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Upravljaj"
 
@@ -5383,52 +5383,63 @@ msgstr[2] "Ovo se područje nalazi na <strong>%(count)s popisa</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hmm. Ne može se pronaći."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Stvori popis bilo kojih područja, autora, djela ili određenih izdanja."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Nakon što izradiš popis, možeš <strong>pratiti aktualiziranja</strong> ili <strong>izvesti</strong> sva izdanja s popisa u formatima HTML, BibTeX ili JSON. Sve svoje popise i sve aktivnosti mogu se pogledati pomoću poveznice „Popisi” na stranici tvog računa."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Za popis više od 2.000 najtraženijih e-knjiga za slijepe/slabovidne u Kaliforniji <a href=\"%(url)s\">pritisni ovdje</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d knjiga"
+msgstr[1] "%(count)d knjige"
+msgstr[2] "%(count)d knjiga"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Pronađi popis po imenu"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Popisi aktivnih"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "od <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Od %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Pretraži popise svih čitatelja"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Popis može biti bilo što: knjige koje su te oblikovale, popis literature za kolegij, deset misterija za dug let."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Vaši popisi"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d stavka"
-msgstr[1] "%(count)d stavke"
-msgstr[2] "%(count)d stavki"
+msgid "See all %(count)d"
+msgstr "Pogledaj svih %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Zadnja promjena %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Još niste napravili popis."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Bez opisa."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Ovdje čuvajte svoje popise i dijelite ih s bilo kim."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Nedavne aktivnosti"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Novi popis"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Stvori svoj prvi popis"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Istaknuti popisi čitatelja"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Više od zajednice"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Tražite nešto drugo?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5492,6 +5503,10 @@ msgstr "Još nisi stvorio/la nijedan popis."
 msgid "Learn how to create your first list."
 msgstr "Saznaj kako stvoriti tvoj prvi popis."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Nedavne aktivnosti"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5502,6 +5517,19 @@ msgstr "od <a href=\"%(key)s\">tebe</a>"
 msgid "by %(name)s"
 msgstr "autor(i): %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d stavka"
+msgstr[1] "%(count)d stavke"
+msgstr[2] "%(count)d stavki"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Zadnja promjena %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5510,6 +5538,10 @@ msgstr "Moji popisi (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Nemaš popise."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Bez opisa."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6175,8 +6207,8 @@ msgid "Grid"
 msgstr "Pločice"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Traži popise"
+msgid "Search Lists & Series"
+msgstr "Pretraži popise i serijale"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7054,7 +7086,7 @@ msgstr "Napomene uz izdanje"
 msgid "Published in"
 msgstr "Objavljeno u"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Serije"
 
@@ -7173,6 +7205,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Uređivanje popisa: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Izradi popis zajednice"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Uredi seriju"
 
@@ -7211,6 +7247,10 @@ msgstr "Ime serije"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Opsi (opcionalno)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Nabroji 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7931,6 +7971,10 @@ msgstr "Više opcija čitanja"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Povezano …"
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Popisi i serijali"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9431,10 +9475,6 @@ msgid "Filter lists…"
 msgstr "Filtriraj popise…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Stvori svoj prvi popis"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Nijedan popis se ne podudara."
 
@@ -9450,7 +9490,7 @@ msgstr[0] "Na %(count)s popisu"
 msgstr[1] "Na %(count)s popisa"
 msgstr[2] "Na %(count)s popisa"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Nedavno korišteno"
 
@@ -9710,6 +9750,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Morate dati vrijednost za %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Odaberite autora s popisa prijedloga ili odaberite \"Izradi novi zapis za\" kako biste ga dodali."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Odaberite serijal s popisa prijedloga ili odaberite \"Izradi novi zapis za\" kako biste ga dodali."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Navedi izvadak."
 
@@ -9819,6 +9867,14 @@ msgstr "Objavljeno %(year)s."
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Objavljeno između %(first)s i %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Ovo će zamijeniti %(count)s postojeću poziciju. Nastaviti?"
+msgstr[1] "Ovo će zamijeniti %(count)s postojeće pozicije. Nastaviti?"
+msgstr[2] "Ovo će zamijeniti %(count)s postojećih pozicija. Nastaviti?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10093,8 +10149,20 @@ msgid "Tag Works"
 msgstr "Označi djela oznakama"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Stvori popis..."
+msgid "Add to..."
+msgstr "Dodaj u..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Novi korisnički popis"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Novi popis zajednice"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Novi serijal"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10376,7 +10444,7 @@ msgstr "Nizozemski"
 msgid "Polish"
 msgstr "Poljski"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Švedski"
 
@@ -12599,6 +12667,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Datum rođenja (najmlađi) (beta: samo knjižničar)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Nedavno izmijenjeno"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Korisnički popisi"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Popisi zajednice"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Redoslijed popisa"
 
@@ -14619,4 +14699,31 @@ msgstr[2] "<b>%(count)s</b> osoba su pomogle"
 
 #~ msgid "View MARC"
 #~ msgstr "Pogledaj MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Serije su trenutačno u beta fazi, a ovaj je odjeljak vidljiv samo super knjižničarima i administratorima, poput tebe! Međutim, svaka od tebe postavljena serija će svi vidjeti. Prijavi sve probleme koje imaš na Slacku ili GitHubu."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Stvori popis bilo kojih područja, autora, djela ili određenih izdanja."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Nakon što izradiš popis, možeš <strong>pratiti aktualiziranja</strong> ili <strong>izvesti</strong> sva izdanja s popisa u formatima HTML, BibTeX ili JSON. Sve svoje popise i sve aktivnosti mogu se pogledati pomoću poveznice „Popisi” na stranici tvog računa."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Za popis više od 2.000 najtraženijih e-knjiga za slijepe/slabovidne u Kaliforniji <a href=\"%(url)s\">pritisni ovdje</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Pronađi popis po imenu"
+
+#~ msgid "Active Lists"
+#~ msgstr "Popisi aktivnih"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "od <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Traži popise"
+
+#~ msgid "Create list..."
+#~ msgstr "Stvori popis..."
 
