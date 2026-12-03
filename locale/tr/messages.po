@@ -171,7 +171,7 @@ msgstr[1] "%(count)s öğe"
 msgid "Status:"
 msgstr "Durum:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Tümü"
 
@@ -1755,7 +1755,7 @@ msgstr "Okuma Kaydı"
 msgid "My lists"
 msgstr "Listelerim"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Listeler"
 
@@ -2679,7 +2679,7 @@ msgstr "Anahtar"
 msgid "Query"
 msgstr "Sorgu"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Tür"
 
@@ -2914,7 +2914,7 @@ msgstr "%(num)d düzenleme"
 msgid "Search for an Author"
 msgstr "Yazar Ara"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Ara"
 
@@ -3350,7 +3350,7 @@ msgstr "Devam et"
 msgid "See all %(title)s"
 msgstr "Tüm %(title)s öğelerini gör"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Tümünü gör"
 
@@ -3403,7 +3403,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a>, standart basılı matery
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Open Library'de iki tür DAISY vardır: <i>açık</i> ve <i>korumalı</i>. Açık DAISY'ler dünyada herkes tarafından birçok farklı cihazda okunabilir. Korumalı DAISY'ler yalnızca <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS programı</a> tarafından verilen bir anahtarla açılabilir."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "İyi okumalar!"
 
@@ -3510,8 +3510,8 @@ msgid "Work Series"
 msgstr "Eser Serisi"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Seriler şu anda beta aşamasındadır ve bu bölüm yalnızca sizin gibi süper kütüphaneciler ve yöneticiler tarafından görülebilmektedir! Ancak ayarladığınız seriler herkes tarafından görülebilecektir. Lütfen Slack veya GitHub'da yaşadığınız sorunları bildirin."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Yeni: kütüphaneciler artık eserleri serilere ekleyebilir! Seriler hâlâ yeni bir özellik, bu yüzden karşılaştığınız sorunları lütfen Slack veya GitHub üzerinden bildirin."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3520,6 +3520,10 @@ msgstr "Bu eser daha büyük bir serinin parçası mı?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Ör. Harry Potter, Gerçeğin Kılıcı"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Yardım"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3963,10 +3967,6 @@ msgstr "Sayfalama?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Her sayfalama düzenindeki en yüksek numarayı not edin."
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Yardım"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4904,7 +4904,7 @@ msgstr "Kapakları Yönet"
 msgid "Add Cover Image"
 msgstr "Kapak Görseli Ekle"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Yönet"
 
@@ -5351,51 +5351,62 @@ msgstr[1] "Bu konu <strong>%(count)s listede</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hm. Bulunamıyor."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Herhangi bir Konu, Yazar, Eser veya belirli Baskıdan oluşan bir liste oluşturun."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Bir liste oluşturduktan sonra <strong>güncellemeleri takip edebilir</strong> veya listedeki tüm baskıları HTML, BibTeX ya da JSON formatında <strong>dışa aktarabilirsiniz</strong>. Hesabınızın \"Listeler\" bağlantısını kullanarak tüm listelerinizi ve etkinliklerinizi görün."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Kaliforniya'daki baskı engeli olan kullanıcılar için en çok talep edilen 2000+ e-kitap için <a href=\"%(url)s\">buraya tıklayın</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d kitap"
+msgstr[1] "%(count)d kitap"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Ada göre liste bul"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Aktif Listeler"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "<a href=\"%(key)s\">%(owner)s</a> tarafından"
+msgid "By %(name)s"
+msgstr "%(name)s tarafından"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Tüm okuyucuların listelerinde ara"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Bir liste her şey olabilir: sizi şekillendiren kitaplar, bir ders okuma listesi, uzun bir uçuş için on gizem romanı."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Listeleriniz"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d öğe"
-msgstr[1] "%(count)d öğe"
+msgid "See all %(count)d"
+msgstr "Tüm %(count)d tanesini gör"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Son değişiklik %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Henüz bir liste oluşturmadınız."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Açıklama yok."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Kendi listelerinizi burada tutun ve istediğiniz kişiyle paylaşın."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Son Etkinlik"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Yeni liste"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "İlk listeni oluştur"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Okuyuculardan öne çıkan listeler"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Topluluktan daha fazlası"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Başka bir şey mi arıyorsunuz?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5459,6 +5470,10 @@ msgstr "Henüz herhangi bir liste oluşturmadınız."
 msgid "Learn how to create your first list."
 msgstr "İlk listenizi nasıl oluşturacağınızı öğrenin."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Son Etkinlik"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5469,6 +5484,18 @@ msgstr "<a href=\"%(key)s\">sizin</a> tarafınızdan"
 msgid "by %(name)s"
 msgstr "%(name)s tarafından"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d öğe"
+msgstr[1] "%(count)d öğe"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Son değişiklik %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5477,6 +5504,10 @@ msgstr "Listelerim (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Hiç listeniz yok."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Açıklama yok."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6135,8 +6166,8 @@ msgid "Grid"
 msgstr "Izgara"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Listeleri Ara"
+msgid "Search Lists & Series"
+msgstr "Liste ve Serilerde Ara"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7011,7 +7042,7 @@ msgstr "Baskı Notları"
 msgid "Published in"
 msgstr "Yayımlandığı yer"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Seri"
 
@@ -7130,6 +7161,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Liste düzenleniyor: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Bir topluluk listesi oluştur"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Seriyi Düzenle"
 
@@ -7168,6 +7203,10 @@ msgstr "Seri Adı"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Açıklama (isteğe bağlı)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Numaralandır 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7880,6 +7919,10 @@ msgstr "Daha fazla okuma seçeneği"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Bağlantılı…"
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Listeler ve Seriler"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9369,10 +9412,6 @@ msgid "Filter lists…"
 msgstr "Listeleri filtrele…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "İlk listeni oluştur"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Eşleşen liste yok."
 
@@ -9387,7 +9426,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s listede"
 msgstr[1] "%(count)s listede"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Son kullanılanlar"
 
@@ -9646,6 +9685,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "%(name)s için bir değer vermeniz gerekiyor."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Lütfen önerilerden bir yazar seçin veya eklemek için \"Şunun için yeni bir kayıt oluştur\" seçeneğini seçin."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Lütfen önerilerden bir seri seçin veya eklemek için \"Şunun için yeni bir kayıt oluştur\" seçeneğini seçin."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Lütfen bir alıntı sağlayın."
 
@@ -9752,6 +9799,13 @@ msgstr "%(year)s yılında yayımlandı"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "%(first)s ile %(last)s arasında yayımlandı."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Bu, %(count)s mevcut konumu değiştirecek. Devam edilsin mi?"
+msgstr[1] "Bu, %(count)s mevcut konumu değiştirecek. Devam edilsin mi?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10024,8 +10078,20 @@ msgid "Tag Works"
 msgstr "Eserleri Etiketle"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Liste oluştur..."
+msgid "Add to..."
+msgstr "Ekle..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Yeni kullanıcı listesi"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Yeni topluluk listesi"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Yeni seri"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10303,7 +10369,7 @@ msgstr "Felemenkçe"
 msgid "Polish"
 msgstr "Lehçe"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "İsveççe"
 
@@ -12508,6 +12574,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Doğum Tarihi (en genç) (beta: Yalnızca Kütüphaneci)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Son Değiştirilenler"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Kullanıcı Listeleri"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Topluluk Listeleri"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Liste Sırası"
 
@@ -14619,4 +14697,31 @@ msgstr[1] "<b>%(count)s</b> kişi yardım etti"
 
 #~ msgid "View MARC"
 #~ msgstr "MARC'ı Görüntüle"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Seriler şu anda beta aşamasındadır ve bu bölüm yalnızca sizin gibi süper kütüphaneciler ve yöneticiler tarafından görülebilmektedir! Ancak ayarladığınız seriler herkes tarafından görülebilecektir. Lütfen Slack veya GitHub'da yaşadığınız sorunları bildirin."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Herhangi bir Konu, Yazar, Eser veya belirli Baskıdan oluşan bir liste oluşturun."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Bir liste oluşturduktan sonra <strong>güncellemeleri takip edebilir</strong> veya listedeki tüm baskıları HTML, BibTeX ya da JSON formatında <strong>dışa aktarabilirsiniz</strong>. Hesabınızın \"Listeler\" bağlantısını kullanarak tüm listelerinizi ve etkinliklerinizi görün."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Kaliforniya'daki baskı engeli olan kullanıcılar için en çok talep edilen 2000+ e-kitap için <a href=\"%(url)s\">buraya tıklayın</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Ada göre liste bul"
+
+#~ msgid "Active Lists"
+#~ msgstr "Aktif Listeler"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "<a href=\"%(key)s\">%(owner)s</a> tarafından"
+
+#~ msgid "Search Lists"
+#~ msgstr "Listeleri Ara"
+
+#~ msgid "Create list..."
+#~ msgstr "Liste oluştur..."
 
