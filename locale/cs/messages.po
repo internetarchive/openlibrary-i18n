@@ -172,7 +172,7 @@ msgstr[2] "%(count)s položek"
 msgid "Status:"
 msgstr "Stav:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
 msgid "All"
 msgstr "Vše"
 
@@ -1770,7 +1770,7 @@ msgstr "Čtenářské záznamy"
 msgid "My lists"
 msgstr "Moje seznamy"
 
-#: EditionNavBar.html SearchNavigation.html.jinja account/sidebar.html lists/home.html openlibrary/core/shell/nav.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Seznamy"
 
@@ -2699,7 +2699,7 @@ msgstr "Klíč"
 msgid "Query"
 msgstr "Dotaz"
 
-#: admin/inspect/store.html
+#: admin/inspect/store.html search/lists.html.jinja
 msgid "Type"
 msgstr "Typ"
 
@@ -2934,7 +2934,7 @@ msgstr "%(num)d úprav"
 msgid "Search for an Author"
 msgstr "Hledat autora"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Hledat"
 
@@ -3372,7 +3372,7 @@ msgstr "Pokračovat"
 msgid "See all %(title)s"
 msgstr "Zobrazit vše: %(title)s"
 
-#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html lists/showcase.html
+#: CarouselSkeleton.html.jinja books/custom_carousel.html.jinja lists/carousel.html.jinja lists/home.html.jinja lists/showcase.html
 msgid "See all"
 msgstr "Zobrazit vše"
 
@@ -3426,7 +3426,7 @@ msgstr "<a href=\"//archive.org\">Internet Archive</a> je hrdý na to, že zdarm
 msgid "There are two types of DAISYs on Open Library: <i>open</i> and <i>protected</i>. Open DAISYs can be read by anyone in the world on many different devices. Protected DAISYs can only be opened using a key issued by the <a href=\"http://www.loc.gov/nls/\">Library of Congress NLS program</a>."
 msgstr "Na Open Library existují dva typy DAISY: <i>otevřené</i> a <i>chráněné</i>. Otevřené DAISY může číst kdokoli na světě na mnoha různých zařízeních. Chráněné DAISY lze otevřít pouze pomocí klíče vydaného <a href=\"http://www.loc.gov/nls/\">programem Library of Congress NLS</a>."
 
-#: books/daisy.html lists/home.html
+#: books/daisy.html
 msgid "Enjoy!"
 msgstr "Užijte si to!"
 
@@ -3533,8 +3533,8 @@ msgid "Work Series"
 msgstr "Edice díla"
 
 #: books/edit.html
-msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
-msgstr "Série jsou aktuálně v beta verzi a tato část je viditelná pouze super knihovníkům a správcům, jako jste vy! Nicméně každá série, kterou nastavíte, bude viditelná pro všechny. Prosím nahlaste jakékoli problémy na Slacku nebo GitHubu."
+msgid "New: librarians can now add works to series! Series are still new, so please report any issues you run into on Slack or GitHub."
+msgstr "Novinka: knihovníci teď mohou přidávat díla do sérií! Série jsou stále nové, nahlaste prosím veškeré problémy, na které narazíte, na Slacku nebo GitHubu."
 
 #: books/edit.html
 msgid "Is this work part of a larger series?"
@@ -3543,6 +3543,10 @@ msgstr "Je toto dílo součástí větší edice?"
 #: books/edit.html
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Např. Harry Potter, Meč pravdy"
+
+#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+msgid "Help"
+msgstr "Pomoc"
 
 #: books/edit.html type/edition/view.html type/work/view.html
 msgid "Work Identifiers"
@@ -3986,10 +3990,6 @@ msgstr "Stránkování?"
 #: books/edit/edition.html
 msgid "Note the highest number in each pagination pattern."
 msgstr "Zadejte nejvyšší číslo stránkování"
-
-#: books/edit/edition.html shell/footer.html.jinja
-msgid "Help"
-msgstr "Pomoc"
 
 #: books/edit/edition.html
 msgid "For example: <em>xii, 346p.</em>"
@@ -4927,7 +4927,7 @@ msgstr "Spravovat obálky"
 msgid "Add Cover Image"
 msgstr "Přidat obrázek obálky"
 
-#: covers/change.html
+#: covers/change.html lists/home.html.jinja
 msgid "Manage"
 msgstr "Spravovat"
 
@@ -5382,52 +5382,63 @@ msgstr[2] "Toto téma je na <strong>%(count)s seznamech</strong>."
 msgid "Hm. Can't find it."
 msgstr "Hmm. Nelze najít."
 
-#: lists/home.html
-msgid "Create a list of any Subjects, Authors, Works or specific Editions."
-msgstr "Vytvořte seznam témat, autorů, děl nebo konkrétních vydání."
-
-#: lists/home.html
-msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
-msgstr "Po vytvoření seznamu můžete <strong>sledovat aktualizace</strong> nebo <strong>exportovat</strong> všechna vydání ze seznamu jako HTML, BibTeX nebo JSON. Všechny seznamy a aktivitu zobrazíte pomocí odkazu „Seznamů“ na stránce svého účtu."
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
-msgstr "Pro 2000+ nejžádanějších e-knih v Kalifornii pro čtenáře s postižěním tisku <a href=\"%(url)s\">klikněte zde</a>."
+msgid "%(count)d Book"
+msgid_plural "%(count)d Books"
+msgstr[0] "%(count)d kniha"
+msgstr[1] "%(count)d knihy"
+msgstr[2] "%(count)d knih"
 
-#: lists/home.html
-msgid "Find a list by name"
-msgstr "Najít seznam podle názvu"
-
-#: lists/home.html
-msgid "Active Lists"
-msgstr "Aktivní seznamy"
-
-#: lists/home.html
+#: lists/home.html.jinja
 #, python-format
-msgid "from <a href=\"%(key)s\">%(owner)s</a>"
-msgstr "od <a href=\"%(key)s\">%(owner)s</a>"
+msgid "By %(name)s"
+msgstr "Od %(name)s"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#: lists/home.html.jinja
+msgid "Search lists from all readers"
+msgstr "Hledat seznamy všech čtenářů"
+
+#: lists/home.html.jinja
+msgid "A list can be anything: the books that shaped you, a course reading list, ten mysteries for a long flight."
+msgstr "Seznam může být cokoliv: knihy, které vás formovaly, seznam četby ke kurzu, deset detektivek na dlouhý let."
+
+#: lists/home.html.jinja
+msgid "Your lists"
+msgstr "Vaše seznamy"
+
+#: lists/home.html.jinja
 #, python-format
-msgid "%(count)d item"
-msgid_plural "%(count)d items"
-msgstr[0] "%(count)d položka"
-msgstr[1] "%(count)d položky"
-msgstr[2] "%(count)d položek"
+msgid "See all %(count)d"
+msgstr "Zobrazit všech %(count)d"
 
-#: lists/home.html lists/preview.html.jinja lists/snippet.html
-#, python-format
-msgid "Last modified %(date)s"
-msgstr "Naposledy upraveno %(date)s"
+#: lists/home.html.jinja
+msgid "You haven't made a list yet."
+msgstr "Zatím jste nevytvořili žádný seznam."
 
-#: lists/home.html lists/snippet.html
-msgid "No description."
-msgstr "Bez popisu."
+#: lists/home.html.jinja
+msgid "Keep your own lists here, and share them with anyone."
+msgstr "Veďte si zde své vlastní seznamy a sdílejte je s kýmkoliv."
 
-#: lists/home.html lists/lists.html type/user/view.html
-msgid "Recent Activity"
-msgstr "Nedávná aktivita"
+#: lists/home.html.jinja
+msgid "New list"
+msgstr "Nový seznam"
+
+#: lists/home.html.jinja lit/OlShelfActions.js
+msgid "Create your first list"
+msgstr "Vytvořte svůj první seznam"
+
+#: lists/home.html.jinja
+msgid "Featured lists from readers"
+msgstr "Doporučené seznamy od čtenářů"
+
+#: lists/home.html.jinja
+msgid "More from the community"
+msgstr "Další od komunity"
+
+#: lists/home.html.jinja
+msgid "Looking for something else?"
+msgstr "Hledáte něco jiného?"
 
 #: lists/list_follow.html.jinja
 msgid "Cover of book"
@@ -5491,6 +5502,10 @@ msgstr "Ještě jste nevytvořili žádné seznamy."
 msgid "Learn how to create your first list."
 msgstr "Zjistěte, jak vytvořit svůj první seznam."
 
+#: lists/lists.html type/user/view.html
+msgid "Recent Activity"
+msgstr "Nedávná aktivita"
+
 #: lists/preview.html.jinja
 #, python-format
 msgid "by <a href=\"%(key)s\">You</a>"
@@ -5501,6 +5516,19 @@ msgstr "od <a href=\"%(key)s\">vás</a>"
 msgid "by %(name)s"
 msgstr "od %(name)s"
 
+#: lists/preview.html.jinja lists/snippet.html type/list/embed.html type/list/view_body.html
+#, python-format
+msgid "%(count)d item"
+msgid_plural "%(count)d items"
+msgstr[0] "%(count)d položka"
+msgstr[1] "%(count)d položky"
+msgstr[2] "%(count)d položek"
+
+#: lists/preview.html.jinja lists/snippet.html
+#, python-format
+msgid "Last modified %(date)s"
+msgstr "Naposledy upraveno %(date)s"
+
 #: lists/showcase.html
 #, python-format
 msgid "My Lists (%(count)d)"
@@ -5509,6 +5537,10 @@ msgstr "Moje seznamy (%(count)d)"
 #: lists/showcase.html
 msgid "You have no lists."
 msgstr "Nemáte žádné seznamy."
+
+#: lists/snippet.html
+msgid "No description."
+msgstr "Bez popisu."
 
 #: merge/authors.html
 msgid "Merge Authors"
@@ -6174,8 +6206,8 @@ msgid "Grid"
 msgstr "Mřížka"
 
 #: search/lists.html.jinja
-msgid "Search Lists"
-msgstr "Hledat seznamy"
+msgid "Search Lists & Series"
+msgstr "Hledat seznamy a série"
 
 #: search/lists.html.jinja
 msgid "No <strong>lists</strong> directly matched your search"
@@ -7051,7 +7083,7 @@ msgstr "Poznámk vydání"
 msgid "Published in"
 msgstr "Vydáno v"
 
-#: type/edition/view.html type/work/view.html
+#: openlibrary/plugins/worksearch/sort_menu.py type/edition/view.html type/work/view.html
 msgid "Series"
 msgstr "Řada"
 
@@ -7170,6 +7202,10 @@ msgid "Editing list: %(list_name)s"
 msgstr "Úprava seznamu: %(list_name)s"
 
 #: type/list/edit.html type/series/edit.html
+msgid "Create a community list"
+msgstr "Vytvořit komunitní seznam"
+
+#: type/list/edit.html type/series/edit.html
 msgid "Edit Series"
 msgstr "Upravit edici"
 
@@ -7208,6 +7244,10 @@ msgstr "Název edice"
 #: type/list/edit.html type/series/edit.html
 msgid "Description (optional)"
 msgstr "Popis (volitelné)"
+
+#: type/list/edit.html type/series/edit.html
+msgid "Enumerate 1, 2, 3, ..."
+msgstr "Očíslovat 1, 2, 3, ..."
 
 #: type/list/edit.html type/series/edit.html
 msgid "Add another book"
@@ -7928,6 +7968,10 @@ msgstr "Další možnosti čtení"
 #: RelatedSubjects.html.jinja
 msgid "Related..."
 msgstr "Související..."
+
+#: SearchNavigation.html.jinja
+msgid "Lists & Series"
+msgstr "Seznamy a série"
 
 #: SearchResultsWork.html
 msgid "added to"
@@ -9428,10 +9472,6 @@ msgid "Filter lists…"
 msgstr "Filtrovat seznamy…"
 
 #: lit/OlShelfActions.js
-msgid "Create your first list"
-msgstr "Vytvořte svůj první seznam"
-
-#: lit/OlShelfActions.js
 msgid "No lists match."
 msgstr "Žádné seznamy neodpovídají."
 
@@ -9447,7 +9487,7 @@ msgstr[0] "V %(count)s seznamu"
 msgstr[1] "V %(count)s seznamech"
 msgstr[2] "V %(count)s seznamech"
 
-#: lit/OlShelfActions.js
+#: autocomplete.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Naposledy použité"
 
@@ -9707,6 +9747,14 @@ msgid "You need to give a value to %(name)s."
 msgstr "Musíte zadat hodnotu pro %(name)s."
 
 #: edit.js
+msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Vyberte autora z návrhů, nebo zvolte \"Vytvořit nový záznam pro\", abyste ho přidali."
+
+#: edit.js
+msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
+msgstr "Vyberte sérii z návrhů, nebo zvolte \"Vytvořit nový záznam pro\", abyste ji přidali."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Prosím poskytněte úryvek."
 
@@ -9816,6 +9864,14 @@ msgstr "Vydáno v roce %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Vydáno mezi %(first)s a %(last)s."
+
+#: series-enumerate.js
+#, python-format
+msgid "This will replace %(count)s existing position. Continue?"
+msgid_plural "This will replace %(count)s existing positions. Continue?"
+msgstr[0] "Tím nahradíte %(count)s existující pozici. Pokračovat?"
+msgstr[1] "Tím nahradíte %(count)s existující pozice. Pokračovat?"
+msgstr[2] "Tím nahradíte %(count)s existujících pozic. Pokračovat?"
 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
@@ -10090,8 +10146,20 @@ msgid "Tag Works"
 msgstr "Označit díla štítky"
 
 #: ile/utils/SelectionManager/SelectionManager.js
-msgid "Create list..."
-msgstr "Vytvořit seznam..."
+msgid "Add to..."
+msgstr "Přidat do..."
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New user list"
+msgstr "Nový uživatelský seznam"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New community list"
+msgstr "Nový komunitní seznam"
+
+#: ile/utils/SelectionManager/SelectionManager.js
+msgid "New series"
+msgstr "Nová série"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 msgid "Merge Works..."
@@ -10373,7 +10441,7 @@ msgstr "Nizozemština"
 msgid "Polish"
 msgstr "Polština"
 
-#: search-modal/constants.js
+#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Swedish"
 msgstr "Švédština"
 
@@ -12596,6 +12664,18 @@ msgid "Birth Date (youngest) (beta: Librarian only)"
 msgstr "Datum narození (nejmladší) (beta: pouze knihovníci)"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Recently Modified"
+msgstr "Nedávno upravené"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "User Lists"
+msgstr "Uživatelské seznamy"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
+msgid "Community Lists"
+msgstr "Komunitní seznamy"
+
+#: openlibrary/plugins/worksearch/sort_menu.py
 msgid "List Order"
 msgstr "Pořadí v seznamu"
 
@@ -14619,4 +14699,31 @@ msgstr[2] "<b>%(count)s</b> osob pomohlo"
 
 #~ msgid "View MARC"
 #~ msgstr "Zobrazit MARC"
+
+#~ msgid "Series are currently in beta, and this section is only visible to super librarians and admins, like you! Any series you set will be visible by everyone, however. Please report any issues you have on Slack or GitHub."
+#~ msgstr "Série jsou aktuálně v beta verzi a tato část je viditelná pouze super knihovníkům a správcům, jako jste vy! Nicméně každá série, kterou nastavíte, bude viditelná pro všechny. Prosím nahlaste jakékoli problémy na Slacku nebo GitHubu."
+
+#~ msgid "Create a list of any Subjects, Authors, Works or specific Editions."
+#~ msgstr "Vytvořte seznam témat, autorů, děl nebo konkrétních vydání."
+
+#~ msgid "Once you've made a list, you can <strong>watch for updates</strong> or <strong>export</strong> all the editions in a list as HTML, BibTeX or JSON. See all your lists and any activity using the \"Lists\" link on your Account page."
+#~ msgstr "Po vytvoření seznamu můžete <strong>sledovat aktualizace</strong> nebo <strong>exportovat</strong> všechna vydání ze seznamu jako HTML, BibTeX nebo JSON. Všechny seznamy a aktivitu zobrazíte pomocí odkazu „Seznamů“ na stránce svého účtu."
+
+#~ msgid "For the top 2000+ most requested eBooks in California for the print disabled <a href=\"%(url)s\">click here</a>."
+#~ msgstr "Pro 2000+ nejžádanějších e-knih v Kalifornii pro čtenáře s postižěním tisku <a href=\"%(url)s\">klikněte zde</a>."
+
+#~ msgid "Find a list by name"
+#~ msgstr "Najít seznam podle názvu"
+
+#~ msgid "Active Lists"
+#~ msgstr "Aktivní seznamy"
+
+#~ msgid "from <a href=\"%(key)s\">%(owner)s</a>"
+#~ msgstr "od <a href=\"%(key)s\">%(owner)s</a>"
+
+#~ msgid "Search Lists"
+#~ msgstr "Hledat seznamy"
+
+#~ msgid "Create list..."
+#~ msgstr "Vytvořit seznam..."
 
