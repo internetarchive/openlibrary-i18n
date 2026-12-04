@@ -50,11 +50,11 @@ msgstr "عرض أو تعديل سجل قراءتك"
 msgid "View or Edit your Lists"
 msgstr "عرض أو تعديل قوائمك"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "استيراد بياناتك"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "تصدير بياناتك"
 
@@ -337,15 +337,15 @@ msgstr "مسح المقارنة"
 msgid "Rev"
 msgstr "الإصدار"
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "متى"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "من"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "تعليق"
 
@@ -570,7 +570,7 @@ msgstr "البريد الإلكتروني"
 msgid "Forgot your Internet Archive email?"
 msgstr "نسيت بريدك الإلكتروني في أرشيف الإنترنت؟"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "كلمة المرور"
 
@@ -610,16 +610,16 @@ msgstr "تمت إضافة كتاب جديد."
 msgid "Close"
 msgstr "إغلاق"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s لم يُعثر عليه"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - الصفحة غير موجودة"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s غير موجود."
@@ -680,47 +680,19 @@ msgstr "يرجى إكمال الكابتشا أدناه. إذا كان لديك 
 msgid "Incorrect. Please try again."
 msgstr "غير صحيح. يرجى المحاولة مرة أخرى."
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "تفاصيل السجل لـ"
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "هذا السجل جاء من"
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "معرّف السجل"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "المصدر"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "Internet Archive"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "تنزيل MARC XML"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "تنزيل MARC الثنائي"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "سجل MARC غير صالح."
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "LEADER:"
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "رابط التنزيل"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "التالي"
 
@@ -833,12 +805,12 @@ msgstr "شاهد ما يضيفه القراء من المجتمع إلى رفو�
 msgid "Earliest trending data is from October 2017"
 msgstr "أقدم بيانات رائجة هي من أكتوبر 2017"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "أريد قراءته"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "أقرأ حالياً"
 
@@ -847,7 +819,7 @@ msgid "Read"
 msgstr "اقرأ"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "توقفت عن القراءة"
 
@@ -968,7 +940,7 @@ msgstr "اللغة"
 msgid "Search languages…"
 msgstr "البحث في اللغات…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "اللغات"
 
@@ -1018,11 +990,11 @@ msgstr "لا توجد كتب أو مؤلفون مطابقون"
 msgid "Add a new book"
 msgstr "إضافة كتاب جديد"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "مؤلفون"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "كتب"
 
@@ -1194,7 +1166,7 @@ msgstr "تصدير تقييماتك بالنجوم"
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "نزّل نسخة من %(link_start)sتقييماتك بالنجوم%(link_end)s."
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "لا يوجد شيء هنا بعد."
 
@@ -1459,12 +1431,12 @@ msgstr "<a href=\"/search\">ابحث عن كتاب</a> للاستعارة."
 msgid "No books are on this shelf"
 msgstr "لا توجد كتب على هذه الرف"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "الاستعارات والسجل"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "قرأت بالفعل"
 
@@ -1485,17 +1457,25 @@ msgstr "عرض جميع القوائم"
 msgid "My Stats"
 msgstr "إحصائياتي"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "إحصائيات القراءة الخاصة بي"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "ملاحظاتي"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "مراجعاتي"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "المتابعين"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "المتابعين"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1567,7 +1547,7 @@ msgstr "نعم! من فضلك!"
 msgid "Save"
 msgstr "حفظ"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "المراجعات"
 
@@ -1795,45 +1775,45 @@ msgstr "انقر على شريط لرؤية الأعمال المطابقة"
 msgid "Matching works"
 msgstr "أعمال مطابقة"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "تغذيتي"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "هدف القراءة لعام %(year)d"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "حدد هدف القراءة لـ %(year_span)s"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "سجل القراءة"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "قوائمي"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "قوائم"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "عرض الكل"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "إنشاء قائمة جديدة"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "قائمة بدون عنوان"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "إعدادات الخصوصية: %(public)s"
@@ -1856,14 +1836,6 @@ msgstr "لقد أرسلنا بريدًا إلكترونيًا إلى %(email)s �
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "ثم عد إلى Open Library وابحث عن بعض الكتب الرائعة!"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "المتابعين"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "المتابعين"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "مشاركة"
@@ -1876,31 +1848,31 @@ msgstr "ملاحظاتك على الكتب خاصة ولا يمكن مشاهدت
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "ستتم مشاركة مراجعاتك للكتب بشكل مجهول مع المستخدمين الآخرين."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "هل نسيت بريدك الإلكتروني في أرشيف الإنترنت؟"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "يرجى إدخال بريدك الإلكتروني في المكتبة الحرة وكلمة المرور، وسنسترجع بريدك الإلكتروني في موقع أرشيف الإنترنت."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "بريدك الإلكتروني هو:"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "العودة إلى تسجيل الدخول؟"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "بريد المكتبة الحرة الإلكتروني"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "استرجاع بريدك الإلكتروني في أرشيف الإنترنت"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "نسيت كلمة مرور أرشيف الإنترنت؟"
 
@@ -2184,7 +2156,7 @@ msgstr "إصدارات مضافة"
 msgid "Authors Added"
 msgstr "مؤلفون مضافون"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "أغلفة مضافة"
 
@@ -2300,7 +2272,7 @@ msgstr[5] "%d إعارة حالية"
 msgid "Loan Expires"
 msgstr "تاريخ انتهاء الاستعارة"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "ماذا"
 
@@ -2805,7 +2777,7 @@ msgstr "حظر %(ip)s"
 msgid "Please select the changesets to revert."
 msgstr "يرجى تحديد مجموعات التغييرات التي تريد التراجع عنها."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "عندما ترى أرقام هنا، فإنها عنوان IP للمحرر المجهول"
 
@@ -3331,6 +3303,10 @@ msgstr "قد تكون ISBN غير صحيحة. اضغط على \"إضافة\" م�
 msgid "Select"
 msgstr "اختيار"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "Internet Archive"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3667,38 +3643,38 @@ msgstr "%(title)s بقلم %(name)s"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "أريد قراءته (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "أقرأ حاليا (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "تمت قراءته (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "توقفت عن القراءة (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "قوائم (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "ملاحظات"
 
@@ -5041,11 +5017,11 @@ msgstr "تم"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "التأهل للوصول الخاص لذوي الإعاقة المطبوعة"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "تابع"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "إلغاء المتابعة"
 
@@ -5056,10 +5032,6 @@ msgstr "أنواع أخرى"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "مقترح حسب الموضوعات"
-
-#: history/sources.html
-msgid "record"
-msgstr "سجل"
 
 #: home/about.html
 msgid "About the Project"
@@ -5294,27 +5266,27 @@ msgstr "طبعة واحدة"
 msgid "editions"
 msgstr "طبعات"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s عمل"
-msgstr[1] "%s عمل"
-msgstr[2] "%s عمل"
-msgstr[3] "%s أعمال"
-msgstr[4] "%s عملًا"
-msgstr[5] "%s عمل"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s عمل"
+msgstr[1] "%(count)s عمل"
+msgstr[2] "%(count)s عمل"
+msgstr[3] "%(count)s أعمال"
+msgstr[4] "%(count)s عملًا"
+msgstr[5] "%(count)s عمل"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s نسخة إلكترونية"
-msgstr[1] "%s نسخة إلكترونية"
-msgstr[2] "%s نسخة إلكترونية"
-msgstr[3] "%s نسخ إلكترونية"
-msgstr[4] "%s نسخةً إلكترونية"
-msgstr[5] "%s نسخة إلكترونية"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "%(count)s نسخة إلكترونية"
+msgstr[1] "%(count)s نسخة إلكترونية"
+msgstr[2] "%(count)s نسخة إلكترونية"
+msgstr[3] "%(count)s نسخ إلكترونية"
+msgstr[4] "%(count)s نسخةً إلكترونية"
+msgstr[5] "%(count)s نسخة إلكترونية"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -6069,51 +6041,51 @@ msgstr "بقلم"
 msgid "Undo All"
 msgstr "تراجع عن الكل"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "التغييرات الأخيرة"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "كتب تم تحريرها"
 
 # | msgid "Authors"
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "دمج المؤلفين"
 
 # | msgid "Authors"
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "دمج الأعمال"
 
 # | msgid "Added"
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "كتب تمت إضافتها"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "بواسطة الأشخاص"
 
 # | msgid "My Books"
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "بواسطة الروبوتات"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "كل شيء"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "عرض المسؤول"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "أقدم"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "أحدث"
 
@@ -6121,11 +6093,11 @@ msgstr "أحدث"
 msgid "Review what's changed in from the previous revision"
 msgstr "راجع التغييرات من النسخة السابقة"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "مقارنة"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "توسيع"
 
@@ -6134,7 +6106,7 @@ msgid "opened a new Open Library account!"
 msgstr "أنشأ حساباً جديداً في Open Library!"
 
 # | msgid "View revision %s"
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "راجع ما تغيّر منذ النسخة السابقة"
 
@@ -6143,7 +6115,7 @@ msgstr "راجع ما تغيّر منذ النسخة السابقة"
 msgid "Updated Records"
 msgstr "سجلات محدثة"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "تم دمج سجلات %(record_type)s المكررة."
@@ -10124,6 +10096,14 @@ msgstr[3] "سيؤدي هذا إلى استبدال %(count)s مواضع حالي
 msgstr[4] "سيؤدي هذا إلى استبدال %(count)s موضعًا حاليًا. هل تريد المتابعة؟"
 msgstr[5] "سيؤدي هذا إلى استبدال %(count)s موضع حالي. هل تريد المتابعة؟"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "تم نسخ الرابط إلى الحافظة"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "نسخ رمز التضمين إلى الحافظة:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "يجب أن يكون بين 3 و20 حرفًا"
@@ -10376,17 +10356,6 @@ msgstr "حدث خطأ!"
 msgid "Move to this work"
 msgstr "النقل إلى هذا العمل"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s عمل"
-msgstr[1] "%(count)s عمل"
-msgstr[2] "%(count)s عمل"
-msgstr[3] "%(count)s أعمال"
-msgstr[4] "%(count)s عملًا"
-msgstr[5] "%(count)s عمل"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10453,14 +10422,6 @@ msgstr "(اختياري) لماذا تقوم بإغلاق هذا الطلب؟"
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "فشل في إرسال التعليق. يرجى المحاولة مرة أخرى بعد قليل."
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "تم نسخ الرابط إلى الحافظة"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "نسخ رمز التضمين إلى الحافظة:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11434,6 +11395,18 @@ msgstr "مناقشات الكتب"
 msgid "Random Book"
 msgstr "كتاب عشوائي"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "سجل"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "سجل MARC"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "سجل عنصر"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "الروايات والقصص والمسرحيات والقصائد."
@@ -11759,6 +11732,10 @@ msgstr "ما مدى قدرة المستخدم على تحديد ما إذا كا
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "شكراً لتسجيل حساب Open Library وطلب الوصول الخاص لذوي الإعاقة المطبوعة. ستتلقى بريداً إلكترونياً يوضح الخطوات التالية في العملية."
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "نسيت بريدك الإلكتروني؟"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "ماسح الباركود (تجريبي)"
@@ -11812,6 +11789,30 @@ msgstr "%(query)s - بحث عن مؤلف"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "بحث عن مؤلف"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "معرّف السجل"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "المصدر"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "رابط التنزيل"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "تنزيل MARC XML"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "تنزيل MARC الثنائي"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "تفاصيل السجل لـ"
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -15391,4 +15392,22 @@ msgstr[5] "ساعد <b>%(count)s</b> شخص"
 
 #~ msgid "Create list..."
 #~ msgstr "إنشاء قائمة..."
+
+#~ msgid "%s work"
+#~ msgid_plural "%s works"
+#~ msgstr[0] "%s عمل"
+#~ msgstr[1] "%s عمل"
+#~ msgstr[2] "%s عمل"
+#~ msgstr[3] "%s أعمال"
+#~ msgstr[4] "%s عملًا"
+#~ msgstr[5] "%s عمل"
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s نسخة إلكترونية"
+#~ msgstr[1] "%s نسخة إلكترونية"
+#~ msgstr[2] "%s نسخة إلكترونية"
+#~ msgstr[3] "%s نسخ إلكترونية"
+#~ msgstr[4] "%s نسخةً إلكترونية"
+#~ msgstr[5] "%s نسخة إلكترونية"
 
