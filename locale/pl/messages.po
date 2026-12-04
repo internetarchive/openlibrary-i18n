@@ -51,11 +51,11 @@ msgstr "Wyświetl lub edytuj Dziennik Lektur"
 msgid "View or Edit your Lists"
 msgstr "Wyświetl lub edytuj Twoje Listy"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "Importuj swoje dane"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "Eksportuj swoje dane"
 
@@ -335,15 +335,15 @@ msgstr "Wyczyść porównanie"
 msgid "Rev"
 msgstr "Wer."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "Kiedy"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "Kto"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "Komentarz"
 
@@ -568,7 +568,7 @@ msgstr "E-mail"
 msgid "Forgot your Internet Archive email?"
 msgstr "Nie pamiętasz e-maila z Internet Archive?"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "Hasło"
 
@@ -608,16 +608,16 @@ msgstr "Dodano nową książkę."
 msgid "Close"
 msgstr "Zamknij"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s nie został znaleziony"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - Strona nie istnieje"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s nie istnieje."
@@ -678,47 +678,19 @@ msgstr "Proszę rozwiązać poniższy reCAPTCHA. Jeśli masz zainstalowane ustaw
 msgid "Incorrect. Please try again."
 msgstr "Nieprawidłowo. Proszę spróbuj ponownie."
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "Szczegóły rekordu"
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "Ten rekord pochodzi z"
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "ID rekordu"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "Źródło"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "Internet Archive"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "Pobierz MARC XML"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "Pobierz plik binarny MARC"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "Nieprawidłowy rekord MARC."
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "LEADER:"
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "Link do pobrania"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "Kolejne"
 
@@ -827,12 +799,12 @@ msgstr "Zobacz, co czytelnicy ze społeczności dodają do swoich półek"
 msgid "Earliest trending data is from October 2017"
 msgstr "Najwcześniejsze dane o trendach pochodzą z października 2017"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "Chcę przeczytać"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "W trakcie czytania"
 
@@ -841,7 +813,7 @@ msgid "Read"
 msgstr "Przeczytaj"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "Przestał czytać"
 
@@ -959,7 +931,7 @@ msgstr "Język"
 msgid "Search languages…"
 msgstr "Szukaj języków…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "Języki"
 
@@ -1003,11 +975,11 @@ msgstr "Brak pasujących książek lub autorów"
 msgid "Add a new book"
 msgstr "Dodaj nową książkę"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "Autorzy"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "Książki"
 
@@ -1178,7 +1150,7 @@ msgstr "Eksportuj swoje oceny gwiazdkowe"
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "Pobierz kopię swoich %(link_start)socen w gwiazdkach%(link_end)s."
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "Nie ma tu jeszcze nic do zobaczenia."
 
@@ -1416,12 +1388,12 @@ msgstr "<a href=\"/search\">Wyszukaj książkę</a> do wypożyczenia."
 msgid "No books are on this shelf"
 msgstr "Ta półka jest pusta"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "Wypożyczenia i historia"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Przeczytane"
 
@@ -1442,17 +1414,25 @@ msgstr "Zobacz wszystkie listy"
 msgid "My Stats"
 msgstr "Moje statystyki"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "Moje statystyki czytelnicze"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "Moje notatki"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "Moje recenzje"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "Obserwowani"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "Obserwujący"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1524,7 +1504,7 @@ msgstr "Tak, poproszę!"
 msgid "Save"
 msgstr "Zachowaj"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "Recenzje"
 
@@ -1748,45 +1728,45 @@ msgstr "Kliknij na słupek, aby zobaczyć pasujące dzieła"
 msgid "Matching works"
 msgstr "Pasujące dzieła"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "Mój kanał"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "Cel czytelniczy %(year)d"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "Ustaw cel czytelniczy %(year_span)s"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "Dziennik Lektur"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "Moje listy"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Listy"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "Zobacz wszystko"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "Utwórz listę"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "Lista bez tytułu"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "Ustawienia prywatności: %(public)s"
@@ -1809,14 +1789,6 @@ msgstr "Wysłaliśmy wiadomość e-mail na adres %(email)s zawierającą link do
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "Następnie wróć do Open Library i znajdź świetne książki!"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "Obserwowani"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "Obserwujący"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "Udostępnij"
@@ -1829,31 +1801,31 @@ msgstr "Twoje notatki do książek są prywatne i nie mogą być przeglądane pr
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "Twoje recenzje książek będą udostępniane anonimowo innym użytkownikom."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "Nie pamiętasz swojego adresu e-mail na Internet Archive?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "Wprowadź swój adres e-mail i hasło Open Library, a my pobierzemy Twój adres e-mail Archive.org."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "Twój adres e-mail to:"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "Wrócić do logowania?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "E-mail Open Library"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "Pobierz adres e-mail Archive.org"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "Nie pamiętasz swojego hasła na Internet Archive?"
 
@@ -2136,7 +2108,7 @@ msgstr "Dodane wydania"
 msgid "Authors Added"
 msgstr "Dodani autorzy"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "Dodane okładki"
 
@@ -2248,7 +2220,7 @@ msgstr[2] "%d aktualnych wypożyczeń"
 msgid "Loan Expires"
 msgstr "Termin zwrotu"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "Co"
 
@@ -2741,7 +2713,7 @@ msgstr "Zablokuj %(ip)s"
 msgid "Please select the changesets to revert."
 msgstr "Wybierz zestawy zmian do cofnięcia."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "Gdy widzisz tu liczby, jest to adres IP anonimowego edytora"
 
@@ -3264,6 +3236,10 @@ msgstr "ISBN może być nieprawidłowy. Kliknij \"Dodaj\" ponownie, aby przesła
 msgid "Select"
 msgstr "Wybierz"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "Internet Archive"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3592,38 +3568,38 @@ msgstr "%(title)s, autor: %(name)s"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "Chce przeczytać (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "Obcenie czyta (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "Przeczytał\\(a\\) (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "Przestał czytać (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "Listy (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "Notatki"
 
@@ -4964,11 +4940,11 @@ msgstr "Zakończono"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "Kwalifikowanie się do specjalnego dostępu dla osób z niepełnosprawnością druku"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "Obserwuj"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "Przestań obserwować"
 
@@ -4979,10 +4955,6 @@ msgstr "Inne gatunki"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "Zasugerowane na podstawie tematów"
-
-#: history/sources.html
-msgid "record"
-msgstr "rekord"
 
 #: home/about.html
 msgid "About the Project"
@@ -5217,21 +5189,21 @@ msgstr "1 wydanie"
 msgid "editions"
 msgstr "wydania"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s dzieło"
-msgstr[1] "%s dzieła"
-msgstr[2] "%s dzieł"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s dzieło"
+msgstr[1] "%(count)s dzieła"
+msgstr[2] "%(count)s dzieł"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s wydanie e-book"
-msgstr[1] "%s wydania e-book"
-msgstr[2] "%s wydań e-book"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "%(count)s wydanie e-book"
+msgstr[1] "%(count)s wydania e-book"
+msgstr[2] "%(count)s wydań e-book"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -5953,47 +5925,47 @@ msgstr "Przez"
 msgid "Undo All"
 msgstr "Cofnij wszystko"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "Ostatnie zmiany"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "Edytowane książki"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "Połączenia autorów"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "Połączenia dzieł"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "Dodane książki"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "Przez ludzi"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "Przez boty"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "Wszystko"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "Widok administratora"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "Starsze"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "Nowsze"
 
@@ -6001,11 +5973,11 @@ msgstr "Nowsze"
 msgid "Review what's changed in from the previous revision"
 msgstr "Sprawdź, co zmieniło się w stosunku do poprzedniej wersji"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "różnice"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "rozwiń"
 
@@ -6013,7 +5985,7 @@ msgstr "rozwiń"
 msgid "opened a new Open Library account!"
 msgstr "utwórz nowe konto na Open Library"
 
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "Sprawdź, co zmieniło się od poprzedniej wersji"
 
@@ -6021,7 +5993,7 @@ msgstr "Sprawdź, co zmieniło się od poprzedniej wersji"
 msgid "Updated Records"
 msgstr "Zaktualizowane rekordy"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "Scalono zduplikowane rekordy %(record_type)s."
@@ -9873,6 +9845,14 @@ msgstr[0] "Spowoduje to zastąpienie %(count)s istniejącej pozycji. Kontynuowa�
 msgstr[1] "Spowoduje to zastąpienie %(count)s istniejących pozycji. Kontynuować?"
 msgstr[2] "Spowoduje to zastąpienie %(count)s istniejących pozycji. Kontynuować?"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "Adres URL skopiowany do schowka"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "Skopiuj kod osadzania do schowka:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "Musi składać się z min. 3 i max. 20 znaków."
@@ -10125,14 +10105,6 @@ msgstr "Błąd!"
 msgid "Move to this work"
 msgstr "Przenieś do tego dzieła"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s dzieło"
-msgstr[1] "%(count)s dzieła"
-msgstr[2] "%(count)s dzieł"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10196,14 +10168,6 @@ msgstr "(Opcjonalnie) Dlaczego zamykasz tę prośbę?"
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "Nie udało się przesłać komentarza. Spróbuj ponownie za chwilę."
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "Adres URL skopiowany do schowka"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "Skopiuj kod osadzania do schowka:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11165,6 +11129,18 @@ msgstr "Rozmowy o książkach"
 msgid "Random Book"
 msgstr "Losowa książka"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "rekord"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "rekord MARC"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "rekord pozycji"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "Powieści, opowiadania, sztuki teatralne i wiersze."
@@ -11490,6 +11466,10 @@ msgstr "Jak dobrze użytkownik może ocenić, czy to wydanie odpowiada jego potr
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Dziękujemy za rejestrację konta Open Library i ubieganie się o specjalny dostęp dla osób z niepełnosprawnością druku. Powinieneś/aś otrzymać wiadomość e-mail z informacjami o następnych krokach."
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "Nie pamiętasz swojego e-maila?"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Skaner kodów kreskowych (Beta)"
@@ -11543,6 +11523,30 @@ msgstr "%(query)s - Wyszukiwanie autorów"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "Wyszukiwanie autorów"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "ID rekordu"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "Źródło"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "Link do pobrania"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "Pobierz MARC XML"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "Pobierz plik binarny MARC"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "Szczegóły rekordu"
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -12833,9 +12837,9 @@ msgstr[2] "<b>%(count)s</b> osób pomogło"
 
 #~ msgid "%s work"
 #~ msgid_plural "%s works"
-#~ msgstr[0] "%s praca"
-#~ msgstr[1] "%s prace"
-#~ msgstr[2] ""
+#~ msgstr[0] "%s dzieło"
+#~ msgstr[1] "%s dzieła"
+#~ msgstr[2] "%s dzieł"
 
 #~ msgid "%s book"
 #~ msgid_plural "%s books"
@@ -14774,4 +14778,10 @@ msgstr[2] "<b>%(count)s</b> osób pomogło"
 
 #~ msgid "Create list..."
 #~ msgstr "Utwórz listę..."
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s wydanie e-book"
+#~ msgstr[1] "%s wydania e-book"
+#~ msgstr[2] "%s wydań e-book"
 

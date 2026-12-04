@@ -50,11 +50,11 @@ msgstr "독서 기록 보기 / 편집"
 msgid "View or Edit your Lists"
 msgstr "목록 보기 / 편집"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "데이터 가져오기"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "데이터 내보내기"
 
@@ -332,15 +332,15 @@ msgstr "비교 지우기"
 msgid "Rev"
 msgstr "개정판"
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "시간"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "사용자"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "댓글"
 
@@ -565,7 +565,7 @@ msgstr "이메일"
 msgid "Forgot your Internet Archive email?"
 msgstr "Internet Archive 이메일을 잊으셨나요?"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "비밀번호"
 
@@ -605,16 +605,16 @@ msgstr "새 책이 추가되었습니다."
 msgid "Close"
 msgstr "닫기"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s을(를) 찾을 수 없습니다"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - 페이지를 찾을 수 없음"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s은(는) 존재하지 않습니다."
@@ -675,47 +675,19 @@ msgstr "아래 reCAPTCHA를 완료해 주세요. 보안 또는 개인정보 차�
 msgid "Incorrect. Please try again."
 msgstr "올바르지 않습니다. 다시 시도해 주세요."
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "레코드 세부 정보:"
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "레코드 출처:"
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "레코드 ID"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "출처"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "Internet Archive"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "MARC XML 다운로드"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "MARC 바이너리 다운로드"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "유효하지 않은 MARC 레코드입니다."
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "LEADER:"
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "다운로드 링크"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "다음"
 
@@ -822,12 +794,12 @@ msgstr "커뮤니티 독자들이 책장에 추가하는 책들을 확인하세�
 msgid "Earliest trending data is from October 2017"
 msgstr "가장 오래된 인기 데이터는 2017년 10월부터입니다"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "읽고 싶어요"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "읽는 중"
 
@@ -836,7 +808,7 @@ msgid "Read"
 msgstr "읽기"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "읽기 중단"
 
@@ -952,7 +924,7 @@ msgstr "언어"
 msgid "Search languages…"
 msgstr "언어 검색…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "언어"
 
@@ -992,11 +964,11 @@ msgstr "일치하는 책이나 저자가 없습니다"
 msgid "Add a new book"
 msgstr "새 책 추가"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "저자"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "책"
 
@@ -1167,7 +1139,7 @@ msgstr "별점 내보내기"
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "%(link_start)s별점%(link_end)s 사본을 다운로드하세요."
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "아직 볼 것이 없습니다."
 
@@ -1387,12 +1359,12 @@ msgstr "대출하려면 <a href=\"/search\">책을 검색하세요</a>."
 msgid "No books are on this shelf"
 msgstr "이 책장에 책이 없습니다"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "대출 및 기록"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "이미 읽음"
 
@@ -1413,17 +1385,25 @@ msgstr "전체 목록 보기"
 msgid "My Stats"
 msgstr "내 통계"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "내 독서 통계"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "내 메모"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "내 리뷰"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "팔로잉"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "팔로워"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1495,7 +1475,7 @@ msgstr "네, 좋아요!"
 msgid "Save"
 msgstr "저장"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "리뷰"
 
@@ -1717,45 +1697,45 @@ msgstr "막대를 클릭하면 일치하는 작품을 확인할 수 있습니다
 msgid "Matching works"
 msgstr "일치하는 작품"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "내 피드"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "%(year)d년 독서 목표"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "%(year_span)s 독서 목표 설정"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "독서 기록"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "내 리스트"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "리스트"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "전체 보기"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "리스트 만들기"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "제목 없는 리스트"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "개인정보 설정: %(public)s"
@@ -1778,14 +1758,6 @@ msgstr "%(email)s(으)로 계정을 인증하는 링크가 포함된 이메일�
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "그 후 Open Library로 돌아와서 좋은 책을 찾아보십시오!"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "팔로잉"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "팔로워"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "공유"
@@ -1798,31 +1770,31 @@ msgstr "책 메모는 비공개이며 다른 이용자가 볼 수 없습니다."
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "책 리뷰는 다른 이용자와 익명으로 공유됩니다."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "Internet Archive 이메일을 잊으셨나요?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "open library 메일 주소와 비밀번호를 입력하시면, 저희가 메일을 보내 드리겠습니다."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "이메일:"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "로그인으로 돌아가기?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "Open Library 이메일"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "Archive.org 이메일 찾기"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "Archive.org 비밀번호를 잊으셨나요?"
 
@@ -2105,7 +2077,7 @@ msgstr "추가된 판"
 msgid "Authors Added"
 msgstr "추가된 저자"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "추가된 표지"
 
@@ -2215,7 +2187,7 @@ msgstr[0] "%d 건 대출 중"
 msgid "Loan Expires"
 msgstr "대출 만료"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "내용"
 
@@ -2700,7 +2672,7 @@ msgstr "%(ip)s 차단"
 msgid "Please select the changesets to revert."
 msgstr "되돌릴 변경 집합을 선택하세요."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "여기에 숫자가 표시되면 익명 편집자의 IP 주소입니다."
 
@@ -3221,6 +3193,10 @@ msgstr "ISBN이 올바르지 않을 수 있습니다. 제출하려면 \"추가\"
 msgid "Select"
 msgstr "선택"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "Internet Archive"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3545,38 +3521,38 @@ msgstr "%(title)s (저자: %(name)s)"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "읽고 싶어요 (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "읽는 중 (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "이미 읽음 (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "읽기 중단 (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "목록 (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "노트"
 
@@ -4917,11 +4893,11 @@ msgstr "완료"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "인쇄물 이용 장애 특별 접근 자격"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "팔로우"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "언팔로우"
 
@@ -4932,10 +4908,6 @@ msgstr "기타 장르"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "주제별 제안"
-
-#: history/sources.html
-msgid "record"
-msgstr "레코드"
 
 #: home/about.html
 msgid "About the Project"
@@ -5170,17 +5142,17 @@ msgstr "판본 1개"
 msgid "editions"
 msgstr "판본"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s 작품"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s개 작품"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s 전자책 판본"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "전자책 판본 %(count)s개"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -5884,47 +5856,47 @@ msgstr "작성자"
 msgid "Undo All"
 msgstr "전체 되돌리기"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "최근 변경"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "편집된 책"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "저자 병합"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "작품 병합"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "추가된 책"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "사람에 의해"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "봇에 의해"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "전체"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "관리자 보기"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "이전"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "다음"
 
@@ -5932,11 +5904,11 @@ msgstr "다음"
 msgid "Review what's changed in from the previous revision"
 msgstr "이전 개정판과의 변경 사항 검토"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "차이"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "펼치기"
 
@@ -5944,7 +5916,7 @@ msgstr "펼치기"
 msgid "opened a new Open Library account!"
 msgstr "새 Open Library 계정을 개설했습니다!"
 
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "이전 개정판과의 변경 사항 검토"
 
@@ -5952,7 +5924,7 @@ msgstr "이전 개정판과의 변경 사항 검토"
 msgid "Updated Records"
 msgstr "업데이트된 레코드"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "중복 %(record_type)s 레코드가 병합되었습니다."
@@ -9740,6 +9712,14 @@ msgid "This will replace %(count)s existing position. Continue?"
 msgid_plural "This will replace %(count)s existing positions. Continue?"
 msgstr[0] "이 작업은 기존 위치 %(count)s개를 바꿉니다. 계속하시겠습니까?"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "URL이 클립보드에 복사되었습니다"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "임베드 코드를 클립보드에 복사:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "3자 이상 20자 이하여야 합니다"
@@ -9992,12 +9972,6 @@ msgstr "오류 발생!"
 msgid "Move to this work"
 msgstr "이 작품으로 이동"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s개 작품"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10059,14 +10033,6 @@ msgstr "(선택) 이 요청을 닫는 이유는 무엇인가요?"
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "댓글 제출에 실패했습니다. 잠시 후 다시 시도해 주세요."
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "URL이 클립보드에 복사되었습니다"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "임베드 코드를 클립보드에 복사:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11020,6 +10986,18 @@ msgstr "북 토크"
 msgid "Random Book"
 msgstr "무작위 책"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "레코드"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "MARC 레코드"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "항목 레코드"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "소설, 단편, 희곡, 시."
@@ -11345,6 +11323,10 @@ msgstr "이용자가 이용하기 전에 이 에디션이 자신의 필요와 �
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Open Library 계정 등록 및 인쇄 장애 특별 접근 요청에 감사드립니다. 다음 단계를 안내하는 이메일을 받으실 겁니다."
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "이메일을 잊으셨나요?"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "바코드 스캐너 (베타)"
@@ -11398,6 +11380,30 @@ msgstr "%(query)s - 저자 검색"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "저자 검색"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "레코드 ID"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "출처"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "다운로드 링크"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "MARC XML 다운로드"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "MARC 바이너리 다운로드"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "레코드 세부 정보:"
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -14303,4 +14309,12 @@ msgstr[0] "<b>%(count)s</b>명이 도왔습니다"
 
 #~ msgid "Create list..."
 #~ msgstr "목록 만들기..."
+
+#~ msgid "%s work"
+#~ msgid_plural "%s works"
+#~ msgstr[0] "%s 작품"
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s 전자책 판본"
 

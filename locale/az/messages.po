@@ -51,11 +51,11 @@ msgstr "Oxu gündəliyinizə bax və ya onu redaktə et"
 msgid "View or Edit your Lists"
 msgstr "Siyahılarınıza bax və ya onları redaktə et"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "Məlumatlarınızı idxal edin"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "Məlumatlarınızı ixrac edin"
 
@@ -334,15 +334,15 @@ msgstr "Müqayisəni təmizlə"
 msgid "Rev"
 msgstr "Ver."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "Nə vaxt"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "Kim"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "Şərh"
 
@@ -567,7 +567,7 @@ msgstr "E-poçt"
 msgid "Forgot your Internet Archive email?"
 msgstr "Internet Archive e-poçt ünvanınızı unutmusunuz?"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "Parol"
 
@@ -607,16 +607,16 @@ msgstr "Yeni kitab əlavə edildi."
 msgid "Close"
 msgstr "Bağla"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s tapılmadı"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - Səhifə tapılmadı"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s mövcud deyil."
@@ -677,47 +677,19 @@ msgstr "Aşağıdakı reCAPTCHA yoxlamasını tamamlayın. Təhlükəsizlik para
 msgid "Incorrect. Please try again."
 msgstr "Yanlışdır. Yenidən cəhd edin."
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "Yazı haqqında ətraflı məlumat:"
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "Bu yazının mənbəyi:"
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "Yazı ID-si"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "Mənbə"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "Internet Archive"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "MARC XML faylını endir"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "İkilik MARC faylını endir"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "Etibarsız MARC yazısı."
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "BAŞLIQ:"
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "Endirmə keçidi"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "Növbəti"
 
@@ -825,12 +797,12 @@ msgstr "İcma üzvlərinin kitab rəflərinə hansı kitabları əlavə etdiyin�
 msgid "Earliest trending data is from October 2017"
 msgstr "Populyarlıq haqqında ən erkən məlumatlar 2017-ci ilin oktyabrına aiddir"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "Oxumaq istəyirəm"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "Hazırda oxuyuram"
 
@@ -839,7 +811,7 @@ msgid "Read"
 msgstr "Oxu"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "Oxumağı dayandırmışam"
 
@@ -956,7 +928,7 @@ msgstr "Dil"
 msgid "Search languages…"
 msgstr "Dil axtar…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "Dillər"
 
@@ -998,11 +970,11 @@ msgstr "Uyğun kitab və ya müəllif tapılmadı"
 msgid "Add a new book"
 msgstr "Yeni kitab əlavə et"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "Müəlliflər"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "Kitablar"
 
@@ -1173,7 +1145,7 @@ msgstr "Ulduzla qiymətləndirmələrinizi ixrac et"
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "%(link_start)sUlduz reytinqlərinizin%(link_end)s surətini yükləyin."
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "Burada hələ göstəriləcək heç nə yoxdur."
 
@@ -1402,12 +1374,12 @@ msgstr "Borc almaq üçün <a href=\"/search\">kitab axtarın</a>."
 msgid "No books are on this shelf"
 msgstr "Bu rəfdə kitab yoxdur"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "Borc alınmış kitablar və tarixçə"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Artıq oxumuşam"
 
@@ -1428,17 +1400,25 @@ msgstr "Bütün siyahılara bax"
 msgid "My Stats"
 msgstr "Statistikam"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "Oxu statistikam"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "Qeydlərim"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "Rəylərim"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "İzlədiklərim"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "İzləyicilər"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1510,7 +1490,7 @@ msgstr "Bəli! Zəhmət olmasa!"
 msgid "Save"
 msgstr "Yadda saxla"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "Rəylər"
 
@@ -1733,45 +1713,45 @@ msgstr "Uyğun əsərləri görmək üçün sütuna klikləyin"
 msgid "Matching works"
 msgstr "Uyğun əsərlər"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "Lentim"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "%(year)d üçün oxu hədəfi"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "%(year_span)s üçün oxu hədəfi təyin et"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "Oxu gündəliyi"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "Siyahılarım"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Siyahılar"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "Hamısına bax"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "Siyahı yarat"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "Başlıqsız siyahı"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "Məxfilik parametrləri: %(public)s"
@@ -1794,14 +1774,6 @@ msgstr "Hesabınızı təsdiqləmək üçün keçid olan e-poçtu %(email)s ünv
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "Sonra Open Library-yə qayıdın və gözəl kitablar tapın!"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "İzlədiklərim"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "İzləyicilər"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "Paylaş"
@@ -1814,31 +1786,31 @@ msgstr "Kitab qeydləriniz məxfidir və digər oxuculara görünmür."
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "Kitab rəyləriniz digər oxucularla anonim şəkildə paylaşılacaq."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "Internet Archive e-poçt ünvanınızı unutmusunuz?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "Open Library e-poçt ünvanınızı və parolunuzu daxil edin, biz də Archive.org e-poçt ünvanınızı tapaq."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "E-poçt ünvanınız:"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "Giriş səhifəsinə qayıtmaq istəyirsiniz?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "Open Library e-poçt ünvanı"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "Archive.org e-poçt ünvanını tap"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "Archive.org parolunuzu unutmusunuz?"
 
@@ -2121,7 +2093,7 @@ msgstr "Əlavə edilmiş nəşrlər"
 msgid "Authors Added"
 msgstr "Əlavə edilmiş müəlliflər"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "Əlavə edilmiş üzqabıqları"
 
@@ -2232,7 +2204,7 @@ msgstr[1] "%d borc götürülmüş kitab"
 msgid "Loan Expires"
 msgstr "Borc müddətinin sonu"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "Nə"
 
@@ -2721,7 +2693,7 @@ msgstr "%(ip)s ünvanını blokla"
 msgid "Please select the changesets to revert."
 msgstr "Geri qaytarılacaq dəyişiklik dəstlərini seçin."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "Burada rəqəmlər görürsünüzsə, bu, anonim redaktorun IP ünvanıdır"
 
@@ -3243,6 +3215,10 @@ msgstr "ISBN yanlış ola bilər. Göndərmək üçün yenidən \"Əlavə et\" d
 msgid "Select"
 msgstr "Seç"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "Internet Archive"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3569,38 +3545,38 @@ msgstr "%(name)s tərəfindən %(title)s"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "Oxumaq istəyirəm (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "Hazırda oxuyuram (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "Artıq oxumuşam (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "Oxumağı dayandırmışam (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "Siyahılar (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "Qeydlər"
 
@@ -4941,11 +4917,11 @@ msgstr "Tamamlandı"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "Çap mətnlərini oxumaqda çətinlik çəkənlər üçün xüsusi giriş hüququnun əldə edilməsi"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "İzlə"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "İzləməyi dayandır"
 
@@ -4956,10 +4932,6 @@ msgstr "Digər janrlar"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "Mövzular tərəfindən təklif olunub"
-
-#: history/sources.html
-msgid "record"
-msgstr "qeyd"
 
 #: home/about.html
 msgid "About the Project"
@@ -5194,19 +5166,19 @@ msgstr "1 nəşr"
 msgid "editions"
 msgstr "nəşrlər"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s əsər"
-msgstr[1] "%s əsər"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s əsər"
+msgstr[1] "%(count)s əsər"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s elektron kitab nəşri"
-msgstr[1] "%s elektron kitab nəşri"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "%(count)s elektron kitab nəşri"
+msgstr[1] "%(count)s elektron kitab nəşri"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -5919,47 +5891,47 @@ msgstr "Tərəfindən"
 msgid "Undo All"
 msgstr "Hamısını geri al"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "Son dəyişikliklər"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "Redaktə edilmiş kitablar"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "Müəllif birləşdirmələri"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "Əsər birləşdirmələri"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "Əlavə edilmiş kitablar"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "İnsanlar tərəfindən"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "Botlar tərəfindən"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "Hər şey"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "Administrator görünüşü"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "Daha köhnə"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "Daha yeni"
 
@@ -5967,11 +5939,11 @@ msgstr "Daha yeni"
 msgid "Review what's changed in from the previous revision"
 msgstr "Əvvəlki versiyadan sonra nələrin dəyişdiyini yoxla"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "fərq"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "genişləndir"
 
@@ -5979,7 +5951,7 @@ msgstr "genişləndir"
 msgid "opened a new Open Library account!"
 msgstr "yeni Open Library hesabı açdı!"
 
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "Əvvəlki versiyadan sonra nələrin dəyişdiyini yoxla"
 
@@ -5987,7 +5959,7 @@ msgstr "Əvvəlki versiyadan sonra nələrin dəyişdiyini yoxla"
 msgid "Updated Records"
 msgstr "Yenilənmiş qeydlər"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "Təkrarlanan %(record_type)s qeydləri birləşdirildi."
@@ -9807,6 +9779,14 @@ msgid_plural "This will replace %(count)s existing positions. Continue?"
 msgstr[0] "Bu, %(count)s mövcud mövqeyi əvəz edəcək. Davam edilsin?"
 msgstr[1] "Bu, %(count)s mövcud mövqeyi əvəz edəcək. Davam edilsin?"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "URL mübadilə buferinə kopyalandı"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "Yerləşdirmə kodunu mübadilə buferinə kopyala:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "3–20 simvoldan ibarət olmalıdır"
@@ -10059,13 +10039,6 @@ msgstr "Xəta baş verdi!"
 msgid "Move to this work"
 msgstr "Bu əsərə köçür"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s əsər"
-msgstr[1] "%(count)s əsər"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10128,14 +10101,6 @@ msgstr "(İstəyə bağlı) Bu sorğunu niyə bağlayırsınız?"
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "Şərhi göndərmək mümkün olmadı. Bir az sonra yenidən cəhd edin."
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "URL mübadilə buferinə kopyalandı"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "Yerləşdirmə kodunu mübadilə buferinə kopyala:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11093,6 +11058,18 @@ msgstr "Kitab söhbətləri"
 msgid "Random Book"
 msgstr "Təsadüfi kitab"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "qeyd"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "MARC qeydi"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "element qeydi"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "Romanlar, hekayələr, pyeslər və şeirlər."
@@ -11418,6 +11395,10 @@ msgstr "İstifadəçi bu nəşri açmazdan əvvəl onun ehtiyaclarına uyğun ol
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Open Library hesabı yaratdığınız və çap materiallarını oxumaq imkanları məhdud olan şəxslər üçün xüsusi giriş istədiyiniz üçün təşəkkür edirik. Növbəti addımları ətraflı izah edən E-poçt almalısınız."
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "E-poçtunuzu unutmusunuz?"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Ştrixkod skaneri (beta)"
@@ -11471,6 +11452,30 @@ msgstr "%(query)s - Müəllif axtarışı"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "Müəllif axtarışı"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "Yazı ID-si"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "Mənbə"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "Endirmə keçidi"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "MARC XML faylını endir"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "İkilik MARC faylını endir"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "Yazı haqqında ətraflı məlumat:"
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -13544,4 +13549,14 @@ msgstr[1] "<b>%(count)s</b> nəfər kömək etdi"
 
 #~ msgid "Create list..."
 #~ msgstr "Siyahı yarat..."
+
+#~ msgid "%s work"
+#~ msgid_plural "%s works"
+#~ msgstr[0] "%s əsər"
+#~ msgstr[1] "%s əsər"
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s elektron kitab nəşri"
+#~ msgstr[1] "%s elektron kitab nəşri"
 
