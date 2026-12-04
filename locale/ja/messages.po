@@ -51,11 +51,11 @@ msgstr "読書記録を表示または編集"
 msgid "View or Edit your Lists"
 msgstr "リストを表示または編集"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "データをインポート"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "データをエクスポート"
 
@@ -333,15 +333,15 @@ msgstr "比較をクリア"
 msgid "Rev"
 msgstr "版"
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "日時"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "変更者"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "コメント"
 
@@ -566,7 +566,7 @@ msgstr "メールアドレス"
 msgid "Forgot your Internet Archive email?"
 msgstr "Internet Archive のメールアドレスをお忘れですか？"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "パスワード"
 
@@ -606,16 +606,16 @@ msgstr "新しい本が追加されました。"
 msgid "Close"
 msgstr "閉じる"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s が見つかりません"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - ページが見つかりません"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s は存在しません。"
@@ -676,47 +676,19 @@ msgstr "以下のreCAPTCHAを完了してください。セキュリティ設定
 msgid "Incorrect. Please try again."
 msgstr "正しくありません。もう一度試してください。"
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "レコードの詳細："
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "このレコードは次から取得されました："
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "レコードID"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "ソース"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "Internet Archive"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "MARC XMLをダウンロード"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "MARCバイナリをダウンロード"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "無効なMARCレコードです。"
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "LEADER："
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "ダウンロードリンク"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "次へ"
 
@@ -823,12 +795,12 @@ msgstr "コミュニティの読者が本棚に追加しているものを見る
 msgid "Earliest trending data is from October 2017"
 msgstr "最も古いトレンドデータは2017年10月からです"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "読みたい"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "読書中"
 
@@ -837,7 +809,7 @@ msgid "Read"
 msgstr "読んだ"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "読むのをやめた"
 
@@ -953,7 +925,7 @@ msgstr "言語"
 msgid "Search languages…"
 msgstr "言語を検索…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "言語"
 
@@ -993,11 +965,11 @@ msgstr "一致する本や著者が見つかりません"
 msgid "Add a new book"
 msgstr "新しい本を追加"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "著者"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "本"
 
@@ -1168,7 +1140,7 @@ msgstr "星評価をエクスポート"
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "%(link_start)s星評価%(link_end)sのコピーをダウンロードします。"
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "まだ表示するものがありません。"
 
@@ -1388,12 +1360,12 @@ msgstr "<a href=\"/search\">本を検索</a>して借りましょう。"
 msgid "No books are on this shelf"
 msgstr "この棚に本はありません"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "貸出と履歴"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "読み終わった"
 
@@ -1414,17 +1386,25 @@ msgstr "すべてのリストを表示"
 msgid "My Stats"
 msgstr "私の統計"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "私の読書統計"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "私のノート"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "私のレビュー"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "フォロー中"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "フォロワー"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1496,7 +1476,7 @@ msgstr "はい、お願いします！"
 msgid "Save"
 msgstr "保存"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "レビュー"
 
@@ -1718,45 +1698,45 @@ msgstr "バーをクリックして一致する作品を表示"
 msgid "Matching works"
 msgstr "一致する作品"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "私のフィード"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "%(year)d年の読書目標"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "%(year_span)sの読書目標を設定"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "読書記録"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "私のリスト"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "リスト"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "すべて表示"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "リストを作成"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "無題のリスト"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "プライバシー設定：%(public)s"
@@ -1779,14 +1759,6 @@ msgstr "%(email)sにアカウント確認用のリンクを含むメールを送
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "その後、Open Libraryに戻って素晴らしい本を見つけましょう！"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "フォロー中"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "フォロワー"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "シェア"
@@ -1799,31 +1771,31 @@ msgstr "ブックノートはプライベートで、他のユーザーには表
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "ブックレビューは他のユーザーと匿名で共有されます。"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "Internet Archiveのメールアドレスをお忘れですか？"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "Open Libraryのメールアドレスとパスワードを入力してください。Archive.orgのメールアドレスをお知らせします。"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "あなたのメールアドレス："
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "ログインに戻りますか？"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "Open Libraryのメールアドレス"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "Archive.orgのメールアドレスを取得"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "Archive.orgのパスワードをお忘れですか？"
 
@@ -2106,7 +2078,7 @@ msgstr "追加された版の数"
 msgid "Authors Added"
 msgstr "追加された著者"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "追加された表紙"
 
@@ -2216,7 +2188,7 @@ msgstr[0] "現在の貸出：%d件"
 msgid "Loan Expires"
 msgstr "ローン有効期限"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "内容"
 
@@ -2701,7 +2673,7 @@ msgstr "%(ip)sをブロック"
 msgid "Please select the changesets to revert."
 msgstr "元に戻す変更セットを選択してください。"
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "ここに数字が表示される場合は、匿名編集者のIPアドレスです"
 
@@ -3222,6 +3194,10 @@ msgstr "ISBNが無効な可能性があります。「追加」をもう一度�
 msgid "Select"
 msgstr "選択"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "Internet Archive"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3546,38 +3522,38 @@ msgstr "%(title)s（著者：%(name)s）"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "読みたい (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "読書中 (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "読了 (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "読書中断 (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "リスト (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "ノート"
 
@@ -4918,11 +4894,11 @@ msgstr "完了"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "印刷障害特別アクセスの資格"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "フォロー"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "フォロー解除"
 
@@ -4933,10 +4909,6 @@ msgstr "その他のジャンル"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "件名からの提案"
-
-#: history/sources.html
-msgid "record"
-msgstr "レコード"
 
 #: home/about.html
 msgid "About the Project"
@@ -5171,17 +5143,17 @@ msgstr "1版"
 msgid "editions"
 msgstr "版"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s件の作品"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s件の作品"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s件の電子書籍版"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "%(count)s件の電子書籍版"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -5885,47 +5857,47 @@ msgstr "著："
 msgid "Undo All"
 msgstr "すべて元に戻す"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "最近の変更"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "編集された本"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "著者の統合"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "作品の統合"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "追加された本"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "人間による"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "ボットによる"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "すべて"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "管理者ビュー"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "古い"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "新しい"
 
@@ -5933,11 +5905,11 @@ msgstr "新しい"
 msgid "Review what's changed in from the previous revision"
 msgstr "前のリビジョンからの変更を確認"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "差分"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "展開"
 
@@ -5945,7 +5917,7 @@ msgstr "展開"
 msgid "opened a new Open Library account!"
 msgstr "Open Libraryの新しいアカウントを開設しました！"
 
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "前のリビジョンからの変更を確認"
 
@@ -5953,7 +5925,7 @@ msgstr "前のリビジョンからの変更を確認"
 msgid "Updated Records"
 msgstr "更新されたレコード"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "重複した%(record_type)sレコードを統合しました。"
@@ -9741,6 +9713,14 @@ msgid "This will replace %(count)s existing position. Continue?"
 msgid_plural "This will replace %(count)s existing positions. Continue?"
 msgstr[0] "既存の %(count)s 件の位置が置き換えられます。続けますか?"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "URLをクリップボードにコピーしました"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "埋め込みコードをクリップボードにコピー:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "3文字以上20文字以下で入力してください"
@@ -9993,12 +9973,6 @@ msgstr "エラーが発生しました！"
 msgid "Move to this work"
 msgstr "この作品に移動"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s件の作品"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10060,14 +10034,6 @@ msgstr "（任意）このリクエストを閉じる理由は？"
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "コメントの送信に失敗しました。しばらく後でもう一度お試しください。"
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "URLをクリップボードにコピーしました"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "埋め込みコードをクリップボードにコピー:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11021,6 +10987,18 @@ msgstr "ブックトーク"
 msgid "Random Book"
 msgstr "ランダムな本"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "レコード"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "MARCレコード"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "アイテムレコード"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "小説、短編、戯曲、詩。"
@@ -11346,6 +11324,10 @@ msgstr "利用者はアクセスする前に、この版が自分のニーズに
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Open Libraryアカウントを登録し、印刷障害の特別アクセスをリクエストいただきありがとうございます。次のステップを詳しく説明するメールが届くはずです。"
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "メールアドレスをお忘れですか？"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "バーコードスキャナー（ベータ）"
@@ -11399,6 +11381,30 @@ msgstr "%(query)s - 著者検索"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "著者検索"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "レコードID"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "ソース"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "ダウンロードリンク"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "MARC XMLをダウンロード"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "MARCバイナリをダウンロード"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "レコードの詳細："
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -14633,4 +14639,12 @@ msgstr[0] "<b>%(count)s</b>人が協力しました"
 
 #~ msgid "Create list..."
 #~ msgstr "リストを作成..."
+
+#~ msgid "%s work"
+#~ msgid_plural "%s works"
+#~ msgstr[0] "%s件の作品"
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s件の電子書籍版"
 
