@@ -51,11 +51,11 @@ msgstr "మీ చదివిన వివరాలను చూడండి �
 msgid "View or Edit your Lists"
 msgstr "మీ జాబితాలను చూడండి లేదా సవరించండి"
 
-#: account.html account/mybooks.html account/sidebar.html account/topmenu.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Import your data"
 msgstr "మీ డేటాను దిగుమతి చేయండి"
 
-#: account.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Export your data"
 msgstr "మీ డేటాను ఎగుమతి చేయండి"
 
@@ -334,15 +334,15 @@ msgstr "పోలికను తీసివేయండి"
 msgid "Rev"
 msgstr "సవరణ"
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "When"
 msgstr "ఎప్పుడు"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/loans_table.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Who"
 msgstr "ఎవరు"
 
-#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/history.html admin/ip/view.html admin/people/edits.html history.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "Comment"
 msgstr "వ్యాఖ్య"
 
@@ -567,7 +567,7 @@ msgstr "ఇమెయిల్"
 msgid "Forgot your Internet Archive email?"
 msgstr "మీ Internet Archive ఇమెయిల్ మర్చిపోయారా?"
 
-#: account/email/forgot-ia.html login.html openlibrary/plugins/upstream/forms.py
+#: account/email/forgot-ia.html.jinja login.html openlibrary/plugins/upstream/forms.py
 msgid "Password"
 msgstr "సంకేతపదము"
 
@@ -607,16 +607,16 @@ msgstr "కొత్త పుస్తకాన్ని జోడించా�
 msgid "Close"
 msgstr "మూసు"
 
-#: notfound.html
+#: notfound.html openlibrary/fastapi/account.py
 #, python-format
 msgid "%(path)s is not found"
 msgstr "%(path)s కనుగొనబడలేదు"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 msgid "404 - Page Not Found"
 msgstr "404 - పేజీ కనుగొనబడలేదు"
 
-#: notfound.html
+#: account/follows_notfound.html.jinja notfound.html
 #, python-format
 msgid "%(path)s does not exist."
 msgstr "%(path)s ఉనికిలో లేదు."
@@ -677,47 +677,19 @@ msgstr "దయచేసి దిగువ reCAPTCHAను పూర్తి �
 msgid "Incorrect. Please try again."
 msgstr "తప్పు. దయచేసి మళ్ళీ ప్రయత్నించండి."
 
-#: showamazon.html showbwb.html showgoogle_books.html
-msgid "Record details of"
-msgstr "వివరాల రికార్డు"
-
-#: showamazon.html showbwb.html showgoogle_books.html
+#: showexternal.html.jinja
 msgid "This record came from"
 msgstr "ఈ రికార్డు నుండి వచ్చింది"
 
-#: showia.html showmarc.html
-msgid "Record ID"
-msgstr "రికార్డు ID"
-
-#: showia.html showmarc.html
-msgid "Source"
-msgstr "మూలం"
-
-#: books/add.html covers/add.html showia.html type/edition/view.html type/work/view.html
-msgid "Internet Archive"
-msgstr "అంతర్జాలపు ఆర్కైవ్"
-
-#: showia.html
-msgid "Download MARC XML"
-msgstr "MARC XML ని డౌన్‌లోడ్ చేయండి"
-
-#: showia.html
-msgid "Download MARC binary"
-msgstr "MARC బైనరీని డౌన్‌లోడ్ చేయండి"
-
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "Invalid MARC record."
 msgstr "చెల్లని MARC రికార్డు."
 
-#: showia.html showmarc.html
+#: showmarc.html.jinja
 msgid "LEADER:"
 msgstr "LEADER:"
 
-#: showmarc.html
-msgid "Download Link"
-msgstr "డౌన్‌లోడ్ లింక్"
-
-#: showmarc.html type/tag/index.html.jinja
+#: showmarc.html.jinja type/tag/index.html.jinja
 msgid "Next"
 msgstr "ముందుకు"
 
@@ -825,12 +797,12 @@ msgstr "సమాజ పాఠకులు వారి బుక్‌షెల
 msgid "Earliest trending data is from October 2017"
 msgstr "ట్రెండింగ్ డేటా అక్టోబర్ 2017 నుండి అందుబాటులో ఉంది"
 
-#: account/mybooks.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Want to Read"
 msgstr "చదవాలనుకుంటున్నాను"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Currently Reading"
 msgstr "ప్రస్తుతం చదువుతున్నాను"
 
@@ -839,7 +811,7 @@ msgid "Read"
 msgstr "చదువు"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/worksearch/sort_menu.py trending.html
 msgid "Stopped Reading"
 msgstr "చదవడం ఆపాను"
 
@@ -956,7 +928,7 @@ msgstr "భాష"
 msgid "Search languages…"
 msgstr "భాషలను శోధించండి…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html search-modal/constants.js work_search.html
+#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html
 msgid "Languages"
 msgstr "భాషలు"
 
@@ -998,11 +970,11 @@ msgstr "సరిపోలే పుస్తకాలు లేదా రచయ
 msgid "Add a new book"
 msgstr "కొత్త పుస్తకాన్ని జోడించండి"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Authors"
 msgstr "రచయితలు"
 
-#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
+#: SearchNavigation.html.jinja books/custom_carousel.html.jinja books/mybooks_breadcrumb_select.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html
 msgid "Books"
 msgstr "పుస్తకాలు"
 
@@ -1173,7 +1145,7 @@ msgstr "మీ స్టార్ రేటింగ్‌లు ఎగుమత
 msgid "Download a copy of your %(link_start)sstar ratings%(link_end)s."
 msgstr "మీ %(link_start)sనక్షత్ర రేటింగ్‌ల%(link_end)s కాపీని డౌన్‌లోడ్ చేయండి."
 
-#: account/follows.html
+#: account/follows.html.jinja
 msgid "There is nothing to see here yet."
 msgstr "ఇక్కడ చూడటానికి ఇంకా ఏమీ లేదు."
 
@@ -1402,12 +1374,12 @@ msgstr "అరువు తీసుకోవడానికి <a href=\"/searc
 msgid "No books are on this shelf"
 msgstr "ఈ షెల్ఫ్‌లో పుస్తకాలు లేవు"
 
-#: account/mybooks.html account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/account.py
+#: account/mybooks.html account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
 msgstr "రుణాలు & చరిత్ర"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "ఇప్పటికే చదివారు"
 
@@ -1428,17 +1400,25 @@ msgstr "అన్ని జాబితాలు చూడండి"
 msgid "My Stats"
 msgstr "నా గణాంకాలు"
 
-#: account/mybooks.html account/sidebar.html account/topmenu.html
+#: account/mybooks.html account/sidebar.html.jinja account/topmenu.html.jinja
 msgid "My Reading Stats"
 msgstr "నా పఠన గణాంకాలు"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Notes"
 msgstr "నా గమనికలు"
 
-#: account/mybooks.html account/sidebar.html
+#: account/mybooks.html account/sidebar.html.jinja
 msgid "My Reviews"
 msgstr "నా సమీక్షలు"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Following"
+msgstr "అనుసరిస్తున్నారు"
+
+#: account/mybooks_layout.html.jinja account/view.html books/mybooks_breadcrumb_select.html.jinja
+msgid "Followers"
+msgstr "అనుచరులు"
 
 #: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
@@ -1510,7 +1490,7 @@ msgstr "ఓ! తప్పకుండా!"
 msgid "Save"
 msgstr "భద్రపరచు"
 
-#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: EditionNavBar.html account/observations.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "Reviews"
 msgstr "సమీక్షలు"
 
@@ -1733,45 +1713,45 @@ msgstr "సరిపోలే రచనలు చూడటానికి బా
 msgid "Matching works"
 msgstr "సరిపోలే రచనలు"
 
-#: account/sidebar.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: account/sidebar.html.jinja books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 msgid "My Feed"
 msgstr "నా ఫీడ్"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "%(year)d Reading Goal"
 msgstr "%(year)d చదువు లక్ష్యం"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 #, python-format
 msgid "Set %(year_span)s reading goal"
 msgstr "%(year_span)s చదువు లక్ష్యం నిర్ణయించండి"
 
-#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
+#: LibraryExplorer/components/LibraryToolbar.vue account/sidebar.html.jinja openlibrary/plugins/worksearch/sort_menu.py type/user/view.html
 msgid "Reading Log"
 msgstr "చదివే ప్రదేశం "
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "My lists"
 msgstr "నా జాబితాలు"
 
-#: EditionNavBar.html account/sidebar.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "జాబితాలు"
 
-#: account/sidebar.html type/user/view.html
+#: account/sidebar.html.jinja type/user/view.html
 msgid "See All"
 msgstr "అన్నీ చూడండి"
 
-#: account/sidebar.html lit/OlShelfActions.js type/list/edit.html type/series/edit.html
+#: account/sidebar.html.jinja lit/OlShelfActions.js type/list/edit.html type/series/edit.html
 msgid "Create a list"
 msgstr "జాబితాను సృష్టించండి"
 
-#: account/sidebar.html
+#: account/sidebar.html.jinja
 msgid "Untitled list"
 msgstr "శీర్షిక లేని జాబితా"
 
-#: account/topmenu.html
+#: account/topmenu.html.jinja
 #, python-format
 msgid "Privacy settings: %(public)s"
 msgstr "గోప్యతా సెట్టింగులు: %(public)s"
@@ -1794,14 +1774,6 @@ msgstr "%(email)s కు మీ ఖాతాను ధృవీకరించ�
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "తర్వాత, Open Library కి తిరిగి వచ్చి గొప్ప పుస్తకాలు కనుగొనండి!"
 
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Following"
-msgstr "అనుసరిస్తున్నారు"
-
-#: account/view.html books/mybooks_breadcrumb_select.html
-msgid "Followers"
-msgstr "అనుచరులు"
-
 #: ShareModal.html account/view.html stats/tasks.html.jinja type/edition/modal_links.html type/edition/title_and_author.html
 msgid "Share"
 msgstr "పంచుకోండి"
@@ -1814,31 +1786,31 @@ msgstr "మీ పుస్తక నోట్స్ ప్రైవేట్‌
 msgid "Your book reviews will be shared anonymously with other patrons."
 msgstr "మీ పుస్తక సమీక్షలు ఇతర పాఠకులతో అనామకంగా పంచుకోబడతాయి."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot Your Internet Archive Email?"
 msgstr "అంతర్జాలపు ఆర్కైవ్ ఈ-మెయిల్ ను మర్చిపోయారా?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Please enter your Open Library email and password, and we’ll retrieve your Archive.org email."
 msgstr "దయచేసి మీ Open Library ఇమెయిల్ మరియు పాస్‌వర్డ్ నమోదు చేయండి, మేము మీ Archive.org ఇమెయిల్ తిరిగి పొందుతాము."
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Your email is:"
 msgstr "మీ ఇమెయిల్:"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Return to Log In?"
 msgstr "లాగిన్‌కు తిరిగి వెళ్లాలా?"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Open Library Email"
 msgstr "ఓపెన్ లైబ్రరీ ఇమెయిల్"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Retrieve Archive.org Email"
 msgstr "Archive.org ఇమెయిల్ తెలుసుకోండి"
 
-#: account/email/forgot-ia.html
+#: account/email/forgot-ia.html.jinja
 msgid "Forgot your Archive.org Password?"
 msgstr "అంతర్జాలపు ఆర్కైవ్.ఆర్గ్ సంకేత పదాన్ని  ను మర్చిపోయారా?"
 
@@ -2121,7 +2093,7 @@ msgstr "జోడించిన ఎడిషన్లు"
 msgid "Authors Added"
 msgstr "జోడించిన రచయితలు"
 
-#: admin/index.html recentchanges/index.html
+#: admin/index.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Covers Added"
 msgstr "కవర్లు చేర్చబడ్డాయి"
 
@@ -2232,7 +2204,7 @@ msgstr[1] "%d ప్రస్తుత రుణాలు"
 msgid "Loan Expires"
 msgstr "రుణం గడువు"
 
-#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/updated_records.html
+#: RecentChanges.html admin/ip/view.html admin/loans_table.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja recentchanges/updated_records.html
 msgid "What"
 msgstr "ఏమిటి"
 
@@ -2721,7 +2693,7 @@ msgstr "%(ip)s ని నిరోధించు"
 msgid "Please select the changesets to revert."
 msgstr "వెనక్కి మార్చడానికి చేంజ్‌సెట్‌లను ఎంచుకోండి."
 
-#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html
+#: RecentChanges.html admin/ip/view.html admin/people/edits.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "When you see numbers here, that's the IP address of the anonymous editor"
 msgstr "మీరు ఇక్కడ సంఖ్యలు చూసినప్పుడు, అది అనామక సంపాదకుని IP చిరునామా"
 
@@ -3243,6 +3215,10 @@ msgstr "ISBN చెల్లకపోవచ్చు. సమర్పించ�
 msgid "Select"
 msgstr "ఎంచుకో"
 
+#: books/add.html covers/add.html openlibrary/fastapi/show_records.py type/edition/view.html type/work/view.html
+msgid "Internet Archive"
+msgstr "అంతర్జాలపు ఆర్కైవ్"
+
 #: books/add.html
 msgid "ISBN 10"
 msgstr "ISBN 10"
@@ -3569,38 +3545,38 @@ msgstr "%(name)s రచించిన %(title)s"
 
 #. Page title for the "Want to Read" shelf page.
 #. Example: "Want to Read (17)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Want to Read (%(count)d)"
 msgstr "చదవాలనుకుంటున్నారు (%(count)d)"
 
 #. Page title for the "Currently Reading" shelf page.
 #. Example: "Currently Reading (42)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Currently Reading (%(count)d)"
 msgstr "ప్రస్తుతం చదువుతున్నారు (%(count)d)"
 
 #. Page title for the "Already Read" shelf page.
 #. Example: "Already Read (203)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Already Read (%(count)d)"
 msgstr "ఇప్పటికే చదివారు (%(count)d)"
 
 #. Page title for the "Stopped Reading" shelf page.
 #. Example: "Stopped Reading (8)". %(count)d is the number of books on this shelf.
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py
 #, python-format
 msgid "Stopped Reading (%(count)d)"
 msgstr "చదవడం ఆపారు (%(count)d)"
 
-#: books/mybooks_breadcrumb_select.html openlibrary/plugins/openlibrary/lists.py
+#: books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/openlibrary/lists.py
 #, python-format
 msgid "Lists (%(count)d)"
 msgstr "జాబితాలు (%(count)d)"
 
-#: NotesModalDialog.html books/mybooks_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
+#: NotesModalDialog.html books/mybooks_breadcrumb_select.html.jinja openlibrary/plugins/upstream/mybooks.py type/edition/modal_links.html
 msgid "Notes"
 msgstr "గమనికలు"
 
@@ -4941,11 +4917,11 @@ msgstr "అవిపోయింది"
 msgid "Qualifying for Print Disability Special Access"
 msgstr "ముద్రణ వైకల్య ప్రత్యేక యాక్సెస్‌కు అర్హత"
 
-#: follow/follow.html following.js lists/list_follow.html.jinja
+#: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "అనుసరించు"
 
-#: follow/follow.html following.js
+#: follow/follow.html.jinja following.js
 msgid "Unfollow"
 msgstr "అనుసరించడం ఆపు"
 
@@ -4956,10 +4932,6 @@ msgstr "ఇతర శైలులు"
 #: forms/tag_chips.html.jinja
 msgid "Suggested by the subjects"
 msgstr "విషయాల ద్వారా సూచించబడింది"
-
-#: history/sources.html
-msgid "record"
-msgstr "రికార్డు"
 
 #: home/about.html
 msgid "About the Project"
@@ -5194,19 +5166,19 @@ msgstr "1 ఎడిషన్"
 msgid "editions"
 msgstr "ఎడిషన్లు"
 
-#: languages/index.html
+#: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
-msgid "%s work"
-msgid_plural "%s works"
-msgstr[0] "%s రచన"
-msgstr[1] "%s రచనలు"
+msgid "%(count)s work"
+msgid_plural "%(count)s works"
+msgstr[0] "%(count)s రచన"
+msgstr[1] "%(count)s రచనలు"
 
-#: languages/index.html
+#: languages/index.html.jinja
 #, python-format
-msgid "%s ebook edition"
-msgid_plural "%s ebook editions"
-msgstr[0] "%s ఈబుక్ ఎడిషన్"
-msgstr[1] "%s ఈబుక్ ఎడిషన్లు"
+msgid "%(count)s ebook edition"
+msgid_plural "%(count)s ebook editions"
+msgstr[0] "%(count)s ఈబుక్ ఎడిషన్"
+msgstr[1] "%(count)s ఈబుక్ ఎడిషన్లు"
 
 #: lib/edit_head.html lib/view_head.html
 msgid "This doc was last edited by"
@@ -5919,47 +5891,47 @@ msgstr "రచయిత"
 msgid "Undo All"
 msgstr "అన్నీ రద్దు చేయండి"
 
-#: recentchanges/header.html recentchanges/index.html
+#: openlibrary/fastapi/recentchanges.py recentchanges/header.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Recent Changes"
 msgstr "ఇటీవలి మార్పులు"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Edited"
 msgstr "సవరించిన పుస్తకాలు"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Author Merges"
 msgstr "రచయిత విలీనాలు"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Work Merges"
 msgstr "రచన విలీనాలు"
 
-#: recentchanges/index.html
+#: recentchanges/index.html recentchanges/index.html.jinja
 msgid "Books Added"
 msgstr "జోడించిన పుస్తకాలు"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Humans"
 msgstr "మానవులచే"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "By Bots"
 msgstr "బాట్‌ల ద్వారా"
 
-#: RecentChanges.html recentchanges/index.html
+#: RecentChanges.html recentchanges/index.html recentchanges/index.html.jinja
 msgid "Everything"
 msgstr "అన్నీ"
 
-#: recentchanges/render.html
+#: recentchanges/render.html recentchanges/render.html.jinja
 msgid "Admin view"
 msgstr "అడ్మిన్ వీక్షణ"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Older"
 msgstr "పాతవి"
 
-#: RecentChanges.html recentchanges/render.html
+#: RecentChanges.html recentchanges/render.html recentchanges/render.html.jinja
 msgid "Newer"
 msgstr "క్రొత్తవి"
 
@@ -5967,11 +5939,11 @@ msgstr "క్రొత్తవి"
 msgid "Review what's changed in from the previous revision"
 msgstr "మునుపటి సవరణ నుండి ఏమి మారిందో సమీక్షించండి"
 
-#: RecentChanges.html recentchanges/default/path.html recentchanges/updated_records.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/updated_records.html
 msgid "diff"
 msgstr "తేడా"
 
-#: recentchanges/add-book/path.html recentchanges/default/path.html recentchanges/edit-book/path.html recentchanges/merge/path.html
+#: recentchanges/add-book/path.html recentchanges/add-book/path.html.jinja recentchanges/default/path.html recentchanges/default/path.html.jinja recentchanges/edit-book/path.html recentchanges/edit-book/path.html.jinja recentchanges/merge/path.html recentchanges/merge/path.html.jinja
 msgid "expand"
 msgstr "విస్తరించండి"
 
@@ -5979,7 +5951,7 @@ msgstr "విస్తరించండి"
 msgid "opened a new Open Library account!"
 msgstr "క్రొత్త సార్వత్రిక గ్రంధాలయ ఖాతా తెరిచారు!"
 
-#: RecentChanges.html recentchanges/default/path.html
+#: RecentChanges.html recentchanges/default/path.html recentchanges/default/path.html.jinja
 msgid "Review what's changed from the previous revision"
 msgstr "మునుపటి సవరణ నుండి ఏమి మారిందో సమీక్షించండి"
 
@@ -5987,7 +5959,7 @@ msgstr "మునుపటి సవరణ నుండి ఏమి మార�
 msgid "Updated Records"
 msgstr "నవీకరించిన రికార్డులు"
 
-#: recentchanges/merge/comment.html
+#: recentchanges/merge/comment.html recentchanges/merge/comment.html.jinja
 #, python-format
 msgid "Merged duplicate %(record_type)s records."
 msgstr "నకలు %(record_type)s రికార్డులు విలీనం చేయబడ్డాయి."
@@ -9807,6 +9779,14 @@ msgid_plural "This will replace %(count)s existing positions. Continue?"
 msgstr[0] "ఇది %(count)s ఇప్పటికే ఉన్న స్థానాన్ని భర్తీ చేస్తుంది. కొనసాగించాలా?"
 msgstr[1] "ఇది %(count)s ఇప్పటికే ఉన్న స్థానాలను భర్తీ చేస్తుంది. కొనసాగించాలా?"
 
+#: share-popover.js
+msgid "URL copied to clipboard"
+msgstr "URL క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+
+#: share-popover.js
+msgid "Copy embed code to clipboard:"
+msgstr "ఎంబెడ్ కోడ్‌ని క్లిప్‌బోర్డ్‌కు కాపీ చేయండి:"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "ఖచ్చితంగా 3 మరియు 20 అక్షరాల మధ్యలోనే ఉండాలి."
@@ -10059,13 +10039,6 @@ msgstr "లోపం సంభవించింది!"
 msgid "Move to this work"
 msgstr "ఈ రచనకు తరలించండి"
 
-#: ile/utils/SelectionManager/SelectionManager.js openlibrary/contribute/manage.py
-#, python-format
-msgid "%(count)s work"
-msgid_plural "%(count)s works"
-msgstr[0] "%(count)s రచన"
-msgstr[1] "%(count)s రచనలు"
-
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
 msgid "%(count)s author"
@@ -10128,14 +10101,6 @@ msgstr "(ఐచ్ఛికం) మీరు ఈ అభ్యర్థన ఎం
 #: merge-request-table/MergeRequestTable/TableRow.js
 msgid "Failed to submit comment. Please try again in a few moments."
 msgstr "వ్యాఖ్య సమర్పించడం విఫలమైంది. దయచేసి కొద్ది క్షణాల తర్వాత మళ్ళీ ప్రయత్నించండి."
-
-#: modals/index.js
-msgid "URL copied to clipboard"
-msgstr "URL క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
-
-#: modals/index.js
-msgid "Copy embed code to clipboard:"
-msgstr "ఎంబెడ్ కోడ్‌ని క్లిప్‌బోర్డ్‌కు కాపీ చేయండి:"
 
 #: modals/index.js
 msgid "Could not save your note. Please try again."
@@ -11093,6 +11058,18 @@ msgstr "పుస్తక చర్చలు"
 msgid "Random Book"
 msgstr "యాదృచ్ఛిక పుస్తకం"
 
+#: openlibrary/core/source_records.py
+msgid "record"
+msgstr "రికార్డు"
+
+#: openlibrary/core/source_records.py
+msgid "MARC record"
+msgstr "MARC రికార్డు"
+
+#: openlibrary/core/source_records.py
+msgid "item record"
+msgstr "ఐటమ్ రికార్డు"
+
 #: openlibrary/core/tags.py
 msgid "Novels, stories, plays and poems."
 msgstr "నవలలు, కథలు, నాటకాలు మరియు కవితలు."
@@ -11418,6 +11395,10 @@ msgstr "ఒక వినియోగదారు ఈ ఎడిషన్‌ను
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Open Library ఖాతాకు నమోదు చేసినందుకు మరియు ప్రత్యేక ముద్రణ వైకల్య యాక్సెస్ అభ్యర్థించినందుకు ధన్యవాదాలు. ప్రక్రియలో తదుపరి దశలు వివరించే ఇమెయిల్ మీకు అందుతుంది."
 
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+msgid "Forgot Your Email?"
+msgstr "మీ ఇమెయిల్ మర్చిపోయారా?"
+
 #: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
 msgid "Barcode Scanner (Beta)"
 msgstr "బార్‌కోడ్ స్కానర్ (బీటా)"
@@ -11471,6 +11452,30 @@ msgstr "%(query)s - రచయిత శోధన"
 #: openlibrary/fastapi/search.py
 msgid "Author search"
 msgstr "రచయిత శోధన"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record ID"
+msgstr "రికార్డు ID"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Source"
+msgstr "మూలం"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download Link"
+msgstr "డౌన్‌లోడ్ లింక్"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC XML"
+msgstr "MARC XML ని డౌన్‌లోడ్ చేయండి"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Download MARC binary"
+msgstr "MARC బైనరీని డౌన్‌లోడ్ చేయండి"
+
+#: openlibrary/fastapi/show_records.py
+msgid "Record details of"
+msgstr "వివరాల రికార్డు"
 
 #: openlibrary/fastapi/status.py
 msgid "Open Library server status"
@@ -14507,4 +14512,14 @@ msgstr[1] "<b>%(count)s</b> మంది సహాయం చేశారు"
 
 #~ msgid "Create list..."
 #~ msgstr "జాబితాను సృష్టించండి..."
+
+#~ msgid "%s work"
+#~ msgid_plural "%s works"
+#~ msgstr[0] "%s రచన"
+#~ msgstr[1] "%s రచనలు"
+
+#~ msgid "%s ebook edition"
+#~ msgid_plural "%s ebook editions"
+#~ msgstr[0] "%s ఈబుక్ ఎడిషన్"
+#~ msgstr[1] "%s ఈబుక్ ఎడిషన్లు"
 
