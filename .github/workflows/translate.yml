@@ -81,6 +81,11 @@ jobs:
     needs: plan
     if: needs.plan.outputs.batches != '[]'
     runs-on: ubuntu-latest
+    # About 2x the longest translate job so far (44 min; p95 22 min, Nov 21 to
+    # Dec 4, 2026). Without it a stuck shard held its runner for GitHub's 6-hour
+    # default. A timed-out shard loses nothing: its PR stays open and
+    # reconcile.yml merges it once its checks pass.
+    timeout-minutes: 90
     strategy:
       matrix:
         batch: ${{ fromJSON(needs.plan.outputs.batches) }}
