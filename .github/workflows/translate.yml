@@ -85,6 +85,11 @@ jobs:
       matrix:
         batch: ${{ fromJSON(needs.plan.outputs.batches) }}
       fail-fast: false
+      # Each shard holds its runner while it waits for its PR's checks, and those
+      # checks need runners from the same org-wide pool. Unbounded, a big night
+      # (31 single-language batches on 2026-12-05) took every runner in the org and
+      # deadlocked: the shards waited on checks that could never start.
+      max-parallel: 5
     steps:
       - uses: actions/checkout@v4
         with:
