@@ -256,7 +256,7 @@ msgstr "Yorumlar"
 msgid "Not yet imported"
 msgstr "Henüz içe aktarılmadı"
 
-#: BookPreview.html PreviewSearchInside.html add_provider.js batch_import_view.html book_providers/read_button.html books/edit/edition.html editpage.html import_preview.html
+#: BookPreview.html.jinja PreviewSearchInside.html.jinja add_provider.js batch_import_view.html book_providers/read_button.html.jinja books/edit/edition.html editpage.html import_preview.html
 msgid "Preview"
 msgstr "Önizleme"
 
@@ -514,7 +514,7 @@ msgstr "Bu kitap, üçüncü taraf bir Open Library Güvenilir Kitap Sağlayıc�
 msgid "In %(time)s seconds, you will be automatically redirected to: %(url)s"
 msgstr "%(time)s saniye içinde otomatik olarak şuraya yönlendirileceksiniz: %(url)s"
 
-#: EditButtons.html.jinja PreviewSearchInside.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
+#: EditButtons.html.jinja PreviewSearchInside.html.jinja account/import.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
 msgid "Cancel"
 msgstr "İptal et"
 
@@ -806,7 +806,7 @@ msgstr "Okumak istiyorum"
 msgid "Currently Reading"
 msgstr "Şu anda okuyorum"
 
-#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
 msgid "Read"
 msgstr "Okudum"
 
@@ -861,7 +861,7 @@ msgstr "Oku \"%(title)s\""
 msgid "Borrow \"%(title)s\""
 msgstr "\"%(title)s\" ödünç al"
 
-#: ReadButton.html add_provider.js book_providers/read_button.html books/edit/edition.html borrow/provider_popup_result.html.jinja type/list/embed.html widget.html
+#: add_provider.js book_providers/read_button.html.jinja books/edit/edition.html borrow/provider_popup_result.html.jinja openlibrary/core/lending.py type/list/embed.html widget.html
 msgid "Borrow"
 msgstr "Ödünç al"
 
@@ -1232,7 +1232,7 @@ msgstr[1] "%(count)s Kitabı İçe Aktar"
 msgid "Reason"
 msgstr "Sebep"
 
-#: account/import.html
+#: account/import.html goodreads_import.js
 msgid "No ISBN"
 msgstr "ISBN Yok"
 
@@ -1387,7 +1387,7 @@ msgstr "Bu rafta kitap yok"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Bu okuyucu Okuma Günlüğünü gizli tutmayı tercih etmiştir."
 
-#: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Bilinmeyen yazar"
 
@@ -2951,7 +2951,7 @@ msgstr "%(num)d düzenleme"
 msgid "Search for an Author"
 msgstr "Yazar Ara"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Ara"
 
@@ -3078,29 +3078,29 @@ msgstr "OpenStax'tan PDF İndir"
 msgid "More at OpenStax"
 msgstr "OpenStax'ta Daha Fazlası"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read your loan from %s"
-msgstr "%s kaynağından ödünç aldığınız kitabı okuyun"
+msgid "Read your loan from %(provider)s"
+msgstr "%(provider)s'dan ödünç aldığınız kitabı okuyun"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Listen to a reading from %s"
-msgstr "%s'ten bir okuma dinle"
+msgid "Listen to a reading from %(provider)s"
+msgstr "%(provider)s'dan bir okumayı dinleyin"
 
-#: ReadingOptionsMenu.html add_provider.js book_providers/read_button.html
+#: ReadingOptionsMenu.html.jinja add_provider.js book_providers/read_button.html.jinja
 msgid "Listen"
 msgstr "Dinle"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read free online from %s"
-msgstr "%s'ten ücretsiz çevrimiçi oku"
+msgid "Read free online from %(provider)s"
+msgstr "%(provider)s'dan ücretsiz olarak çevrimiçi okuyun"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Borrow ebook from %s"
-msgstr "%s kaynağından e-kitap ödünç alın"
+msgid "Borrow ebook from %(provider)s"
+msgstr "%(provider)s'dan e-kitap ödünç al"
 
 #: book_providers/runeberg_download_options.html
 msgid "Download all scanned images from Project Runeberg"
@@ -3410,7 +3410,7 @@ msgstr "ADE ile İade Et"
 msgid "Loan Expired"
 msgstr "Kredi Süresi Doldu"
 
-#: ReturnForm.html books/custom_carousel_card.html.jinja
+#: ReturnForm.html.jinja books/custom_carousel_card.html.jinja
 msgid "Return book"
 msgstr "Kitabı iade et"
 
@@ -5374,7 +5374,7 @@ msgstr "Son Etkinlik"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "<a href=\"%(key)s\">sizin</a> tarafınızdan"
 
-#: BookByline.html lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "%(name)s tarafından"
@@ -7714,34 +7714,30 @@ msgstr "Satıcı: %(seller)s"
 msgid "When you buy books using these links the Internet Archive may earn a <a class=\"nostyle\" href=\"/help/faq/about#selling\">small commission</a>."
 msgstr "Bu bağlantıları kullanarak kitap satın aldığınızda Internet Archive küçük bir <a class=\"nostyle\" href=\"/help/faq/about#selling\">komisyon</a> kazanabilir."
 
-#: BookByline.html
+#: BookByline.html.jinja
 #, python-format
 msgid "%(n)s other"
 msgid_plural "%(n)s others"
 msgstr[0] "%(n)s diğer"
 msgstr[1] "%(n)s diğer"
 
-#: BookByline.html
+#: BookByline.html.jinja
 msgid "by an <em>unknown author</em>"
 msgstr "<em>bilinmeyen yazar</em> tarafından"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Preview Book"
 msgstr "Kitabı Önizle"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Book Preview"
 msgstr "Kitap Önizleme"
-
-#: BookPreviewFloater.html
-msgid "See more about this book on Archive.org"
-msgstr "Bu kitap hakkında Archive.org'da daha fazla bilgi edinin"
 
 #: CarouselSkeleton.html.jinja
 msgid "Loading carousel"
 msgstr "Döngü yükleniyor"
 
-#: CheckWorldcat.html ReadingOptionsMenu.html
+#: CheckWorldcat.html.jinja ReadingOptionsMenu.html.jinja
 msgid "Nearby Libraries"
 msgstr "Yakındaki Kütüphaneler"
 
@@ -7839,7 +7835,7 @@ msgstr "Sıradaki siz olacaksınız."
 msgid "All copies are checked out."
 msgstr "Tüm kopyalar ödünç alındı."
 
-#: NotInLibrary.html
+#: NotInLibrary.html.jinja
 msgid "Not in Library"
 msgstr "Kütüphanede Yok"
 
@@ -7856,11 +7852,11 @@ msgstr "%(authors)s tarafından"
 msgid "My Book Review"
 msgstr "Kitap Yorumum"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside book"
 msgstr "Kitabın içinde ara"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside"
 msgstr "İçinde Ara"
 
@@ -7904,23 +7900,7 @@ msgstr "Mevcut filtrelere uyan kitap yok."
 msgid "Retry without filters?"
 msgstr "Filtreler olmadan tekrar dene?"
 
-#: ReadButton.html
-msgid "Special Access"
-msgstr "Özel Erişim"
-
-#: ReadButton.html
-msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
-msgstr "Baskı engelli okuyucular için Internet Archive'dan özel e-kitap erişimi"
-
-#: ReadButton.html
-msgid "Borrow ebook from Internet Archive"
-msgstr "Internet Archive'dan e-kitap ödünç al"
-
-#: ReadButton.html
-msgid "Read ebook from Internet Archive"
-msgstr "Internet Archive'dan e-kitap oku"
-
-#: ReadingOptionsMenu.html
+#: ReadingOptionsMenu.html.jinja
 msgid "More reading options"
 msgstr "Daha fazla okuma seçeneği"
 
@@ -7961,7 +7941,7 @@ msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages<
 msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d dilde</a>"
 msgstr[1] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d dilde</a>"
 
-#: SearchResultsWork.html TrendingBadge.html
+#: SearchResultsWork.html TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Bu yalnızca kütüphaneciler tarafından görülebilir."
 
@@ -8018,12 +7998,12 @@ msgid "Clear my rating"
 msgstr "Oyumu temizle"
 
 #. Shows the count of readers who added this book to their "Want to read" shelf, displayed on search result pages. %(want_to_read_count)s is a formatted integer (may include commas as thousands separators). Example: "2,389 Want to read".
-#: StarRatingsByline.html
+#: StarRatingsByline.html.jinja
 #, python-format
 msgid "%(want_to_read_count)s Want to read"
 msgstr "%(want_to_read_count)s Okumak İstiyor"
 
-#: StarRatingsComponent.html
+#: StarRatingsComponent.html.jinja
 #, python-format
 msgid "%(average)s (%(count)s rating)"
 msgid_plural "%(average)s (%(count)s ratings)"
@@ -8120,7 +8100,7 @@ msgstr "Open Library SSS"
 msgid "Page %s"
 msgstr "Sayfa %s"
 
-#: TrendingBadge.html
+#: TrendingBadge.html.jinja
 #, python-format
 msgid "Trending: %(score).2f"
 msgstr "Trend: %(score).2f"
@@ -9235,7 +9215,7 @@ msgstr "%(name)s'den kaldır"
 msgid "Removed from %(name)s"
 msgstr "%(name)s'den kaldırıldı"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js
+#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
 msgid "Something went wrong. Please try again."
 msgstr "Bir şeyler yanlış gitti. Lütfen tekrar deneyin."
 
@@ -9669,7 +9649,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s listede"
 msgstr[1] "%(count)s listede"
 
-#: autocomplete.js lit/OlShelfActions.js
+#: catalog-combobox.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Son kullanılanlar"
 
@@ -9936,6 +9916,10 @@ msgid "You need to give a value to %(name)s."
 msgstr "%(name)s için bir değer vermeniz gerekiyor."
 
 #: edit.js
+msgid "Please choose a language from the suggestions."
+msgstr "Lütfen önerilerden bir dil seçin."
+
+#: edit.js
 msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
 msgstr "Lütfen önerilerden bir yazar seçin veya eklemek için \"Şunun için yeni bir kayıt oluştur\" seçeneğini seçin."
 
@@ -9944,12 +9928,21 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "Lütfen önerilerden bir seri seçin veya eklemek için \"Şunun için yeni bir kayıt oluştur\" seçeneğini seçin."
 
 #: edit.js
+msgid "Please choose a book from the suggestions."
+msgstr "Lütfen önerilerden bir kitap seçin."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Lütfen bir alıntı sağlayın."
 
 #: edit.js
 msgid "That excerpt is too long."
 msgstr "Bu alıntı çok uzun."
+
+#: edit.js
+#, python-format
+msgid "From page %(pages)s."
+msgstr "%(pages)s sayfasından."
 
 #: edit.js
 msgid "Please provide a label."
@@ -9972,19 +9965,12 @@ msgid "Failed to fetch fulltext search suggestions."
 msgstr "Tam metin arama önerileri getirilemedi."
 
 #: goodreads_import.js
-#, python-format
-msgid "%(count)s Book"
-msgid_plural "%(count)s Books"
-msgstr[0] "%(count)s Kitap"
-msgstr[1] "%(count)s Kitap"
-
-#: goodreads_import.js
-msgid "Go to your Reading Log"
-msgstr "Okuma kaydınıza gidin"
-
-#: goodreads_import.js
 msgid "Custom shelves are not supported"
 msgstr "Özel raflar desteklenmiyor"
+
+#: goodreads_import.js
+msgid "Book not in collection"
+msgstr "Kitap koleksiyonda değil"
 
 #: goodreads_import.js
 msgid "Failed to add book to reading log"
@@ -10003,8 +9989,15 @@ msgid "Imported"
 msgstr "İçe aktarıldı"
 
 #: goodreads_import.js
-msgid "Book not in collection"
-msgstr "Kitap koleksiyonda değil"
+#, python-format
+msgid "%(count)s Book"
+msgid_plural "%(count)s Books"
+msgstr[0] "%(count)s Kitap"
+msgstr[1] "%(count)s Kitap"
+
+#: goodreads_import.js
+msgid "Go to your Reading Log"
+msgstr "Okuma kaydınıza gidin"
 
 #: goodreads_import.js
 msgid "Interest recorded, thank you!"
@@ -10066,6 +10059,10 @@ msgstr "URL panoya kopyalandı"
 msgid "Copy embed code to clipboard:"
 msgstr "Gömme kodunu panoya kopyala:"
 
+#: signup.js
+msgid "A qualifying program must be selected"
+msgstr "Uygun bir program seçilmelidir"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "3 ile 20 karakter arasında olmalıdır"
@@ -10077,10 +10074,6 @@ msgstr "Kullanıcı adı yalnızca rakam, harf, - veya _ içerebilir"
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be a valid email address"
 msgstr "Geçerli bir e-posta adresi olmalıdır"
-
-#: signup.js
-msgid "A qualifying program must be selected"
-msgstr "Uygun bir program seçilmelidir"
 
 #: snippets.js
 msgid "Sorry, snippets could not be loaded right now."
@@ -11285,6 +11278,27 @@ msgstr "[Kayıt silindi]"
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
+#: openlibrary/core/lending.py
+#, python-format
+msgid "%(title)s using Read Aloud"
+msgstr "Sesli Okuma kullanılarak %(title)s"
+
+#: openlibrary/core/lending.py
+msgid "Special Access"
+msgstr "Özel Erişim"
+
+#: openlibrary/core/lending.py
+msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
+msgstr "Baskı engelli okuyucular için Internet Archive'dan özel e-kitap erişimi"
+
+#: openlibrary/core/lending.py
+msgid "Borrow ebook from Internet Archive"
+msgstr "Internet Archive'dan e-kitap ödünç al"
+
+#: openlibrary/core/lending.py
+msgid "Read ebook from Internet Archive"
+msgstr "Internet Archive'dan e-kitap oku"
+
 #: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
 msgid "Library Explorer"
 msgstr "Kütüphane gezgini"
@@ -12010,12 +12024,12 @@ msgstr[0] "%(count)d bekleyen öğe duraklatıldı."
 msgstr[1] "%(count)d bekleyen öğe duraklatıldı."
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Assamese"
-msgstr "Assamca"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Azerbaijani"
 msgstr "Azerice"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Indonesian"
+msgstr "Endonezce"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Catalan"
@@ -12026,20 +12040,12 @@ msgid "Czech"
 msgstr "Çekçe"
 
 #: openlibrary/plugins/openlibrary/code.py
+msgid "Filipino"
+msgstr "Filipince"
+
+#: openlibrary/plugins/openlibrary/code.py
 msgid "Croatian"
 msgstr "Hırvatça"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Indonesian"
-msgstr "Endonezce"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Kannada"
-msgstr "Kannada Dili"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Marathi"
-msgstr "Marathi Dili"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Romanian"
@@ -12050,24 +12056,32 @@ msgid "Sardinian"
 msgstr "Sarduca"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Slovenian"
-msgstr "Slovence"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Albanian"
 msgstr "Arnavutça"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Telugu"
-msgstr "Teluguca"
+msgid "Slovenian"
+msgstr "Slovence"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Ukrainian"
 msgstr "Ukraynaca"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Filipino"
-msgstr "Filipince"
+msgid "Marathi"
+msgstr "Marathi Dili"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Assamese"
+msgstr "Assamca"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Telugu"
+msgstr "Teluguca"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Kannada"
+msgstr "Kannada Dili"
 
 #: openlibrary/plugins/openlibrary/contribute.py
 msgid "Fiction or nonfiction"
@@ -15193,4 +15207,19 @@ msgstr[1] "<b>%(count)s</b> kişi yardım etti"
 
 #~ msgid "Updating observations"
 #~ msgstr "Gözlemler güncelleniyor"
+
+#~ msgid "Read your loan from %s"
+#~ msgstr "%s kaynağından ödünç aldığınız kitabı okuyun"
+
+#~ msgid "Listen to a reading from %s"
+#~ msgstr "%s'ten bir okuma dinle"
+
+#~ msgid "Read free online from %s"
+#~ msgstr "%s'ten ücretsiz çevrimiçi oku"
+
+#~ msgid "Borrow ebook from %s"
+#~ msgstr "%s kaynağından e-kitap ödünç alın"
+
+#~ msgid "See more about this book on Archive.org"
+#~ msgstr "Bu kitap hakkında Archive.org'da daha fazla bilgi edinin"
 
