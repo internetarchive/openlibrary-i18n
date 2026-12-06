@@ -257,7 +257,7 @@ msgstr "Komentáře"
 msgid "Not yet imported"
 msgstr "Zatím neimportováno"
 
-#: BookPreview.html PreviewSearchInside.html add_provider.js batch_import_view.html book_providers/read_button.html books/edit/edition.html editpage.html import_preview.html
+#: BookPreview.html.jinja PreviewSearchInside.html.jinja add_provider.js batch_import_view.html book_providers/read_button.html.jinja books/edit/edition.html editpage.html import_preview.html
 msgid "Preview"
 msgstr "Náhled"
 
@@ -515,7 +515,7 @@ msgstr "Tuto knihu poskytuje %(book_provider)s, důvěryhodný dodavatel třetí
 msgid "In %(time)s seconds, you will be automatically redirected to: %(url)s"
 msgstr "Za %(time)s sekund budete automaticky přesměrováni na: %(url)s"
 
-#: EditButtons.html.jinja PreviewSearchInside.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
+#: EditButtons.html.jinja PreviewSearchInside.html.jinja account/import.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -808,7 +808,7 @@ msgstr "Chci přečíst"
 msgid "Currently Reading"
 msgstr "Právě čtu"
 
-#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
 msgid "Read"
 msgstr "Číst"
 
@@ -864,7 +864,7 @@ msgstr "Číst \"%(title)s\""
 msgid "Borrow \"%(title)s\""
 msgstr "Půjčit si \"%(title)s\""
 
-#: ReadButton.html add_provider.js book_providers/read_button.html books/edit/edition.html borrow/provider_popup_result.html.jinja type/list/embed.html widget.html
+#: add_provider.js book_providers/read_button.html.jinja books/edit/edition.html borrow/provider_popup_result.html.jinja openlibrary/core/lending.py type/list/embed.html widget.html
 msgid "Borrow"
 msgstr "Půjčit"
 
@@ -1238,7 +1238,7 @@ msgstr[2] "Import %(count)s knih"
 msgid "Reason"
 msgstr "Důvod"
 
-#: account/import.html
+#: account/import.html goodreads_import.js
 msgid "No ISBN"
 msgstr "Bez ISBN"
 
@@ -1401,7 +1401,7 @@ msgstr "Na tomto regálu nejsou žádné knihy"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Tento čtenář se rozhodl zpřístupnit svůj čtenářský deník soukromě."
 
-#: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Neznámý autor"
 
@@ -2974,7 +2974,7 @@ msgstr "%(num)d úprav"
 msgid "Search for an Author"
 msgstr "Hledat autora"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "Hledat"
 
@@ -3101,29 +3101,29 @@ msgstr "Stáhnout PDF z OpenStax"
 msgid "More at OpenStax"
 msgstr "Více na OpenStax"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read your loan from %s"
-msgstr "Přečtěte si svou výpůjčku z %s"
+msgid "Read your loan from %(provider)s"
+msgstr "Přečtěte si svou výpůjčku od %(provider)s"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Listen to a reading from %s"
-msgstr "Poslechnout čtení z %s"
+msgid "Listen to a reading from %(provider)s"
+msgstr "Poslechněte si čtení od %(provider)s"
 
-#: ReadingOptionsMenu.html add_provider.js book_providers/read_button.html
+#: ReadingOptionsMenu.html.jinja add_provider.js book_providers/read_button.html.jinja
 msgid "Listen"
 msgstr "Poslouchat"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read free online from %s"
-msgstr "Číst zdarma online z %s"
+msgid "Read free online from %(provider)s"
+msgstr "Čtěte zdarma online od %(provider)s"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Borrow ebook from %s"
-msgstr "Vypůjčit e-knihu z %s"
+msgid "Borrow ebook from %(provider)s"
+msgstr "Půjčit e-knihu z %(provider)s"
 
 #: book_providers/runeberg_download_options.html
 msgid "Download all scanned images from Project Runeberg"
@@ -3436,7 +3436,7 @@ msgstr "Vrátit přes ADE"
 msgid "Loan Expired"
 msgstr "Výpůjčka vypršela"
 
-#: ReturnForm.html books/custom_carousel_card.html.jinja
+#: ReturnForm.html.jinja books/custom_carousel_card.html.jinja
 msgid "Return book"
 msgstr "Vrátit knihu"
 
@@ -5409,7 +5409,7 @@ msgstr "Nedávná aktivita"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "od <a href=\"%(key)s\">vás</a>"
 
-#: BookByline.html lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "od %(name)s"
@@ -7762,7 +7762,7 @@ msgstr "Prodává %(seller)s"
 msgid "When you buy books using these links the Internet Archive may earn a <a class=\"nostyle\" href=\"/help/faq/about#selling\">small commission</a>."
 msgstr "Při nákupu knih přes tyto odkazy může Internet Archive získat <a class=\"nostyle\" href=\"/help/faq/about#selling\">malou provizi</a>."
 
-#: BookByline.html
+#: BookByline.html.jinja
 #, python-format
 msgid "%(n)s other"
 msgid_plural "%(n)s others"
@@ -7770,27 +7770,23 @@ msgstr[0] "%(n)s další"
 msgstr[1] "%(n)s další"
 msgstr[2] "%(n)s dalších"
 
-#: BookByline.html
+#: BookByline.html.jinja
 msgid "by an <em>unknown author</em>"
 msgstr "od <em>neznámého autora</em>"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Preview Book"
 msgstr "Náhled knihy"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Book Preview"
 msgstr "Náhled knihy"
-
-#: BookPreviewFloater.html
-msgid "See more about this book on Archive.org"
-msgstr "Zjistěte více o této knize na Archive.org"
 
 #: CarouselSkeleton.html.jinja
 msgid "Loading carousel"
 msgstr "Načítání kolotoče"
 
-#: CheckWorldcat.html ReadingOptionsMenu.html
+#: CheckWorldcat.html.jinja ReadingOptionsMenu.html.jinja
 msgid "Nearby Libraries"
 msgstr "Blízké knihovny"
 
@@ -7891,7 +7887,7 @@ msgstr "Budete další v řadě."
 msgid "All copies are checked out."
 msgstr "Všechny výtisky jsou vypůjčeny."
 
-#: NotInLibrary.html
+#: NotInLibrary.html.jinja
 msgid "Not in Library"
 msgstr "Není v knihovně"
 
@@ -7908,11 +7904,11 @@ msgstr "od  %(authors)s"
 msgid "My Book Review"
 msgstr "Moje recenze knihy"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside book"
 msgstr "Hledat uvnitř knihy"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside"
 msgstr "Hledat uvnitř"
 
@@ -7956,23 +7952,7 @@ msgstr "Žádné knihy neodpovídají aktuálním filtrům."
 msgid "Retry without filters?"
 msgstr "Zkusit znovu bez filtrů?"
 
-#: ReadButton.html
-msgid "Special Access"
-msgstr "Speciální přístup"
-
-#: ReadButton.html
-msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
-msgstr "Speciální přístup k e-knihám z Internet Archive pro čtenáře s kvalifikovaným postižením tisku"
-
-#: ReadButton.html
-msgid "Borrow ebook from Internet Archive"
-msgstr "Půjčit e-knihu z Internet Archive"
-
-#: ReadButton.html
-msgid "Read ebook from Internet Archive"
-msgstr "Číst e-knihu z Internet Archive"
-
-#: ReadingOptionsMenu.html
+#: ReadingOptionsMenu.html.jinja
 msgid "More reading options"
 msgstr "Další možnosti čtení"
 
@@ -8014,7 +7994,7 @@ msgstr[0] "v <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazyce</a>"
 msgstr[1] "ve <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazycích</a>"
 msgstr[2] "v <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazycích</a>"
 
-#: SearchResultsWork.html TrendingBadge.html
+#: SearchResultsWork.html TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Toto je viditelné pouze knihovníkům."
 
@@ -8071,12 +8051,12 @@ msgid "Clear my rating"
 msgstr "Smazat moje hodnocení"
 
 #. Shows the count of readers who added this book to their "Want to read" shelf, displayed on search result pages. %(want_to_read_count)s is a formatted integer (may include commas as thousands separators). Example: "2,389 Want to read".
-#: StarRatingsByline.html
+#: StarRatingsByline.html.jinja
 #, python-format
 msgid "%(want_to_read_count)s Want to read"
 msgstr "%(want_to_read_count)s Chci přečíst"
 
-#: StarRatingsComponent.html
+#: StarRatingsComponent.html.jinja
 #, python-format
 msgid "%(average)s (%(count)s rating)"
 msgid_plural "%(average)s (%(count)s ratings)"
@@ -8174,7 +8154,7 @@ msgstr "Časté dotazy Open Library"
 msgid "Page %s"
 msgstr "Strana %s"
 
-#: TrendingBadge.html
+#: TrendingBadge.html.jinja
 #, python-format
 msgid "Trending: %(score).2f"
 msgstr "Trendy: %(score).2f"
@@ -9297,7 +9277,7 @@ msgstr "Odebrat z %(name)s"
 msgid "Removed from %(name)s"
 msgstr "Odstraněno z %(name)s"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js
+#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
 msgid "Something went wrong. Please try again."
 msgstr "Něco se pokazilo. Zkuste to znovu."
 
@@ -9735,7 +9715,7 @@ msgstr[0] "V %(count)s seznamu"
 msgstr[1] "V %(count)s seznamech"
 msgstr[2] "V %(count)s seznamech"
 
-#: autocomplete.js lit/OlShelfActions.js
+#: catalog-combobox.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "Naposledy použité"
 
@@ -10003,6 +9983,10 @@ msgid "You need to give a value to %(name)s."
 msgstr "Musíte zadat hodnotu pro %(name)s."
 
 #: edit.js
+msgid "Please choose a language from the suggestions."
+msgstr "Vyberte prosím jazyk z návrhů."
+
+#: edit.js
 msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
 msgstr "Vyberte autora z návrhů, nebo zvolte \"Vytvořit nový záznam pro\", abyste ho přidali."
 
@@ -10011,12 +9995,21 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "Vyberte sérii z návrhů, nebo zvolte \"Vytvořit nový záznam pro\", abyste ji přidali."
 
 #: edit.js
+msgid "Please choose a book from the suggestions."
+msgstr "Vyberte prosím knihu z návrhů."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "Prosím poskytněte úryvek."
 
 #: edit.js
 msgid "That excerpt is too long."
 msgstr "Tento úryvek je příliš dlouhý."
+
+#: edit.js
+#, python-format
+msgid "From page %(pages)s."
+msgstr "Ze stránky %(pages)s."
 
 #: edit.js
 msgid "Please provide a label."
@@ -10039,20 +10032,12 @@ msgid "Failed to fetch fulltext search suggestions."
 msgstr "Nepodařilo se načíst návrhy fulltextového vyhledávání."
 
 #: goodreads_import.js
-#, python-format
-msgid "%(count)s Book"
-msgid_plural "%(count)s Books"
-msgstr[0] "%(count)s kniha"
-msgstr[1] "%(count)s knihy"
-msgstr[2] "%(count)s knih"
-
-#: goodreads_import.js
-msgid "Go to your Reading Log"
-msgstr "Přejít na váš záznam četby"
-
-#: goodreads_import.js
 msgid "Custom shelves are not supported"
 msgstr "Vlastní police nejsou podporovány"
+
+#: goodreads_import.js
+msgid "Book not in collection"
+msgstr "Kniha není ve sbírce"
 
 #: goodreads_import.js
 msgid "Failed to add book to reading log"
@@ -10071,8 +10056,16 @@ msgid "Imported"
 msgstr "Importováno"
 
 #: goodreads_import.js
-msgid "Book not in collection"
-msgstr "Kniha není ve sbírce"
+#, python-format
+msgid "%(count)s Book"
+msgid_plural "%(count)s Books"
+msgstr[0] "%(count)s kniha"
+msgstr[1] "%(count)s knihy"
+msgstr[2] "%(count)s knih"
+
+#: goodreads_import.js
+msgid "Go to your Reading Log"
+msgstr "Přejít na váš záznam četby"
 
 #: goodreads_import.js
 msgid "Interest recorded, thank you!"
@@ -10137,6 +10130,10 @@ msgstr "URL zkopírována do schránky"
 msgid "Copy embed code to clipboard:"
 msgstr "Kopírovat vkládací kód do schránky:"
 
+#: signup.js
+msgid "A qualifying program must be selected"
+msgstr "Musí být vybrán kvalifikační program"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "Musí mýt 3 až 20 znaků"
@@ -10148,10 +10145,6 @@ msgstr "Uživatelské jméno smí obsahovat pouze čísla, písmena, pomlčku - 
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be a valid email address"
 msgstr "Musí být platná emailová adresa"
-
-#: signup.js
-msgid "A qualifying program must be selected"
-msgstr "Musí být vybrán kvalifikační program"
 
 #: snippets.js
 msgid "Sorry, snippets could not be loaded right now."
@@ -11361,6 +11354,27 @@ msgstr "[Záznam smazán]"
 msgid "Unknown"
 msgstr "Neznámý"
 
+#: openlibrary/core/lending.py
+#, python-format
+msgid "%(title)s using Read Aloud"
+msgstr "%(title)s pomocí funkce Předčítání"
+
+#: openlibrary/core/lending.py
+msgid "Special Access"
+msgstr "Speciální přístup"
+
+#: openlibrary/core/lending.py
+msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
+msgstr "Speciální přístup k e-knihám z Internet Archive pro čtenáře s kvalifikovaným postižením tisku"
+
+#: openlibrary/core/lending.py
+msgid "Borrow ebook from Internet Archive"
+msgstr "Půjčit e-knihu z Internet Archive"
+
+#: openlibrary/core/lending.py
+msgid "Read ebook from Internet Archive"
+msgstr "Číst e-knihu z Internet Archive"
+
 #: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
 msgid "Library Explorer"
 msgstr "Průzkumník knihovny"
@@ -12097,12 +12111,12 @@ msgstr[1] "Pozastaveny %(count)d čekající položky."
 msgstr[2] "Pozastaveno %(count)d čekajících položek."
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Assamese"
-msgstr "Ásámština"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Azerbaijani"
 msgstr "Ázerbájdžánština"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Indonesian"
+msgstr "Indonéština"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Catalan"
@@ -12113,20 +12127,12 @@ msgid "Czech"
 msgstr "Česky"
 
 #: openlibrary/plugins/openlibrary/code.py
+msgid "Filipino"
+msgstr "Filipínsky"
+
+#: openlibrary/plugins/openlibrary/code.py
 msgid "Croatian"
 msgstr "Chorvatština"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Indonesian"
-msgstr "Indonéština"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Kannada"
-msgstr "Kannadština"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Marathi"
-msgstr "Maráthština"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Romanian"
@@ -12137,24 +12143,32 @@ msgid "Sardinian"
 msgstr "Sardinsky"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Slovenian"
-msgstr "Slovinština"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Albanian"
 msgstr "Albánština"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Telugu"
-msgstr "Telugu"
+msgid "Slovenian"
+msgstr "Slovinština"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Ukrainian"
 msgstr "Ukrajinsky"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Filipino"
-msgstr "Filipínsky"
+msgid "Marathi"
+msgstr "Maráthština"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Assamese"
+msgstr "Ásámština"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Telugu"
+msgstr "Telugu"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Kannada"
+msgstr "Kannadština"
 
 #: openlibrary/plugins/openlibrary/contribute.py
 msgid "Fiction or nonfiction"
@@ -15201,4 +15215,19 @@ msgstr[2] "<b>%(count)s</b> osob pomohlo"
 
 #~ msgid "Updating observations"
 #~ msgstr "Aktualizace pozorování"
+
+#~ msgid "Read your loan from %s"
+#~ msgstr "Přečtěte si svou výpůjčku z %s"
+
+#~ msgid "Listen to a reading from %s"
+#~ msgstr "Poslechnout čtení z %s"
+
+#~ msgid "Read free online from %s"
+#~ msgstr "Číst zdarma online z %s"
+
+#~ msgid "Borrow ebook from %s"
+#~ msgstr "Vypůjčit e-knihu z %s"
+
+#~ msgid "See more about this book on Archive.org"
+#~ msgstr "Zjistěte více o této knize na Archive.org"
 
