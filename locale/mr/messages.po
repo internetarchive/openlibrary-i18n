@@ -255,7 +255,7 @@ msgstr "टिप्पण्या"
 msgid "Not yet imported"
 msgstr "अद्याप आयात केलेले नाही"
 
-#: BookPreview.html PreviewSearchInside.html add_provider.js batch_import_view.html book_providers/read_button.html books/edit/edition.html editpage.html import_preview.html
+#: BookPreview.html.jinja PreviewSearchInside.html.jinja add_provider.js batch_import_view.html book_providers/read_button.html.jinja books/edit/edition.html editpage.html import_preview.html
 msgid "Preview"
 msgstr "पूर्वावलोकन"
 
@@ -513,7 +513,7 @@ msgstr "हे पुस्तक %(book_provider)s द्वारे पुर
 msgid "In %(time)s seconds, you will be automatically redirected to: %(url)s"
 msgstr "%(time)s सेकंदात, तुम्हाला आपोआप येथे पुनर्निर्देशित केले जाईल: %(url)s"
 
-#: EditButtons.html.jinja PreviewSearchInside.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
+#: EditButtons.html.jinja PreviewSearchInside.html.jinja account/import.html account/notifications.html account/privacy.html admin/imports-add.html admin/permissions.html books/add.html databarEdit.html.jinja interstitial.html.jinja lit/OlCoverManager.js lit/alert-dialog.js merge/authors.html type/list/edit.html type/series/edit.html type/tag/form.html.jinja
 msgid "Cancel"
 msgstr "रद्द करा"
 
@@ -805,7 +805,7 @@ msgstr "वाचायचे आहे"
 msgid "Currently Reading"
 msgstr "सध्या वाचत आहे"
 
-#: LoanReadForm.html ReadButton.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html books/edit/edition.html openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
 msgid "Read"
 msgstr "वाचले"
 
@@ -860,7 +860,7 @@ msgstr "\"%(title)s\" वाचा"
 msgid "Borrow \"%(title)s\""
 msgstr "\"%(title)s\" उधार घ्या"
 
-#: ReadButton.html add_provider.js book_providers/read_button.html books/edit/edition.html borrow/provider_popup_result.html.jinja type/list/embed.html widget.html
+#: add_provider.js book_providers/read_button.html.jinja books/edit/edition.html borrow/provider_popup_result.html.jinja openlibrary/core/lending.py type/list/embed.html widget.html
 msgid "Borrow"
 msgstr "उधार घ्या"
 
@@ -1231,7 +1231,7 @@ msgstr[1] "%(count)s पुस्तके आयात करा"
 msgid "Reason"
 msgstr "कारण"
 
-#: account/import.html
+#: account/import.html goodreads_import.js
 msgid "No ISBN"
 msgstr "ISBN नाही"
 
@@ -1386,7 +1386,7 @@ msgstr "या शेल्फवर कोणतीही पुस्तके
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "या वाचकाने आपली वाचन नोंद खाजगी ठेवणे निवडले आहे."
 
-#: BookByline.html SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "अज्ञात लेखक"
 
@@ -2950,7 +2950,7 @@ msgstr "%(num)d संपादने"
 msgid "Search for an Author"
 msgstr "लेखक शोधा"
 
-#: PreviewSearchInside.html SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
+#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
 msgid "Search"
 msgstr "शोधा"
 
@@ -3077,29 +3077,29 @@ msgstr "OpenStax वरून PDF डाउनलोड करा"
 msgid "More at OpenStax"
 msgstr "OpenStax वर अधिक"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read your loan from %s"
-msgstr "%s कडून तुमचे ऋण वाचा"
+msgid "Read your loan from %(provider)s"
+msgstr "%(provider)s कडून तुमचे उधार घेतलेले पुस्तक वाचा"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Listen to a reading from %s"
-msgstr "%s कडून वाचन ऐका"
+msgid "Listen to a reading from %(provider)s"
+msgstr "%(provider)s कडील वाचन ऐका"
 
-#: ReadingOptionsMenu.html add_provider.js book_providers/read_button.html
+#: ReadingOptionsMenu.html.jinja add_provider.js book_providers/read_button.html.jinja
 msgid "Listen"
 msgstr "ऐका"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Read free online from %s"
-msgstr "%s कडून विनामूल्य ऑनलाइन वाचा"
+msgid "Read free online from %(provider)s"
+msgstr "%(provider)s कडून विनामूल्य ऑनलाइन वाचा"
 
-#: book_providers/read_button.html
+#: book_providers/read_button.html.jinja
 #, python-format
-msgid "Borrow ebook from %s"
-msgstr "%s कडून ईबुक उधार घ्या"
+msgid "Borrow ebook from %(provider)s"
+msgstr "%(provider)s कडून ईबुक उधार घ्या"
 
 #: book_providers/runeberg_download_options.html
 msgid "Download all scanned images from Project Runeberg"
@@ -3409,7 +3409,7 @@ msgstr "ADE द्वारे परत करा"
 msgid "Loan Expired"
 msgstr "ऋण कालबाह्य झाले"
 
-#: ReturnForm.html books/custom_carousel_card.html.jinja
+#: ReturnForm.html.jinja books/custom_carousel_card.html.jinja
 msgid "Return book"
 msgstr "पुस्तक परत करा"
 
@@ -5373,7 +5373,7 @@ msgstr "अलीकडील क्रियाकलाप"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "<a href=\"%(key)s\">तुमच्या</a>कडून"
 
-#: BookByline.html lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "%(name)s द्वारे"
@@ -7713,34 +7713,30 @@ msgstr "%(seller)s द्वारे विकले"
 msgid "When you buy books using these links the Internet Archive may earn a <a class=\"nostyle\" href=\"/help/faq/about#selling\">small commission</a>."
 msgstr "तुम्ही या दुव्यांचा वापर करून पुस्तके विकत घेतल्यास Internet Archive ला <a class=\"nostyle\" href=\"/help/faq/about#selling\">थोडे कमिशन</a> मिळू शकते."
 
-#: BookByline.html
+#: BookByline.html.jinja
 #, python-format
 msgid "%(n)s other"
 msgid_plural "%(n)s others"
 msgstr[0] "%(n)s इतर"
 msgstr[1] "%(n)s इतर"
 
-#: BookByline.html
+#: BookByline.html.jinja
 msgid "by an <em>unknown author</em>"
 msgstr "<em>अज्ञात लेखका</em>द्वारे"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Preview Book"
 msgstr "पुस्तकाचे पूर्वावलोकन करा"
 
-#: BookPreviewFloater.html
+#: BookPreviewFloater.html.jinja
 msgid "Book Preview"
 msgstr "पुस्तक पूर्वावलोकन"
-
-#: BookPreviewFloater.html
-msgid "See more about this book on Archive.org"
-msgstr "Archive.org वर या पुस्तकाबद्दल अधिक पहा"
 
 #: CarouselSkeleton.html.jinja
 msgid "Loading carousel"
 msgstr "कॅरोसेल लोड करत आहे"
 
-#: CheckWorldcat.html ReadingOptionsMenu.html
+#: CheckWorldcat.html.jinja ReadingOptionsMenu.html.jinja
 msgid "Nearby Libraries"
 msgstr "जवळपासच्या लायब्ररी"
 
@@ -7838,7 +7834,7 @@ msgstr "तुम्ही रांगेत पुढील असाल."
 msgid "All copies are checked out."
 msgstr "सर्व प्रती चेक आउट झाल्या आहेत."
 
-#: NotInLibrary.html
+#: NotInLibrary.html.jinja
 msgid "Not in Library"
 msgstr "लायब्ररीत नाही"
 
@@ -7855,11 +7851,11 @@ msgstr "%(authors)s द्वारे"
 msgid "My Book Review"
 msgstr "माझे पुस्तक परीक्षण"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside book"
 msgstr "पुस्तकात आतून शोधा"
 
-#: PreviewSearchInside.html
+#: PreviewSearchInside.html.jinja
 msgid "Search inside"
 msgstr "आतमध्ये शोधा"
 
@@ -7903,23 +7899,7 @@ msgstr "सध्याच्या फिल्टर्सशी कोणत�
 msgid "Retry without filters?"
 msgstr "फिल्टर्सशिवाय पुन्हा प्रयत्न करायचा का?"
 
-#: ReadButton.html
-msgid "Special Access"
-msgstr "विशेष प्रवेश"
-
-#: ReadButton.html
-msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
-msgstr "पात्र मुद्रण अपंगत्व असलेल्या वाचकांसाठी Internet Archive कडून विशेष ईबुक प्रवेश"
-
-#: ReadButton.html
-msgid "Borrow ebook from Internet Archive"
-msgstr "Internet Archive कडून ईबुक उधार घ्या"
-
-#: ReadButton.html
-msgid "Read ebook from Internet Archive"
-msgstr "Internet Archive कडून ईबुक वाचा"
-
-#: ReadingOptionsMenu.html
+#: ReadingOptionsMenu.html.jinja
 msgid "More reading options"
 msgstr "अधिक वाचन पर्याय"
 
@@ -7960,7 +7940,7 @@ msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages<
 msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d भाषेत</a>"
 msgstr[1] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d भाषांमध्ये</a>"
 
-#: SearchResultsWork.html TrendingBadge.html
+#: SearchResultsWork.html TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "हे फक्त लायब्ररीयन्सना दिसते."
 
@@ -8017,12 +7997,12 @@ msgid "Clear my rating"
 msgstr "माझे रेटिंग साफ करा"
 
 #. Shows the count of readers who added this book to their "Want to read" shelf, displayed on search result pages. %(want_to_read_count)s is a formatted integer (may include commas as thousands separators). Example: "2,389 Want to read".
-#: StarRatingsByline.html
+#: StarRatingsByline.html.jinja
 #, python-format
 msgid "%(want_to_read_count)s Want to read"
 msgstr "%(want_to_read_count)s वाचायचे आहे"
 
-#: StarRatingsComponent.html
+#: StarRatingsComponent.html.jinja
 #, python-format
 msgid "%(average)s (%(count)s rating)"
 msgid_plural "%(average)s (%(count)s ratings)"
@@ -8119,7 +8099,7 @@ msgstr "Open Library F.A.Q."
 msgid "Page %s"
 msgstr "पृष्ठ %s"
 
-#: TrendingBadge.html
+#: TrendingBadge.html.jinja
 #, python-format
 msgid "Trending: %(score).2f"
 msgstr "ट्रेंडिंग: %(score).2f"
@@ -9234,7 +9214,7 @@ msgstr "%(name)s मधून काढा"
 msgid "Removed from %(name)s"
 msgstr "%(name)s मधून काढले"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js
+#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
 msgid "Something went wrong. Please try again."
 msgstr "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा."
 
@@ -9668,7 +9648,7 @@ msgid_plural "On %(count)s lists"
 msgstr[0] "%(count)s यादीत"
 msgstr[1] "%(count)s याद्यांमध्ये"
 
-#: autocomplete.js lit/OlShelfActions.js
+#: catalog-combobox.js lit/OlShelfActions.js
 msgid "Recently used"
 msgstr "अलीकडे वापरलेले"
 
@@ -9935,6 +9915,10 @@ msgid "You need to give a value to %(name)s."
 msgstr "तुम्हाला %(name)s ला मूल्य द्यावे लागेल."
 
 #: edit.js
+msgid "Please choose a language from the suggestions."
+msgstr "कृपया सूचनांमधून एक भाषा निवडा."
+
+#: edit.js
 msgid "Please choose an author from the suggestions, or choose \"Create a new record for\" to add it."
 msgstr "कृपया सूचनांमधून एक लेखक निवडा, किंवा जोडण्यासाठी \"यासाठी नवीन नोंद तयार करा\" निवडा."
 
@@ -9943,12 +9927,21 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "कृपया सूचनांमधून एक मालिका निवडा, किंवा जोडण्यासाठी \"यासाठी नवीन नोंद तयार करा\" निवडा."
 
 #: edit.js
+msgid "Please choose a book from the suggestions."
+msgstr "कृपया सूचनांमधून एक पुस्तक निवडा."
+
+#: edit.js
 msgid "Please provide an excerpt."
 msgstr "कृपया एक उतारा द्या."
 
 #: edit.js
 msgid "That excerpt is too long."
 msgstr "तो उतारा खूप मोठा आहे."
+
+#: edit.js
+#, python-format
+msgid "From page %(pages)s."
+msgstr "पृष्ठ %(pages)s वरून."
 
 #: edit.js
 msgid "Please provide a label."
@@ -9971,19 +9964,12 @@ msgid "Failed to fetch fulltext search suggestions."
 msgstr "पूर्ण मजकूर शोध सूचना आणण्यात अयशस्वी."
 
 #: goodreads_import.js
-#, python-format
-msgid "%(count)s Book"
-msgid_plural "%(count)s Books"
-msgstr[0] "%(count)s पुस्तक"
-msgstr[1] "%(count)s पुस्तके"
-
-#: goodreads_import.js
-msgid "Go to your Reading Log"
-msgstr "तुमच्या वाचन नोंदीवर जा"
-
-#: goodreads_import.js
 msgid "Custom shelves are not supported"
 msgstr "सानुकूल शेल्फला समर्थन नाही"
+
+#: goodreads_import.js
+msgid "Book not in collection"
+msgstr "पुस्तक संग्रहात नाही"
 
 #: goodreads_import.js
 msgid "Failed to add book to reading log"
@@ -10002,8 +9988,15 @@ msgid "Imported"
 msgstr "आयात केले"
 
 #: goodreads_import.js
-msgid "Book not in collection"
-msgstr "पुस्तक संग्रहात नाही"
+#, python-format
+msgid "%(count)s Book"
+msgid_plural "%(count)s Books"
+msgstr[0] "%(count)s पुस्तक"
+msgstr[1] "%(count)s पुस्तके"
+
+#: goodreads_import.js
+msgid "Go to your Reading Log"
+msgstr "तुमच्या वाचन नोंदीवर जा"
 
 #: goodreads_import.js
 msgid "Interest recorded, thank you!"
@@ -10065,6 +10058,10 @@ msgstr "URL क्लिपबोर्डवर कॉपी केला"
 msgid "Copy embed code to clipboard:"
 msgstr "एम्बेड कोड क्लिपबोर्डवर कॉपी करा:"
 
+#: signup.js
+msgid "A qualifying program must be selected"
+msgstr "पात्र कार्यक्रम निवडणे आवश्यक आहे"
+
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be between 3 and 20 characters"
 msgstr "3 ते 20 वर्णांदरम्यान असणे आवश्यक आहे"
@@ -10076,10 +10073,6 @@ msgstr "वापरकर्तानावात फक्त अंक, अ�
 #: openlibrary/plugins/upstream/forms.py signup.js
 msgid "Must be a valid email address"
 msgstr "वैध ईमेल पत्ता असणे आवश्यक आहे"
-
-#: signup.js
-msgid "A qualifying program must be selected"
-msgstr "पात्र कार्यक्रम निवडणे आवश्यक आहे"
 
 #: snippets.js
 msgid "Sorry, snippets could not be loaded right now."
@@ -11284,6 +11277,27 @@ msgstr "[नोंद हटवली]"
 msgid "Unknown"
 msgstr "अज्ञात"
 
+#: openlibrary/core/lending.py
+#, python-format
+msgid "%(title)s using Read Aloud"
+msgstr "Read Aloud वापरून %(title)s"
+
+#: openlibrary/core/lending.py
+msgid "Special Access"
+msgstr "विशेष प्रवेश"
+
+#: openlibrary/core/lending.py
+msgid "Special ebook access from the Internet Archive for patrons with qualifying print disabilities"
+msgstr "पात्र मुद्रण अपंगत्व असलेल्या वाचकांसाठी Internet Archive कडून विशेष ईबुक प्रवेश"
+
+#: openlibrary/core/lending.py
+msgid "Borrow ebook from Internet Archive"
+msgstr "Internet Archive कडून ईबुक उधार घ्या"
+
+#: openlibrary/core/lending.py
+msgid "Read ebook from Internet Archive"
+msgstr "Internet Archive कडून ईबुक वाचा"
+
 #: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
 msgid "Library Explorer"
 msgstr "लायब्ररी एक्सप्लोरर"
@@ -12009,12 +12023,12 @@ msgstr[0] "%(count)d प्रलंबित आयटम थांबवला
 msgstr[1] "%(count)d प्रलंबित आयटम थांबवले."
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Assamese"
-msgstr "आसामी"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Azerbaijani"
 msgstr "अझरबैजानी"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Indonesian"
+msgstr "इंडोनेशियन"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Catalan"
@@ -12025,20 +12039,12 @@ msgid "Czech"
 msgstr "चेक"
 
 #: openlibrary/plugins/openlibrary/code.py
+msgid "Filipino"
+msgstr "फिलिपिनो"
+
+#: openlibrary/plugins/openlibrary/code.py
 msgid "Croatian"
 msgstr "क्रोएशियन"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Indonesian"
-msgstr "इंडोनेशियन"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Kannada"
-msgstr "कन्नड"
-
-#: openlibrary/plugins/openlibrary/code.py
-msgid "Marathi"
-msgstr "मराठी"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Romanian"
@@ -12049,24 +12055,32 @@ msgid "Sardinian"
 msgstr "सार्डिनियन"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Slovenian"
-msgstr "स्लोव्हेनियन"
-
-#: openlibrary/plugins/openlibrary/code.py
 msgid "Albanian"
 msgstr "अल्बेनियन"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Telugu"
-msgstr "तेलुगू"
+msgid "Slovenian"
+msgstr "स्लोव्हेनियन"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Ukrainian"
 msgstr "युक्रेनियन"
 
 #: openlibrary/plugins/openlibrary/code.py
-msgid "Filipino"
-msgstr "फिलिपिनो"
+msgid "Marathi"
+msgstr "मराठी"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Assamese"
+msgstr "आसामी"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Telugu"
+msgstr "तेलुगू"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Kannada"
+msgstr "कन्नड"
 
 #: openlibrary/plugins/openlibrary/contribute.py
 msgid "Fiction or nonfiction"
@@ -13387,4 +13401,19 @@ msgstr[1] "<b>%(count)s</b> व्यक्तींनी मदत केल�
 
 #~ msgid "Updating observations"
 #~ msgstr "निरीक्षणे अद्ययावत करत आहे"
+
+#~ msgid "Read your loan from %s"
+#~ msgstr "%s कडून तुमचे ऋण वाचा"
+
+#~ msgid "Listen to a reading from %s"
+#~ msgstr "%s कडून वाचन ऐका"
+
+#~ msgid "Read free online from %s"
+#~ msgstr "%s कडून विनामूल्य ऑनलाइन वाचा"
+
+#~ msgid "Borrow ebook from %s"
+#~ msgstr "%s कडून ईबुक उधार घ्या"
+
+#~ msgid "See more about this book on Archive.org"
+#~ msgstr "Archive.org वर या पुस्तकाबद्दल अधिक पहा"
 
