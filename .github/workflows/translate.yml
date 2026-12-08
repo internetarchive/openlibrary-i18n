@@ -142,10 +142,36 @@ jobs:
           # so none completed. The last completing run (36095667073, 2026-09-25)
           # used `claude-sonnet-5`; pin that known-good id so a default change
           # cannot silently break or alter the pipeline.
-          claude_args: "--max-turns 750 --permission-mode bypassPermissions --model claude-sonnet-5"
+          # --disallowedTools Agent: a session that hands its batch to a background
+          # subagent and then ends kills that subagent with the job, leaving a
+          # draft PR with only the empty starter commit (#491).
+          claude_args: "--max-turns 750 --permission-mode bypassPermissions --model claude-sonnet-5 --disallowedTools Agent"
           show_full_output: true
           claude_code_oauth_token: ${{ secrets.OL_BOT_CLAUDE_OAUTH_TOKEN }}
           github_token: ${{ secrets.OL_BOT_I18N_PAT }}
+
+      # Safety net for #491: the agent opens its draft PR with an empty commit
+      # before translating. If the session ends without pushing any translation,
+      # that PR has no changed files and would sit open forever. Close this
+      # shard's own PR (and delete its branch) when it changed nothing.
+      - name: Close this batch's PR if it changed nothing
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ secrets.OL_BOT_I18N_PAT }}
+          BATCH: ${{ toJSON(matrix.batch) }}
+        run: |
+          set -euo pipefail
+          DATE=$(date +%Y%m%d)
+          BASE=$(python3 -c "import json,os; b=json.loads(os.environ['BATCH']); print(f'i18n/ai-{b[0]}-' if len(b)==1 else 'i18n/ai-batch-')")
+          for BRANCH in "${BASE}${DATE}" "${BASE}${DATE}-2"; do
+            gh pr list --state open --head "$BRANCH" --json number,changedFiles \
+              --jq '.[] | select(.changedFiles == 0) | .number' \
+            | while IFS= read -r pr; do
+                echo "Closing PR #$pr ($BRANCH): no files changed."
+                gh pr close "$pr" --delete-branch \
+                  --comment "Closed automatically: this run pushed no translations, so the PR held only the empty starter commit (see #491)."
+              done
+          done
 
       - name: Merge translation PRs that pass required checks
         if: success()
