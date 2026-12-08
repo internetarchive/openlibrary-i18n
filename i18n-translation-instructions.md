@@ -19,6 +19,8 @@ Running in GitHub Actions:
 - Python 3.14 (the version openlibrary runs) with `babel` and `pytest` installed
 - `git` and `gh` configured with `GITHUB_TOKEN` (write access to this repo)
 
+Do every step yourself, in this session, in the foreground. Do not start subagents, forks or background tasks (the workflow blocks the `Agent` tool). Your session ending ends the job: background work is killed with it. On 2026-12-08 an agent handed its batch to a background fork and stopped, which left the empty PR #491.
+
 ---
 
 ## Step 1: Pre-flight
