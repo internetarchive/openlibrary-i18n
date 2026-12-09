@@ -174,7 +174,7 @@ msgstr "साफ करा"
 msgid "Status:"
 msgstr "स्थिती:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "सर्व"
 
@@ -602,7 +602,7 @@ msgstr "नवीन कृती नोंद तयार केली."
 msgid "Added new book."
 msgstr "नवीन पुस्तक जोडले."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "बंद करा"
 
@@ -760,71 +760,17 @@ msgstr "%(name)s या विषयासह पुस्तके शोधा
 msgid "Disambiguations"
 msgstr "निःसंदिग्धीकरण"
 
-#: trending.html
-msgid "Now"
-msgstr "आता"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "आज"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "या आठवड्यात"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "या महिन्यात"
-
-#: trending.html
-msgid "This Year"
-msgstr "या वर्षी"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "सर्व काळ"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "ट्रेंडिंग पुस्तके"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "समुदायातील वाचक त्यांच्या बुकशेल्फमध्ये काय जोडत आहेत ते पहा"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "सर्वात जुना ट्रेंडिंग डेटा ऑक्टोबर 2017 पासूनचा आहे"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "वाचायचे आहे"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "सध्या वाचत आहे"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "वाचले"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "वाचणे थांबवले"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "कोणीतरी %(k_hours_ago)s %(shelf)s म्हणून चिन्हांकित केले"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "%(time_unit)s मध्ये %(count)i वेळा नोंदवले"
-msgstr[1] "%(time_unit)s मध्ये %(count)i वेळा नोंदवले"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -855,6 +801,10 @@ msgstr "या आवृत्तीवर परत जा"
 msgid "Read \"%(title)s\""
 msgstr "\"%(title)s\" वाचा"
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "वाचले"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -869,7 +819,7 @@ msgstr "उधार घ्या"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "\"%(title)s\" साठी प्रतीक्षा यादीत सामील व्हा"
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "प्रतीक्षा यादीत सामील व्हा"
 
@@ -878,7 +828,7 @@ msgstr "प्रतीक्षा यादीत सामील व्हा
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "OpenLibrary वर \"%(title)s\" बद्दल अधिक जाणून घ्या"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "अधिक जाणून घ्या"
 
@@ -923,7 +873,7 @@ msgstr "भाषा"
 msgid "Search languages…"
 msgstr "भाषा शोधा…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "भाषा"
 
@@ -965,11 +915,11 @@ msgstr "जुळणारी पुस्तके किंवा लेखक
 msgid "Add a new book"
 msgstr "नवीन पुस्तक जोडा"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "लेखक"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "पुस्तके"
 
@@ -1365,10 +1315,24 @@ msgstr "तुमच्या उधार इतिहासात कोणत
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "उधार घेण्यासाठी <a href=\"/search\">पुस्तक शोधा</a>."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "सध्या वाचत आहे"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "वाचायचे आहे"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "आधीच वाचले"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "वाचणे थांबवले"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1386,7 +1350,7 @@ msgstr "या शेल्फवर कोणतीही पुस्तके
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "या वाचकाने आपली वाचन नोंद खाजगी ठेवणे निवडले आहे."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "अज्ञात लेखक"
 
@@ -1452,7 +1416,7 @@ msgstr "नाही, धन्यवाद"
 msgid "Yes! Please!"
 msgstr "हो! कृपया!"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "जतन करा"
 
@@ -1741,7 +1705,7 @@ msgstr "माझी परीक्षणे"
 msgid "My lists"
 msgstr "माझ्या याद्या"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "याद्या"
 
@@ -1936,6 +1900,18 @@ msgstr "पृष्ठ लोड वेळांचे विभाजन"
 msgid "Infobase Mean"
 msgstr "Infobase सरासरी"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "आज"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "या आठवड्यात"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "या महिन्यात"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "तारीख"
@@ -1948,7 +1924,7 @@ msgstr "पृष्ठ"
 msgid "Imports"
 msgstr "आयात"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "जोडा"
 
@@ -2136,6 +2112,10 @@ msgstr "दर दिवशी नवीन खाती"
 #: admin/index.html
 msgid "Members"
 msgstr "सदस्य"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "सर्व काळ"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3365,7 +3345,7 @@ msgstr "पुस्तक निवडण्यापूर्वी कृप�
 msgid "Select this book"
 msgstr "हे पुस्तक निवडा"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3561,7 +3541,7 @@ msgstr "ही कृती मोठ्या मालिकेचा भा�
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "उदा. Harry Potter, The Sword of Truth"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "मदत"
 
@@ -3577,7 +3557,7 @@ msgstr "या कृतीसाठी तुम्हाला काही �
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "हे ओळखकर्ते या कृतीच्या सर्व संस्करणांना लागू होतात, उदाहरणार्थ Wikidata कृती ओळखकर्ते. ISBN किंवा LCCN सारख्या संस्करण-विशिष्ट ओळखकर्त्यांसाठी, संस्करण टॅबवर जा."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "%(title)s चे मुखपृष्ठ"
@@ -4114,6 +4094,22 @@ msgstr "हा दुवा काढा"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "\"चांगले\" म्हणजे कृपया स्पॅम दुवे नकोत. ते पुस्तकाशी संबंधित ठेवा. असंबंधित साइट्स काढल्या जाऊ शकतात. उघड स्पॅम कोणत्याही दयेशिवाय हटवला जाईल."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "या आवृत्तीत जोडा"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "पुढे जाण्यासाठी कृपया पुन्हा लॉग इन करा."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "हे आता येथे पूर्ववत करता येणार नाही. आवृत्तीचा इतिहास अजूनही ते परत करू शकतो."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "उधार घेतले"
@@ -4151,7 +4147,7 @@ msgstr "मदत हवी"
 msgid "Getting the list ready…"
 msgstr "यादी तयार करत आहे…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "कार्ये"
 
@@ -4345,6 +4341,102 @@ msgstr "प्रकल्प म्हणजे काय?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "पुस्तकांची निश्चित यादी आणि त्याबद्दल विचारले जाणारे तपशील, जसे की \"सर्वाधिक वाचलेल्या पुस्तकांची मुखपृष्ठे आणि पृष्ठ संख्या.\" Open Library लायब्ररीयन्स ते सेट करतात. कार्ये यादीतून यादृच्छिक क्रमाने येतात."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "एक भाषा निवडा"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "भाषा गाळा"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "कोणतीही जुळणारी भाषा नाही"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "इतर संस्करणे सांगतात…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, %(count)d संस्करणावर"
+msgstr[1] "%(value)s, %(count)d संस्करणांवर"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "तुमच्या संपादनाबद्दल टिप्पणी जोडा"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "टिप्पणी संपादित करा"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "तुम्हाला ते कुठे सापडले"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "वगळा"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "अन्यथा, येथे शोधा:"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "येथे शोधा:"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "या संस्करणाला ISBN नाही, त्यामुळे हे दुवे शीर्षक आणि लेखकाने शोधतात. काहीही कॉपी करण्यापूर्वी प्रकाशक आणि वर्ष जुळतात का ते तपासा."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "उत्तर कसे द्यावे"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "मार्गदर्शक तत्त्व"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "ही आवृत्ती पूर्ण झाली आहे. धन्यवाद!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "धन्यवाद!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "पूर्ववत करा: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "पूर्ववत करा"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "तुम्ही जोडले: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "तुम्ही %(fields)s शोधले आणि ते सापडले नाही. त्यानेही मदत होते, आणि आम्ही तुम्हाला पुन्हा विचारणार नाही."
+msgstr[1] "तुम्ही %(fields)s शोधले आणि ते सापडले नाहीत. त्यानेही मदत होते, आणि आम्ही तुम्हाला पुन्हा विचारणार नाही."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "तुम्ही काही फील्ड वगळले. ते अजूनही वर आणि पानावर उघडे आहेत."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "मदत करण्यासाठी दुसरे पुस्तक शोधा"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -4979,7 +5071,7 @@ msgstr "ऋणे आणि आरक्षणे"
 msgid "Your Loans"
 msgstr "तुमची उधारी"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "चेक आउट केले"
 
@@ -5175,6 +5267,28 @@ msgstr "डेटा गुणवत्ता तक्ता"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "गुणवत्ता निकष"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "मागील पृष्ठ"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "पुढील पृष्ठ"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "कॅरोसेल पृष्ठे"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "{total} पैकी {page} पृष्ठावर जा"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "{total} पैकी {page} पृष्ठ"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5394,6 +5508,10 @@ msgstr "शेवटचे सुधारित %(date)s"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "माझ्या याद्या (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "माझ्या याद्या"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5731,7 +5849,7 @@ msgstr "या लेखकाची अधिक पुस्तके पह�
 msgid "Publisher"
 msgstr "प्रकाशक"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -5970,7 +6088,7 @@ msgstr "ठिकाण"
 msgid "Person"
 msgstr "व्यक्ती"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "प्रगत शोध"
 
@@ -6188,20 +6306,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "एक मिनिट आहे? समुदाय प्रकल्पात मदत करा"
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "दृष्टी"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "आजवर प्रकाशित झालेल्या प्रत्येक पुस्तकाची यादी, जी कोणीही संपादित करू शकते."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Bluesky वर Open Library"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "X वर Open Library"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X (ट्विटर)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "GitHub वर Open Library"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "फूटर"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "शोधा"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "योगदान द्या"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "अलीकडील संपादने"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "लायब्ररीयन्स पोर्टल"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "स्वयंसेवक"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "आमच्यासोबत भागीदारी करा"
+msgid "Develop"
+msgstr "विकसित करा"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "डेव्हलपर केंद्र"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "नोकऱ्या"
+msgid "API Documentation"
+msgstr "API दस्तऐवजीकरण"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "बल्क डेटा डंप्स"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "बॉट्स लिहिणे"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "रिलीज नोट्स"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "सहाय्य"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "मदत केंद्र"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "संपादन मार्गदर्शक"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "आमच्याशी संपर्क साधा"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "विषयी"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "दृष्टी"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "आमच्यासोबत भागीदारी करा"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6212,148 +6418,12 @@ msgid "Blog"
 msgstr "ब्लॉग"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "<a href=\"https://archive.org/\">Internet Archive</a> चा एक उपक्रम, जी 501(c)(3) ना-नफा संस्था आहे."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "सेवा अटी"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "शोधा"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "मुख्यपृष्ठावर जा"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "मुख्यपृष्ठ"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "पुस्तके एक्सप्लोर करा"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "लेखक एक्सप्लोर करा"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "विषय एक्सप्लोर करा"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "विषय"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "संग्रह एक्सप्लोर करा"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "संग्रह"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "या पृष्ठाच्या शीर्षस्थानी जा"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "शीर्षस्थानी परत जा"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "विकसित करा"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Open Library डेव्हलपर केंद्र एक्सप्लोर करा"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "डेव्हलपर केंद्र"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Open Library API एक्सप्लोर करा"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "API दस्तऐवजीकरण"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "बल्क Open Library डेटा"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "बल्क डेटा डंप्स"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "बॉट लिहा"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "बॉट्स लिहिणे"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "मदत केंद्र"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "संपर्क"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "आमच्याशी संपर्क साधा"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "संपादने सुचवा"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "संपादने सुचवणे"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Open Library मध्ये नवीन पुस्तक जोडा"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "रिलीज नोट्स"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Bluesky वर Open Library"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Twitter वर Open Library"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "GitHub वर Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Open Library लोगो"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library हा <a href=\"//archive.org/\">Internet Archive</a> चा एक उपक्रम आहे, जी एक 501(c)(3) नानफा संस्था आहे, जी इंटरनेट साइट्स आणि इतर सांस्कृतिक कलाकृतींची डिजिटल स्वरूपात डिजिटल लायब्ररी तयार करते. इतर <a href=\"//archive.org/projects/\">प्रकल्पांमध्ये</a> <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> आणि <a href=\"//archive-it.org\">archive-it.org</a> यांचा समावेश आहे"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6367,6 +6437,10 @@ msgstr "Open Library हे एक खुले, संपादनयोग्�
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Internet Archive चे Open Library: प्रत्येक पुस्तकासाठी एक पृष्ठ"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Open Library लोगो"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6397,10 +6471,6 @@ msgid "Log out"
 msgstr "लॉग आउट करा"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "योगदान द्या"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "कॅटलॉग सुधारा"
 
@@ -6415,10 +6485,6 @@ msgstr "संसाधने"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "मदत आणि समर्थन"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "लायब्ररीयन्स पोर्टल"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6666,6 +6732,10 @@ msgid "Through Tasks"
 msgstr "कार्यांद्वारे"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "संपादन कुठे केले गेले"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "कालावधी"
 
@@ -6767,6 +6837,15 @@ msgstr "समुदाय प्रकल्प प्रगती रात्
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "संपादन आणि संपादकांची एकूण संख्या ज्या दिवशी प्रथम मोजली गेली त्या दिवसापासून सुरू होते, त्यामुळे दीर्घ कालावधी मध्येच कुठेतरी सुरू होऊ शकतो."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "एखादे कार्य उघडणे, किंवा पुस्तकाच्या पानावरील ड्रॉवर उघडणे, येथे मोजले जात नाही. %(link_start)sMatomo मधील TaskForm आणि BookFill इव्हेंट पहा%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "विषय"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6945,7 +7024,7 @@ msgstr "Archive.org आयडी सिंक करा"
 msgid "View Book on Archive.org"
 msgstr "Archive.org वर पुस्तक पहा"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "अनाथ संस्करण"
 
@@ -7097,7 +7176,7 @@ msgstr "मूळ भाषा"
 msgid "Excerpts"
 msgstr "उतारे"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "पृष्ठ %(page)s"
@@ -7359,6 +7438,10 @@ msgstr "उदाहरण"
 msgid "Document Body:"
 msgstr "दस्तऐवज मुख्य भाग:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "संग्रह"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "समुदाय"
@@ -7568,10 +7651,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "%(user)s <a href=\"%(username)s/books/currently-reading\">सध्या वाचत असलेली</a>, <a href=\"%(username)s/books/already-read\">आधीच वाचलेली</a>, <a href=\"%(username)s/books/want-to-read\">वाचायची असलेली</a>, आणि <a href=\"%(username)s/books/stopped-reading\">वाचणे थांबवलेली</a> पुस्तके येथे आहेत!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "माझ्या याद्या"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "सर्व पहा"
 
@@ -7583,7 +7662,7 @@ msgstr "अद्याप कोणतीही संपादने नाह
 msgid "Members:"
 msgstr "सदस्य:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "%(year)s मध्ये प्रथम प्रकाशित"
@@ -7612,6 +7691,10 @@ msgstr[1] "%(count)d वैशिष्ट्यीकृत संस्कर�
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "सर्व %(count)d संस्करणे पहायची का?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "शोधा:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7783,7 +7866,7 @@ msgstr "पुढील विभागाकडे जा"
 msgid "Expires"
 msgstr "कालबाह्य होते"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "%(authors)s द्वारे"
@@ -7808,29 +7891,29 @@ msgstr "Internet Archive कडून उधार घेतले: %(title)s"
 msgid "Loading indicator"
 msgstr "लोडिंग सूचक"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "तुम्ही प्रतीक्षा यादीत <strong>पुढील</strong> आहात"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "तुम्ही प्रतीक्षा यादीत %(wlsize)d पैकी <strong>#%(spot)d</strong> आहात."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "प्रतीक्षा यादी सोडा"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "रांगेत वाचक: %(count)s"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "तुम्ही रांगेत पुढील असाल."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "सर्व प्रती चेक आउट झाल्या आहेत."
 
@@ -7911,40 +7994,40 @@ msgstr "संबंधित..."
 msgid "Lists & Series"
 msgstr "याद्या आणि मालिका"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "यात जोडले"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "पुस्तक %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "अधिक दाखवा"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "कमी दाखवा"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "संस्करण %(id)s चे मुखपृष्ठ"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
 msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d भाषेत</a>"
 msgstr[1] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d भाषांमध्ये</a>"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "यात जोडले"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "पुस्तक %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "अधिक दाखवा"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "कमी दाखवा"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "संस्करण %(id)s चे मुखपृष्ठ"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "हे फक्त लायब्ररीयन्सना दिसते."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "कृती शीर्षक"
 
@@ -8195,18 +8278,6 @@ msgid "%(field)s added"
 msgstr "%(field)s जोडले"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "उत्तर कसे द्यावे"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "या संस्करणाला ISBN नाही, त्यामुळे हे दुवे शीर्षक आणि लेखकाने शोधतात. काहीही कॉपी करण्यापूर्वी प्रकाशक आणि वर्ष जुळतात का ते तपासा."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "मार्गदर्शक तत्त्व"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "हे संपादन कसे चुकते"
 
@@ -8271,18 +8342,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG किंवा WebP, 10 MB पर्यंत."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "एक भाषा निवडा"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "भाषा गाळा"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "कोणतीही जुळणारी भाषा नाही"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8298,35 +8357,42 @@ msgid "View scan"
 msgstr "स्कॅन पहा"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "इतर संस्करणे सांगतात…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, %(count)d संस्करणावर"
-msgstr[1] "%(value)s, %(count)d संस्करणांवर"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "तुमच्या संपादनाबद्दल टिप्पणी जोडा"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "टिप्पणी संपादित करा"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "तुम्हाला ते कुठे सापडले"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "जतन करा आणि पुढे जा"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "वगळा"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "या आवृत्तीत गहाळ"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "जोडले"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "सापडले नाही"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "जतन केले. धन्यवाद!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "शोधल्याबद्दल धन्यवाद"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: तुम्हाला ते सापडले नाही याची आम्ही नोंद घेतली आहे."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "आधीच भरलेले"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: तुमचे पान उघडे असताना कोणीतरी ते जोडले. ते पाहण्यासाठी पान पुन्हा लोड करा."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9148,10 +9214,6 @@ msgstr "HTML ब्लॉक"
 msgid "View source"
 msgstr "स्रोत पहा"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "पूर्ववत करा"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "पुन्हा करा"
@@ -9214,35 +9276,9 @@ msgstr "%(name)s मधून काढा"
 msgid "Removed from %(name)s"
 msgstr "%(name)s मधून काढले"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "कॅरोसेल"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "मागील पृष्ठ"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "पुढील पृष्ठ"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "कॅरोसेल पृष्ठे"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "{total} पैकी {page} पृष्ठावर जा"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "{total} पैकी {page} पृष्ठ"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -9989,6 +10025,11 @@ msgstr "आयात केले"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "चेतावणी: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s पुस्तक"
@@ -10091,6 +10132,14 @@ msgstr "हा तुकडा हटवायचा? ही क्रिया 
 msgid "Show %(count)s more"
 msgstr "%(count)s अधिक दाखवा"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "कार्ये पान"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "पुस्तकाचे पान"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "परतणारे"
@@ -10153,6 +10202,11 @@ msgstr "सर्व संपादकांपैकी %(share)s"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "एकूणच प्रति संपादक ≈ %(count)s संपादनांच्या तुलनेत"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "उत्तरांपैकी %(share)s"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "असे दिसते की त्या तपशीलांसह आमच्याकडे कोणीही नाही."
@@ -10199,15 +10253,9 @@ msgstr "%(name)s हा नवीन विषय प्रकारासह �
 msgid "collection"
 msgstr "संग्रह"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "%(menu)s नोंदी दर्शवा"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "शोधा:"
+msgid "No matching records found"
+msgstr "जुळणारे रेकॉर्ड आढळले नाहीत"
 
 #: editions-table/index.js
 #, python-format
@@ -10224,12 +10272,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(एकूण %(max)s नोंदींमधून फिल्टर केलेले)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "जुळणारे रेकॉर्ड आढळले नाहीत"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "तक्त्यात कोणताही डेटा उपलब्ध नाही"
+msgid "Sort by publish date"
+msgstr "प्रकाशन तारखेनुसार क्रमवारी लावा"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10240,8 +10284,8 @@ msgid "Sort earliest to latest"
 msgstr "जुने ते नवीनतम क्रमवारी लावा"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "प्रकाशन तारखेनुसार क्रमवारी लावा"
+msgid "Available to read"
+msgstr "वाचण्यासाठी उपलब्ध"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10252,8 +10296,9 @@ msgid "Sort by editions to read"
 msgstr "वाचण्यासाठी आवृत्त्यांनुसार क्रमवारी लावा"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "वाचण्यासाठी उपलब्ध"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "%(menu)s नोंदी दर्शवा"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10707,6 +10752,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sस्कॅन%(link_end)s मजकूर स्वतः दाखवतो, आणि भाषांतर शीर्षक पृष्ठावर त्याच्या भाषांतरकाराचे नाव देते."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "तुमच्याकडे पुस्तक असल्यास, मजकुराच्या भाषेनुसार जा. भाषांतरात शीर्षक पानावर भाषांतरकाराचे नाव नमूद केलेले असते."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "कृतीची संस्करणे सहसा एकच भाषा सामायिक करतात, पण भाषांतर करणार नाही. या संस्करणाचा स्वतःचा मजकूर तपासा."
 
@@ -10740,6 +10789,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sस्कॅन%(link_end)s मध्ये प्रत्येक पान आहे. मुख्य मजकुराच्या शेवटी जा आणि शेवटचे क्रमांकित पान वापरा."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "तुमच्याकडे पुस्तक असल्यास, मुख्य मजकुराच्या शेवटी जा आणि शेवटचे क्रमांकित पान वापरा."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "कॅटलॉग्स front matter वेगळ्या पद्धतीने मोजतात, त्यामुळे काही पानांच्या फरकातील संख्या हीच गणना मानली जाते. मुख्य मजकुराचे शेवटचे क्रमांकित पान वापरा."
 
@@ -10767,6 +10820,10 @@ msgstr "Google Books Fiction / Fantasy सारख्या Categories सू�
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sस्कॅन%(link_end)s मागील मुखपृष्ठ आणि कोणतेही जॅकेट फ्लॅप्स दाखवतो, जे सहसा हे कोणत्या प्रकारचे पुस्तक आहे हे सांगतात."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "तुमच्याकडे पुस्तक असल्यास, मागील मुखपृष्ठ आणि कोणतेही जॅकेट फ्लॅप्स सहसा हे कोणत्या प्रकारचे पुस्तक आहे ते सांगतात."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10819,13 +10876,17 @@ msgid "Who published this edition?"
 msgstr "हे संस्करण कोणी प्रकाशित केले?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "छाप शीर्षक पृष्ठावर आणि मणक्यावर छापलेली असते. Library of Congress ती शीर्षक पृष्ठावरून कॉपी करते, आणि WorldCat ती Publisher अंतर्गत सूचीबद्ध करते. Google Books सहसा त्याऐवजी मूळ कंपनीचे नाव देते."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "लायब्ररी ऑफ काँग्रेस शीर्षक पानावरून इम्प्रिंट कॉपी करते, आणि WorldCat ते Publisher अंतर्गत सूचीबद्ध करते. Google Books अनेकदा त्याऐवजी मूळ कंपनीचे नाव देते."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sस्कॅन%(link_end)s शीर्षक पृष्ठ दाखवतो. तेथे छापलेली छाप जशीच्या तशी कॉपी करा."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "तुमच्याकडे पुस्तक असल्यास, शीर्षक पानावर किंवा मणक्यावर छापलेले असेल तसे इम्प्रिंट कॉपी करा."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10848,13 +10909,17 @@ msgid "When was this edition published?"
 msgstr "हे संस्करण कधी प्रकाशित झाले?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "कॉपीराइट पृष्ठ वर्ष देते, सहसा प्रकाशकाच्या शेजारी. Google Books ते Published म्हणून, WorldCat Date म्हणून, आणि Library of Congress नोंद Published ओळीचा भाग म्हणून सूचीबद्ध करते."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books वर्ष Published म्हणून सूचीबद्ध करते, WorldCat ते Date म्हणून, आणि लायब्ररी ऑफ काँग्रेसची नोंद ते Published ओळीचा भाग म्हणून दाखवते."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sस्कॅन%(link_end)s कॉपीराइट पृष्ठ दाखवतो, जो हे संस्करण कधी आले ते वर्ष देतो."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "तुमच्याकडे पुस्तक असल्यास, कॉपीराइट पान या आवृत्तीच्या प्रकाशनाचे वर्ष देते, अनेकदा प्रकाशकाच्या शेजारी."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10873,13 +10938,17 @@ msgid "What is this edition's ISBN?"
 msgstr "या संस्करणाचा ISBN काय आहे?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBN कॉपीराइट पृष्ठावर आणि मागील मुखपृष्ठावर, बारकोडच्या वर छापलेला असतो. पुस्तक हातात नसल्यास, शीर्षक आणि लेखकाने WorldCat किंवा Google Books शोधा, ज्याचा प्रकाशक, वर्ष आणि स्वरूप यासारखे जुळते ती नोंद उघडा, आणि तिने सूचीबद्ध केलेला ISBN कॉपी करा."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "शीर्षक आणि लेखकानुसार WorldCat किंवा Google Books मध्ये शोधा, ज्या नोंदीचे प्रकाशक, वर्ष आणि स्वरूप यांच्याशी जुळते ती उघडा, आणि त्यात सूचीबद्ध ISBN कॉपी करा."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sस्कॅन%(link_end)s कॉपीराइट पृष्ठ आणि मागील मुखपृष्ठ दाखवतो, जेथे ISBN छापलेला असतो."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "तुमच्याकडे पुस्तक असल्यास, ISBN कॉपीराइट पानावर आणि मागील मुखपृष्ठावर, बारकोडच्या वर छापलेले असते."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10917,6 +10986,10 @@ msgstr "या ISBN साठी Library of Congress कॅटलॉग शो�
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sस्कॅन%(link_end)s कॉपीराइट पृष्ठ दाखवतो. 1970 च्या दशकापासूनची पुस्तके सहसा तेथे, कॅटलॉगिंग डेटामध्ये LCCN छापतात."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "तुमच्याकडे पुस्तक असल्यास, कॉपीराइट पान तपासा. १९७० च्या दशकापासूनची पुस्तके अनेकदा तेथे, सूचीकरण माहितीत LCCN छापतात."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -10973,6 +11046,10 @@ msgstr "फक्त अंक, उदाहरणार्थ 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "मी एक मुद्रित नोंद उघडली आणि तिचा प्रकाशक आणि संस्करण याच्याशी जुळतात."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "तुम्हाला आधी ते उधार घ्यावे लागेल."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11246,8 +11323,18 @@ msgstr "हे फील्ड येथे भरता येत नाही.
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "पुस्तकाच्या पानावरून %(field)s भरले"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "Open Library कार्यांमधून %(field)s भरले"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "%(field)s भरणे पूर्ववत केले"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11868,6 +11955,26 @@ msgstr "फक्त सुरू न झालेला प्रकल्प �
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "प्रकल्प हटवला आहे."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "आता"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "या वर्षी"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "कोणीतरी %(k_hours_ago)s %(shelf)s म्हणून चिन्हांकित केले"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "%(time_unit)s मध्ये %(count)i वेळा नोंदवले"
+msgstr[1] "%(time_unit)s मध्ये %(count)i वेळा नोंदवले"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12761,6 +12868,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "तुम्हाला पुस्तक URL जोडण्याची परवानगी नाही."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "दुवे http:// किंवा https:// ने सुरू होणारे वेब पत्ते असावे लागतात."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "यादीतून शैली निवडा."
 
@@ -13003,24 +13114,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "ज्या व्यक्तींचा आवृत्ती किंवा कृतीमधील पहिला बदल या कालावधीत येतो, तो त्यांनी कुठेही केला असला तरी."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "कार्ये पृष्ठावरून जतन केलेल्या संपादनांचा वाटा."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "कार्यांद्वारे, कार्ये पानावर किंवा पुस्तकाच्या पानावरील ड्रॉवरमध्ये जतन केलेल्या संपादनांचा वाटा."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "दोन्ही"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "कार्ये जतन"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "कार्ये पृष्ठावरून जतन केलेली संपादने."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "कार्यांद्वारे जतन केलेली संपादने: कार्ये पानावर, किंवा पुस्तकाच्या पानावरील ड्रॉवरमध्ये."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "कार्ये संपादक"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "कार्ये पृष्ठावरून संपादन जतन करणारे लोक. आठवडा आणि महिना दृश्यांमध्ये, अनेक दिवस जतन करणारी व्यक्ती एकदाच मोजली जाते."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "कार्यांद्वारे संपादन जतन केलेले लोक. आठवडा आणि महिना दृश्यांमध्ये, अनेक दिवशी जतन करणारी व्यक्ती एकदाच मोजली जाते."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -13029,6 +13144,14 @@ msgstr "प्रति कार्ये संपादक जतन"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "जतन करणाऱ्या प्रत्येक व्यक्तीसाठी कार्ये जतन."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "सापडले नाही"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "जतन करण्याऐवजी, एखादा तपशील सापडला नाही, किंवा खात्री नाही असे उत्तर. पुरेसे लोक असे उत्तर दिल्यावर, तो तपशील विचारणे बंद होते."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -13416,4 +13539,85 @@ msgstr[1] "<b>%(count)s</b> व्यक्तींनी मदत केल�
 
 #~ msgid "See more about this book on Archive.org"
 #~ msgstr "Archive.org वर या पुस्तकाबद्दल अधिक पहा"
+
+#~ msgid "Jobs"
+#~ msgstr "नोकऱ्या"
+
+#~ msgid "Go home"
+#~ msgstr "मुख्यपृष्ठावर जा"
+
+#~ msgid "Home"
+#~ msgstr "मुख्यपृष्ठ"
+
+#~ msgid "Explore Books"
+#~ msgstr "पुस्तके एक्सप्लोर करा"
+
+#~ msgid "Explore authors"
+#~ msgstr "लेखक एक्सप्लोर करा"
+
+#~ msgid "Explore subjects"
+#~ msgstr "विषय एक्सप्लोर करा"
+
+#~ msgid "Explore collections"
+#~ msgstr "संग्रह एक्सप्लोर करा"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "या पृष्ठाच्या शीर्षस्थानी जा"
+
+#~ msgid "Return to Top"
+#~ msgstr "शीर्षस्थानी परत जा"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Open Library डेव्हलपर केंद्र एक्सप्लोर करा"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Open Library API एक्सप्लोर करा"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "बल्क Open Library डेटा"
+
+#~ msgid "Write a bot"
+#~ msgstr "बॉट लिहा"
+
+#~ msgid "Contact"
+#~ msgstr "संपर्क"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "संपादने सुचवा"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "संपादने सुचवणे"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Open Library मध्ये नवीन पुस्तक जोडा"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Twitter वर Open Library"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library हा <a href=\"//archive.org/\">Internet Archive</a> चा एक उपक्रम आहे, जी एक 501(c)(3) नानफा संस्था आहे, जी इंटरनेट साइट्स आणि इतर सांस्कृतिक कलाकृतींची डिजिटल स्वरूपात डिजिटल लायब्ररी तयार करते. इतर <a href=\"//archive.org/projects/\">प्रकल्पांमध्ये</a> <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> आणि <a href=\"//archive-it.org\">archive-it.org</a> यांचा समावेश आहे"
+
+#~ msgid "No data available in table"
+#~ msgstr "तक्त्यात कोणताही डेटा उपलब्ध नाही"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "छाप शीर्षक पृष्ठावर आणि मणक्यावर छापलेली असते. Library of Congress ती शीर्षक पृष्ठावरून कॉपी करते, आणि WorldCat ती Publisher अंतर्गत सूचीबद्ध करते. Google Books सहसा त्याऐवजी मूळ कंपनीचे नाव देते."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "कॉपीराइट पृष्ठ वर्ष देते, सहसा प्रकाशकाच्या शेजारी. Google Books ते Published म्हणून, WorldCat Date म्हणून, आणि Library of Congress नोंद Published ओळीचा भाग म्हणून सूचीबद्ध करते."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBN कॉपीराइट पृष्ठावर आणि मागील मुखपृष्ठावर, बारकोडच्या वर छापलेला असतो. पुस्तक हातात नसल्यास, शीर्षक आणि लेखकाने WorldCat किंवा Google Books शोधा, ज्याचा प्रकाशक, वर्ष आणि स्वरूप यासारखे जुळते ती नोंद उघडा, आणि तिने सूचीबद्ध केलेला ISBN कॉपी करा."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "कार्ये पृष्ठावरून जतन केलेल्या संपादनांचा वाटा."
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "कार्ये पृष्ठावरून जतन केलेली संपादने."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "कार्ये पृष्ठावरून संपादन जतन करणारे लोक. आठवडा आणि महिना दृश्यांमध्ये, अनेक दिवस जतन करणारी व्यक्ती एकदाच मोजली जाते."
 

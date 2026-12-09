@@ -176,7 +176,7 @@ msgstr "Очистити"
 msgid "Status:"
 msgstr "Статус:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "Усе"
 
@@ -604,7 +604,7 @@ msgstr "Створено новий запис твору."
 msgid "Added new book."
 msgstr "Додано нову книгу."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "Закрити"
 
@@ -763,72 +763,17 @@ msgstr "Шукати книги з темою %(name)s."
 msgid "Disambiguations"
 msgstr "Роз'яснення"
 
-#: trending.html
-msgid "Now"
-msgstr "Зараз"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "Сьогодні"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "Цього тижня"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "Цього місяця"
-
-#: trending.html
-msgid "This Year"
-msgstr "Цього року"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "За весь час"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "Популярні книги"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "Погляньте, що читачі зі спільноти додають на полиці"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "Найранніші дані про тенденції — з жовтня 2017 року"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "Хочу прочитати"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "Зараз читаю"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "Читати"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "Читання припинено"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "Хтось позначив як \"%(shelf)s\" %(k_hours_ago)s"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "Зафіксовано %(count)i раз %(time_unit)s"
-msgstr[1] "Зафіксовано %(count)i рази %(time_unit)s"
-msgstr[2] "Зафіксовано %(count)i разів %(time_unit)s"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -859,6 +804,10 @@ msgstr "Відкотити до цієї зміни"
 msgid "Read \"%(title)s\""
 msgstr "Читати \"%(title)s\""
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "Читати"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -873,7 +822,7 @@ msgstr "Позичити"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "Приєднатися до списку очікування для «%(title)s»"
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "Приєднатися до списку очікування"
 
@@ -882,7 +831,7 @@ msgstr "Приєднатися до списку очікування"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "Дізнатися більше про «%(title)s» на OpenLibrary"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "Дізнатися більше"
 
@@ -927,7 +876,7 @@ msgstr "Мова"
 msgid "Search languages…"
 msgstr "Пошук мов…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "Мови"
 
@@ -971,11 +920,11 @@ msgstr "Немає відповідних книг або авторів"
 msgid "Add a new book"
 msgstr "Додати нову книгу"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Автори"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "Книги"
 
@@ -1380,10 +1329,24 @@ msgstr "У вашій історії позичень немає позик."
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Знайдіть книгу</a> для позичення."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "Зараз читаю"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "Хочу прочитати"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Прочитано"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "Читання припинено"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1401,7 +1364,7 @@ msgstr "У цій полиці немає книг"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Цей користувач вирішив зробити свій читацький журнал приватним."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Невідомий автор"
 
@@ -1467,7 +1430,7 @@ msgstr "Ні, дякую"
 msgid "Yes! Please!"
 msgstr "Так! Будь ласка!"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "Зберегти"
 
@@ -1759,7 +1722,7 @@ msgstr "Мої відгуки"
 msgid "My lists"
 msgstr "Мої списки"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Списки"
 
@@ -1955,6 +1918,18 @@ msgstr "Розподіл часу завантаження сторінки"
 msgid "Infobase Mean"
 msgstr "Середнє значення Infobase"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "Сьогодні"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "Цього тижня"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "Цього місяця"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "Дата"
@@ -1967,7 +1942,7 @@ msgstr "Сторінка"
 msgid "Imports"
 msgstr "Імпорт"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "Додати"
 
@@ -2155,6 +2130,10 @@ msgstr "Нових облікових записів за день"
 #: admin/index.html
 msgid "Members"
 msgstr "Учасники"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "За весь час"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3390,7 +3369,7 @@ msgstr "Будь ласка, пройдіть перевірку reCAPTCHA ви�
 msgid "Select this book"
 msgstr "Обрати цю книгу"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3588,7 +3567,7 @@ msgstr "Чи є цей твір частиною більшої серії?"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Напр.: Гаррі Поттер, Меч Правди"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "Допомога"
 
@@ -3604,7 +3583,7 @@ msgstr "Чи знаєте ви якісь ідентифікатори для ц
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Ці ідентифікатори застосовуються до всіх видань цього твору, наприклад ідентифікатори Wikidata. Для ідентифікаторів конкретних видань, таких як ISBN або LCCN, перейдіть на вкладку видання."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Обкладинка %(title)s"
@@ -4141,6 +4120,22 @@ msgstr "Видалити це посилання"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "Під \"хорошими\" маються на увазі ті, що мають відношення до книги. Недоречні посилання будуть видалятися. Явний спам видалятиметься без вагань."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "Додати до цього видання"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "Щось пішло не так. Спробуйте ще раз."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "Будь ласка, увійдіть знову, щоб продовжити."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "Це більше не можна скасувати тут. Історія видання все ще може це повернути."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "Позичено"
@@ -4178,7 +4173,7 @@ msgstr "Потрібна допомога"
 msgid "Getting the list ready…"
 msgstr "Підготовка списку…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "Завдання"
 
@@ -4372,6 +4367,104 @@ msgstr "Що таке проєкт?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "Фіксований список книг та деталей, про які запитують, наприклад, «обкладинки та кількість сторінок для найчитаніших книг». Їх створюють бібліотекарі Open Library. Завдання надходять зі списку у випадковому порядку."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "Оберіть мову"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "Фільтрувати мови"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "Відповідної мови не знайдено"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "Інші видання зазначають…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, у %(count)d виданні"
+msgstr[1] "%(value)s, у %(count)d виданнях"
+msgstr[2] "%(value)s, у %(count)d виданнях"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "Додати коментар до вашого редагування"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "Коментар до редагування"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "Де ви це знайшли"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "Пропустити"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "Інакше знайдіть це на"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "Знайдіть це на"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "У цього видання немає ISBN, тому ці посилання шукають за назвою та автором. Перш ніж щось копіювати, перевірте, чи збігаються видавець і рік."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "Як відповісти"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "Настанова"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "Це видання завершено. Дякуємо!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "Дякуємо!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "Скасувати: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "Відмінити"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "Ви додали: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "Ви шукали %(fields)s і не змогли знайти це. Це теж допомагає, і ми більше не питатимемо вас про це."
+msgstr[1] "Ви шукали %(fields)s і не змогли знайти їх. Це теж допомагає, і ми більше не питатимемо вас про це."
+msgstr[2] "Ви шукали %(fields)s і не змогли знайти їх. Це теж допомагає, і ми більше не питатимемо вас про це."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "Ви пропустили деякі поля. Вони все ще відкриті вище і на сторінці."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "Знайти іншу книгу, щоб допомогти"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -5006,7 +5099,7 @@ msgstr "Позики та резервування"
 msgid "Your Loans"
 msgstr "Ваші позичення"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "Позичено"
 
@@ -5205,6 +5298,28 @@ msgstr "Таблиця якості даних"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "Критерії якості"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "Попередня сторінка"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "Наступна сторінка"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "Сторінки каруселі"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "Перейти на сторінку {page} з {total}"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "Сторінка {page} з {total}"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5431,6 +5546,10 @@ msgstr "Востаннє змінено %(date)s"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "Мої списки (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "Мої списки"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5768,7 +5887,7 @@ msgstr "Побачити більше книг від цього автора і
 msgid "Publisher"
 msgstr "Видавець"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -6012,7 +6131,7 @@ msgstr "Місце"
 msgid "Person"
 msgstr "Людина"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Розширений пошук"
 
@@ -6232,20 +6351,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "Є хвилинка? Допоможіть із проєктом спільноти."
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "Бачення"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "Каталог усіх коли-небудь опублікованих книг, який може редагувати будь-хто."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Open Library в Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "Open Library в X"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "Open Library на GitHub"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "Підвал"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "Досліджуйте"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "Зробити внесок"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "Нещодавні зміни"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "Бібліотекарський портал"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "Стати волонтером"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "Стати партнером"
+msgid "Develop"
+msgstr "Розробка"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "Центр розробників"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "Роботи"
+msgid "API Documentation"
+msgstr "Документація API"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "Дампи даних"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "Написання ботів"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "Нотатки про випуск"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "Підтримка"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "Центр допомоги"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "Посібник з редагування"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "Зв'язатися з нами"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "Про проєкт"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "Бачення"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "Стати партнером"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6256,148 +6463,12 @@ msgid "Blog"
 msgstr "Блог"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "Ініціатива <a href=\"https://archive.org/\">Internet Archive</a>, некомерційної організації 501(c)(3)."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "Умови використання"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "Досліджуйте"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "Перейти на головну"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "Головна"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "Дослідити книги"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "Дослідити авторів"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "Дослідити теми"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "Теми"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "Дослідити колекції"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "Колекції"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "Перейти на верх цієї сторінки"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "Повернутися наверх"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "Розробка"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Дослідити центр розробників Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "Центр розробників"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Дослідити API Open Library"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "Документація API"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Дані Open Library"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "Дампи даних"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "Написати бота"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "Написання ботів"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "Центр допомоги"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "Контакт"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "Зв'язатися з нами"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "Запропонувати зміну"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "Запропонувати зміну"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Додати нову книгу до Open Library"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "Нотатки про випуск"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Open Library в Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Open Library в Twitter"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "Open Library на GitHub"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Логотип Open Library"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library — це ініціатива <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) неприбуткової організації, що займається побудовою цифрової бібліотеки інтернет-сайтів та інших культурних артифактів. Інші <a href=\"//archive.org/projects/\">проєкти</a> включають <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> і  <a href=\"//archive-it.org\">archive-it.org</a>"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6411,6 +6482,10 @@ msgstr "Open Library — це відкритий бібліотечний кат
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Open Library від Internet Archive: одна сторінка для кожної книги"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Логотип Open Library"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6441,10 +6516,6 @@ msgid "Log out"
 msgstr "Вийти"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "Зробити внесок"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "Покращити каталог"
 
@@ -6459,10 +6530,6 @@ msgstr "Ресурси"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "Допомога і підтримка"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "Бібліотекарський портал"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6711,6 +6778,10 @@ msgid "Through Tasks"
 msgstr "Через Завдання"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "Де було зроблено зміну"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "Період"
 
@@ -6812,6 +6883,15 @@ msgstr "Прогрес проєктів спільноти підраховує�
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "Загальна кількість редагувань і редакторів відраховується від дня, коли їх уперше підрахували, тому довші періоди можуть починатися з середини."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "Відкриття завдання або шухляди на сторінці книги тут не враховується. Див. %(link_start)sподії TaskForm і BookFill у Matomo%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "Теми"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6990,7 +7070,7 @@ msgstr "Синхронізувати Archive.org ID"
 msgid "View Book on Archive.org"
 msgstr "Переглянути книгу на Archive.org"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "Видання-сирота"
 
@@ -7142,7 +7222,7 @@ msgstr "Оригінальна мова"
 msgid "Excerpts"
 msgstr "Виноска"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "Сторінка %(page)s"
@@ -7404,6 +7484,10 @@ msgstr "Приклад"
 msgid "Document Body:"
 msgstr "Тіло документа:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "Колекції"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "Спільнота"
@@ -7614,10 +7698,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "Ось книги, які %(user)s <a href=\"%(username)s/books/currently-reading\">читає зараз</a>, <a href=\"%(username)s/books/already-read\">вже прочитав</a>, <a href=\"%(username)s/books/want-to-read\">хоче прочитати</a> та <a href=\"%(username)s/books/stopped-reading\">припинив читати</a>!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "Мої списки"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "Побачити все"
 
@@ -7629,7 +7709,7 @@ msgstr "Немає редагувань. Поки що."
 msgid "Members:"
 msgstr "Учасники:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Вперше опубліковано в %(year)s"
@@ -7659,6 +7739,10 @@ msgstr[2] "Показуємо %(count)d вибраних видань."
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "Показати усі %(count)d видання?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "Пошук:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7835,7 +7919,7 @@ msgstr "Перейти до наступного розділу"
 msgid "Expires"
 msgstr "Закінчується"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "автор: %(authors)s"
@@ -7861,29 +7945,29 @@ msgstr "Позичено з Internet Archive: %(title)s"
 msgid "Loading indicator"
 msgstr "Індикатор завантаження"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "Ви <strong>наступний</strong> у черзі очікування"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "Ви <strong>#%(spot)d</strong> із %(wlsize)d у черзі очікування."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "Покинути чергу очікування"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "Читачів у черзі: %(count)s"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "Ви будете наступним у черзі."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "Усі примірники позичені."
 
@@ -7964,29 +8048,7 @@ msgstr "Пов'язане..."
 msgid "Lists & Series"
 msgstr "Списки і серії"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "додано до"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "Книга %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "Показати більше"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "Показати менше"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "Обкладинка видання %(id)s"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
@@ -7994,11 +8056,33 @@ msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d мовою</a>"
 msgstr[1] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d мовами</a>"
 msgstr[2] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d мовами</a>"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "додано до"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "Книга %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "Показати більше"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "Показати менше"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "Обкладинка видання %(id)s"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Лише бібліотекарі бачать це."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Назва"
 
@@ -8250,18 +8334,6 @@ msgid "%(field)s added"
 msgstr "%(field)s додано"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "Як відповісти"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "У цього видання немає ISBN, тому ці посилання шукають за назвою та автором. Перш ніж щось копіювати, перевірте, чи збігаються видавець і рік."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "Настанова"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "Як це редагування може піти не так"
 
@@ -8328,18 +8400,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG або WebP, до 10 МБ."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "Оберіть мову"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "Фільтрувати мови"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "Відповідної мови не знайдено"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8356,36 +8416,42 @@ msgid "View scan"
 msgstr "Переглянути скан"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "Інші видання зазначають…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, у %(count)d виданні"
-msgstr[1] "%(value)s, у %(count)d виданнях"
-msgstr[2] "%(value)s, у %(count)d виданнях"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "Додати коментар до вашого редагування"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "Коментар до редагування"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "Де ви це знайшли"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "Зберегти і далі"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "Пропустити"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "Відсутнє в цьому виданні"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "додано"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "не знайдено"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "Збережено. Дякуємо!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "Дякуємо за пошук"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: ми відзначили, що ви не змогли це знайти."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "Уже заповнено"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: хтось додав це, поки у вас була відкрита сторінка. Перезавантажте сторінку, щоб побачити це."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9211,10 +9277,6 @@ msgstr "Блок HTML"
 msgid "View source"
 msgstr "Переглянути джерело"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "Відмінити"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "Повторити"
@@ -9277,35 +9339,9 @@ msgstr "Видалити з %(name)s"
 msgid "Removed from %(name)s"
 msgstr "Видалено з %(name)s"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "Щось пішло не так. Спробуйте ще раз."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "Карусель"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "Попередня сторінка"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "Наступна сторінка"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "Сторінки каруселі"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "Перейти на сторінку {page} з {total}"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "Сторінка {page} з {total}"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -10057,6 +10093,11 @@ msgstr "Імпортовано"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "Попередження: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s книга"
@@ -10163,6 +10204,14 @@ msgstr "Видалити цей уривок? Цю дію неможливо с�
 msgid "Show %(count)s more"
 msgstr "Показати ще %(count)s"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "Сторінка завдань"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "Сторінка книги"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "Постійні"
@@ -10225,6 +10274,11 @@ msgstr "%(share)s усіх редакторів"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "проти ≈ %(count)s правок на редактора загалом"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "%(share)s відповідей"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "Схоже, у нас немає нікого з такими характеристиками."
@@ -10271,15 +10325,9 @@ msgstr "Створити нову тему %(name)s з типом:"
 msgid "collection"
 msgstr "колекція"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "Показати %(menu)s записів"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "Пошук:"
+msgid "No matching records found"
+msgstr "Відповідних записів не знайдено"
 
 #: editions-table/index.js
 #, python-format
@@ -10296,12 +10344,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(відфільтровано з %(max)s загальних записів)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "Відповідних записів не знайдено"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "У таблиці немає даних"
+msgid "Sort by publish date"
+msgstr "Сортувати за датою публікації"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10312,8 +10356,8 @@ msgid "Sort earliest to latest"
 msgstr "Сортувати від найстаріших до найновіших"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "Сортувати за датою публікації"
+msgid "Available to read"
+msgstr "Доступно для читання"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10324,8 +10368,9 @@ msgid "Sort by editions to read"
 msgstr "Сортувати за виданнями для читання"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "Доступно для читання"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "Показати %(menu)s записів"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10784,6 +10829,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sСкан%(link_end)s показує сам текст, а в перекладному виданні на титульній сторінці вказано ім'я перекладача."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "Якщо у вас є книга, орієнтуйтеся на мову тексту. Переклад вказує ім'я перекладача на титульній сторінці."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "Видання одного твору зазвичай мають спільну мову, але переклад — ні. Перевірте текст саме цього видання."
 
@@ -10817,6 +10866,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sСкан%(link_end)s містить усі сторінки. Перейдіть до кінця основного тексту і скористайтеся останньою пронумерованою сторінкою."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "Якщо у вас є книга, перейдіть до кінця основного тексту та використайте останню пронумеровану сторінку."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "Каталоги по-різному рахують вступні сторінки, тому числа, що відрізняються на кілька сторінок, вважаються однаковими. Використовуйте номер останньої пронумерованої сторінки основного тексту."
 
@@ -10844,6 +10897,10 @@ msgstr "Google Books вказує категорії на кшталт Fiction/F
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sСкан%(link_end)s показує задню обкладинку і клапани суперобкладинки, якщо вони є, — там зазвичай вказано жанр книги."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "Якщо у вас є книга, на задній обкладинці та клапанах суперобкладинки зазвичай вказано, що це за книга."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10896,13 +10953,17 @@ msgid "Who published this edition?"
 msgstr "Хто видав це видання?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "Імпринт надруковано на титульній сторінці та корінці. Бібліотека Конгресу копіює його з титульної сторінки, а WorldCat вказує його в полі «Publisher» (Видавець). Google Books часто вказує натомість материнську компанію."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "Бібліотека Конгресу копіює вихідні дані з титульної сторінки, а WorldCat вказує їх під Publisher. Google Books часто натомість вказує материнську компанію."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sСкан%(link_end)s показує титульну сторінку. Скопіюйте відомості про видавця (imprint) точно так, як вони надруковані там."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "Якщо у вас є книга, скопіюйте вихідні дані так, як вони надруковані на титульній сторінці або корінці."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10925,13 +10986,17 @@ msgid "When was this edition published?"
 msgstr "Коли було опубліковано це видання?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "Сторінка з копірайтом вказує рік, часто поруч із видавцем. Google Books вказує його як Published, WorldCat — як Date, а запис Library of Congress — як частину рядка Published."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books вказує рік як Published, WorldCat — як Date, а запис Бібліотеки Конгресу — як частину рядка Published."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sСкан%(link_end)s показує сторінку з копірайтом, де вказано рік виходу цього видання."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "Якщо у вас є книга, сторінка з авторськими правами вказує рік виходу цього видання, часто поруч із видавцем."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10950,13 +11015,17 @@ msgid "What is this edition's ISBN?"
 msgstr "Який ISBN цього видання?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBN надруковано на сторінці з копірайтом і на задній обкладинці, над штрихкодом. Без книги під рукою знайдіть на WorldCat або Google Books за назвою й автором, відкрийте запис, у якого видавець, рік і формат збігаються з цим виданням, і скопіюйте вказаний там ISBN."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "Знайдіть у WorldCat або Google Books за назвою та автором, відкрийте запис, у якого видавець, рік і формат збігаються з цим виданням, і скопіюйте вказаний там ISBN."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sСкан%(link_end)s показує сторінку з копірайтом і задню обкладинку, де надруковано ISBN."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "Якщо у вас є книга, ISBN надруковано на сторінці з авторськими правами та на задній обкладинці, над штрих-кодом."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10994,6 +11063,10 @@ msgstr "Знайдіть цей ISBN у каталозі Library of Congress, в
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sСкан%(link_end)s показує сторінку з копірайтом. У книгах починаючи з 1970-х років там часто вказують LCCN, у каталожних даних."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "Якщо у вас є книга, перевірте сторінку з авторськими правами. Книги починаючи з 1970-х років часто друкують там LCCN, у каталожних даних."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -11050,6 +11123,10 @@ msgstr "Лише цифри, наприклад 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "Я відкрив(ла) друкований запис, і його видавець та видання відповідають цьому."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "Спочатку вам потрібно буде її позичити."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11323,8 +11400,18 @@ msgstr "Це поле не можна заповнити тут."
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "%(field)s заповнено зі сторінки книги"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "Заповнено %(field)s через Open Library Tasks"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "Заповнення %(field)s скасовано"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11945,6 +12032,27 @@ msgstr "Видалити можна лише проєкт, який ще не р
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "Проєкт видалено."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "Зараз"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "Цього року"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "Хтось позначив як \"%(shelf)s\" %(k_hours_ago)s"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "Зафіксовано %(count)i раз %(time_unit)s"
+msgstr[1] "Зафіксовано %(count)i рази %(time_unit)s"
+msgstr[2] "Зафіксовано %(count)i разів %(time_unit)s"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12856,6 +12964,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "Вам не дозволено додавати URL книги."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "Посилання мають бути вебадресами, що починаються з http:// або https://."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "Виберіть жанри зі списку."
 
@@ -13098,24 +13210,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "Люди, чия перша зміна видання або твору припадає на цей період, незалежно від того, де вони її зробили."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "Частка правок, збережених зі сторінки Завдання."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "Частка змін, збережених через Завдання, на сторінці завдань або в шухляді на сторінці книги."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "Обидва"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "Збереження через Завдання"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "Редагування, збережені зі сторінки завдань."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "Зміни, збережені через Завдання: на сторінці завдань, або в шухляді на сторінці книги."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "Редактори Завдань"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "Люди, які зберегли редагування зі сторінки Завдань. У переглядах за тиждень і місяць той, хто зберігав кілька днів, враховується один раз."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "Люди, які зберегли зміну через Завдання. У тижневих і місячних поданнях той, хто зберігав у кілька днів, враховується один раз."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -13124,6 +13240,14 @@ msgstr "Збереження на редактора Завдань"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "Збереження через Завдання на кожну людину, яка зберегла хоча б одне."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "Не вдалося знайти"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "Відповіді про те, що деталь не вдалося знайти, або Не впевнений, замість збереження. Щойно достатня кількість людей дає таку відповідь, цю деталь перестають запитувати."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -14461,7 +14585,7 @@ msgstr[2] "<b>%(count)s</b> людей допомогли"
 #~ msgstr "Сторінка завдань"
 
 #~ msgid "Edits saved from the Tasks page."
-#~ msgstr ""
+#~ msgstr "Редагування, збережені зі сторінки завдань."
 
 #~ msgid "Guardrail"
 #~ msgstr ""
@@ -15245,4 +15369,82 @@ msgstr[2] "<b>%(count)s</b> людей допомогли"
 
 #~ msgid "Borrow ebook from %s"
 #~ msgstr "Позичити електронну книгу з %s"
+
+#~ msgid "Jobs"
+#~ msgstr "Роботи"
+
+#~ msgid "Go home"
+#~ msgstr "Перейти на головну"
+
+#~ msgid "Home"
+#~ msgstr "Головна"
+
+#~ msgid "Explore Books"
+#~ msgstr "Дослідити книги"
+
+#~ msgid "Explore authors"
+#~ msgstr "Дослідити авторів"
+
+#~ msgid "Explore subjects"
+#~ msgstr "Дослідити теми"
+
+#~ msgid "Explore collections"
+#~ msgstr "Дослідити колекції"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "Перейти на верх цієї сторінки"
+
+#~ msgid "Return to Top"
+#~ msgstr "Повернутися наверх"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Дослідити центр розробників Open Library"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Дослідити API Open Library"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Дані Open Library"
+
+#~ msgid "Write a bot"
+#~ msgstr "Написати бота"
+
+#~ msgid "Contact"
+#~ msgstr "Контакт"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "Запропонувати зміну"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "Запропонувати зміну"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Додати нову книгу до Open Library"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Open Library в Twitter"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library — це ініціатива <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) неприбуткової організації, що займається побудовою цифрової бібліотеки інтернет-сайтів та інших культурних артифактів. Інші <a href=\"//archive.org/projects/\">проєкти</a> включають <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> і  <a href=\"//archive-it.org\">archive-it.org</a>"
+
+#~ msgid "No data available in table"
+#~ msgstr "У таблиці немає даних"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "Імпринт надруковано на титульній сторінці та корінці. Бібліотека Конгресу копіює його з титульної сторінки, а WorldCat вказує його в полі «Publisher» (Видавець). Google Books часто вказує натомість материнську компанію."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "Сторінка з копірайтом вказує рік, часто поруч із видавцем. Google Books вказує його як Published, WorldCat — як Date, а запис Library of Congress — як частину рядка Published."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBN надруковано на сторінці з копірайтом і на задній обкладинці, над штрихкодом. Без книги під рукою знайдіть на WorldCat або Google Books за назвою й автором, відкрийте запис, у якого видавець, рік і формат збігаються з цим виданням, і скопіюйте вказаний там ISBN."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "Частка правок, збережених зі сторінки Завдання."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "Люди, які зберегли редагування зі сторінки Завдань. У переглядах за тиждень і місяць той, хто зберігав кілька днів, враховується один раз."
 

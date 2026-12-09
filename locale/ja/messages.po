@@ -174,7 +174,7 @@ msgstr "クリア"
 msgid "Status:"
 msgstr "ステータス:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "すべて"
 
@@ -602,7 +602,7 @@ msgstr "新しい作品レコードが作成されました。"
 msgid "Added new book."
 msgstr "新しい本が追加されました。"
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "閉じる"
 
@@ -759,70 +759,17 @@ msgstr "%(name)sのサブジェクトで本を検索。"
 msgid "Disambiguations"
 msgstr "曖昧さ回避"
 
-#: trending.html
-msgid "Now"
-msgstr "現在"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "今日"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "今週"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "今月"
-
-#: trending.html
-msgid "This Year"
-msgstr "今年"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "全期間"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "トレンドの本"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "コミュニティの読者が本棚に追加しているものを見る"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "最も古いトレンドデータは2017年10月からです"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "読みたい"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "読書中"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "読んだ"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "読むのをやめた"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "%(k_hours_ago)sに%(shelf)sとしてマークされました"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "%(time_unit)sに%(count)i回記録されました"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -853,6 +800,10 @@ msgstr "このリビジョンに戻す"
 msgid "Read \"%(title)s\""
 msgstr "「%(title)s」を読む"
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "読んだ"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -867,7 +818,7 @@ msgstr "借りる"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "「%(title)s」の順番待ちリストに参加"
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "順番待ちリストに参加"
 
@@ -876,7 +827,7 @@ msgstr "順番待ちリストに参加"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "Open Libraryで「%(title)s」について詳しく見る"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "詳細を見る"
 
@@ -921,7 +872,7 @@ msgstr "言語"
 msgid "Search languages…"
 msgstr "言語を検索…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "言語"
 
@@ -961,11 +912,11 @@ msgstr "一致する本や著者が見つかりません"
 msgid "Add a new book"
 msgstr "新しい本を追加"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "著者"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "本"
 
@@ -1352,10 +1303,24 @@ msgstr "借り出し履歴にローンが見つかりません。"
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">本を検索</a>して借りましょう。"
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "読書中"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "読みたい"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "読み終わった"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "読むのをやめた"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1373,7 +1338,7 @@ msgstr "この棚に本はありません"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "この読者は読書記録を非公開にしています。"
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "著者不明"
 
@@ -1439,7 +1404,7 @@ msgstr "いいえ、結構です"
 msgid "Yes! Please!"
 msgstr "はい、お願いします！"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "保存"
 
@@ -1725,7 +1690,7 @@ msgstr "私のレビュー"
 msgid "My lists"
 msgstr "私のリスト"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "リスト"
 
@@ -1919,6 +1884,18 @@ msgstr "ページ読み込み時間の分割"
 msgid "Infobase Mean"
 msgstr "インフォベース平均"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "今日"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "今週"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "今月"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "日付"
@@ -1931,7 +1908,7 @@ msgstr "ページ"
 msgid "Imports"
 msgstr "インポート"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "追加"
 
@@ -2119,6 +2096,10 @@ msgstr "1日あたりの新規アカウント数"
 #: admin/index.html
 msgid "Members"
 msgstr "メンバー"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "全期間"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3342,7 +3323,7 @@ msgstr "本を選択する前に、上記のreCAPTCHAを完了してください
 msgid "Select this book"
 msgstr "この本を選択"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3536,7 +3517,7 @@ msgstr "この作品はより大きなシリーズの一部ですか？"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "例：Harry Potter、The Sword of Truth"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "ヘルプ"
 
@@ -3552,7 +3533,7 @@ msgstr "この作品の識別子をご存知ですか？"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "これらの識別子はこの作品のすべての版に適用されます（例：Wikidata作品識別子）。ISBNやLCCNなど版固有の識別子は版タブからどうぞ。"
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "カバー：%(title)s"
@@ -4089,6 +4070,22 @@ msgstr "このリンクを削除"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "「優良な」とはスパムリンクを含まないことです。本に関連したリンクにしてください。無関係なサイトは削除される場合があります。明らかなスパムは容赦なく削除されます。"
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "この版に追加する"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "続行するには再度ログインしてください。"
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "これはここでは元に戻せなくなりました。この版の履歴からはまだ元に戻せます。"
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "貸出中"
@@ -4126,7 +4123,7 @@ msgstr "サポートが必要です"
 msgid "Getting the list ready…"
 msgstr "リストを準備しています…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "タスク"
 
@@ -4320,6 +4317,100 @@ msgstr "プロジェクトとは何ですか？"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "「最も読まれている本の表紙とページ数」のような、本の固定リストと尋ねる詳細の組み合わせです。Open Libraryの司書が設定します。タスクはそのリストからランダムな順序で出されます。"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "言語を選択"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "言語を絞り込む"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "一致する言語がありません"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "他の版の情報…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s（%(count)d件の版より）"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "編集についてコメントを追加"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "編集コメント"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "情報の入手元"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "スキップ"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "それ以外の場合は、こちらで調べてください:"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "こちらで調べてください:"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "この版にはISBNがないため、これらのリンクはタイトルと著者で検索します。情報をコピーする前に、出版社と年が一致していることを確認してください。"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "回答方法"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "ガイドライン"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "この版は完了しました。ありがとうございます!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "ありがとうございます!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "元に戻す: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "元に戻す"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "追加しました: %(fields)s。"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "%(fields)s を調べましたが見つかりませんでした。それも役に立ちますので、今後は再度お尋ねしません。"
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "一部の項目をスキップしました。それらは上部とページ内でまだ開いたままです。"
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "助けになる別の本を探す"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -4954,7 +5045,7 @@ msgstr "貸し出しと予約"
 msgid "Your Loans"
 msgstr "あなたの貸出"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "貸し出し中"
 
@@ -5147,6 +5238,28 @@ msgstr "データ品質テーブル"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "品質基準"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "前のページ"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "次のページ"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "カルーセルページ"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "{total}ページ中{page}ページ目に移動"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "{total}ページ中{page}ページ目"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5359,6 +5472,10 @@ msgstr "%(date)sに最終更新"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "マイリスト (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "マイリスト"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5696,7 +5813,7 @@ msgstr "この著者のもっと多くの本を見て、著者について学ぶ
 msgid "Publisher"
 msgstr "出版社"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -5930,7 +6047,7 @@ msgstr "場所"
 msgid "Person"
 msgstr "人物"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "詳細検索"
 
@@ -6146,20 +6263,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "少し時間はありますか？コミュニティプロジェクトに協力してください。"
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "ビジョン"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "これまでに出版されたすべての本のカタログで、誰でも編集できます。"
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "BlueskyのOpen Library"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "X の Open Library"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X(Twitter)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "GitHubのOpen Library"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "フッター"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "発見"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "貢献"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "最近の編集"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "司書ポータル"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "ボランティア"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "パートナー募集"
+msgid "Develop"
+msgstr "開発"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "開発者センター"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "求人"
+msgid "API Documentation"
+msgstr "APIドキュメント"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "一括データダンプ"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "ボット作成"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "リリースノート"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "サポート"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "ヘルプセンター"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "編集ガイド"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "お問い合わせ"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "概要"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "ビジョン"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "パートナー募集"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6170,148 +6375,12 @@ msgid "Blog"
 msgstr "ブログ"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "<a href=\"https://archive.org/\">Internet Archive</a>(501(c)(3)の非営利団体)の取り組みです。"
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "利用規約"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "発見"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "ホームに戻る"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "ホーム"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "本を探す"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "著者を探す"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "サブジェクトを探す"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "サブジェクト"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "コレクションを探す"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "コレクション"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "このページの先頭に移動"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "ページ先頭に戻る"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "開発"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Open Library開発者センターを探る"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "開発者センター"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Open Library APIを探る"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "APIドキュメント"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Open Libraryの一括データ"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "一括データダンプ"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "ボットを書く"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "ボット作成"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "ヘルプセンター"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "お問い合わせ"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "お問い合わせ"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "編集を提案"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "編集の提案"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Open Libraryに新しい本を追加"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "リリースノート"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "BlueskyのOpen Library"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "TwitterのOpen Library"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "GitHubのOpen Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Open Libraryのロゴ"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Libraryは、501(c)(3)非営利団体<a href=\"//archive.org/\">Internet Archive</a>のイニシアチブであり、インターネットサイトやその他の文化的成果物をデジタル形式でデジタル図書館として構築しています。その他の<a href=\"//archive.org/projects/\">プロジェクト</a>には<a href=\"//archive.org/web/\">Wayback Machine</a>、<a href=\"//archive.org/\">archive.org</a>、<a href=\"//archive-it.org\">archive-it.org</a>があります。"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6325,6 +6394,10 @@ msgstr "Open Libraryは、これまでに出版されたすべての本のウェ
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Internet ArchiveのOpen Library：すべての本に1ページ"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Open Libraryのロゴ"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6355,10 +6428,6 @@ msgid "Log out"
 msgstr "ログアウト"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "貢献"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "カタログを改善する"
 
@@ -6373,10 +6442,6 @@ msgstr "リソース"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "ヘルプとサポート"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "司書ポータル"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6623,6 +6688,10 @@ msgid "Through Tasks"
 msgstr "タスク経由"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "編集が行われた場所"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "期間"
 
@@ -6724,6 +6793,15 @@ msgstr "コミュニティプロジェクトの進捗は毎晩集計されます
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "編集数と編集者数の合計は、最初に集計された日から開始されるため、長い期間の場合は途中から始まることがあります。"
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "タスクを開く操作や、本のページのドロワーを開く操作はここではカウントされません。%(link_start)sMatomo の TaskForm と BookFill イベントを参照してください%(link_end)s。"
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "サブジェクト"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6902,7 +6980,7 @@ msgstr "Archive.org IDを同期"
 msgid "View Book on Archive.org"
 msgstr "Archive.orgで本を表示"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "孤立した版"
 
@@ -7054,7 +7132,7 @@ msgstr "原語"
 msgid "Excerpts"
 msgstr "抜粋"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "%(page)sページ"
@@ -7316,6 +7394,10 @@ msgstr "例"
 msgid "Document Body:"
 msgstr "ドキュメント本文："
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "コレクション"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "コミュニティ"
@@ -7524,10 +7606,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "こちらは%(user)sが<a href=\"%(username)s/books/currently-reading\">読書中</a>、<a href=\"%(username)s/books/already-read\">読了</a>、<a href=\"%(username)s/books/want-to-read\">読みたい</a>、<a href=\"%(username)s/books/stopped-reading\">読書中断</a>した本です！"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "マイリスト"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "すべて表示"
 
@@ -7539,7 +7617,7 @@ msgstr "編集なし。まだ。"
 msgid "Members:"
 msgstr "メンバー："
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "%(year)sに初出版"
@@ -7567,6 +7645,10 @@ msgstr[0] "%(count)d件の注目の版を表示中。"
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "%(count)d版をすべて見る？"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "検索："
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7733,7 +7815,7 @@ msgstr "次のセクションへ"
 msgid "Expires"
 msgstr "有効期限"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "%(authors)s 著"
@@ -7757,29 +7839,29 @@ msgstr "Internet Archiveから借用：%(title)s"
 msgid "Loading indicator"
 msgstr "読み込みインジケーター"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "あなたは順番待ちリストで<strong>次</strong>です"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "あなたは順番待ちリストで%(wlsize)d人中<strong>%(spot)d番目</strong>です。"
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "順番待ちリストから離脱"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "順番待ち読者：%(count)s人"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "あなたが次です。"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "すべてのコピーが貸し出し中です。"
 
@@ -7860,39 +7942,39 @@ msgstr "関連..."
 msgid "Lists & Series"
 msgstr "リストとシリーズ"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "に追加"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "本 %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "もっと表示"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "少なく表示"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "版%(id)sの表紙"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
 msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d言語</a>で"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "に追加"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "本 %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "もっと表示"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "少なく表示"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "版%(id)sの表紙"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "これは司書にのみ表示されます。"
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "作品タイトル"
 
@@ -8142,18 +8224,6 @@ msgid "%(field)s added"
 msgstr "%(field)s を追加しました"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "回答方法"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "この版にはISBNがないため、これらのリンクはタイトルと著者で検索します。情報をコピーする前に、出版社と年が一致していることを確認してください。"
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "ガイドライン"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "この編集でよくある間違い"
 
@@ -8216,18 +8286,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG、GIF、PNG、またはWebP、最大10MBまで。"
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "言語を選択"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "言語を絞り込む"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "一致する言語がありません"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8242,34 +8300,42 @@ msgid "View scan"
 msgstr "スキャンを見る"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "他の版の情報…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s（%(count)d件の版より）"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "編集についてコメントを追加"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "編集コメント"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "情報の入手元"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "保存して次へ"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "スキップ"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "この版に欠けている"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "追加済み"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "見つかりません"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "保存しました。ありがとうございます!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "調べていただきありがとうございます"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: 見つからなかったことを記録しました。"
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "すでに入力済み"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: ページを開いている間に誰かがこれを追加しました。確認するにはページを再読み込みしてください。"
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9087,10 +9153,6 @@ msgstr "HTMLブロック"
 msgid "View source"
 msgstr "ソースを表示"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "元に戻す"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "やり直す"
@@ -9153,35 +9215,9 @@ msgstr "%(name)sから削除"
 msgid "Removed from %(name)s"
 msgstr "%(name)s から削除しました"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "問題が発生しました。もう一度お試しください。"
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "カルーセル"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "前のページ"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "次のページ"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "カルーセルページ"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "{total}ページ中{page}ページ目に移動"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "{total}ページ中{page}ページ目"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -9923,6 +9959,11 @@ msgstr "インポート済み"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "警告: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s冊の本"
@@ -10021,6 +10062,14 @@ msgstr "このスニペットを削除しますか?この操作は元に戻せ�
 msgid "Show %(count)s more"
 msgstr "さらに%(count)s件表示"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "タスクページ"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "本のページ"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "リピーター"
@@ -10083,6 +10132,11 @@ msgstr "全編集者の%(share)s"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "全体の編集者あたり約%(count)s件との比較"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "回答の %(share)s"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "その条件に一致する人物が見つからないようです。"
@@ -10129,15 +10183,9 @@ msgstr "新しい主題「%(name)s」をタイプ付きで作成:"
 msgid "collection"
 msgstr "コレクション"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "%(menu)s件を表示"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "検索："
+msgid "No matching records found"
+msgstr "一致するレコードが見つかりません"
 
 #: editions-table/index.js
 #, python-format
@@ -10154,12 +10202,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "（全%(max)s件から絞り込み）"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "一致するレコードが見つかりません"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "テーブルにデータがありません"
+msgid "Sort by publish date"
+msgstr "出版日で並べ替え"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10170,8 +10214,8 @@ msgid "Sort earliest to latest"
 msgstr "古い順に並べ替え"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "出版日で並べ替え"
+msgid "Available to read"
+msgstr "読むことができます"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10182,8 +10226,9 @@ msgid "Sort by editions to read"
 msgstr "読める版で並べ替え"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "読むことができます"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "%(menu)s件を表示"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10632,6 +10677,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sスキャン%(link_end)sには本文そのものが写っており、翻訳書であれば扉ページに翻訳者名が記載されています。"
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "本をお持ちの場合は、本文の言語に従ってください。翻訳書は扉ページに翻訳者名が記載されています。"
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "通常、同じ作品の版は言語を共有しますが、翻訳版は異なります。この版自体の本文を確認してください。"
 
@@ -10665,6 +10714,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sスキャン%(link_end)sにはすべてのページがあります。本文の最後まで進み、最後のページ番号を使ってください。"
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "本をお持ちの場合は、本文の最後に進み、最後の番号が付いたページを使用してください。"
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "カタログによって前付けの数え方が異なるため、数ページ程度の差は同じページ数とみなされます。本文の最後の番号付きページを使用してください。"
 
@@ -10692,6 +10745,10 @@ msgstr "Google BooksはFiction/Fantasyのようなカテゴリーを、WorldCat�
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sスキャン%(link_end)sには裏表紙やカバーの折り返しが写っており、そこには通常どんな種類の本かが書かれています。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "本をお持ちの場合は、裏表紙やカバーの折り返しに通常、どのような種類の本かが記載されています。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10744,13 +10801,17 @@ msgid "Who published this edition?"
 msgstr "この版の出版社はどこですか？"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "インプリント（出版社名）はタイトルページと背表紙に印刷されています。米国議会図書館はタイトルページからそれを転記しており、WorldCatでは「Publisher」の項目に記載されています。Google ブックスでは親会社の名前が表示されることがよくあります。"
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "米国議会図書館は扉ページから発行者情報を転記し、WorldCat はそれを Publisher の項目に記載します。Google Books では代わりに親会社名が記載されていることがよくあります。"
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sスキャン%(link_end)sには扉ページが写っています。そこに印刷されているとおりに奥付の出版社名（imprint）を写してください。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "本をお持ちの場合は、扉ページまたは背表紙に印刷されているとおりに発行者情報を転記してください。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10773,13 +10834,17 @@ msgid "When was this edition published?"
 msgstr "この版はいつ出版されましたか？"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "奥付のページに年が記載されており、出版社の近くにあることが多いです。Google BooksではPublishedとして、WorldCatではDateとして、Library of Congressのレコードでは Published の行の一部として記載されています。"
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books では年を Published として、WorldCat では Date として記載し、米国議会図書館の記録では Published の行の一部として記載されます。"
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sスキャン%(link_end)sには奥付のページが写っており、この版が出版された年が記載されています。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "本をお持ちの場合は、奥付のページにこの版が出た年が記載されており、多くの場合発行者名の近くにあります。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10798,13 +10863,17 @@ msgid "What is this edition's ISBN?"
 msgstr "この版のISBNは何ですか？"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBNは奥付のページと裏表紙の、バーコードの上に印刷されています。本が手元にない場合は、WorldCatやGoogle Booksでタイトルと著者から検索し、出版社・年・形態がこの版と一致するレコードを開いて、そこに記載されたISBNをコピーしてください。"
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "WorldCat または Google Books でタイトルと著者名を検索し、発行者、年、形式がこれと一致するレコードを開いて、記載されている ISBN を転記してください。"
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sスキャン%(link_end)sには奥付のページと裏表紙が写っており、そこにISBNが印刷されています。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "本をお持ちの場合は、ISBN は奥付のページと裏表紙のバーコードの上に印刷されています。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10842,6 +10911,10 @@ msgstr "このISBNでLibrary of Congressの目録を検索し、一致するレ�
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sスキャン%(link_end)sには奥付のページが写っています。1970年代以降の本では、そこの目録情報にLCCNが記載されていることがよくあります。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "本をお持ちの場合は、奥付のページを確認してください。1970年代以降の本では、そこに目録データとして LCCN が印刷されていることがよくあります。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -10898,6 +10971,10 @@ msgstr "数字のみ、例：47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "印刷版のレコードを開き、その出版社と版がこれと一致することを確認しました。"
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "まずそれを借りる必要があります。"
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11171,8 +11248,18 @@ msgstr "この項目はここでは入力できません。"
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "本のページから %(field)s を入力しました"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "Open Library Tasksから%(field)sを入力しました"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "%(field)s の入力を元に戻しました"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11793,6 +11880,25 @@ msgstr "まだ開始していないプロジェクトのみ削除できます。
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "プロジェクトを削除しました。"
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "現在"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "今年"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "%(k_hours_ago)sに%(shelf)sとしてマークされました"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "%(time_unit)sに%(count)i回記録されました"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12668,6 +12774,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "本のURLを追加する権限がありません。"
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "リンクは http:// または https:// で始まるウェブアドレスである必要があります。"
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "リストからジャンルを選択してください。"
 
@@ -12910,24 +13020,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "版や作品への初めての変更がこの期間内に行われた人（どこで行ったかにかかわらず）。"
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "タスクページから保存された編集の割合。"
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "タスクを通じて、タスクページまたは本のページのドロワーで保存された編集の割合。"
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "両方"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "タスクでの保存"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "タスクページから保存された編集。"
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "タスクを通じて保存された編集: タスクページ、または本のページのドロワー。"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "タスクの編集者"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "タスクページから編集を保存した人数です。週表示・月表示では、複数日にわたって保存した人も1人として数えます。"
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "タスクを通じて編集を保存した人。週表示と月表示では、複数日にわたって保存した人は1回とカウントされます。"
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -12936,6 +13050,14 @@ msgstr "タスク編集者あたりの保存数"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "1件以上保存した人ごとのタスク経由の保存数。"
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "見つかりませんでした"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "保存の代わりに、詳細が見つからなかった、またはよくわからないという回答。十分な人数がこの回答をすると、その詳細はもう尋ねられなくなります。"
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -15122,4 +15244,85 @@ msgstr[0] "<b>%(count)s</b>人が協力しました"
 
 #~ msgid "Updating observations"
 #~ msgstr "観察情報を更新中"
+
+#~ msgid "Jobs"
+#~ msgstr "求人"
+
+#~ msgid "Go home"
+#~ msgstr "ホームに戻る"
+
+#~ msgid "Home"
+#~ msgstr "ホーム"
+
+#~ msgid "Explore Books"
+#~ msgstr "本を探す"
+
+#~ msgid "Explore authors"
+#~ msgstr "著者を探す"
+
+#~ msgid "Explore subjects"
+#~ msgstr "サブジェクトを探す"
+
+#~ msgid "Explore collections"
+#~ msgstr "コレクションを探す"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "このページの先頭に移動"
+
+#~ msgid "Return to Top"
+#~ msgstr "ページ先頭に戻る"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Open Library開発者センターを探る"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Open Library APIを探る"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Open Libraryの一括データ"
+
+#~ msgid "Write a bot"
+#~ msgstr "ボットを書く"
+
+#~ msgid "Contact"
+#~ msgstr "お問い合わせ"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "編集を提案"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "編集の提案"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Open Libraryに新しい本を追加"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "TwitterのOpen Library"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Libraryは、501(c)(3)非営利団体<a href=\"//archive.org/\">Internet Archive</a>のイニシアチブであり、インターネットサイトやその他の文化的成果物をデジタル形式でデジタル図書館として構築しています。その他の<a href=\"//archive.org/projects/\">プロジェクト</a>には<a href=\"//archive.org/web/\">Wayback Machine</a>、<a href=\"//archive.org/\">archive.org</a>、<a href=\"//archive-it.org\">archive-it.org</a>があります。"
+
+#~ msgid "No data available in table"
+#~ msgstr "テーブルにデータがありません"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "インプリント（出版社名）はタイトルページと背表紙に印刷されています。米国議会図書館はタイトルページからそれを転記しており、WorldCatでは「Publisher」の項目に記載されています。Google ブックスでは親会社の名前が表示されることがよくあります。"
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "奥付のページに年が記載されており、出版社の近くにあることが多いです。Google BooksではPublishedとして、WorldCatではDateとして、Library of Congressのレコードでは Published の行の一部として記載されています。"
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBNは奥付のページと裏表紙の、バーコードの上に印刷されています。本が手元にない場合は、WorldCatやGoogle Booksでタイトルと著者から検索し、出版社・年・形態がこの版と一致するレコードを開いて、そこに記載されたISBNをコピーしてください。"
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "タスクページから保存された編集の割合。"
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "タスクページから保存された編集。"
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "タスクページから編集を保存した人数です。週表示・月表示では、複数日にわたって保存した人も1人として数えます。"
 

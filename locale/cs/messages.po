@@ -176,7 +176,7 @@ msgstr "Vymazat"
 msgid "Status:"
 msgstr "Stav:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "Vše"
 
@@ -604,7 +604,7 @@ msgstr "Vytvořen nový záznam díla."
 msgid "Added new book."
 msgstr "Přidána nová kniha."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "Zvařít"
 
@@ -763,72 +763,17 @@ msgstr "Hledat knihy s tématem %(name)s."
 msgid "Disambiguations"
 msgstr "Vyjasnění pojmů"
 
-#: trending.html
-msgid "Now"
-msgstr "Nyní"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "Dnes"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "Tento týden"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "Tento měsíc"
-
-#: trending.html
-msgid "This Year"
-msgstr "Letos"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "Celkem"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "Populární knihy"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "Prohlédněte si, co čtenáři z komunity přidávají do svých poliček"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "Nejstarší trendová data jsou z října 2017"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "Chci přečíst"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "Právě čtu"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "Číst"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "Přestal/a číst"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "Někdo označil jako %(shelf)s %(k_hours_ago)s"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "Zaznamenáno %(count)i× %(time_unit)s"
-msgstr[1] "Zaznamenáno %(count)i× %(time_unit)s"
-msgstr[2] "Zaznamenáno %(count)i× %(time_unit)s"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -859,6 +804,10 @@ msgstr "Vrátit se k této revizi"
 msgid "Read \"%(title)s\""
 msgstr "Číst \"%(title)s\""
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "Číst"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -873,7 +822,7 @@ msgstr "Půjčit"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "Přidat se na čekací listinu pro \"%(title)s\""
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "Přidat se na čekací listinu"
 
@@ -882,7 +831,7 @@ msgstr "Přidat se na čekací listinu"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "Zjistit více o \"%(title)s\" na OpenLibrary"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "Zjistit více"
 
@@ -927,7 +876,7 @@ msgstr "Jazyk"
 msgid "Search languages…"
 msgstr "Hledat jazyky…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "Jazyky"
 
@@ -971,11 +920,11 @@ msgstr "Žádné odpovídající knihy ani autoři"
 msgid "Add a new book"
 msgstr "Přidat novou knihu"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autoři"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "Knihy"
 
@@ -1380,10 +1329,24 @@ msgstr "V historii výpůjček nebyly nalezeny žádné výpůjčky."
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Vyhledejte knihu</a> k vypůjčení."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "Právě čtu"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "Chci přečíst"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Již přečteno"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "Přestal/a číst"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1401,7 +1364,7 @@ msgstr "Na tomto regálu nejsou žádné knihy"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Tento čtenář se rozhodl zpřístupnit svůj čtenářský deník soukromě."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Neznámý autor"
 
@@ -1467,7 +1430,7 @@ msgstr "Ne, děkuji"
 msgid "Yes! Please!"
 msgstr "Ano, prosím."
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "Uložit"
 
@@ -1759,7 +1722,7 @@ msgstr "Moje recenze"
 msgid "My lists"
 msgstr "Moje seznamy"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Seznamy"
 
@@ -1955,6 +1918,18 @@ msgstr "Rozložení časů načítání stránek"
 msgid "Infobase Mean"
 msgstr "Průměr Infobase"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "Dnes"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "Tento týden"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "Tento měsíc"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "Datum"
@@ -1967,7 +1942,7 @@ msgstr "Stránka"
 msgid "Imports"
 msgstr "Importy"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "Přidat"
 
@@ -2155,6 +2130,10 @@ msgstr "Nové účty za den"
 #: admin/index.html
 msgid "Members"
 msgstr "Členové"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "Celkem"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3390,7 +3369,7 @@ msgstr "Než vyberete knihu, vyplňte prosím reCAPTCHA výše."
 msgid "Select this book"
 msgstr "Vybrat tuto knihu"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3588,7 +3567,7 @@ msgstr "Je toto dílo součástí větší edice?"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Např. Harry Potter, Meč pravdy"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "Pomoc"
 
@@ -3604,7 +3583,7 @@ msgstr "Znáte nějaké identifikátory tohoto díla?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Tyto identifikátory platí pro všechna vydání tohoto díla, například identifikátory díla Wikidata. Pro identifikátory specifické pro vydání, jako ISBN nebo LCCN, přejděte na záložku vydání."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Obálka: %(title)s"
@@ -4141,6 +4120,22 @@ msgstr "Odebrat tento odkaz"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "\"Dobrý\" znamená žádné spamové odkazy. Udržujte je relevantní pro knihu. Irelevantní weby mohou být odstraněny. Očividný spam bude bez milosti smazán."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "Přidat k tomuto vydání"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "Něco se pokazilo. Zkuste to znovu."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "Pro pokračování se prosím znovu přihlaste."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "Toto už zde nelze vrátit zpět. Historie vydání to ale může vrátit."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "Vypůjčeno"
@@ -4178,7 +4173,7 @@ msgstr "Potřebná pomoc"
 msgid "Getting the list ready…"
 msgstr "Příprava seznamu…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "Úkoly"
 
@@ -4372,6 +4367,104 @@ msgstr "Co je projekt?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "Pevný seznam knih a údajů, na které se ptá, například „obálky a počty stran nejčtenějších knih“. Nastavují je knihovníci Open Library. Úkoly pocházejí ze seznamu v náhodném pořadí."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "Vyberte jazyk"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "Filtrovat jazyky"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "Žádný odpovídající jazyk"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "Ostatní vydání uvádějí…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, u %(count)d vydání"
+msgstr[1] "%(value)s, u %(count)d vydání"
+msgstr[2] "%(value)s, u %(count)d vydání"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "Přidat komentář k vaší úpravě"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "Upravit komentář"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "Kde jste to našli"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "Přeskočit"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "Jinak to vyhledejte na"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "Vyhledejte to na"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "Toto vydání nemá ISBN, takže tyto odkazy vyhledávají podle názvu a autora. Než cokoli zkopírujete, ověřte, že se shoduje vydavatel i rok."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "Jak odpovědět"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "Pokyn"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "Toto vydání je hotové. Děkujeme!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "Děkujeme!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "Zpět: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "Vrátit zpět"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "Přidali jste: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "Hledali jste %(fields)s a nenašli jste to. To také pomáhá a už se vás na to nebudeme ptát znovu."
+msgstr[1] "Hledali jste %(fields)s a nenašli jste je. To také pomáhá a už se vás na to nebudeme ptát znovu."
+msgstr[2] "Hledali jste %(fields)s a nenašli jste je. To také pomáhá a už se vás na to nebudeme ptát znovu."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "Některá pole jste přeskočili. Jsou stále otevřená výše a na stránce."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "Najít jinou knihu, kde pomoci"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -5006,7 +5099,7 @@ msgstr "Výpůjčky a rezervace"
 msgid "Your Loans"
 msgstr "Vaše výpůjčky"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "Vypůjčeno"
 
@@ -5205,6 +5298,28 @@ msgstr "Tabulka kvality dat"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "Kritéria kvality"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "Předchozí stránka"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "Další stránka"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "Stránky karuselu"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "Přejít na stránku {page} z {total}"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "Stránka {page} z {total}"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5431,6 +5546,10 @@ msgstr "Naposledy upraveno %(date)s"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "Moje seznamy (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "Moje seznamy"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5768,7 +5887,7 @@ msgstr "Zobrazit více knih tohoto autora a zjistit více informací"
 msgid "Publisher"
 msgstr "Vydavatel"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -6012,7 +6131,7 @@ msgstr "Místo"
 msgid "Person"
 msgstr "Osoba"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Pokročilé vyhledávání"
 
@@ -6232,20 +6351,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "Máte minutku? Pomozte s komunitním projektem."
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "Vize"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "Katalog každé knihy, která kdy vyšla, který může kdokoli upravovat."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Open Library na Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "Open Library na X"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "Open Library na GitHubu"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "Patička"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "Objevovat"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "Přispět"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "Nedávné úpravy"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "Portál knihovníků"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "Dobrovolnictví"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "Staňte se naším partnerem"
+msgid "Develop"
+msgstr "Vývoj"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "Vývojářské centrum"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "Pracovní místa"
+msgid "API Documentation"
+msgstr "Dokumentace API"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "Hromadné výpisy dat"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "Psaní botů"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "Poznámky k vydání"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "Podpora"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "Centrum nápovědy"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "Průvodce úpravami"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "Kontaktujte nás"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "O projektu"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "Vize"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "Staňte se naším partnerem"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6256,148 +6463,12 @@ msgid "Blog"
 msgstr "Blog"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "Iniciativa organizace <a href=\"https://archive.org/\">Internet Archive</a>, neziskové organizace 501(c)(3)."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "Podmínky služby"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "Objevovat"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "Jít domů"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "Domů"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "Prozkoumat knihy"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "Prozkoumat autory"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "Prozkoumat témata"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "Témata"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "Prozkoumat sbírky"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "Sbírky"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "Přejít na začátek této stránky"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "Zpět nahoru"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "Vývoj"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Prozkoumat vývojářské centrum Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "Vývojářské centrum"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Prozkoumat API Open Library"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "Dokumentace API"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Hromadná data Open Library"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "Hromadné výpisy dat"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "Napsat bota"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "Psaní botů"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "Centrum nápovědy"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "Kontakt"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "Kontaktujte nás"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "Navrhnout úpravy"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "Navrhování úprav"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Přidat do Open Library novou knihu"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "Poznámky k vydání"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Open Library na Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Open Library na Twitteru"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "Open Library na GitHubu"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Logo Open Library"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library je iniciativa <a href=\"//archive.org/\">Internet Archive</a>, neziskové organizace 501(c)(3), která buduje digitální knihovnu internetových stránek a dalších kulturních artefaktů v digitální formě. Další <a href=\"//archive.org/projects/\">projekty</a> zahrnují <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> a <a href=\"//archive-it.org\">archive-it.org</a>"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6411,6 +6482,10 @@ msgstr "Open Library je otevřený a editovatelný katalog knihovny, jehož cíl
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Open Library Internet Archive: Jedna stránka pro každou knihu"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Logo Open Library"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6441,10 +6516,6 @@ msgid "Log out"
 msgstr "Odhlásit"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "Přispět"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "Vylepšit katalog"
 
@@ -6459,10 +6530,6 @@ msgstr "Zdroje"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "Pomoc &  podpora"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "Portál knihovníků"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6711,6 +6778,10 @@ msgid "Through Tasks"
 msgstr "Přes Úkoly"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "Kde byla úprava provedena"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "Období"
 
@@ -6812,6 +6883,15 @@ msgstr "Pokrok komunitních projektů se počítá každou noc."
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "Celkové počty úprav a editorů začínají dnem, kdy byly poprvé započítány, takže delší období mohou začínat uprostřed."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "Otevření úkolu nebo zásuvky na stránce knihy se zde nepočítá. Viz %(link_start)sudálosti TaskForm a BookFill v Matomo%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "Témata"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6990,7 +7070,7 @@ msgstr "Synchronizovat ID Archive.org"
 msgid "View Book on Archive.org"
 msgstr "Zobrazit knihu na Archive.org"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "Osiřelé vydání"
 
@@ -7142,7 +7222,7 @@ msgstr "Původní jazyky"
 msgid "Excerpts"
 msgstr "Úryvky"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "Strana %(page)s"
@@ -7404,6 +7484,10 @@ msgstr "Příklad"
 msgid "Document Body:"
 msgstr "Tělo dokumentu:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "Sbírky"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "Komunita"
@@ -7614,10 +7698,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "Zde jsou knihy, které %(user)s <a href=\"%(username)s/books/currently-reading\">právě čte</a>, <a href=\"%(username)s/books/already-read\">již přečetl</a>, <a href=\"%(username)s/books/want-to-read\">chce přečíst</a>, a které <a href=\"%(username)s/books/stopped-reading\">přestal číst</a>!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "Moje seznamy"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "Zobrazit vše"
 
@@ -7629,7 +7709,7 @@ msgstr "Žádné úpravy. Zatím."
 msgid "Members:"
 msgstr "Členové:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Poprvé vydáno v %(year)s"
@@ -7659,6 +7739,10 @@ msgstr[2] "Zobrazeno %(count)d vybraných vydání."
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "Zobrazit všech %(count)d vydání?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "Hledat:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7835,7 +7919,7 @@ msgstr "Přejít na další sekci"
 msgid "Expires"
 msgstr "Vyprší"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "od %(authors)s"
@@ -7861,29 +7945,29 @@ msgstr "Vypůjčeno z Internet Archive: %(title)s"
 msgid "Loading indicator"
 msgstr "Indikátor načítání"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "Jste <strong>další</strong> na čekacím listině"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "Jste <strong>#%(spot)d</strong> z %(wlsize)d na čekacím listině."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "Opustit pořadník"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "Čtenáři v řadě: %(count)s"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "Budete další v řadě."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "Všechny výtisky jsou vypůjčeny."
 
@@ -7964,29 +8048,7 @@ msgstr "Související..."
 msgid "Lists & Series"
 msgstr "Seznamy a série"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "přidáno do"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "Kniha %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "Zobrazit více"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "Zobrazit méně"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "Obálka vydání %(id)s"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
@@ -7994,11 +8056,33 @@ msgstr[0] "v <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazyce</a>"
 msgstr[1] "ve <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazycích</a>"
 msgstr[2] "v <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d jazycích</a>"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "přidáno do"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "Kniha %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "Zobrazit více"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "Zobrazit méně"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "Obálka vydání %(id)s"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Toto je viditelné pouze knihovníkům."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Název díla"
 
@@ -8250,18 +8334,6 @@ msgid "%(field)s added"
 msgstr "%(field)s přidáno"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "Jak odpovědět"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "Toto vydání nemá ISBN, takže tyto odkazy vyhledávají podle názvu a autora. Než cokoli zkopírujete, ověřte, že se shoduje vydavatel i rok."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "Pokyn"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "Jak se tato úprava může pokazit"
 
@@ -8328,18 +8400,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG nebo WebP, max. 10 MB."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "Vyberte jazyk"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "Filtrovat jazyky"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "Žádný odpovídající jazyk"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8356,36 +8416,42 @@ msgid "View scan"
 msgstr "Zobrazit sken"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "Ostatní vydání uvádějí…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, u %(count)d vydání"
-msgstr[1] "%(value)s, u %(count)d vydání"
-msgstr[2] "%(value)s, u %(count)d vydání"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "Přidat komentář k vaší úpravě"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "Upravit komentář"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "Kde jste to našli"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "Uložit a pokračovat"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "Přeskočit"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "U tohoto vydání chybí"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "přidáno"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "nenalezeno"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "Uloženo. Děkujeme!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "Díky, že jste to hledali"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: zaznamenali jsme, že jste to nenašli."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "Již vyplněno"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: někdo to přidal, zatímco jste měli stránku otevřenou. Pro zobrazení stránku znovu načtěte."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9211,10 +9277,6 @@ msgstr "HTML blok"
 msgid "View source"
 msgstr "Zobrazit zdroj"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "Vrátit zpět"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "Znovu provést"
@@ -9277,35 +9339,9 @@ msgstr "Odebrat z %(name)s"
 msgid "Removed from %(name)s"
 msgstr "Odstraněno z %(name)s"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "Něco se pokazilo. Zkuste to znovu."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "Karusel"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "Předchozí stránka"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "Další stránka"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "Stránky karuselu"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "Přejít na stránku {page} z {total}"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "Stránka {page} z {total}"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -10057,6 +10093,11 @@ msgstr "Importováno"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "Varování: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s kniha"
@@ -10163,6 +10204,14 @@ msgstr "Smazat tento úryvek? Tuto akci nelze vrátit zpět."
 msgid "Show %(count)s more"
 msgstr "Zobrazit dalších %(count)s"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "Stránka úkolů"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "Stránka knihy"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "Vracející se"
@@ -10225,6 +10274,11 @@ msgstr "%(share)s ze všech editorů"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "oproti ≈ %(count)s úpravám na editora celkem"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "%(share)s odpovědí"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "Zdá se, že nemáme nikoho s těmito údaji."
@@ -10271,15 +10325,9 @@ msgstr "Vytvořit nové téma %(name)s s typem:"
 msgid "collection"
 msgstr "sbírka"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "Zobrazit %(menu)s záznamů"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "Hledat:"
+msgid "No matching records found"
+msgstr "Nenalezeny žádné odpovídající záznamy"
 
 #: editions-table/index.js
 #, python-format
@@ -10296,12 +10344,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(filtrováno z celkových %(max)s záznamů)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "Nenalezeny žádné odpovídající záznamy"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "V tabulce nejsou dostupná žádná data"
+msgid "Sort by publish date"
+msgstr "Řadit podle data vydání"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10312,8 +10356,8 @@ msgid "Sort earliest to latest"
 msgstr "Řadit od nejstarších po nejnovější"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "Řadit podle data vydání"
+msgid "Available to read"
+msgstr "Dostupné ke čtení"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10324,8 +10368,9 @@ msgid "Sort by editions to read"
 msgstr "Řadit podle vydání k přečtení"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "Dostupné ke čtení"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "Zobrazit %(menu)s záznamů"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10784,6 +10829,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sSken%(link_end)s ukazuje samotný text a u překladu titulní strana uvádí jméno překladatele."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "Pokud máte knihu, řiďte se jazykem textu. Překlad uvádí jméno překladatele na titulní stránce."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "Vydání díla obvykle sdílejí stejný jazyk, překlad ale ne. Zkontrolujte text samotného tohoto vydání."
 
@@ -10817,6 +10866,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sSken%(link_end)s obsahuje všechny strany. Přejděte na konec hlavního textu a použijte poslední číslovanou stranu."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "Pokud máte knihu, přejděte na konec hlavního textu a použijte poslední číslovanou stránku."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "Katalogy počítají úvodní strany různě, takže čísla lišící se o pár stran jsou ve skutečnosti stejný počet. Použijte poslední číslovanou stranu hlavního textu."
 
@@ -10844,6 +10897,10 @@ msgstr "Google Books uvádí kategorie jako Beletrie/Fantasy, a WorldCat uvádí
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sSken%(link_end)s ukazuje zadní obálku a případné chlopně přebalu, které obvykle uvádějí, o jaký druh knihy jde."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "Pokud máte knihu, zadní obálka a případné chlopně obvykle uvádějí, o jaký druh knihy jde."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10896,13 +10953,17 @@ msgid "Who published this edition?"
 msgstr "Kdo vydal toto vydání?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "Imprint je vytištěný na titulní straně a na hřbetu knihy. Library of Congress jej přebírá z titulní strany a WorldCat jej uvádí pod Publisher. Google Books často místo toho uvádí mateřskou společnost."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "Knihovna Kongresu kopíruje tiráž z titulní stránky a WorldCat ji uvádí pod Publisher. Google Books často místo toho uvádí mateřskou společnost."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sSken%(link_end)s ukazuje titulní stranu. Opište nakladatelský údaj (imprint) přesně tak, jak je tam vytištěn."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "Pokud máte knihu, opište tiráž tak, jak je vytištěna na titulní stránce nebo na hřbetu."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10925,13 +10986,17 @@ msgid "When was this edition published?"
 msgstr "Kdy bylo toto vydání publikováno?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "Tiráž udává rok, často vedle nakladatele. Google Books ho uvádí jako Published, WorldCat jako Date, a záznam Library of Congress jako součást řádku Published."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books uvádí rok jako Published, WorldCat jako Date a záznam Knihovny Kongresu jako součást řádku Published."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sSken%(link_end)s ukazuje tiráž, která uvádí rok, kdy toto vydání vyšlo."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "Pokud máte knihu, stránka s copyrightem uvádí rok vydání tohoto vydání, často vedle nakladatele."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10950,13 +11015,17 @@ msgid "What is this edition's ISBN?"
 msgstr "Jaké je ISBN tohoto vydání?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBN je vytištěno na tiráži a na zadní straně obálky, nad čárovým kódem. Bez knihy po ruce hledejte na WorldCat nebo Google Books podle názvu a autora, otevřete záznam, jehož nakladatel, rok a formát odpovídají tomuto vydání, a zkopírujte uvedené ISBN."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "Vyhledejte ve WorldCat nebo Google Books podle názvu a autora, otevřete záznam, jehož nakladatel, rok a formát odpovídají tomuto, a opište uvedené ISBN."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sSken%(link_end)s ukazuje tiráž a zadní obálku, kde je vytištěno ISBN."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "Pokud máte knihu, ISBN je vytištěno na stránce s copyrightem a na zadní obálce, nad čárovým kódem."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10994,6 +11063,10 @@ msgstr "Vyhledejte toto ISBN v katalogu Library of Congress, otevřete odpovída
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sSken%(link_end)s ukazuje tiráž. Knihy od 70. let tam v katalogizačních údajích často uvádějí LCCN."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "Pokud máte knihu, podívejte se na stránku s copyrightem. Knihy od 70. let tam v katalogizačních údajích často uvádějí LCCN."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -11050,6 +11123,10 @@ msgstr "Pouze číslice, například 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "Otevřel(a) jsem tištěný záznam a jeho nakladatel a vydání odpovídají tomuto."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "Nejprve si ji budete muset vypůjčit."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11323,8 +11400,18 @@ msgstr "Toto pole zde nelze vyplnit."
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "Vyplněno %(field)s ze stránky knihy"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "Vyplněno %(field)s z Open Library Tasks"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "Vrácení vyplnění %(field)s zpět"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11945,6 +12032,27 @@ msgstr "Smazat lze pouze projekt, který ještě nezačal. Tento ukončete nebo 
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "Projekt je smazán."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "Nyní"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "Letos"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "Někdo označil jako %(shelf)s %(k_hours_ago)s"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "Zaznamenáno %(count)i× %(time_unit)s"
+msgstr[1] "Zaznamenáno %(count)i× %(time_unit)s"
+msgstr[2] "Zaznamenáno %(count)i× %(time_unit)s"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12856,6 +12964,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "Nemáte oprávnění přidat URL knihy."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "Odkazy musí být webové adresy začínající na http:// nebo https://."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "Vyberte žánry ze seznamu."
 
@@ -13098,24 +13210,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "Lidé, jejichž vůbec první změna vydání nebo díla spadá do tohoto období, ať už ji provedli kdekoli."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "Podíl úprav uložených ze stránky Úkoly."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "Podíl úprav uložených přes Úkoly, na stránce Úkolů nebo v zásuvce na stránce knihy."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "Obojí"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "Uložení z Úkolů"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "Úpravy uložené ze stránky úkolů."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "Úpravy uložené přes Úkoly: na stránce Úkolů, nebo v zásuvce na stránce knihy."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "Editoři Úkolů"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "Lidé, kteří uložili úpravu ze stránky Úkoly. V týdenním a měsíčním zobrazení se osoba, která ukládala ve více dnech, počítá jen jednou."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "Lidé, kteří uložili úpravu přes Úkoly. V týdenním a měsíčním zobrazení se ten, kdo ukládal ve více dnech, počítá jen jednou."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -13124,6 +13240,14 @@ msgstr "Uložení na editora Úkolů"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "Uložení přes Úkoly pro každou osobu, která jedno uložila."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "Nepodařilo se to najít"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "Odpovědi, že detail nebylo možné najít, nebo Nejsem si jistý, místo uložení. Jakmile to uvede dost lidí, na daný detail se už neptá."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -15230,4 +15354,85 @@ msgstr[2] "<b>%(count)s</b> osob pomohlo"
 
 #~ msgid "See more about this book on Archive.org"
 #~ msgstr "Zjistěte více o této knize na Archive.org"
+
+#~ msgid "Jobs"
+#~ msgstr "Pracovní místa"
+
+#~ msgid "Go home"
+#~ msgstr "Jít domů"
+
+#~ msgid "Home"
+#~ msgstr "Domů"
+
+#~ msgid "Explore Books"
+#~ msgstr "Prozkoumat knihy"
+
+#~ msgid "Explore authors"
+#~ msgstr "Prozkoumat autory"
+
+#~ msgid "Explore subjects"
+#~ msgstr "Prozkoumat témata"
+
+#~ msgid "Explore collections"
+#~ msgstr "Prozkoumat sbírky"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "Přejít na začátek této stránky"
+
+#~ msgid "Return to Top"
+#~ msgstr "Zpět nahoru"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Prozkoumat vývojářské centrum Open Library"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Prozkoumat API Open Library"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Hromadná data Open Library"
+
+#~ msgid "Write a bot"
+#~ msgstr "Napsat bota"
+
+#~ msgid "Contact"
+#~ msgstr "Kontakt"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "Navrhnout úpravy"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "Navrhování úprav"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Přidat do Open Library novou knihu"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Open Library na Twitteru"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library je iniciativa <a href=\"//archive.org/\">Internet Archive</a>, neziskové organizace 501(c)(3), která buduje digitální knihovnu internetových stránek a dalších kulturních artefaktů v digitální formě. Další <a href=\"//archive.org/projects/\">projekty</a> zahrnují <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> a <a href=\"//archive-it.org\">archive-it.org</a>"
+
+#~ msgid "No data available in table"
+#~ msgstr "V tabulce nejsou dostupná žádná data"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "Imprint je vytištěný na titulní straně a na hřbetu knihy. Library of Congress jej přebírá z titulní strany a WorldCat jej uvádí pod Publisher. Google Books často místo toho uvádí mateřskou společnost."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "Tiráž udává rok, často vedle nakladatele. Google Books ho uvádí jako Published, WorldCat jako Date, a záznam Library of Congress jako součást řádku Published."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBN je vytištěno na tiráži a na zadní straně obálky, nad čárovým kódem. Bez knihy po ruce hledejte na WorldCat nebo Google Books podle názvu a autora, otevřete záznam, jehož nakladatel, rok a formát odpovídají tomuto vydání, a zkopírujte uvedené ISBN."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "Podíl úprav uložených ze stránky Úkoly."
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "Úpravy uložené ze stránky úkolů."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "Lidé, kteří uložili úpravu ze stránky Úkoly. V týdenním a měsíčním zobrazení se osoba, která ukládala ve více dnech, počítá jen jednou."
 

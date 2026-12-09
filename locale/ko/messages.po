@@ -173,7 +173,7 @@ msgstr "지우기"
 msgid "Status:"
 msgstr "상태:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "전체"
 
@@ -601,7 +601,7 @@ msgstr "새 작품 기록이 생성되었습니다."
 msgid "Added new book."
 msgstr "새 책이 추가되었습니다."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "닫기"
 
@@ -758,70 +758,17 @@ msgstr "%(name)s 주제의 책을 검색하세요."
 msgid "Disambiguations"
 msgstr "동명이인 구별"
 
-#: trending.html
-msgid "Now"
-msgstr "지금"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "오늘"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "이번 주"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "이번 달"
-
-#: trending.html
-msgid "This Year"
-msgstr "올해"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "전체 기간"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "인기 도서"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "커뮤니티 독자들이 책장에 추가하는 책들을 확인하세요"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "가장 오래된 인기 데이터는 2017년 10월부터입니다"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "읽고 싶어요"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "읽는 중"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "읽기"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "읽기 중단"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "누군가 %(k_hours_ago)s에 %(shelf)s로 표시했습니다"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "%(time_unit)s %(count)i회 기록됨"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -852,6 +799,10 @@ msgstr "이 개정판으로 되돌리기"
 msgid "Read \"%(title)s\""
 msgstr "\"%(title)s\\ 읽기"
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "읽기"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -866,7 +817,7 @@ msgstr "대출"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "\"%(title)s\\ 대기 명단에 등록"
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "대기 명단에 등록"
 
@@ -875,7 +826,7 @@ msgstr "대기 명단에 등록"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "\"%(title)s\\ 에 대해 더 알아보기"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "더 알아보기"
 
@@ -920,7 +871,7 @@ msgstr "언어"
 msgid "Search languages…"
 msgstr "언어 검색…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "언어"
 
@@ -960,11 +911,11 @@ msgstr "일치하는 책이나 저자가 없습니다"
 msgid "Add a new book"
 msgstr "새 책 추가"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "저자"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "책"
 
@@ -1351,10 +1302,24 @@ msgstr "대출 이력에서 대출 기록을 찾을 수 없습니다."
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "대출하려면 <a href=\"/search\">책을 검색하세요</a>."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "읽는 중"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "읽고 싶어요"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "이미 읽음"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "읽기 중단"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1372,7 +1337,7 @@ msgstr "이 책장에 책이 없습니다"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "이 독자는 독서 기록을 비공개로 설정했습니다."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "알 수 없는 저자"
 
@@ -1438,7 +1403,7 @@ msgstr "아니요, 괜찮습니다"
 msgid "Yes! Please!"
 msgstr "네, 좋아요!"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "저장"
 
@@ -1724,7 +1689,7 @@ msgstr "내 리뷰"
 msgid "My lists"
 msgstr "내 리스트"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "리스트"
 
@@ -1918,6 +1883,18 @@ msgstr "페이지 로딩 시간 분리"
 msgid "Infobase Mean"
 msgstr "Infobase 평균"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "오늘"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "이번 주"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "이번 달"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "날짜"
@@ -1930,7 +1907,7 @@ msgstr "페이지"
 msgid "Imports"
 msgstr "가져오기"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "추가"
 
@@ -2118,6 +2095,10 @@ msgstr "일별 신규 계정"
 #: admin/index.html
 msgid "Members"
 msgstr "회원"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "전체 기간"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3341,7 +3322,7 @@ msgstr "책을 선택하기 전에 위의 reCAPTCHA를 완료해 주세요."
 msgid "Select this book"
 msgstr "이 책 선택"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3535,7 +3516,7 @@ msgstr "이 작품이 더 큰 시리즈의 일부인가요?"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "예: Harry Potter, The Sword of Truth"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "도움말"
 
@@ -3551,7 +3532,7 @@ msgstr "알고 있나요 any identifiers 이 작품에 대해?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "이 식별자는 Wikidata 작품 식별자처럼 이 작품의 모든 판본에 적용됩니다. ISBN이나 LCCN처럼 판본별 식별자는 판본 탭에서 입력하세요."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "%(title)s의 표지"
@@ -4088,6 +4069,22 @@ msgstr "이 링크 제거"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "\"좋은\" 자료란 스팸성 링크가 아닌 자료를 뜻합니다. 책과 관련 있는 링크만 추가해 주세요. 관련 없는 사이트는 제거될 수 있으며, 명백한 스팸은 예고 없이 삭제됩니다."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "이 판에 추가"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "문제가 발생했습니다. 다시 시도해 주세요."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "계속하려면 다시 로그인해 주세요."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "이것은 여기서 더 이상 실행 취소할 수 없습니다. 판 기록에서는 여전히 되돌릴 수 있습니다."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "대출됨"
@@ -4125,7 +4122,7 @@ msgstr "도움이 필요합니다"
 msgid "Getting the list ready…"
 msgstr "목록을 준비하는 중…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "작업"
 
@@ -4319,6 +4316,100 @@ msgstr "프로젝트란 무엇인가요?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "\"가장 많이 읽힌 책들의 표지와 쪽수\"처럼, 고정된 책 목록과 그에 대해 묻는 정보의 모음입니다. Open Library 사서들이 설정하며, 작업은 목록에서 무작위 순서로 제공됩니다."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "언어 선택"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "언어 필터링"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "일치하는 언어 없음"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "다른 판에서는…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, %(count)d개 판에서"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "편집에 대한 코멘트 추가"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "편집 코멘트"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "찾은 위치"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "그렇지 않으면 여기에서 찾아보세요:"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "여기에서 찾아보세요:"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "이 판에는 ISBN이 없어서 이 링크들은 제목과 저자로 검색합니다. 아무 내용이나 복사하기 전에 출판사와 연도가 일치하는지 확인하세요."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "답변 방법"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "가이드라인"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "이 판이 완료되었습니다. 감사합니다!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "감사합니다!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "실행 취소: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "실행 취소"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "추가하셨습니다: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "%(fields)s 을(를) 찾아보셨지만 찾지 못하셨습니다. 그것도 도움이 되며, 다시 묻지 않겠습니다."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "일부 항목을 건너뛰셨습니다. 그 항목들은 위쪽과 페이지에 여전히 열려 있습니다."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "도움을 줄 다른 책 찾기"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -4953,7 +5044,7 @@ msgstr "대출 및 예약"
 msgid "Your Loans"
 msgstr "내 대출"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "대출 중"
 
@@ -5146,6 +5237,28 @@ msgstr "데이터 품질 표"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "품질 기준"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "이전 페이지"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "다음 페이지"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "캐러셀 페이지"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "{total}페이지 중 {page}페이지로 이동"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "{total}페이지 중 {page}페이지"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5358,6 +5471,10 @@ msgstr "%(date)s에 마지막 수정"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "내 목록 (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "내 목록"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5695,7 +5812,7 @@ msgstr "이 저자의 더 많은 책 보기 및 정보 알아보기"
 msgid "Publisher"
 msgstr "출판사"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -5929,7 +6046,7 @@ msgstr "장소"
 msgid "Person"
 msgstr "인물"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "고급 검색"
 
@@ -6145,20 +6262,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "잠깐 시간 되세요? 커뮤니티 프로젝트를 도와주세요."
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "비전"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "지금까지 출판된 모든 책의 목록으로, 누구나 편집할 수 있습니다."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Bluesky의 Open Library"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "X의 Open Library"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X(트위터)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "GitHub의 Open Library"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "푸터"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "발견"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "기여"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "최근 편집"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "사서 포털"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "자원봉사"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "파트너가 되기"
+msgid "Develop"
+msgstr "개발"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "개발자 센터"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "채용"
+msgid "API Documentation"
+msgstr "API 문서"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "대량 데이터 덤프"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "봇 작성하기"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "릴리스 노트"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "지원"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "도움말 센터"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "편집 가이드"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "문의하기"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "소개"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "비전"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "파트너가 되기"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6169,148 +6374,12 @@ msgid "Blog"
 msgstr "블로그"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "501(c)(3) 비영리 단체인 <a href=\"https://archive.org/\">Internet Archive</a>의 이니셔티브입니다."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "서비스 약관"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "발견"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "홈으로 이동"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "홈"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "책 탐색"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "저자 탐색"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "subjects 탐색"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "주제"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "collections 탐색"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "컬렉션"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "이 페이지 맨 위로 이동"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "맨 위로 돌아가기"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "개발"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Open Library Developer Center 탐색"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "개발자 센터"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Open Library APIs 탐색"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "API 문서"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Open Library 대량 데이터"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "대량 데이터 덤프"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "봇 작성"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "봇 작성하기"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "도움말 센터"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "문의"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "문의하기"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "편집 제안"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "편집 제안하기"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Open Library에 새 책 추가"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "릴리스 노트"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Bluesky의 Open Library"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Twitter의 Open Library"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "GitHub의 Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Open Library 로고"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library는 501(c)(3) 비영리 단체인 <a href=\"//archive.org/\">Internet Archive</a>의 프로젝트로, 인터넷 사이트와 기타 문화 자료를 디지털 형태로 수집하는 디지털 도서관을 구축하고 있습니다. 다른 <a href=\"//archive.org/projects/\">프로젝트</a>로는 <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a>, <a href=\"//archive-it.org\">archive-it.org</a>가 있습니다."
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6324,6 +6393,10 @@ msgstr "Open Library는 출판된 모든 책에 대한 웹 페이지를 목표�
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Internet Archive의 Open Library: 모든 책을 위한 하나의 페이지"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Open Library 로고"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6354,10 +6427,6 @@ msgid "Log out"
 msgstr "로그아웃"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "기여"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "카탈로그 개선하기"
 
@@ -6372,10 +6441,6 @@ msgstr "자료"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "도움말 및 지원"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "사서 포털"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6622,6 +6687,10 @@ msgid "Through Tasks"
 msgstr "작업을 통한"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "편집이 이루어진 위치"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "기간"
 
@@ -6723,6 +6792,15 @@ msgstr "커뮤니티 프로젝트의 진행 상황은 매일 밤 집계됩니다
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "편집 및 편집자 총계는 처음 집계된 날짜부터 시작되므로, 더 긴 기간은 중간부터 시작될 수 있습니다."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "작업을 열거나 책 페이지의 서랍을 여는 것은 여기에서 집계되지 않습니다. %(link_start)sMatomo의 TaskForm 및 BookFill 이벤트를 참조하세요%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "주제"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6901,7 +6979,7 @@ msgstr "Archive.org ID 동기화"
 msgid "View Book on Archive.org"
 msgstr "Archive.org에서 책 보기"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "상위 작품 없는 판"
 
@@ -7053,7 +7131,7 @@ msgstr "원서 언어"
 msgid "Excerpts"
 msgstr "발췌문"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "%(page)s 페이지"
@@ -7315,6 +7393,10 @@ msgstr "예시"
 msgid "Document Body:"
 msgstr "문서 본문:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "컬렉션"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "커뮤니티"
@@ -7523,10 +7605,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "다음은 %(user)s이(가) 현재 <a href=\"%(username)s/books/currently-reading\">읽고 있는</a>, <a href=\"%(username)s/books/already-read\">이미 읽은</a>, <a href=\"%(username)s/books/want-to-read\">읽고 싶은</a>, 그리고 <a href=\"%(username)s/books/stopped-reading\">읽기를 중단한</a> 책들입니다!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "내 목록"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "전체 보기"
 
@@ -7538,7 +7616,7 @@ msgstr "아직 편집 없음."
 msgid "Members:"
 msgstr "회원:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "%(year)s년 초판"
@@ -7566,6 +7644,10 @@ msgstr[0] "판본 %(count)d개"
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "%(count)d개 판 전체 보기?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "검색:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7732,7 +7814,7 @@ msgstr "다음 섹션으로 이동"
 msgid "Expires"
 msgstr "만료"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "%(authors)s 저"
@@ -7756,29 +7838,29 @@ msgstr "Internet Archive에서 대출: %(title)s"
 msgid "Loading indicator"
 msgstr "로딩 표시기"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "대기자 명단에서 <strong>다음</strong> 순서입니다"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "대기자 명단 %(wlsize)d명 중 <strong>%(spot)d번째</strong>입니다."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "대기자 명단 탈퇴"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "대기 중인 독자: %(count)s명"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "다음 차례입니다."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "모든 사본이 대출 중입니다."
 
@@ -7859,39 +7941,39 @@ msgstr "관련 항목..."
 msgid "Lists & Series"
 msgstr "목록 및 시리즈"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "추가됨:"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "책 %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "더 보기"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "접기"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "%(id)s판 표지"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
 msgstr[0] "<a class=\"hoverlink\" title=\"%(langs)s\">%(count)d개 언어</a>로"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "추가됨:"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "책 %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "더 보기"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "접기"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "%(id)s판 표지"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "사서에게만 표시됩니다."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "작품 제목"
 
@@ -8141,18 +8223,6 @@ msgid "%(field)s added"
 msgstr "%(field)s 추가됨"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "답변 방법"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "이 판에는 ISBN이 없어서 이 링크들은 제목과 저자로 검색합니다. 아무 내용이나 복사하기 전에 출판사와 연도가 일치하는지 확인하세요."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "가이드라인"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "이 편집이 잘못되는 경우"
 
@@ -8215,18 +8285,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG 또는 WebP, 최대 10MB."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "언어 선택"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "언어 필터링"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "일치하는 언어 없음"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8241,34 +8299,42 @@ msgid "View scan"
 msgstr "스캔 보기"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "다른 판에서는…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, %(count)d개 판에서"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "편집에 대한 코멘트 추가"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "편집 코멘트"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "찾은 위치"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "저장하고 다음으로"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "건너뛰기"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "이 판에서 누락됨"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "추가됨"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "찾을 수 없음"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "저장되었습니다. 감사합니다!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "찾아봐 주셔서 감사합니다"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: 찾지 못하셨다는 것을 기록했습니다."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "이미 입력됨"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: 페이지를 열어둔 사이에 다른 사람이 이것을 추가했습니다. 확인하려면 페이지를 다시 불러오세요."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9086,10 +9152,6 @@ msgstr "HTML 블록"
 msgid "View source"
 msgstr "소스 보기"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "실행 취소"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "다시 실행"
@@ -9152,35 +9214,9 @@ msgstr "%(name)s에서 제거"
 msgid "Removed from %(name)s"
 msgstr "%(name)s에서 제거됨"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "문제가 발생했습니다. 다시 시도해 주세요."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "캐러셀"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "이전 페이지"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "다음 페이지"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "캐러셀 페이지"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "{total}페이지 중 {page}페이지로 이동"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "{total}페이지 중 {page}페이지"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -9922,6 +9958,11 @@ msgstr "가져옴"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "경고: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "도서 %(count)s권"
@@ -10020,6 +10061,14 @@ msgstr "이 스니펫을 삭제하시겠습니까? 이 작업은 되돌릴 수 �
 msgid "Show %(count)s more"
 msgstr "%(count)s개 더 보기"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "작업 페이지"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "책 페이지"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "재방문"
@@ -10082,6 +10131,11 @@ msgstr "전체 편집자의 %(share)s"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "전체 편집자당 약 %(count)s건과 비교"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "답변의 %(share)s"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "해당 조건에 맞는 사람을 찾을 수 없는 것 같습니다."
@@ -10128,15 +10182,9 @@ msgstr "유형과 함께 새 주제 %(name)s 만들기:"
 msgid "collection"
 msgstr "컬렉션"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "%(menu)s개 항목 표시"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "검색:"
+msgid "No matching records found"
+msgstr "일치하는 레코드를 찾을 수 없습니다"
 
 #: editions-table/index.js
 #, python-format
@@ -10153,12 +10201,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(전체 %(max)s개 항목에서 필터링됨)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "일치하는 레코드를 찾을 수 없습니다"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "테이블에 사용 가능한 데이터가 없습니다"
+msgid "Sort by publish date"
+msgstr "출판일 기준 정렬"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10169,8 +10213,8 @@ msgid "Sort earliest to latest"
 msgstr "과거순에서 최신순으로 정렬"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "출판일 기준 정렬"
+msgid "Available to read"
+msgstr "읽기 가능"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10181,8 +10225,9 @@ msgid "Sort by editions to read"
 msgstr "읽을 수 있는 판 기준 정렬"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "읽기 가능"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "%(menu)s개 항목 표시"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10631,6 +10676,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)s스캔본%(link_end)s에는 본문 자체가 나와 있으며, 번역서라면 표제지에 번역자 이름이 표시됩니다."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "책을 가지고 있다면 본문의 언어를 기준으로 하세요. 번역서는 제목 페이지에 번역자의 이름을 명시합니다."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "같은 작품의 판들은 보통 같은 언어를 사용하지만 번역본은 다릅니다. 이 판 자체의 텍스트를 확인하세요."
 
@@ -10664,6 +10713,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)s스캔본%(link_end)s에는 모든 페이지가 들어 있습니다. 본문의 끝으로 가서 마지막 번호가 매겨진 페이지를 사용하세요."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "책을 가지고 있다면 본문의 끝으로 이동하여 마지막으로 번호가 매겨진 페이지를 사용하세요."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "카탈로그마다 서문 등의 페이지 계산 방식이 달라서 몇 페이지 정도 차이 나는 숫자는 같은 것으로 봅니다. 본문의 마지막 번호가 매겨진 페이지를 사용하세요."
 
@@ -10691,6 +10744,10 @@ msgstr "Google Books는 Fiction/Fantasy 같은 카테고리를 표시하고, Wor
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)s스캔본%(link_end)s에는 뒤표지와 책 날개가 나와 있으며, 보통 그곳에 어떤 종류의 책인지가 적혀 있습니다."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "책을 가지고 있다면 뒤표지와 재킷 접지면에 보통 어떤 종류의 책인지 적혀 있습니다."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10743,13 +10800,17 @@ msgid "Who published this edition?"
 msgstr "이 판은 어디에서 출판했습니까?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "임프린트(imprint)는 표제지와 책등에 인쇄되어 있습니다. 미국 의회도서관은 표제지에서 그대로 가져오며, WorldCat에서는 Publisher 항목에 표시됩니다. Google Books는 대신 모회사명을 표시하는 경우가 많습니다."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "미국 의회 도서관은 제목 페이지에서 임프린트를 그대로 가져오고, WorldCat은 이를 Publisher 항목에 기재합니다. Google Books는 그 대신 모회사명을 기재하는 경우가 많습니다."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)s스캔본%(link_end)s에는 표제지가 나와 있습니다. 거기 인쇄된 그대로 출판사 정보(imprint)를 옮겨 적으세요."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "책을 가지고 있다면 제목 페이지나 책등에 인쇄된 그대로 임프린트를 옮겨 적으세요."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10772,13 +10833,17 @@ msgid "When was this edition published?"
 msgstr "이 판은 언제 출판되었습니까?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "판권 페이지에 연도가 나와 있으며, 보통 출판사 옆에 있습니다. Google Books는 이를 Published로, WorldCat은 Date로, Library of Congress 레코드는 Published 줄의 일부로 표시합니다."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books는 연도를 Published로, WorldCat은 Date로 기재하며, 미국 의회 도서관 기록은 Published 줄의 일부로 기재합니다."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)s스캔본%(link_end)s에는 판권 페이지가 나와 있으며, 이 판이 출판된 연도가 적혀 있습니다."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "책을 가지고 있다면 저작권 페이지에 이 판이 나온 연도가 적혀 있으며, 흔히 출판사 옆에 있습니다."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10797,13 +10862,17 @@ msgid "What is this edition's ISBN?"
 msgstr "이 판의 ISBN은 무엇입니까?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBN은 판권 페이지와 뒤표지의 바코드 위에 인쇄되어 있습니다. 책이 수중에 없다면 WorldCat이나 Google Books에서 제목과 저자로 검색하여 출판사, 연도, 형태가 이 판과 일치하는 레코드를 열고, 거기에 표시된 ISBN을 복사하세요."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "제목과 저자로 WorldCat이나 Google Books를 검색하여, 출판사, 연도, 형식이 이것과 일치하는 기록을 열고, 거기에 기재된 ISBN을 옮겨 적으세요."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)s스캔본%(link_end)s에는 판권 페이지와 뒤표지가 나와 있으며, 거기에 ISBN이 인쇄되어 있습니다."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "책을 가지고 있다면 ISBN은 저작권 페이지와 뒤표지의 바코드 위에 인쇄되어 있습니다."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10841,6 +10910,10 @@ msgstr "이 ISBN으로 Library of Congress 목록을 검색하여 일치하는 �
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)s스캔본%(link_end)s에는 판권 페이지가 나와 있습니다. 1970년대 이후의 책들은 그곳 목록 정보에 LCCN을 함께 인쇄하는 경우가 많습니다."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "책을 가지고 있다면 저작권 페이지를 확인하세요. 1970년대 이후의 책들은 흔히 그곳 목록 데이터에 LCCN을 인쇄합니다."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -10897,6 +10970,10 @@ msgstr "숫자만 입력, 예: 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "인쇄본 레코드를 열었고 출판사와 판본이 이것과 일치합니다."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "먼저 대출해야 합니다."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11170,8 +11247,18 @@ msgstr "이 항목은 여기에서 입력할 수 없습니다."
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "책 페이지에서 %(field)s 을(를) 입력했습니다"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "Open Library Tasks에서 %(field)s 입력됨"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "%(field)s 입력을 실행 취소했습니다"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11792,6 +11879,25 @@ msgstr "아직 시작되지 않은 프로젝트만 삭제할 수 있습니다. �
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "프로젝트가 삭제되었습니다."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "지금"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "올해"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "누군가 %(k_hours_ago)s에 %(shelf)s로 표시했습니다"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "%(time_unit)s %(count)i회 기록됨"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12667,6 +12773,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "책 URL을 추가할 권한이 없습니다."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "링크는 http:// 또는 https://로 시작하는 웹 주소여야 합니다."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "목록에서 장르를 선택하세요."
 
@@ -12909,24 +13019,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "판이나 저작물에 대한 첫 번째 변경이 이 기간에 해당하는 사람들로, 어디에서 변경했는지는 상관없습니다."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "작업 페이지에서 저장된 편집의 비율."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "작업을 통해, 작업 페이지나 책 페이지의 서랍에서 저장된 편집의 비율입니다."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "둘 다"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "작업 저장"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "작업 페이지에서 저장된 편집."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "작업을 통해 저장된 편집: 작업 페이지에서, 또는 책 페이지의 서랍에서."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "작업 편집자"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "작업 페이지에서 편집을 저장한 사람입니다. 주간 및 월간 보기에서는 여러 날 저장한 사람도 한 번만 집계됩니다."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "작업을 통해 편집을 저장한 사람들입니다. 주간 및 월간 보기에서는 여러 날에 걸쳐 저장한 사람도 한 번만 집계됩니다."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -12935,6 +13049,14 @@ msgstr "작업 편집자당 저장 수"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "하나라도 저장한 사람당 작업을 통한 저장 수."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "찾을 수 없음"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "저장 대신, 세부 정보를 찾을 수 없다거나 확실하지 않다는 답변입니다. 충분한 사람이 이런 답변을 하면 해당 세부 정보는 더 이상 요청되지 않습니다."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -14795,4 +14917,85 @@ msgstr[0] "<b>%(count)s</b>명이 도왔습니다"
 
 #~ msgid "Updating observations"
 #~ msgstr "관찰 내용을 업데이트하는 중"
+
+#~ msgid "Jobs"
+#~ msgstr "채용"
+
+#~ msgid "Go home"
+#~ msgstr "홈으로 이동"
+
+#~ msgid "Home"
+#~ msgstr "홈"
+
+#~ msgid "Explore Books"
+#~ msgstr "책 탐색"
+
+#~ msgid "Explore authors"
+#~ msgstr "저자 탐색"
+
+#~ msgid "Explore subjects"
+#~ msgstr "subjects 탐색"
+
+#~ msgid "Explore collections"
+#~ msgstr "collections 탐색"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "이 페이지 맨 위로 이동"
+
+#~ msgid "Return to Top"
+#~ msgstr "맨 위로 돌아가기"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Open Library Developer Center 탐색"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Open Library APIs 탐색"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Open Library 대량 데이터"
+
+#~ msgid "Write a bot"
+#~ msgstr "봇 작성"
+
+#~ msgid "Contact"
+#~ msgstr "문의"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "편집 제안"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "편집 제안하기"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Open Library에 새 책 추가"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Twitter의 Open Library"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library는 501(c)(3) 비영리 단체인 <a href=\"//archive.org/\">Internet Archive</a>의 프로젝트로, 인터넷 사이트와 기타 문화 자료를 디지털 형태로 수집하는 디지털 도서관을 구축하고 있습니다. 다른 <a href=\"//archive.org/projects/\">프로젝트</a>로는 <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a>, <a href=\"//archive-it.org\">archive-it.org</a>가 있습니다."
+
+#~ msgid "No data available in table"
+#~ msgstr "테이블에 사용 가능한 데이터가 없습니다"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "임프린트(imprint)는 표제지와 책등에 인쇄되어 있습니다. 미국 의회도서관은 표제지에서 그대로 가져오며, WorldCat에서는 Publisher 항목에 표시됩니다. Google Books는 대신 모회사명을 표시하는 경우가 많습니다."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "판권 페이지에 연도가 나와 있으며, 보통 출판사 옆에 있습니다. Google Books는 이를 Published로, WorldCat은 Date로, Library of Congress 레코드는 Published 줄의 일부로 표시합니다."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBN은 판권 페이지와 뒤표지의 바코드 위에 인쇄되어 있습니다. 책이 수중에 없다면 WorldCat이나 Google Books에서 제목과 저자로 검색하여 출판사, 연도, 형태가 이 판과 일치하는 레코드를 열고, 거기에 표시된 ISBN을 복사하세요."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "작업 페이지에서 저장된 편집의 비율."
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "작업 페이지에서 저장된 편집."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "작업 페이지에서 편집을 저장한 사람입니다. 주간 및 월간 보기에서는 여러 날 저장한 사람도 한 번만 집계됩니다."
 

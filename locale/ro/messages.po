@@ -176,7 +176,7 @@ msgstr "Șterge"
 msgid "Status:"
 msgstr "Stare:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "Toate"
 
@@ -604,7 +604,7 @@ msgstr "A fost creată o nouă înregistrare de operă."
 msgid "Added new book."
 msgstr "Carte nouă adăugată."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "Închide"
 
@@ -763,72 +763,17 @@ msgstr "Caută cărți cu subiectul %(name)s."
 msgid "Disambiguations"
 msgstr "Dezambiguizări"
 
-#: trending.html
-msgid "Now"
-msgstr "Acum"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "Astăzi"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "Această săptămână"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "Această lună"
-
-#: trending.html
-msgid "This Year"
-msgstr "Acest an"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "Oricând"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "Cărți în tendințe"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "Vezi ce adaugă cititorii din comunitate pe rafturile lor"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "Cele mai vechi date despre tendințe sunt din octombrie 2017"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "Doresc să citesc"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "În curs de citire"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "Citit"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "Am renunțat la citit"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "Cineva a marcat ca %(shelf)s %(k_hours_ago)s"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "Înregistrat %(count)i dată %(time_unit)s"
-msgstr[1] "Înregistrat %(count)i ori %(time_unit)s"
-msgstr[2] "Înregistrat %(count)i de ori %(time_unit)s"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -859,6 +804,10 @@ msgstr "Revenire la această revizie"
 msgid "Read \"%(title)s\""
 msgstr "Citește \"%(title)s\""
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "Citit"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -873,7 +822,7 @@ msgstr "Împrumută"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "Înscrie-te pe lista de așteptare pentru \"%(title)s\""
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "Înscrie-te pe lista de așteptare"
 
@@ -882,7 +831,7 @@ msgstr "Înscrie-te pe lista de așteptare"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "Află mai multe despre \"%(title)s\" la OpenLibrary"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "Află mai multe"
 
@@ -927,7 +876,7 @@ msgstr "Limbă"
 msgid "Search languages…"
 msgstr "Căutați limbi…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "Limbi"
 
@@ -971,11 +920,11 @@ msgstr "Nicio carte sau autor potrivit"
 msgid "Add a new book"
 msgstr "Adaugă o carte nouă"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autori"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "Cărți"
 
@@ -1380,10 +1329,24 @@ msgstr "Nu s-au găsit împrumuturi în istoricul tău."
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Caută o carte</a> pentru a împrumuta."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "În curs de citire"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "Doresc să citesc"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Deja citite"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "Am renunțat la citit"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1401,7 +1364,7 @@ msgstr "Nu aveți nicio carte pe acest raft"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Acest cititor a ales să-și facă jurnalul de citire privat."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Autor necunoscut"
 
@@ -1467,7 +1430,7 @@ msgstr "Nu, mulțumesc"
 msgid "Yes! Please!"
 msgstr "Da! Vă rog!"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "Salvează"
 
@@ -1759,7 +1722,7 @@ msgstr "Recenziile mele"
 msgid "My lists"
 msgstr "Listele mele"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Liste"
 
@@ -1955,6 +1918,18 @@ msgstr "Timpi de încărcare a paginii — detaliu"
 msgid "Infobase Mean"
 msgstr "Media Infobase"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "Astăzi"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "Această săptămână"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "Această lună"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "Dată"
@@ -1967,7 +1942,7 @@ msgstr "Pagină"
 msgid "Imports"
 msgstr "Importuri"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "Adaugă"
 
@@ -2155,6 +2130,10 @@ msgstr "Conturi noi pe zi"
 #: admin/index.html
 msgid "Members"
 msgstr "Membri"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "Oricând"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3390,7 +3369,7 @@ msgstr "Vă rugăm să completați reCAPTCHA de mai sus înainte de a alege o ca
 msgid "Select this book"
 msgstr "Selectează această carte"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3588,7 +3567,7 @@ msgstr "Această operă face parte dintr-o serie mai mare?"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "Ex. Harry Potter, The Sword of Truth"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "Ajutor"
 
@@ -3604,7 +3583,7 @@ msgstr "Cunoști vreun identificator pentru această operă?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Acești identificatori se aplică tuturor edițiilor acestei opere, de exemplu identificatorii Wikidata. Pentru identificatori specifici ediției, cum ar fi ISBN sau LCCN, mergi la fila ediție."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Copertă pentru: %(title)s"
@@ -4141,6 +4120,22 @@ msgstr "Elimină acest link"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "\"Bun\" înseamnă fără linkuri spam, vă rugăm. Păstrați-le relevante pentru carte. Site-urile irelevante pot fi eliminate. Spam-ul evident va fi șters fără remușcări."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "Adaugă la această ediție"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "Ceva nu a mers bine. Încearcă din nou."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "Te rugăm să te autentifici din nou pentru a continua."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "Acest lucru nu mai poate fi anulat aici. Istoricul ediției îl poate încă readuce la starea anterioară."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "Împrumutat"
@@ -4178,7 +4173,7 @@ msgstr "Ajutor necesar"
 msgid "Getting the list ready…"
 msgstr "Se pregătește lista…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "Sarcini"
 
@@ -4372,6 +4367,104 @@ msgstr "Ce este un proiect?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "O listă fixă de cărți și detaliile despre care întreabă, cum ar fi „coperte și număr de pagini pentru cele mai citite cărți”. Bibliotecarii Open Library le configurează. Sarcinile provin din listă în ordine aleatorie."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "Alege o limbă"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "Filtrează limbile"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "Nicio limbă potrivită"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "Alte ediții menționează…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, pe %(count)d ediție"
+msgstr[1] "%(value)s, pe %(count)d ediții"
+msgstr[2] "%(value)s, pe %(count)d de ediții"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "Adaugă un comentariu despre editarea ta"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "Editează comentariul"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "Unde ai găsit-o"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "Omite"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "În caz contrar, caută-l pe"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "Caută-l pe"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "Această ediție nu are ISBN, așa că aceste legături caută după titlu și autor. Verifică faptul că editura și anul corespund înainte de a copia orice."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "Cum să răspunzi"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "Ghid"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "Această ediție este completă. Mulțumim!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "Mulțumim!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "Anulează: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "Anulează"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "Ai adăugat: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "Ai căutat %(fields)s și nu l-ai găsit. Și asta ajută, și nu te vom mai întreba din nou."
+msgstr[1] "Ai căutat %(fields)s și nu le-ai găsit. Și asta ajută, și nu te vom mai întreba din nou."
+msgstr[2] "Ai căutat %(fields)s și nu le-ai găsit. Și asta ajută, și nu te vom mai întreba din nou."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "Ai omis unele câmpuri. Acestea sunt încă deschise mai sus și pe pagină."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "Găsește altă carte pentru a ajuta"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -5006,7 +5099,7 @@ msgstr "Împrumuturi și rezervări"
 msgid "Your Loans"
 msgstr "Împrumuturile tale"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "Împrumutată"
 
@@ -5205,6 +5298,28 @@ msgstr "Tabel calitate date"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "Criterii de calitate"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "Pagina anterioară"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "Pagina următoare"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "Pagini carusel"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "Mergi la pagina {page} din {total}"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "Pagina {page} din {total}"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5431,6 +5546,10 @@ msgstr "Modificat ultima dată %(date)s"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "Listele mele (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "Listele mele"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5768,7 +5887,7 @@ msgstr "Vedeți mai multe cărți ale acestui autor și aflați mai multe despre
 msgid "Publisher"
 msgstr "Editor"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -6012,7 +6131,7 @@ msgstr "Loc"
 msgid "Person"
 msgstr "Persoană"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Căutare avansată"
 
@@ -6232,20 +6351,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "Aveți un minut? Ajutați cu un proiect comunitar."
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "Viziune"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "Un catalog al fiecărei cărți publicate vreodată, pe care oricine îl poate edita."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Open Library pe Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "Open Library pe X"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "Open Library pe GitHub"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "Subsol"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "Descoperă"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "Contribuie"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "Editări recente"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "Portalul bibliotecarilor"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "Voluntariat"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "Colaborează cu noi"
+msgid "Develop"
+msgstr "Dezvoltare"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "Centrul pentru dezvoltatori"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "Locuri de muncă"
+msgid "API Documentation"
+msgstr "Documentație API"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "Descărcări masive de date"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "Scrie roboți"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "Note de lansare"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "Asistență"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "Centrul de ajutor"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "Ghid de editare"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "Contactează-ne"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "Despre"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "Viziune"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "Colaborează cu noi"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6256,148 +6463,12 @@ msgid "Blog"
 msgstr "Blog"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "O inițiativă a <a href=\"https://archive.org/\">Internet Archive</a>, o organizație non-profit 501(c)(3)."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "Condiții de utilizare"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "Descoperă"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "Înapoi la pagina principală"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "Acasă"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "Descoperă cărți"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "Descoperă autori"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "Descoperă subiecte"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "Subiecte"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "Descoperă colecții"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "Colecții"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "Navigați în partea de sus a acestei pagini"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "Revenire la început paginii"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "Dezvoltare"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Descoperă centrul pentru dezvoltatori Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "Centrul pentru dezvoltatori"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Descoperă API-urile Open Library"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "Documentație API"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Date Open Library în volum mare"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "Descărcări masive de date"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "Scrieți un robot"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "Scrie roboți"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "Centrul de ajutor"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "Contact"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "Contactează-ne"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "Propune modificări"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "Propuneri de modificări"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Adaugă o nouă carte în Open Library"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "Note de lansare"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Open Library pe Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Open Library pe Twitter"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "Open Library pe GitHub"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Sigla Open Library"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library este o inițiativă a <a href=\"//archive.org/\">Internet Archive</a>, o organizație non-profit 501(c)(3) care construiește o bibliotecă digitală de site-uri de internet și alte artefacte culturale în formă digitală. Alte <a href=\"//archive.org/projects/\">proiecte</a> includ <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> și <a href=\"//archive-it.org\">archive-it.org</a>"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6411,6 +6482,10 @@ msgstr "Open Library este un catalog de bibliotecă deschis și editabil, care �
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Biblioteca deschisă a inițiativei „Internet Archive”: O pagină pentru fiecare carte"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Sigla Open Library"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6441,10 +6516,6 @@ msgid "Log out"
 msgstr "Deconectare"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "Contribuie"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "Îmbunătățește catalogul"
 
@@ -6459,10 +6530,6 @@ msgstr "Resurse"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "Ajutor și suport"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "Portalul bibliotecarilor"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6711,6 +6778,10 @@ msgid "Through Tasks"
 msgstr "Prin Sarcini"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "Unde a fost făcută editarea"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "Perioadă"
 
@@ -6812,6 +6883,15 @@ msgstr "Progresul proiectelor comunitare este calculat în fiecare noapte."
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "Totalurile de modificări și editori încep din ziua în care au fost numărate pentru prima dată, așa că intervalele mai lungi pot începe la jumătatea perioadei."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "Deschiderea unei sarcini, sau a sertarului de pe pagina unei cărți, nu este contorizată aici. Vezi %(link_start)sevenimentele TaskForm și BookFill din Matomo%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "Subiecte"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6990,7 +7070,7 @@ msgstr "Sincronizați ID-ul Archive.org"
 msgid "View Book on Archive.org"
 msgstr "Vizualizați cartea pe Archive.org"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "Ediție orfană"
 
@@ -7142,7 +7222,7 @@ msgstr "Limbi originale"
 msgid "Excerpts"
 msgstr "Extrase"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "Pagina %(page)s"
@@ -7404,6 +7484,10 @@ msgstr "Exemplu"
 msgid "Document Body:"
 msgstr "Corpul documentului:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "Colecții"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "Comunitate"
@@ -7614,10 +7698,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "Acestea sunt cărțile pe care %(user)s <a href=\"%(username)s/books/currently-reading\">le citește în prezent</a>, <a href=\"%(username)s/books/already-read\">le-a citit deja</a>, <a href=\"%(username)s/books/want-to-read\">dorește să le citească</a> și pe care <a href=\"%(username)s/books/stopped-reading\">le-a abandonat</a>!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "Listele mele"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "Vedețile pe toate"
 
@@ -7629,7 +7709,7 @@ msgstr "Nicio editare. Deocamdată."
 msgid "Members:"
 msgstr "Membri:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Prima publicare în %(year)s"
@@ -7659,6 +7739,10 @@ msgstr[2] "Se afișează %(count)d de ediții recomandate."
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "Vizualizați toate cele %(count)d ediții?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "Căutare:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7835,7 +7919,7 @@ msgstr "Mergeți la secțiunea următoare"
 msgid "Expires"
 msgstr "Expiră"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "de %(authors)s"
@@ -7861,29 +7945,29 @@ msgstr "Împrumutat de la Internet Archive: %(title)s"
 msgid "Loading indicator"
 msgstr "Indicator de încărcare"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "Ești <strong>următorul</strong> pe lista de așteptare"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "Ești <strong>#%(spot)d</strong> din %(wlsize)d pe lista de așteptare."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "Ieșiți din lista de așteptare"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "Cititori la rând: %(count)s"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "Veți fi următorul la rând."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "Toate exemplarele sunt împrumutate."
 
@@ -7964,29 +8048,7 @@ msgstr "Similare..."
 msgid "Lists & Series"
 msgstr "Liste și serii"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "adăugat la"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "Cartea %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "Arată mai mult"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "Afișați mai puțin"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "Coperta ediției %(id)s"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
@@ -7994,11 +8056,33 @@ msgstr[0] "în <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d limbă</a>"
 msgstr[1] "în <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d limbi</a>"
 msgstr[2] "în <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d de limbi</a>"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "adăugat la"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "Cartea %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "Arată mai mult"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "Afișați mai puțin"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "Coperta ediției %(id)s"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Acesta este vizibil doar pentru bibliotecari."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Titlul operei"
 
@@ -8250,18 +8334,6 @@ msgid "%(field)s added"
 msgstr "%(field)s adăugat"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "Cum să răspunzi"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "Această ediție nu are ISBN, așa că aceste legături caută după titlu și autor. Verifică faptul că editura și anul corespund înainte de a copia orice."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "Ghid"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "Cum poate fi greșită această editare"
 
@@ -8328,18 +8400,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG sau WebP, până la 10 MB."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "Alege o limbă"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "Filtrează limbile"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "Nicio limbă potrivită"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8356,36 +8416,42 @@ msgid "View scan"
 msgstr "Vezi scanarea"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "Alte ediții menționează…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, pe %(count)d ediție"
-msgstr[1] "%(value)s, pe %(count)d ediții"
-msgstr[2] "%(value)s, pe %(count)d de ediții"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "Adaugă un comentariu despre editarea ta"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "Editează comentariul"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "Unde ai găsit-o"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "Salvează și continuă"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "Omite"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "Lipsește la această ediție"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "adăugat"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "negăsit"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "Salvat. Mulțumim!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "Mulțumim că ai căutat"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: am notat că nu l-ai putut găsi."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "Deja completat"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: cineva l-a adăugat în timp ce aveai pagina deschisă. Reîncarcă pagina pentru a-l vedea."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9211,10 +9277,6 @@ msgstr "Bloc HTML"
 msgid "View source"
 msgstr "Vizualizează sursa"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "Anulează"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "Refă"
@@ -9277,35 +9339,9 @@ msgstr "Elimină din %(name)s"
 msgid "Removed from %(name)s"
 msgstr "Eliminat din %(name)s"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "Ceva nu a mers bine. Încearcă din nou."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "Carusel"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "Pagina anterioară"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "Pagina următoare"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "Pagini carusel"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "Mergi la pagina {page} din {total}"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "Pagina {page} din {total}"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -10057,6 +10093,11 @@ msgstr "Importat"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "Avertisment: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s Carte"
@@ -10163,6 +10204,14 @@ msgstr "Ștergeți acest fragment? Această acțiune nu poate fi anulată."
 msgid "Show %(count)s more"
 msgstr "Afișează încă %(count)s"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "Pagina de sarcini"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "Pagina cărții"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "Recurenți"
@@ -10225,6 +10274,11 @@ msgstr "%(share)s din toți editorii"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "față de ≈ %(count)s editări per editor în total"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "%(share)s din răspunsuri"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "Se pare că nu avem pe nimeni cu aceste specificații."
@@ -10271,15 +10325,9 @@ msgstr "Creează subiectul nou %(name)s cu tipul:"
 msgid "collection"
 msgstr "colecție"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "Afișează %(menu)s intrări"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "Căutare:"
+msgid "No matching records found"
+msgstr "Nu s-au găsit înregistrări corespunzătoare"
 
 #: editions-table/index.js
 #, python-format
@@ -10296,12 +10344,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(filtrat din %(max)s intrări totale)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "Nu s-au găsit înregistrări corespunzătoare"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "Nu există date disponibile în tabel"
+msgid "Sort by publish date"
+msgstr "Sortează după data publicării"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10312,8 +10356,8 @@ msgid "Sort earliest to latest"
 msgstr "Sortează de la cele mai vechi la cele mai recente"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "Sortează după data publicării"
+msgid "Available to read"
+msgstr "Disponibil pentru citire"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10324,8 +10368,9 @@ msgid "Sort by editions to read"
 msgstr "Sortează după edițiile de citit"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "Disponibil pentru citire"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "Afișează %(menu)s intrări"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10784,6 +10829,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sScanarea%(link_end)s arată textul în sine, iar o traducere indică numele traducătorului pe pagina de titlu."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "Dacă ai cartea, ghidează-te după limba textului. O traducere indică numele traducătorului pe pagina de titlu."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "Edițiile unei lucrări au de obicei aceeași limbă, dar o traducere nu. Verifică textul propriu-zis al acestei ediții."
 
@@ -10817,6 +10866,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sScanarea%(link_end)s conține fiecare pagină. Mergi la finalul textului principal și folosește ultima pagină numerotată."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "Dacă ai cartea, mergi la finalul textului principal și folosește ultima pagină numerotată."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "Cataloagele numără diferit paginile introductive, așa că numerele apropiate ca valoare reprezintă practic același număr de pagini. Folosește ultima pagină numerotată a textului principal."
 
@@ -10844,6 +10897,10 @@ msgstr "Google Books indică categorii precum Ficțiune/Fantasy, iar WorldCat in
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sScanarea%(link_end)s arată coperta din spate și eventualele clapete, care de obicei indică ce fel de carte este."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "Dacă ai cartea, coperta a patra și eventualele clape ale supracopertei indică de obicei ce fel de carte este."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10896,13 +10953,17 @@ msgid "Who published this edition?"
 msgstr "Cine a publicat această ediție?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "Amprenta editorială este tipărită pe pagina de titlu și pe cotor. Library of Congress o copiază de pe pagina de titlu, iar WorldCat o listează sub Publisher. Google Books denumește adesea compania-mamă în loc."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "Library of Congress copiază mențiunea editorială de pe pagina de titlu, iar WorldCat o listează sub Publisher. Google Books indică adesea în schimb compania-mamă."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sScanarea%(link_end)s arată pagina de titlu. Copiază editura (imprint) exact așa cum apare tipărită acolo."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "Dacă ai cartea, copiază mențiunea editorială așa cum este tipărită pe pagina de titlu sau pe cotor."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10925,13 +10986,17 @@ msgid "When was this edition published?"
 msgstr "Când a fost publicată această ediție?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "Pagina de copyright indică anul, adesea lângă editură. Google Books îl indică drept Published, WorldCat drept Date, iar înregistrarea Library of Congress ca parte din linia Published."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books listează anul ca Published, WorldCat ca Date, iar înregistrarea Library of Congress ca parte a liniei Published."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sScanarea%(link_end)s arată pagina de copyright, care indică anul apariției acestei ediții."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "Dacă ai cartea, pagina de drepturi de autor indică anul apariției acestei ediții, adesea lângă editură."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10950,13 +11015,17 @@ msgid "What is this edition's ISBN?"
 msgstr "Care este ISBN-ul acestei ediții?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "ISBN-ul este tipărit pe pagina de copyright și pe coperta din spate, deasupra codului de bare. Fără cartea la îndemână, caută pe WorldCat sau Google Books după titlu și autor, deschide înregistrarea a cărei editură, an și format corespund acestei ediții și copiază ISBN-ul indicat."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "Caută în WorldCat sau Google Books după titlu și autor, deschide înregistrarea a cărei editură, an și format corespund cu acestea, și copiază ISBN-ul listat."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sScanarea%(link_end)s arată pagina de copyright și coperta din spate, unde este tipărit ISBN-ul."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "Dacă ai cartea, ISBN-ul este tipărit pe pagina de drepturi de autor și pe coperta a patra, deasupra codului de bare."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10994,6 +11063,10 @@ msgstr "Caută acest ISBN în catalogul Library of Congress, deschide înregistr
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sScanarea%(link_end)s arată pagina de copyright. Cărțile din anii 1970 încoace tipăresc adesea acolo LCCN-ul, în datele de catalogare."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "Dacă ai cartea, verifică pagina de drepturi de autor. Cărțile din anii 1970 încoace tipăresc adesea acolo LCCN-ul, în datele de catalogare."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -11050,6 +11123,10 @@ msgstr "Doar cifre, de exemplu 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "Am deschis o înregistrare tipărită, iar editura și ediția acesteia corespund acesteia."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "Va trebui să o împrumuți mai întâi."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11323,8 +11400,18 @@ msgstr "Acest câmp nu poate fi completat aici."
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "%(field)s completat de pe pagina cărții"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "%(field)s completat din Open Library Tasks"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "Completarea câmpului %(field)s a fost anulată"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11945,6 +12032,27 @@ msgstr "Doar un proiect care nu a început poate fi șters. Oprește sau ascunde
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "Proiectul a fost șters."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "Acum"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "Acest an"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "Cineva a marcat ca %(shelf)s %(k_hours_ago)s"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "Înregistrat %(count)i dată %(time_unit)s"
+msgstr[1] "Înregistrat %(count)i ori %(time_unit)s"
+msgstr[2] "Înregistrat %(count)i de ori %(time_unit)s"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12856,6 +12964,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "Nu aveți permisiunea de a adăuga o adresă URL a cărții."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "Linkurile trebuie să fie adrese web care încep cu http:// sau https://."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "Alege genurile din listă."
 
@@ -13098,24 +13210,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "Persoane a căror primă modificare vreodată a unei ediții sau opere se încadrează în această perioadă, oriunde au făcut-o."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "Ponderea editărilor salvate de pe pagina Sarcini."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "Ponderea editărilor salvate prin Sarcini, pe o pagină de sarcini sau în sertarul de pe pagina unei cărți."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "Ambele"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "Salvări din Sarcini"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "Editări salvate de pe pagina sarcinilor."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "Editări salvate prin Sarcini: pe o pagină de sarcini, sau în sertarul de pe pagina unei cărți."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "Editori din Sarcini"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "Persoane care au salvat o editare din pagina Sarcini. În vizualizările pe săptămână și lună, o persoană care a salvat în mai multe zile este numărată o singură dată."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "Persoane care au salvat o editare prin Sarcini. În vizualizările săptămânale și lunare, cineva care a salvat în mai multe zile este numărat o singură dată."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -13124,6 +13240,14 @@ msgstr "Salvări per editor de Sarcini"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "Salvări prin Sarcini pentru fiecare persoană care a salvat una."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "Nu a putut fi găsit"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "Răspunsuri că un detaliu nu a putut fi găsit, sau Nu sunt sigur, în loc de o salvare. Odată ce suficienți oameni dau un astfel de răspuns, detaliul respectiv nu mai este cerut."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -15086,4 +15210,85 @@ msgstr[2] "<b>%(count)s</b> de persoane au ajutat"
 
 #~ msgid "Updating observations"
 #~ msgstr "Se actualizează observațiile"
+
+#~ msgid "Jobs"
+#~ msgstr "Locuri de muncă"
+
+#~ msgid "Go home"
+#~ msgstr "Înapoi la pagina principală"
+
+#~ msgid "Home"
+#~ msgstr "Acasă"
+
+#~ msgid "Explore Books"
+#~ msgstr "Descoperă cărți"
+
+#~ msgid "Explore authors"
+#~ msgstr "Descoperă autori"
+
+#~ msgid "Explore subjects"
+#~ msgstr "Descoperă subiecte"
+
+#~ msgid "Explore collections"
+#~ msgstr "Descoperă colecții"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "Navigați în partea de sus a acestei pagini"
+
+#~ msgid "Return to Top"
+#~ msgstr "Revenire la început paginii"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Descoperă centrul pentru dezvoltatori Open Library"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Descoperă API-urile Open Library"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Date Open Library în volum mare"
+
+#~ msgid "Write a bot"
+#~ msgstr "Scrieți un robot"
+
+#~ msgid "Contact"
+#~ msgstr "Contact"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "Propune modificări"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "Propuneri de modificări"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Adaugă o nouă carte în Open Library"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Open Library pe Twitter"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library este o inițiativă a <a href=\"//archive.org/\">Internet Archive</a>, o organizație non-profit 501(c)(3) care construiește o bibliotecă digitală de site-uri de internet și alte artefacte culturale în formă digitală. Alte <a href=\"//archive.org/projects/\">proiecte</a> includ <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> și <a href=\"//archive-it.org\">archive-it.org</a>"
+
+#~ msgid "No data available in table"
+#~ msgstr "Nu există date disponibile în tabel"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "Amprenta editorială este tipărită pe pagina de titlu și pe cotor. Library of Congress o copiază de pe pagina de titlu, iar WorldCat o listează sub Publisher. Google Books denumește adesea compania-mamă în loc."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "Pagina de copyright indică anul, adesea lângă editură. Google Books îl indică drept Published, WorldCat drept Date, iar înregistrarea Library of Congress ca parte din linia Published."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "ISBN-ul este tipărit pe pagina de copyright și pe coperta din spate, deasupra codului de bare. Fără cartea la îndemână, caută pe WorldCat sau Google Books după titlu și autor, deschide înregistrarea a cărei editură, an și format corespund acestei ediții și copiază ISBN-ul indicat."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "Ponderea editărilor salvate de pe pagina Sarcini."
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "Editări salvate de pe pagina sarcinilor."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "Persoane care au salvat o editare din pagina Sarcini. În vizualizările pe săptămână și lună, o persoană care a salvat în mai multe zile este numărată o singură dată."
 
