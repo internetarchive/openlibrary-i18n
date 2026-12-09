@@ -175,7 +175,7 @@ msgstr "Esborra"
 msgid "Status:"
 msgstr "Estat:"
 
-#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html editions-table/index.js openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja
+#: about/index.html.jinja admin/new_accounts.html.jinja batch_import_list.html batch_import_view.html openlibrary/plugins/worksearch/sort_menu.py type/tag/index.html.jinja type/work/editions_datatable.html
 msgid "All"
 msgstr "Tots"
 
@@ -603,7 +603,7 @@ msgstr "S'ha creat un nou registre d'obra."
 msgid "Added new book."
 msgstr "S'ha afegit un nou llibre."
 
-#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue ObservationsModal.html confirm-template.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OlBanner.js lit/OlToast.js modals/index.js native_dialog.html.jinja reading_goals/yearly_goal_dialog.html.jinja
 msgid "Close"
 msgstr "Tanca"
 
@@ -761,71 +761,17 @@ msgstr "Cerca llibres amb el tema %(name)s."
 msgid "Disambiguations"
 msgstr "Desambiguacions"
 
-#: trending.html
-msgid "Now"
-msgstr "Ara"
-
-#: admin/graphs.html admin/index.html lit/OlShelfActions.js trending.html
-msgid "Today"
-msgstr "Avui"
-
-#: admin/graphs.html trending.html
-msgid "This Week"
-msgstr "Aquesta setmana"
-
-#: admin/graphs.html stats/readinglog.html trending.html
-msgid "This Month"
-msgstr "Aquest mes"
-
-#: trending.html
-msgid "This Year"
-msgstr "Aquest any"
-
-#: admin/index.html books/year_breadcrumb_select.html openlibrary/plugins/upstream/mybooks.py trending.html
-msgid "All Time"
-msgstr "Tot el temps"
-
-#: openlibrary/plugins/openlibrary/api.py trending.html
+#: openlibrary/plugins/openlibrary/api.py trending.html.jinja
 msgid "Trending Books"
 msgstr "Llibres de tendència"
 
-#: trending.html
+#: trending.html.jinja
 msgid "See what readers from the community are adding to their bookshelves"
 msgstr "Mira què estan afegint els lectors de la comunitat a les seves prestatgeries"
 
-#: trending.html
+#: trending.html.jinja
 msgid "Earliest trending data is from October 2017"
 msgstr "Les dades de tendència més antigues són d'octubre de 2017"
-
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Want to Read"
-msgstr "Per llegir"
-
-#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Currently Reading"
-msgstr "Llegint"
-
-#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/plugins/openlibrary/home_member.py trending.html type/list/embed.html widget.html
-msgid "Read"
-msgstr "Llegit"
-
-#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py trending.html
-msgid "Stopped Reading"
-msgstr "Lectura aturada"
-
-#: trending.html
-#, python-format
-msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
-msgstr "Algú ho ha marcat com a %(shelf)s %(k_hours_ago)s"
-
-#: trending.html
-#, python-format
-msgid "Logged %(count)i time %(time_unit)s"
-msgid_plural "Logged %(count)i times %(time_unit)s"
-msgstr[0] "Registrat %(count)i vegada %(time_unit)s"
-msgstr[1] "Registrat %(count)i vegades %(time_unit)s"
 
 #: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
 msgid "Human Verification"
@@ -856,6 +802,10 @@ msgstr "Reverteix a aquesta revisió"
 msgid "Read \"%(title)s\""
 msgstr "Llegeix «%(title)s»"
 
+#: LoanReadForm.html account/loan_actions.html add_provider.js admin/inspect/memcache.html book_providers/read_button.html.jinja books/edit/edition.html openlibrary/core/lending.py openlibrary/fastapi/trending.py openlibrary/plugins/openlibrary/home_member.py type/list/embed.html widget.html
+msgid "Read"
+msgstr "Llegit"
+
 #: widget.html
 #, python-format
 msgid "Borrow \"%(title)s\""
@@ -870,7 +820,7 @@ msgstr "Agafa en préstec"
 msgid "Join waitlist for \"%(title)s\""
 msgstr "Uneix-te a la llista d'espera de «%(title)s»"
 
-#: LoanStatus.html widget.html
+#: LoanStatus.html.jinja openlibrary/plugins/upstream/loan_status.py widget.html
 msgid "Join Waitlist"
 msgstr "Uneix-te a la llista d'espera"
 
@@ -879,7 +829,7 @@ msgstr "Uneix-te a la llista d'espera"
 msgid "Learn more about \"%(title)s\" at OpenLibrary"
 msgstr "Més informació sobre «%(title)s» a OpenLibrary"
 
-#: LoanStatus.html reading_goals/reading_goal_form.html.jinja widget.html
+#: LoanStatus.html.jinja reading_goals/reading_goal_form.html.jinja widget.html
 msgid "Learn More"
 msgstr "Més informació"
 
@@ -924,7 +874,7 @@ msgstr "Idioma"
 msgid "Search languages…"
 msgstr "Cerca idiomes…"
 
-#: books/edit/edition.html contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "Idiomes"
 
@@ -966,11 +916,11 @@ msgstr "No hi ha llibres ni autors coincidents"
 msgid "Add a new book"
 msgstr "Afegeix un llibre nou"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autors"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js shell/footer.html.jinja work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
 msgid "Books"
 msgstr "Llibres"
 
@@ -1366,10 +1316,24 @@ msgstr "No s'ha trobat cap préstec al teu historial."
 msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Cerca un llibre</a> per agafar en préstec."
 
+#. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Currently Reading"
+msgstr "Llegint"
+
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Want to Read"
+msgstr "Per llegir"
+
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
 #: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Ja llegit"
+
+#. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+msgid "Stopped Reading"
+msgstr "Lectura aturada"
 
 #: account/mybooks.html account/sidebar.html.jinja openlibrary/plugins/upstream/account.py
 msgid "Loans & History"
@@ -1387,7 +1351,7 @@ msgstr "No hi ha cap llibre en aquest prestatge"
 msgid "This reader has chosen to make their Reading Log private."
 msgstr "Aquest lector ha decidit fer privat el seu registre de lectura."
 
-#: BookByline.html.jinja SearchResultsWork.html account/notes.html account/observations.html lists/preview.html.jinja
+#: BookByline.html.jinja SearchResultsWork.html.jinja account/notes.html account/observations.html lists/preview.html.jinja
 msgid "Unknown author"
 msgstr "Autor desconegut"
 
@@ -1453,7 +1417,7 @@ msgstr "No, gràcies"
 msgid "Yes! Please!"
 msgstr "Sí, si us plau!"
 
-#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
+#: EditButtons.html.jinja account/notifications.html account/privacy.html admin/block.html admin/spamwords.html contribute/admin/project.html.jinja contribute/fill.html.jinja contribute/parts.html.jinja lit/OlCoverManager.js lit/OlShelfActions.js
 msgid "Save"
 msgstr "Desa"
 
@@ -1742,7 +1706,7 @@ msgstr "Les meves ressenyes"
 msgid "My lists"
 msgstr "Les meves llistes"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Llistes"
 
@@ -1937,6 +1901,18 @@ msgstr "Desglossament del temps de càrrega de pàgines"
 msgid "Infobase Mean"
 msgstr "Mitjana d'Infobase"
 
+#: admin/graphs.html admin/index.html lit/OlShelfActions.js openlibrary/fastapi/trending.py
+msgid "Today"
+msgstr "Avui"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py
+msgid "This Week"
+msgstr "Aquesta setmana"
+
+#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+msgid "This Month"
+msgstr "Aquest mes"
+
 #: admin/history.html admin/imports.html authors/infobox.html type/author/edit.html
 msgid "Date"
 msgstr "Data"
@@ -1949,7 +1925,7 @@ msgstr "Pàgina"
 msgid "Imports"
 msgstr "Importacions"
 
-#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html type/tag/form.html.jinja
+#: TestingEnvironment/utils.js admin/imports-add.html books/add.html books/edit/edition.html books/edit/excerpts.html books/fill/slot.html.jinja type/tag/form.html.jinja
 msgid "Add"
 msgstr "Afegeix"
 
@@ -2137,6 +2113,10 @@ msgstr "Comptes nous per dia"
 #: admin/index.html
 msgid "Members"
 msgstr "Membres"
+
+#: admin/index.html books/year_breadcrumb_select.html openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py
+msgid "All Time"
+msgstr "Tot el temps"
 
 #: admin/index.html
 msgid "Items Added"
@@ -3366,7 +3346,7 @@ msgstr "Completeu el reCAPTCHA de dalt abans de triar un llibre."
 msgid "Select this book"
 msgstr "Selecciona aquest llibre"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3562,7 +3542,7 @@ msgstr "Aquesta obra forma part d'una sèrie més gran?"
 msgid "E.g. Harry Potter, The Sword of Truth"
 msgstr "P. ex. Harry Potter, The Sword of Truth"
 
-#: books/edit.html books/edit/edition.html shell/footer.html.jinja
+#: books/edit.html books/edit/edition.html
 msgid "Help"
 msgstr "Ajuda"
 
@@ -3578,7 +3558,7 @@ msgstr "Coneixes algun identificador per a aquesta obra?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Aquests identificadors s'apliquen a totes les edicions d'aquesta obra, per exemple els identificadors d'obra de Wikidata. Per als identificadors específics d'una edició, com l'ISBN o l'LCCN, vés a la pestanya d'edició."
 
-#: FulltextResultIA.html.jinja IABook.html SearchResultsWork.html books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Coberta de: %(title)s"
@@ -4115,6 +4095,22 @@ msgstr "Elimina aquest enllaç"
 msgid "\"Good\" means no spammy links, please. Keep them relevant to the book. Irrelevant sites may be removed. Blatant spam will be deleted without remorse."
 msgstr "«Bo» vol dir sense enllaços de spam, si us plau. Mantén-los rellevants per al llibre. Els llocs irrellevants es poden eliminar. El spam evident se suprimirà sense pietat."
 
+#: books/fill/drawer.html.jinja
+msgid "Add to this edition"
+msgstr "Afegeix a aquesta edició"
+
+#: book-state.js books/fill/drawer.html.jinja lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
+msgid "Something went wrong. Please try again."
+msgstr "Alguna cosa ha anat malament. Torna-ho a provar."
+
+#: books/fill/drawer.html.jinja
+msgid "Please log in again to continue."
+msgstr "Inicieu la sessió de nou per continuar."
+
+#: books/fill/drawer.html.jinja
+msgid "This can no longer be undone here. The edition’s history can still revert it."
+msgstr "Això ja no es pot desfer aquí. L'historial de l'edició encara el pot revertir."
+
 #: borrow/provider_popup_result.html.jinja
 msgid "Borrowed"
 msgstr "En préstec"
@@ -4152,7 +4148,7 @@ msgstr "Es necessita ajuda"
 msgid "Getting the list ready…"
 msgstr "Preparant la llista…"
 
-#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py tasks_stats.js
+#: contribute/admin/index.html.jinja contribute/dashboard.html.jinja contribute/faq.html.jinja openlibrary/plugins/openlibrary/contribute.py shell/footer.html.jinja
 msgid "Tasks"
 msgstr "Tasques"
 
@@ -4346,6 +4342,102 @@ msgstr "Què és un projecte?"
 #: contribute/faq.html.jinja
 msgid "A fixed list of books and the details it asks about, like \"covers and page counts for the most-read books.\" Open Library librarians set them up. Tasks come from the list in random order."
 msgstr "Una llista fixa de llibres i les dades que es demanen, com ara «cobertes i nombre de pàgines dels llibres més llegits». Els bibliotecaris d'Open Library els configuren. Les tasques surten de la llista en ordre aleatori."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Choose a language"
+msgstr "Tria un idioma"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Filter languages"
+msgstr "Filtra idiomes"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "No matching language"
+msgstr "Cap idioma coincident"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Other editions say…"
+msgstr "Altres edicions diuen…"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+#, python-format
+msgid "%(value)s, on %(count)d edition"
+msgid_plural "%(value)s, on %(count)d editions"
+msgstr[0] "%(value)s, en %(count)d edició"
+msgstr[1] "%(value)s, en %(count)d edicions"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Add a comment about your edit"
+msgstr "Afegeix un comentari sobre la teva edició"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Edit comment"
+msgstr "Edita el comentari"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Where you found it"
+msgstr "On ho has trobat"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja lit/OlShelfActions.js
+msgid "Skip"
+msgstr "Omet"
+
+#: contribute/fill.html.jinja
+msgid "Otherwise, look it up on"
+msgstr "Si no, cerqueu-ho a"
+
+#: contribute/fill.html.jinja
+msgid "Look it up on"
+msgstr "Cerqueu-ho a"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
+msgstr "Aquesta edició no té ISBN, així que aquests enllaços cerquen per títol i autor. Comprova que l'editorial i l'any coincideixin abans de copiar res."
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "How to answer"
+msgstr "Com respondre"
+
+#: contribute/fill.html.jinja contribute/parts.html.jinja
+msgid "Guideline"
+msgstr "Directriu"
+
+#: contribute/fill_done.html.jinja
+msgid "This edition is done. Thank you!"
+msgstr "Aquesta edició està completa. Gràcies!"
+
+#: contribute/fill_done.html.jinja
+msgid "Thank you!"
+msgstr "Gràcies!"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "Undo: %(field)s"
+msgstr "Desfés: %(field)s"
+
+#: book-state.js contribute/fill_done.html.jinja contribute/parts.html.jinja lit/OLMarkdownEditor.js lit/OlCoverManager.js
+msgid "Undo"
+msgstr "Desfés"
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You added: %(fields)s."
+msgstr "Heu afegit: %(fields)s."
+
+#: contribute/fill_done.html.jinja
+#, python-format
+msgid "You looked for %(fields)s and couldn't find it. That helps too, and we won't ask you again."
+msgid_plural "You looked for %(fields)s and couldn't find them. That helps too, and we won't ask you again."
+msgstr[0] "Heu buscat %(fields)s i no l'heu trobat. Això també ajuda, i no us ho tornarem a preguntar."
+msgstr[1] "Heu buscat %(fields)s i no els heu trobat. Això també ajuda, i no us ho tornarem a preguntar."
+
+#: contribute/fill_done.html.jinja
+msgid "You skipped some fields. They're still open above and on the page."
+msgstr "Heu omès alguns camps. Encara estan oberts a sobre i a la pàgina."
+
+#: contribute/fill_done.html.jinja
+msgid "Find another book to help"
+msgstr "Cerqueu un altre llibre per ajudar"
 
 #: contribute/landing.html.jinja
 msgid "Open Library Tasks"
@@ -4980,7 +5072,7 @@ msgstr "Préstecs i reserves"
 msgid "Your Loans"
 msgstr "Els teus préstecs"
 
-#: LoanStatus.html home/member.html.jinja
+#: LoanStatus.html.jinja home/member.html.jinja
 msgid "Checked Out"
 msgstr "En préstec"
 
@@ -5176,6 +5268,28 @@ msgstr "Taula de qualitat de dades"
 #: librarian_dashboard/data_quality_table.html.jinja
 msgid "Quality Criteria"
 msgstr "Criteris de qualitat"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Previous page"
+msgstr "Pàgina anterior"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Next page"
+msgstr "Pàgina següent"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+msgid "Carousel pages"
+msgstr "Pàgines del carrusel"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Go to page {page} of {total}"
+msgstr "Vés a la pàgina {page} de {total}"
+
+#: lists/carousel.html.jinja lists/showcase.html lit/OlCarousel.js
+#, python-brace-format
+msgid "Page {page} of {total}"
+msgstr "Pàgina {page} de {total}"
 
 #: lists/export_as_html.html
 #, python-format
@@ -5395,6 +5509,10 @@ msgstr "Última modificació %(date)s"
 #, python-format
 msgid "My Lists (%(count)d)"
 msgstr "Les meves llistes (%(count)d)"
+
+#: lists/showcase.html type/user/view.html
+msgid "My Lists"
+msgstr "Les meves llistes"
 
 #: lists/showcase.html
 msgid "You have no lists."
@@ -5732,7 +5850,7 @@ msgstr "Mostra més llibres d'aquest autor i aprèn-ne més"
 msgid "Publisher"
 msgstr "Editorial"
 
-#: SearchResultsWork.html publishers/view.html.jinja
+#: SearchResultsWork.html.jinja publishers/view.html.jinja
 #, python-format
 msgid "%(count)s ebook"
 msgid_plural "%(count)s ebooks"
@@ -5971,7 +6089,7 @@ msgstr "Lloc"
 msgid "Person"
 msgstr "Persona"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja shell/footer.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Cerca avançada"
 
@@ -6189,20 +6307,108 @@ msgid "Got a minute? Help with a community project"
 msgstr "Teniu un minut? Ajudeu en un projecte comunitari"
 
 #: shell/footer.html.jinja
-msgid "Vision"
-msgstr "Visió"
+msgid "A catalog of every book ever published, that anyone can edit."
+msgstr "Un catàleg de tots els llibres publicats mai, que qualsevol pot editar."
+
+#: shell/footer.html.jinja
+msgid "Open Library on Bluesky"
+msgstr "Open Library a Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#: shell/footer.html.jinja
+msgid "Open Library on X"
+msgstr "Open Library a X"
+
+#: shell/footer.html.jinja
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#: shell/footer.html.jinja
+msgid "Open Library on GitHub"
+msgstr "Open Library a GitHub"
+
+#: shell/footer.html.jinja
+msgid "GitHub"
+msgstr "GitHub"
+
+#: shell/footer.html.jinja
+msgid "Footer"
+msgstr "Peu de pàgina"
+
+#: shell/footer.html.jinja
+msgid "Discover"
+msgstr "Descobreix"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Contribute"
+msgstr "Contribueix"
+
+#: shell/footer.html.jinja
+msgid "Recent Edits"
+msgstr "Edicions recents"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Librarians Portal"
+msgstr "Portal de bibliotecaris"
 
 #: shell/footer.html.jinja
 msgid "Volunteer"
 msgstr "Voluntariat"
 
 #: shell/footer.html.jinja
-msgid "Partner With Us"
-msgstr "Col·labora amb nosaltres"
+msgid "Develop"
+msgstr "Desenvolupa"
+
+#: shell/footer.html.jinja shell/header.html.jinja
+msgid "Developer Center"
+msgstr "Centre de desenvolupadors"
 
 #: shell/footer.html.jinja
-msgid "Jobs"
-msgstr "Feina"
+msgid "API Documentation"
+msgstr "Documentació de l'API"
+
+#: shell/footer.html.jinja
+msgid "Bulk Data Dumps"
+msgstr "Bolcats de dades massives"
+
+#: shell/footer.html.jinja
+msgid "Writing Bots"
+msgstr "Escriptura de bots"
+
+#: shell/footer.html.jinja
+msgid "Release Notes"
+msgstr "Notes de la versió"
+
+#: shell/footer.html.jinja
+msgid "Support"
+msgstr "Suport"
+
+#: shell/footer.html.jinja
+msgid "Help Center"
+msgstr "Centre d'ajuda"
+
+#: shell/footer.html.jinja
+msgid "Editing Guide"
+msgstr "Guia d'edició"
+
+#: shell/footer.html.jinja
+msgid "Contact Us"
+msgstr "Contacta'ns"
+
+#: shell/footer.html.jinja
+msgid "About"
+msgstr "Quant a"
+
+#: shell/footer.html.jinja
+msgid "Vision"
+msgstr "Visió"
+
+#: shell/footer.html.jinja
+msgid "Partner With Us"
+msgstr "Col·labora amb nosaltres"
 
 #: shell/footer.html.jinja
 msgid "Careers"
@@ -6213,148 +6419,12 @@ msgid "Blog"
 msgstr "Blog"
 
 #: shell/footer.html.jinja
+msgid "An initiative of the <a href=\"https://archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit."
+msgstr "Una iniciativa de l'<a href=\"https://archive.org/\">Internet Archive</a>, una organització sense ànim de lucre 501(c)(3)."
+
+#: shell/footer.html.jinja
 msgid "Terms of Service"
 msgstr "Condicions del servei"
-
-#: shell/footer.html.jinja
-msgid "Discover"
-msgstr "Descobreix"
-
-#: shell/footer.html.jinja
-msgid "Go home"
-msgstr "Vés a l'inici"
-
-#: shell/footer.html.jinja
-msgid "Home"
-msgstr "Inici"
-
-#: shell/footer.html.jinja
-msgid "Explore Books"
-msgstr "Explora llibres"
-
-#: shell/footer.html.jinja
-msgid "Explore authors"
-msgstr "Explora autors"
-
-#: shell/footer.html.jinja
-msgid "Explore subjects"
-msgstr "Explora temes"
-
-#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py shell/footer.html.jinja subjects/notfound.html type/author/view.html type/list/view_body.html
-msgid "Subjects"
-msgstr "Temes"
-
-#: shell/footer.html.jinja
-msgid "Explore collections"
-msgstr "Explora col·leccions"
-
-#: openlibrary/core/shell/nav.py shell/footer.html.jinja type/page/view.html
-msgid "Collections"
-msgstr "Col·leccions"
-
-#: shell/footer.html.jinja
-msgid "Navigate to top of this page"
-msgstr "Vés a la part superior d'aquesta pàgina"
-
-#: shell/footer.html.jinja
-msgid "Return to Top"
-msgstr "Torna a dalt"
-
-#: shell/footer.html.jinja
-msgid "Develop"
-msgstr "Desenvolupa"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library Developer Center"
-msgstr "Explora el centre de desenvolupadors d'Open Library"
-
-#: shell/footer.html.jinja shell/header.html.jinja
-msgid "Developer Center"
-msgstr "Centre de desenvolupadors"
-
-#: shell/footer.html.jinja
-msgid "Explore Open Library APIs"
-msgstr "Explora les API d'Open Library"
-
-#: shell/footer.html.jinja
-msgid "API Documentation"
-msgstr "Documentació de l'API"
-
-#: shell/footer.html.jinja
-msgid "Bulk Open Library data"
-msgstr "Dades massives d'Open Library"
-
-#: shell/footer.html.jinja
-msgid "Bulk Data Dumps"
-msgstr "Bolcats de dades massives"
-
-#: shell/footer.html.jinja
-msgid "Write a bot"
-msgstr "Escriu un bot"
-
-#: shell/footer.html.jinja
-msgid "Writing Bots"
-msgstr "Escriptura de bots"
-
-#: shell/footer.html.jinja
-msgid "Help Center"
-msgstr "Centre d'ajuda"
-
-#: shell/footer.html.jinja
-msgid "Contact"
-msgstr "Contacte"
-
-#: shell/footer.html.jinja
-msgid "Contact Us"
-msgstr "Contacta'ns"
-
-#: shell/footer.html.jinja
-msgid "Suggest Edits"
-msgstr "Suggereix edicions"
-
-#: shell/footer.html.jinja
-msgid "Suggesting Edits"
-msgstr "Suggeriment d'edicions"
-
-#: shell/footer.html.jinja
-msgid "Add a new book to Open Library"
-msgstr "Afegeix un llibre nou a Open Library"
-
-#: shell/footer.html.jinja
-msgid "Release Notes"
-msgstr "Notes de la versió"
-
-#: shell/footer.html.jinja
-msgid "Bluesky"
-msgstr "Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Bluesky"
-msgstr "Open Library a Bluesky"
-
-#: shell/footer.html.jinja
-msgid "Twitter"
-msgstr "Twitter"
-
-#: shell/footer.html.jinja
-msgid "Open Library on Twitter"
-msgstr "Open Library a Twitter"
-
-#: shell/footer.html.jinja
-msgid "GitHub"
-msgstr "GitHub"
-
-#: shell/footer.html.jinja
-msgid "Open Library on GitHub"
-msgstr "Open Library a GitHub"
-
-#: shell/footer.html.jinja shell/header.html.jinja type/list/embed.html
-msgid "Open Library logo"
-msgstr "Logotip d'Open Library"
-
-#: shell/footer.html.jinja
-msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
-msgstr "Open Library és una iniciativa de l'<a href=\"//archive.org/\">Internet Archive</a>, una organització sense ànim de lucre 501(c)(3), que construeix una biblioteca digital de llocs d'Internet i altres artefactes culturals en format digital. Altres <a href=\"//archive.org/projects/\">projectes</a> inclouen la <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> i <a href=\"//archive-it.org\">archive-it.org</a>"
 
 #: shell/footer.html.jinja
 #, python-format
@@ -6368,6 +6438,10 @@ msgstr "Open Library és un catàleg de biblioteca obert i editable, que treball
 #: shell/header.html.jinja
 msgid "The Internet Archive's Open Library: One page for every book"
 msgstr "Open Library de l'Internet Archive: una pàgina per a cada llibre"
+
+#: shell/header.html.jinja type/list/embed.html
+msgid "Open Library logo"
+msgstr "Logotip d'Open Library"
 
 #: shell/header.html.jinja
 msgid "Search by barcode"
@@ -6398,10 +6472,6 @@ msgid "Log out"
 msgstr "Tanca la sessió"
 
 #: shell/header.html.jinja
-msgid "Contribute"
-msgstr "Contribueix"
-
-#: shell/header.html.jinja
 msgid "Improve the Catalog"
 msgstr "Millora el catàleg"
 
@@ -6416,10 +6486,6 @@ msgstr "Recursos"
 #: shell/header.html.jinja
 msgid "Help & Support"
 msgstr "Ajuda i suport"
-
-#: shell/header.html.jinja
-msgid "Librarians Portal"
-msgstr "Portal de bibliotecaris"
 
 #: shell/stats.html.jinja
 msgid "Debug Stats"
@@ -6667,6 +6733,10 @@ msgid "Through Tasks"
 msgstr "A través de Tasques"
 
 #: stats/tasks.html.jinja
+msgid "Where the edit was made"
+msgstr "On es va fer l'edició"
+
+#: stats/tasks.html.jinja
 msgid "Period"
 msgstr "Període"
 
@@ -6768,6 +6838,15 @@ msgstr "El progrés dels projectes comunitaris es calcula cada nit."
 #: stats/tasks.html.jinja
 msgid "Edit and editor totals start on the day they were first counted, so longer ranges may begin partway through."
 msgstr "Els totals d'edicions i editors comencen el dia en què es van comptabilitzar per primera vegada, de manera que els intervals més llargs poden començar a mig període."
+
+#: stats/tasks.html.jinja
+#, python-format
+msgid "Opening a task, or the drawer on a book's page, isn't counted here. See the %(link_start)sTaskForm and BookFill events in Matomo%(link_end)s."
+msgstr "Obrir una tasca, o el calaix a la pàgina d'un llibre, no es compta aquí. Vegeu els %(link_start)sesdeveniments TaskForm i BookFill a Matomo%(link_end)s."
+
+#: RelatedSubjects.html.jinja SearchNavigation.html.jinja SubjectTags.html openlibrary/core/shell/nav.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py subjects/notfound.html type/author/view.html type/list/view_body.html
+msgid "Subjects"
+msgstr "Temes"
 
 #: subjects/notfound.html
 msgid "We couldn't find any books about"
@@ -6946,7 +7025,7 @@ msgstr "Sincronitza l'ID d'Archive.org"
 msgid "View Book on Archive.org"
 msgstr "Mostra el llibre a Archive.org"
 
-#: SearchResultsWork.html type/edition/admin_bar.html
+#: SearchResultsWork.html.jinja type/edition/admin_bar.html
 msgid "Orphaned Edition"
 msgstr "Edició orfe"
 
@@ -7098,7 +7177,7 @@ msgstr "Idiomes originals"
 msgid "Excerpts"
 msgstr "Fragments"
 
-#: type/edition/view.html type/work/view.html
+#: SearchResultsWork.html.jinja type/edition/view.html type/work/view.html
 #, python-format
 msgid "Page %(page)s"
 msgstr "Pàgina %(page)s"
@@ -7360,6 +7439,10 @@ msgstr "Exemple"
 msgid "Document Body:"
 msgstr "Cos del document:"
 
+#: openlibrary/core/shell/nav.py type/page/view.html
+msgid "Collections"
+msgstr "Col·leccions"
+
 #: type/page/view.html
 msgid "Community"
 msgstr "Comunitat"
@@ -7569,10 +7652,6 @@ msgid "Here are the books %(user)s is <a href=\"%(username)s/books/currently-rea
 msgstr "Aquí tens els llibres que %(user)s <a href=\"%(username)s/books/currently-reading\">està llegint actualment</a>, que <a href=\"%(username)s/books/already-read\">ja ha llegit</a>, que <a href=\"%(username)s/books/want-to-read\">vol llegir</a>, i que <a href=\"%(username)s/books/stopped-reading\">ha deixat de llegir</a>!"
 
 #: type/user/view.html
-msgid "My Lists"
-msgstr "Les meves llistes"
-
-#: type/user/view.html
 msgid "See All"
 msgstr "Mostra-ho tot"
 
@@ -7584,7 +7663,7 @@ msgstr "Encara cap edició."
 msgid "Members:"
 msgstr "Membres:"
 
-#: SearchResultsWork.html type/work/editions.html
+#: SearchResultsWork.html.jinja type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Publicat per primera vegada el %(year)s"
@@ -7613,6 +7692,10 @@ msgstr[1] "Es mostren %(count)d edicions destacades."
 #, python-format
 msgid "View all %(count)d editions?"
 msgstr "Vols veure totes les %(count)d edicions?"
+
+#: type/work/editions_datatable.html
+msgid "Search:"
+msgstr "Cerca:"
 
 #: type/work/editions_datatable.html
 msgid "Edition"
@@ -7784,7 +7867,7 @@ msgstr "Vés a la secció següent"
 msgid "Expires"
 msgstr "Caduca"
 
-#: FulltextResultIA.html.jinja contribute-feed.js contribute/parts.html.jinja
+#: FulltextHit.html.jinja contribute-feed.js contribute/parts.html.jinja
 #, python-format
 msgid "by %(authors)s"
 msgstr "de %(authors)s"
@@ -7809,29 +7892,29 @@ msgstr "En préstec d'Internet Archive: %(title)s"
 msgid "Loading indicator"
 msgstr "Indicador de càrrega"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You are <strong>next</strong> on the waiting list"
 msgstr "Ets el <strong>següent</strong> a la llista d'espera"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
 msgstr "Ets el <strong>núm. %(spot)d</strong> de %(wlsize)d a la llista d'espera."
 
-#: LoanStatus.html waitlist.js
+#: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
 msgstr "Surt de la llista d'espera"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 #, python-format
 msgid "Readers in line: %(count)s"
 msgstr "Lectors en cua: %(count)s"
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "You'll be next in line."
 msgstr "Seràs el següent de la cua."
 
-#: LoanStatus.html
+#: LoanStatus.html.jinja
 msgid "All copies are checked out."
 msgstr "Totes les còpies estan en préstec."
 
@@ -7912,40 +7995,40 @@ msgstr "Relacionat..."
 msgid "Lists & Series"
 msgstr "Llistes i sèries"
 
-#: SearchResultsWork.html
-msgid "added to"
-msgstr "afegit a"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Book %(position)s"
-msgstr "Llibre %(position)s"
-
-#: SearchResultsWork.html
-msgid "Show more"
-msgstr "Mostra'n més"
-
-#: SearchResultsWork.html
-msgid "Show less"
-msgstr "Mostra'n menys"
-
-#: SearchResultsWork.html
-#, python-format
-msgid "Cover of edition %(id)s"
-msgstr "Coberta de l'edició %(id)s"
-
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 #, python-format
 msgid "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d language</a>"
 msgid_plural "in <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d languages</a>"
 msgstr[0] "en <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d idioma</a>"
 msgstr[1] "en <a class=\"hoverlink\" title=\"%(langs)s\">%(count)d idiomes</a>"
 
-#: SearchResultsWork.html TrendingBadge.html.jinja
+#: SearchResultsWork.html.jinja
+msgid "added to"
+msgstr "afegit a"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Book %(position)s"
+msgstr "Llibre %(position)s"
+
+#: SearchResultsWork.html.jinja
+msgid "Show more"
+msgstr "Mostra'n més"
+
+#: SearchResultsWork.html.jinja
+msgid "Show less"
+msgstr "Mostra'n menys"
+
+#: SearchResultsWork.html.jinja
+#, python-format
+msgid "Cover of edition %(id)s"
+msgstr "Coberta de l'edició %(id)s"
+
+#: SearchResultsWork.html.jinja TrendingBadge.html.jinja
 msgid "This is only visible to librarians."
 msgstr "Això només és visible per als bibliotecaris."
 
-#: SearchResultsWork.html
+#: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Títol de l'obra"
 
@@ -8196,18 +8279,6 @@ msgid "%(field)s added"
 msgstr "%(field)s afegit"
 
 #: contribute/parts.html.jinja
-msgid "How to answer"
-msgstr "Com respondre"
-
-#: contribute/parts.html.jinja
-msgid "This edition has no ISBN, so these links search by title and author. Check that the publisher and year match before you copy anything."
-msgstr "Aquesta edició no té ISBN, així que aquests enllaços cerquen per títol i autor. Comprova que l'editorial i l'any coincideixin abans de copiar res."
-
-#: contribute/parts.html.jinja
-msgid "Guideline"
-msgstr "Directriu"
-
-#: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
 msgstr "Com pot fallar aquesta edició"
 
@@ -8272,18 +8343,6 @@ msgid "JPG, GIF, PNG or WebP, up to 10 MB."
 msgstr "JPG, GIF, PNG o WebP, fins a 10 MB."
 
 #: contribute/parts.html.jinja
-msgid "Choose a language"
-msgstr "Tria un idioma"
-
-#: contribute/parts.html.jinja
-msgid "Filter languages"
-msgstr "Filtra idiomes"
-
-#: contribute/parts.html.jinja
-msgid "No matching language"
-msgstr "Cap idioma coincident"
-
-#: contribute/parts.html.jinja
 #, python-format
 msgid "And 1 more."
 msgid_plural "And %(count)d more."
@@ -8299,35 +8358,42 @@ msgid "View scan"
 msgstr "Veure l'escaneig"
 
 #: contribute/parts.html.jinja
-msgid "Other editions say…"
-msgstr "Altres edicions diuen…"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "%(value)s, on %(count)d edition"
-msgid_plural "%(value)s, on %(count)d editions"
-msgstr[0] "%(value)s, en %(count)d edició"
-msgstr[1] "%(value)s, en %(count)d edicions"
-
-#: contribute/parts.html.jinja
-msgid "Add a comment about your edit"
-msgstr "Afegeix un comentari sobre la teva edició"
-
-#: contribute/parts.html.jinja
-msgid "Edit comment"
-msgstr "Edita el comentari"
-
-#: contribute/parts.html.jinja
-msgid "Where you found it"
-msgstr "On ho has trobat"
-
-#: contribute/parts.html.jinja
 msgid "Save and next"
 msgstr "Desa i següent"
 
-#: contribute/parts.html.jinja lit/OlShelfActions.js
-msgid "Skip"
-msgstr "Omet"
+#: contribute/parts.html.jinja
+msgid "Missing on this edition"
+msgstr "Falta en aquesta edició"
+
+#: contribute/parts.html.jinja
+msgid "added"
+msgstr "afegit"
+
+#: contribute/parts.html.jinja
+msgid "not found"
+msgstr "no trobat"
+
+#: contribute/parts.html.jinja
+msgid "Saved. Thank you!"
+msgstr "Desat. Gràcies!"
+
+#: contribute/parts.html.jinja
+msgid "Thanks for looking"
+msgstr "Gràcies per buscar-ho"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: we've noted that you couldn't find it."
+msgstr "%(field)s: hem anotat que no l'heu pogut trobar."
+
+#: contribute/parts.html.jinja
+msgid "Already filled in"
+msgstr "Ja emplenat"
+
+#: contribute/parts.html.jinja
+#, python-format
+msgid "%(field)s: someone added it while you had the page open. Reload the page to see it."
+msgstr "%(field)s: algú l'ha afegit mentre tenieu la pàgina oberta. Torneu a carregar la pàgina per veure'l."
 
 #: BarcodeScanner.vue
 msgid "Advanced"
@@ -9149,10 +9215,6 @@ msgstr "Bloc HTML"
 msgid "View source"
 msgstr "Veure codi font"
 
-#: book-state.js lit/OLMarkdownEditor.js lit/OlCoverManager.js
-msgid "Undo"
-msgstr "Desfés"
-
 #: lit/OLMarkdownEditor.js
 msgid "Redo"
 msgstr "Refés"
@@ -9215,35 +9277,9 @@ msgstr "Elimina de %(name)s"
 msgid "Removed from %(name)s"
 msgstr "Eliminat de %(name)s"
 
-#: book-state.js lists/ListViewBody.js lit/OlBookLists.js lit/OlShelfActions.js modals/index.js signup.js
-msgid "Something went wrong. Please try again."
-msgstr "Alguna cosa ha anat malament. Torna-ho a provar."
-
 #: lit/OlCarousel.js
 msgid "Carousel"
 msgstr "Carrusel"
-
-#: lit/OlCarousel.js
-msgid "Previous page"
-msgstr "Pàgina anterior"
-
-#: lit/OlCarousel.js
-msgid "Next page"
-msgstr "Pàgina següent"
-
-#: lit/OlCarousel.js
-msgid "Carousel pages"
-msgstr "Pàgines del carrusel"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Go to page {page} of {total}"
-msgstr "Vés a la pàgina {page} de {total}"
-
-#: lit/OlCarousel.js
-#, python-brace-format
-msgid "Page {page} of {total}"
-msgstr "Pàgina {page} de {total}"
 
 #: lit/OlCoverManager.js
 msgid "Why are you replacing it?"
@@ -9990,6 +10026,11 @@ msgstr "Importat"
 
 #: goodreads_import.js
 #, python-format
+msgid "Warning: %(details)s"
+msgstr "Avís: %(details)s"
+
+#: goodreads_import.js
+#, python-format
 msgid "%(count)s Book"
 msgid_plural "%(count)s Books"
 msgstr[0] "%(count)s llibre"
@@ -10092,6 +10133,14 @@ msgstr "Voleu suprimir aquest fragment? Aquesta acció no es pot desfer."
 msgid "Show %(count)s more"
 msgstr "Mostra'n %(count)s més"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Tasks page"
+msgstr "Pàgina de tasques"
+
+#: openlibrary/views/loanstats.py tasks_stats.js
+msgid "Book page"
+msgstr "Pàgina del llibre"
+
 #: tasks_stats.js
 msgid "Returning"
 msgstr "Recurrents"
@@ -10154,6 +10203,11 @@ msgstr "%(share)s de tots els editors"
 msgid "vs ≈ %(count)s edits per editor overall"
 msgstr "enfront de ≈ %(count)s edicions per editor en total"
 
+#: openlibrary/views/loanstats.py tasks_stats.js
+#, python-format
+msgid "%(share)s of answers"
+msgstr "%(share)s de les respostes"
+
 #: team.js
 msgid "It looks like we don't have anyone with those specifications."
 msgstr "Sembla que no tenim ningú amb aquestes especificacions."
@@ -10200,15 +10254,9 @@ msgstr "Crea el tema nou %(name)s amb el tipus:"
 msgid "collection"
 msgstr "col·lecció"
 
-#. %(menu)s is a dropdown of how many editions to show per page.
 #: editions-table/index.js
-#, python-format
-msgid "Show %(menu)s entries"
-msgstr "Mostra %(menu)s entrades"
-
-#: editions-table/index.js
-msgid "Search:"
-msgstr "Cerca:"
+msgid "No matching records found"
+msgstr "No s'ha trobat cap registre coincident"
 
 #: editions-table/index.js
 #, python-format
@@ -10225,12 +10273,8 @@ msgid "(filtered from %(max)s total entries)"
 msgstr "(filtrat de %(max)s entrades en total)"
 
 #: editions-table/index.js
-msgid "No matching records found"
-msgstr "No s'ha trobat cap registre coincident"
-
-#: editions-table/index.js
-msgid "No data available in table"
-msgstr "No hi ha dades disponibles a la taula"
+msgid "Sort by publish date"
+msgstr "Ordena per data de publicació"
 
 #: editions-table/index.js
 msgid "Sort latest to earliest"
@@ -10241,8 +10285,8 @@ msgid "Sort earliest to latest"
 msgstr "Ordena de més antic a més recent"
 
 #: editions-table/index.js
-msgid "Sort by publish date"
-msgstr "Ordena per data de publicació"
+msgid "Available to read"
+msgstr "Disponible per llegir"
 
 #: editions-table/index.js
 msgid "Push readable versions to the bottom"
@@ -10253,8 +10297,9 @@ msgid "Sort by editions to read"
 msgstr "Ordena per edicions per llegir"
 
 #: editions-table/index.js
-msgid "Available to read"
-msgstr "Disponible per llegir"
+#, python-format
+msgid "Show %(menu)s entries"
+msgstr "Mostra %(menu)s entrades"
 
 #: ile/utils/SelectionManager/SelectionManager.js
 #, python-format
@@ -10708,6 +10753,10 @@ msgid "%(link_start)sThe scan%(link_end)s shows the text itself, and a translati
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra el text mateix, i una traducció indica el nom del traductor a la pàgina de títol."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go by the language of the text. A translation names its translator on the title page."
+msgstr "Si teniu el llibre, guieu-vos per l'idioma del text. Una traducció indica el nom del traductor a la pàgina del títol."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Editions of a work usually share a language, but a translation won't. Check this edition's own text."
 msgstr "Les edicions d'una obra normalment comparteixen un idioma, però una traducció no. Comprova el text d'aquesta edició."
 
@@ -10741,6 +10790,10 @@ msgid "%(link_start)sThe scan%(link_end)s has every page. Go to the end of the m
 msgstr "%(link_start)sL'escaneig%(link_end)s té totes les pàgines. Vés al final del text principal i fes servir l'última pàgina numerada."
 
 #: openlibrary/contribute/field_guides.py
+msgid "If you have the book, go to the end of the main text and use the last numbered page."
+msgstr "Si teniu el llibre, aneu al final del text principal i utilitzeu l'última pàgina numerada."
+
+#: openlibrary/contribute/field_guides.py
 msgid "Catalogs count front matter differently, so numbers within a few pages of each other are the same count. Use the last numbered page of the main text."
 msgstr "Els catàlegs compten les pàgines preliminars de manera diferent, així que números que difereixen poques pàgines es consideren el mateix recompte. Utilitza l'última pàgina numerada del text principal."
 
@@ -10768,6 +10821,10 @@ msgstr "Google Books indica categories com Ficció/Fantasia, i WorldCat indica e
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the back cover and any jacket flaps, which usually say what kind of book it is."
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra la contraportada i qualsevol solapa, que solen indicar quin tipus de llibre és."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the back cover and any jacket flaps usually say what kind of book it is."
+msgstr "Si teniu el llibre, la contraportada i qualsevol solapa solen indicar quin tipus de llibre és."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Nonfiction can read like a story. A memoir that bends the truth is still nonfiction: it is presented as fact."
@@ -10820,13 +10877,17 @@ msgid "Who published this edition?"
 msgstr "Qui va publicar aquesta edició?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
-msgstr "El segell editorial apareix imprès a la portada i al llom. La Library of Congress el copia de la portada, i WorldCat el llista sota Publisher. Google Books sovint hi posa el nom de l'empresa matriu en lloc seu."
+msgid "The Library of Congress copies the imprint from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+msgstr "La Biblioteca del Congrés copia el peu d'impremta de la pàgina del títol, i WorldCat el llista sota Editor. Google Books sovint indica la companyia matriu en el seu lloc."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the title page. Copy the imprint as it's printed there."
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra la pàgina de títol. Copia l'editorial (imprint) tal com hi apareix impresa."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, copy the imprint as it's printed on the title page or the spine."
+msgstr "Si teniu el llibre, copieu el peu d'impremta tal com està imprès a la pàgina del títol o al llom."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Open Library records the imprint printed on the book, not the parent company. Anchor Books, not Penguin Random House."
@@ -10849,13 +10910,17 @@ msgid "When was this edition published?"
 msgstr "Quan es va publicar aquesta edició?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
-msgstr "La pàgina de drets d'autor dona l'any, sovint al costat de l'editorial. Google Books l'indica com a Published, WorldCat com a Date, i el registre de la Library of Congress com a part de la línia Published."
+msgid "Google Books lists the year as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+msgstr "Google Books llista l'any com a Published, WorldCat com a Date, i el registre de la Biblioteca del Congrés com a part de la línia Published."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page, which gives the year this edition came out."
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra la pàgina de drets d'autor, que dona l'any en què va sortir aquesta edició."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the copyright page gives the year this edition came out, often next to the publisher."
+msgstr "Si teniu el llibre, la pàgina de drets d'autor indica l'any en què va sortir aquesta edició, sovint al costat de l'editor."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Enter the year this edition came out, or the full date if a catalog gives one, such as March 2005. A later printing of the same edition keeps the edition's year."
@@ -10874,13 +10939,17 @@ msgid "What is this edition's ISBN?"
 msgstr "Quin és l'ISBN d'aquesta edició?"
 
 #: openlibrary/contribute/field_guides.py
-msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
-msgstr "L'ISBN està imprès a la pàgina de drets d'autor i a la contraportada, per sobre del codi de barres. Sense el llibre a mà, cerca a WorldCat o Google Books per títol i autor, obre el registre l'editorial, l'any i el format del qual coincideixin amb aquesta edició, i copia l'ISBN que hi indica."
+msgid "Search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+msgstr "Cerqueu a WorldCat o Google Books pel títol i l'autor, obriu el registre l'editor, any i format del qual coincideixin amb aquest, i copieu l'ISBN que hi figura."
 
 #: openlibrary/contribute/field_guides.py
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page and the back cover, where the ISBN is printed."
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra la pàgina de drets d'autor i la contraportada, on hi ha imprès l'ISBN."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, the ISBN is printed on the copyright page and on the back cover, above the barcode."
+msgstr "Si teniu el llibre, l'ISBN està imprès a la pàgina de drets d'autor i a la contraportada, sobre el codi de barres."
 
 #: openlibrary/contribute/field_guides.py
 msgid "An ISBN-10 and an ISBN-13 can name the same edition: 0140449264 and 9780140449266. Paste either, with or without hyphens. Books from before 1970 don't have one."
@@ -10918,6 +10987,10 @@ msgstr "Cerca aquest ISBN al catàleg de la Library of Congress, obre el registr
 #, python-format
 msgid "%(link_start)sThe scan%(link_end)s shows the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
 msgstr "%(link_start)sL'escaneig%(link_end)s mostra la pàgina de drets d'autor. Els llibres dels anys 70 en endavant sovint hi imprimeixen el LCCN, dins les dades de catalogació."
+
+#: openlibrary/contribute/field_guides.py
+msgid "If you have the book, check the copyright page. Books from the 1970s on often print the LCCN there, in the cataloging data."
+msgstr "Si teniu el llibre, comproveu la pàgina de drets d'autor. Els llibres des dels anys 1970 sovint hi imprimeixen l'LCCN, a les dades de catalogació."
 
 #: openlibrary/contribute/field_guides.py
 msgid "Hyphenated and padded forms are the same number: 75-425165 and 75425165. Paste either; Open Library stores the padded form."
@@ -10974,6 +11047,10 @@ msgstr "Només dígits, per exemple 47810608"
 #: openlibrary/contribute/field_guides.py
 msgid "I opened a print record and its publisher and edition match this one."
 msgstr "He obert un registre imprès i l'editorial i l'edició coincideixen amb aquesta."
+
+#: openlibrary/contribute/field_guides.py
+msgid "You'll need to borrow it first."
+msgstr "Primer l'haureu de demanar en préstec."
 
 #: openlibrary/contribute/field_guides.py
 msgid "This edition has a Library of Congress record, which gives the language and the publisher as printed."
@@ -11247,8 +11324,18 @@ msgstr "Aquest camp no es pot omplir aquí."
 
 #: openlibrary/contribute/save.py
 #, python-format
+msgid "Filled in %(field)s from the book page"
+msgstr "S'ha emplenat %(field)s des de la pàgina del llibre"
+
+#: openlibrary/contribute/save.py
+#, python-format
 msgid "Filled in %(field)s from Open Library Tasks"
 msgstr "S'ha omplert %(field)s des de les tasques d'Open Library"
+
+#: openlibrary/contribute/save.py
+#, python-format
+msgid "Undid filling in %(field)s"
+msgstr "S'ha desfet l'emplenament de %(field)s"
 
 #: openlibrary/contribute/save.py
 msgid "Pick at least one genre, or choose “Not sure”."
@@ -11869,6 +11956,26 @@ msgstr "Només es pot eliminar un projecte que encara no hagi començat. Atura'l
 #: openlibrary/fastapi/tasks.py
 msgid "The project is deleted."
 msgstr "El projecte s'ha eliminat."
+
+#: openlibrary/fastapi/trending.py
+msgid "Now"
+msgstr "Ara"
+
+#: openlibrary/fastapi/trending.py
+msgid "This Year"
+msgstr "Aquest any"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Someone marked as %(shelf)s %(k_hours_ago)s"
+msgstr "Algú ho ha marcat com a %(shelf)s %(k_hours_ago)s"
+
+#: openlibrary/fastapi/trending.py
+#, python-format
+msgid "Logged %(count)i time %(time_unit)s"
+msgid_plural "Logged %(count)i times %(time_unit)s"
+msgstr[0] "Registrat %(count)i vegada %(time_unit)s"
+msgstr[1] "Registrat %(count)i vegades %(time_unit)s"
 
 #: openlibrary/plugins/admin/code.py
 msgid "[Admin Center] Spam review"
@@ -12762,6 +12869,10 @@ msgid "You are not allowed to add a Book URL."
 msgstr "No teniu permís per afegir una URL del llibre."
 
 #: openlibrary/plugins/upstream/addbook.py
+msgid "Links must be web addresses that start with http:// or https://."
+msgstr "Els enllaços han de ser adreces web que comencin per http:// o https://."
+
+#: openlibrary/plugins/upstream/addbook.py
 msgid "Choose genres from the list."
 msgstr "Trieu els gèneres de la llista."
 
@@ -13004,24 +13115,28 @@ msgid "People whose first change ever to an edition or work falls in the period,
 msgstr "Persones el primer canvi de les quals a una edició o obra cau dins del període, independentment d'on el van fer."
 
 #: openlibrary/views/loanstats.py
-msgid "The share of edits saved from the Tasks page."
-msgstr "La quota d’edicions desades des de la pàgina de Tasques."
+msgid "The share of edits saved through Tasks, on a Tasks page or in the drawer on a book's page."
+msgstr "El percentatge d'edicions desades mitjançant Tasques, en una pàgina de Tasques o al calaix d'una pàgina de llibre."
+
+#: openlibrary/views/loanstats.py
+msgid "Both"
+msgstr "Ambdós"
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves"
 msgstr "Desaments de Tasques"
 
 #: openlibrary/views/loanstats.py
-msgid "Edits saved from the Tasks page."
-msgstr "Edicions desades des de la pàgina de tasques."
+msgid "Edits saved through Tasks: on a Tasks page, or in the drawer on a book's page."
+msgstr "Edicions desades mitjançant Tasques: en una pàgina de Tasques, o al calaix d'una pàgina de llibre."
 
 #: openlibrary/views/loanstats.py
 msgid "Tasks editors"
 msgstr "Editors de Tasques"
 
 #: openlibrary/views/loanstats.py
-msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
-msgstr "Persones que han desat una edició des de la pàgina de Tasques. En les vistes setmanal i mensual, qui ha desat en diversos dies compta una sola vegada."
+msgid "People who saved an edit through Tasks. In week and month views, someone who saved on several days counts once."
+msgstr "Persones que han desat una edició mitjançant Tasques. A les vistes setmanal i mensual, qui ha desat en diversos dies compta una sola vegada."
 
 #: openlibrary/views/loanstats.py
 msgid "Saves per Tasks editor"
@@ -13030,6 +13145,14 @@ msgstr "Desaments per editor de Tasques"
 #: openlibrary/views/loanstats.py
 msgid "Tasks saves for each person who saved one."
 msgstr "Desaments a través de Tasques per cada persona que n’ha desat un."
+
+#: openlibrary/views/loanstats.py
+msgid "Couldn't find it"
+msgstr "No s'ha pogut trobar"
+
+#: openlibrary/views/loanstats.py
+msgid "Answers that a detail couldn't be found, or Not sure, instead of a save. Once enough people give one, the detail stops being asked for."
+msgstr "Respostes que indiquen que no s'ha pogut trobar un detall, o No estic segur, en lloc de desar. Un cop prou gent en dona una, deixa de demanar-se aquest detall."
 
 #: openlibrary/views/loanstats.py
 msgid "<b>—</b> people have helped"
@@ -13839,4 +13962,85 @@ msgstr[1] "<b>%(count)s</b> persones han ajudat"
 
 #~ msgid "Updating observations"
 #~ msgstr "Actualitzant observacions"
+
+#~ msgid "Jobs"
+#~ msgstr "Feina"
+
+#~ msgid "Go home"
+#~ msgstr "Vés a l'inici"
+
+#~ msgid "Home"
+#~ msgstr "Inici"
+
+#~ msgid "Explore Books"
+#~ msgstr "Explora llibres"
+
+#~ msgid "Explore authors"
+#~ msgstr "Explora autors"
+
+#~ msgid "Explore subjects"
+#~ msgstr "Explora temes"
+
+#~ msgid "Explore collections"
+#~ msgstr "Explora col·leccions"
+
+#~ msgid "Navigate to top of this page"
+#~ msgstr "Vés a la part superior d'aquesta pàgina"
+
+#~ msgid "Return to Top"
+#~ msgstr "Torna a dalt"
+
+#~ msgid "Explore Open Library Developer Center"
+#~ msgstr "Explora el centre de desenvolupadors d'Open Library"
+
+#~ msgid "Explore Open Library APIs"
+#~ msgstr "Explora les API d'Open Library"
+
+#~ msgid "Bulk Open Library data"
+#~ msgstr "Dades massives d'Open Library"
+
+#~ msgid "Write a bot"
+#~ msgstr "Escriu un bot"
+
+#~ msgid "Contact"
+#~ msgstr "Contacte"
+
+#~ msgid "Suggest Edits"
+#~ msgstr "Suggereix edicions"
+
+#~ msgid "Suggesting Edits"
+#~ msgstr "Suggeriment d'edicions"
+
+#~ msgid "Add a new book to Open Library"
+#~ msgstr "Afegeix un llibre nou a Open Library"
+
+#~ msgid "Twitter"
+#~ msgstr "Twitter"
+
+#~ msgid "Open Library on Twitter"
+#~ msgstr "Open Library a Twitter"
+
+#~ msgid "Open Library is an initiative of the <a href=\"//archive.org/\">Internet Archive</a>, a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in  digital form. Other <a href=\"//archive.org/projects/\">projects</a> include the <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> and <a href=\"//archive-it.org\">archive-it.org</a>"
+#~ msgstr "Open Library és una iniciativa de l'<a href=\"//archive.org/\">Internet Archive</a>, una organització sense ànim de lucre 501(c)(3), que construeix una biblioteca digital de llocs d'Internet i altres artefactes culturals en format digital. Altres <a href=\"//archive.org/projects/\">projectes</a> inclouen la <a href=\"//archive.org/web/\">Wayback Machine</a>, <a href=\"//archive.org/\">archive.org</a> i <a href=\"//archive-it.org\">archive-it.org</a>"
+
+#~ msgid "No data available in table"
+#~ msgstr "No hi ha dades disponibles a la taula"
+
+#~ msgid "The imprint is printed on the title page and the spine. The Library of Congress copies it from the title page, and WorldCat lists it under Publisher. Google Books often names the parent company instead."
+#~ msgstr "El segell editorial apareix imprès a la portada i al llom. La Library of Congress el copia de la portada, i WorldCat el llista sota Publisher. Google Books sovint hi posa el nom de l'empresa matriu en lloc seu."
+
+#~ msgid "The copyright page gives the year, often next to the publisher. Google Books lists it as Published, WorldCat as Date, and the Library of Congress record as part of the Published line."
+#~ msgstr "La pàgina de drets d'autor dona l'any, sovint al costat de l'editorial. Google Books l'indica com a Published, WorldCat com a Date, i el registre de la Library of Congress com a part de la línia Published."
+
+#~ msgid "The ISBN is printed on the copyright page and on the back cover, above the barcode. Without the book in hand, search WorldCat or Google Books by title and author, open the record whose publisher, year and format match this one, and copy the ISBN it lists."
+#~ msgstr "L'ISBN està imprès a la pàgina de drets d'autor i a la contraportada, per sobre del codi de barres. Sense el llibre a mà, cerca a WorldCat o Google Books per títol i autor, obre el registre l'editorial, l'any i el format del qual coincideixin amb aquesta edició, i copia l'ISBN que hi indica."
+
+#~ msgid "The share of edits saved from the Tasks page."
+#~ msgstr "La quota d’edicions desades des de la pàgina de Tasques."
+
+#~ msgid "Edits saved from the Tasks page."
+#~ msgstr "Edicions desades des de la pàgina de tasques."
+
+#~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
+#~ msgstr "Persones que han desat una edició des de la pàgina de Tasques. En les vistes setmanal i mensual, qui ha desat en diversos dies compta una sola vegada."
 
