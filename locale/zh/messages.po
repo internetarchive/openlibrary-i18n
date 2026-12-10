@@ -178,7 +178,7 @@ msgstr "状态:"
 msgid "All"
 msgstr "全部"
 
-#: admin/inspect/store.html admin/people/index.html batch_import_list.html openlibrary/plugins/worksearch/sort_menu.py status.html.jinja type/author/edit.html type/language/view.html
+#: admin/inspect/store.html admin/people/index.html batch_import_list.html openlibrary/plugins/worksearch/sort_menu.py type/author/edit.html type/language/view.html
 msgid "Name"
 msgstr "名字"
 
@@ -190,7 +190,7 @@ msgstr "提交者"
 msgid "Added Time"
 msgstr "添加时间"
 
-#: account/import.html account/loans.html admin/imports.html admin/imports_by_date.html admin/loans_table.html admin/menu.html batch_import_list.html batch_import_progress.html batch_import_view.html contribute/admin/index.html.jinja librarian_dashboard/data_quality_table.html.jinja status.html.jinja
+#: account/import.html account/loans.html admin/imports.html admin/imports_by_date.html admin/loans_table.html admin/menu.html batch_import_list.html batch_import_progress.html batch_import_view.html contribute/admin/index.html.jinja librarian_dashboard/data_quality_table.html.jinja
 msgid "Status"
 msgstr "状态"
 
@@ -716,6 +716,10 @@ msgstr "搜索暂时不可用。请几分钟后重试。"
 msgid "Server status"
 msgstr "服务器状态"
 
+#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja status.html.jinja type/local_id/view.html
+msgid "Search"
+msgstr "搜索"
+
 #: status.html.jinja
 msgid "The testing environment panel is only visible to maintainers."
 msgstr "测试环境面板仅对维护者可见。"
@@ -727,6 +731,10 @@ msgstr "上次构建结果"
 #: status.html.jinja
 msgid "View PRs on GitHub"
 msgstr "在GitHub上查看PR"
+
+#: status.html.jinja
+msgid "Merge failed"
+msgstr "合并失败"
 
 #: status.html.jinja
 msgid "System information"
@@ -872,7 +880,7 @@ msgstr "语言"
 msgid "Search languages…"
 msgstr "搜索语言…"
 
-#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "语言"
 
@@ -2908,10 +2916,6 @@ msgstr "%(num)d次编辑"
 #: authors/index.html.jinja
 msgid "Search for an Author"
 msgstr "搜索作者"
-
-#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
-msgid "Search"
-msgstr "搜索"
 
 #: authors/index.html.jinja search/authors.html.jinja
 #, python-format
@@ -6447,7 +6451,7 @@ msgstr "帮助与支持"
 msgid "Debug Stats"
 msgstr "调试统计"
 
-#: EditionNavBar.html shell/stats.html.jinja
+#: EditionNavBar.html lit/OlSearchStatus.js shell/stats.html.jinja
 msgid "Details"
 msgstr "详情"
 
@@ -9514,6 +9518,70 @@ msgstr "收起"
 msgid "This record was recently edited and this scorecard is outdated. It should update in a minute or so."
 msgstr "此记录最近被编辑过，此记分卡已过时，应该会在一分钟左右更新。"
 
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "At this pace, search will catch up %(time)s."
+msgstr "按此速度，搜索将在%(time)s追上进度。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search has stopped taking in changes. Changes made after %(time)s may not show up yet."
+msgstr "搜索已停止接收更改。%(time)s之后所做的更改可能尚未显示。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search is running behind. Changes made after %(time)s may not show up yet."
+msgstr "搜索进度落后。%(time)s之后所做的更改可能尚未显示。"
+
+#: lit/OlSearchStatus.js
+msgid "Up to date"
+msgstr "已是最新"
+
+#: lit/OlSearchStatus.js
+msgid "New edits show up in search within minutes."
+msgstr "新的编辑会在几分钟内显示在搜索中。"
+
+#: lit/OlSearchStatus.js
+msgid "Behind"
+msgstr "落后"
+
+#: lit/OlSearchStatus.js
+msgid "Edits made since then don't show up in search yet. They will once search catches up."
+msgstr "自那以后所做的编辑尚未显示在搜索中。搜索追上进度后将会显示。"
+
+#: lit/OlSearchStatus.js
+msgid "Stopped"
+msgstr "已停止"
+
+#: lit/OlSearchStatus.js
+msgid "Search hasn't taken in any edits for a while. Edits made since then don't show up in search yet."
+msgstr "搜索已有一段时间没有接收任何编辑。自那以后所做的编辑尚未显示在搜索中。"
+
+#: lit/OlSearchStatus.js openlibrary/core/edits.py
+msgid "Unknown"
+msgstr "未知"
+
+#: lit/OlSearchStatus.js
+msgid "This server can't tell how up to date search is."
+msgstr "此服务器无法判断搜索的更新程度。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search has every edit made before %(time)s."
+msgstr "搜索包含%(time)s之前所做的所有编辑。"
+
+#: lit/OlSearchStatus.js
+msgid "Newest edit in search"
+msgstr "搜索中的最新编辑"
+
+#: lit/OlSearchStatus.js
+msgid "Edits waiting"
+msgstr "待处理的编辑"
+
+#: lit/OlSearchStatus.js
+msgid "Last update"
+msgstr "上次更新"
+
 #: lit/OlSelectPopover.js
 msgid "SELECTED"
 msgstr "已选择"
@@ -11284,10 +11352,6 @@ msgstr "这不是 Open Library 可以使用的图片。请选择 10 MB 以下的
 #: openlibrary/core/bookshelves.py
 msgid "[Record deleted]"
 msgstr "[记录已删除]"
-
-#: openlibrary/core/edits.py
-msgid "Unknown"
-msgstr "未知"
 
 #: openlibrary/core/lending.py
 #, python-format
