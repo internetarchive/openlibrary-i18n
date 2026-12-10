@@ -178,7 +178,7 @@ msgstr "ステータス:"
 msgid "All"
 msgstr "すべて"
 
-#: admin/inspect/store.html admin/people/index.html batch_import_list.html openlibrary/plugins/worksearch/sort_menu.py status.html.jinja type/author/edit.html type/language/view.html
+#: admin/inspect/store.html admin/people/index.html batch_import_list.html openlibrary/plugins/worksearch/sort_menu.py type/author/edit.html type/language/view.html
 msgid "Name"
 msgstr "名前"
 
@@ -190,7 +190,7 @@ msgstr "送信者"
 msgid "Added Time"
 msgstr "追加時刻"
 
-#: account/import.html account/loans.html admin/imports.html admin/imports_by_date.html admin/loans_table.html admin/menu.html batch_import_list.html batch_import_progress.html batch_import_view.html contribute/admin/index.html.jinja librarian_dashboard/data_quality_table.html.jinja status.html.jinja
+#: account/import.html account/loans.html admin/imports.html admin/imports_by_date.html admin/loans_table.html admin/menu.html batch_import_list.html batch_import_progress.html batch_import_view.html contribute/admin/index.html.jinja librarian_dashboard/data_quality_table.html.jinja
 msgid "Status"
 msgstr "ステータス"
 
@@ -716,6 +716,10 @@ msgstr "検索は一時的に利用できません。数分後にもう一度お
 msgid "Server status"
 msgstr "サーバーステータス"
 
+#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja status.html.jinja type/local_id/view.html
+msgid "Search"
+msgstr "検索"
+
 #: status.html.jinja
 msgid "The testing environment panel is only visible to maintainers."
 msgstr "テスト環境パネルはメンテナーにのみ表示されます。"
@@ -727,6 +731,10 @@ msgstr "最後のビルド結果"
 #: status.html.jinja
 msgid "View PRs on GitHub"
 msgstr "GitHubでPRを表示"
+
+#: status.html.jinja
+msgid "Merge failed"
+msgstr "マージに失敗しました"
 
 #: status.html.jinja
 msgid "System information"
@@ -872,7 +880,7 @@ msgstr "言語"
 msgid "Search languages…"
 msgstr "言語を検索…"
 
-#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py openlibrary/plugins/worksearch/languages.py search-modal/constants.js work_search.html.jinja
+#: books/edit/edition.html contribute/fill.html.jinja contribute/parts.html.jinja languages/index.html.jinja openlibrary/fastapi/languages.py search-modal/constants.js work_search.html.jinja
 msgid "Languages"
 msgstr "言語"
 
@@ -2908,10 +2916,6 @@ msgstr "%(num)d件の編集"
 #: authors/index.html.jinja
 msgid "Search for an Author"
 msgstr "著者を検索"
-
-#: PreviewSearchInside.html.jinja SubjectSearch.html.jinja authors/index.html.jinja lists/home.html.jinja publishers/index.html.jinja publishers/notfound.html.jinja publishers/view.html.jinja search-modal/constants.js search/advancedsearch.html.jinja search/searchbox.html search/searchbox.html.jinja shell/header.html.jinja type/local_id/view.html
-msgid "Search"
-msgstr "検索"
 
 #: authors/index.html.jinja search/authors.html.jinja
 #, python-format
@@ -6447,7 +6451,7 @@ msgstr "ヘルプとサポート"
 msgid "Debug Stats"
 msgstr "デバッグ統計"
 
-#: EditionNavBar.html shell/stats.html.jinja
+#: EditionNavBar.html lit/OlSearchStatus.js shell/stats.html.jinja
 msgid "Details"
 msgstr "詳細"
 
@@ -9514,6 +9518,70 @@ msgstr "折りたたむ"
 msgid "This record was recently edited and this scorecard is outdated. It should update in a minute or so."
 msgstr "このレコードは最近編集されたため、このスコアカードは古くなっています。1分程度で更新されるはずです。"
 
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "At this pace, search will catch up %(time)s."
+msgstr "このペースでは、検索は%(time)sに追いつきます。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search has stopped taking in changes. Changes made after %(time)s may not show up yet."
+msgstr "検索が変更の取り込みを停止しました。%(time)s以降に行われた変更はまだ表示されない場合があります。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search is running behind. Changes made after %(time)s may not show up yet."
+msgstr "検索が遅れています。%(time)s以降に行われた変更はまだ表示されない場合があります。"
+
+#: lit/OlSearchStatus.js
+msgid "Up to date"
+msgstr "最新"
+
+#: lit/OlSearchStatus.js
+msgid "New edits show up in search within minutes."
+msgstr "新しい編集は数分以内に検索に表示されます。"
+
+#: lit/OlSearchStatus.js
+msgid "Behind"
+msgstr "遅延"
+
+#: lit/OlSearchStatus.js
+msgid "Edits made since then don't show up in search yet. They will once search catches up."
+msgstr "それ以降に行われた編集はまだ検索に表示されていません。検索が追いつくと表示されます。"
+
+#: lit/OlSearchStatus.js
+msgid "Stopped"
+msgstr "停止"
+
+#: lit/OlSearchStatus.js
+msgid "Search hasn't taken in any edits for a while. Edits made since then don't show up in search yet."
+msgstr "検索はしばらくの間、編集を取り込んでいません。それ以降に行われた編集はまだ検索に表示されていません。"
+
+#: lit/OlSearchStatus.js openlibrary/core/edits.py
+msgid "Unknown"
+msgstr "不明"
+
+#: lit/OlSearchStatus.js
+msgid "This server can't tell how up to date search is."
+msgstr "このサーバーは検索がどの程度最新であるかを判断できません。"
+
+#: lit/OlSearchStatus.js
+#, python-format
+msgid "Search has every edit made before %(time)s."
+msgstr "検索には%(time)sより前に行われたすべての編集が含まれています。"
+
+#: lit/OlSearchStatus.js
+msgid "Newest edit in search"
+msgstr "検索内の最新の編集"
+
+#: lit/OlSearchStatus.js
+msgid "Edits waiting"
+msgstr "保留中の編集"
+
+#: lit/OlSearchStatus.js
+msgid "Last update"
+msgstr "最終更新"
+
 #: lit/OlSelectPopover.js
 msgid "SELECTED"
 msgstr "選択済み"
@@ -11284,10 +11352,6 @@ msgstr "これはOpen Libraryで使用できる画像ではありません。10M
 #: openlibrary/core/bookshelves.py
 msgid "[Record deleted]"
 msgstr "[レコード削除済み]"
-
-#: openlibrary/core/edits.py
-msgid "Unknown"
-msgstr "不明"
 
 #: openlibrary/core/lending.py
 #, python-format
