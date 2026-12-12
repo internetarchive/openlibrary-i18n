@@ -281,7 +281,7 @@ msgstr "作者：匿名"
 msgid "history"
 msgstr "历史记录"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "已添加"
 
@@ -924,7 +924,7 @@ msgstr "添加新书"
 msgid "Authors"
 msgstr "作者"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "书籍"
 
@@ -1228,7 +1228,7 @@ msgstr[0] "以下图书馆需要重新连接才能显示其借阅记录：%(libr
 msgid "You've not checked out any books at this moment."
 msgstr "您目前还没有借阅任何书籍。"
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "书籍"
 
@@ -1312,21 +1312,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">搜索一本书</a>进行借阅。"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "正在阅读"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "想读"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "已经阅读过的"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "已停止阅读"
 
@@ -1900,7 +1900,7 @@ msgstr "今日"
 msgid "This Week"
 msgstr "这周"
 
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "这个月"
 
@@ -2262,7 +2262,7 @@ msgstr "借阅于 %(date)s"
 msgid "Admin Center"
 msgstr "管理中心"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "人物"
 
@@ -5581,7 +5581,7 @@ msgstr "这次合并失败了。这是我们的错误，我们已经将它记录
 msgid "Merge Works"
 msgstr "合并作品"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "全部时间"
 
@@ -6463,6 +6463,10 @@ msgstr "指标。选择一项以绘制图表。"
 msgid "Per day"
 msgstr "每天"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "显示或隐藏图表的各个部分"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "日期范围"
@@ -6574,71 +6578,100 @@ msgstr "机器人所做的更改不计入统计。"
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "统计数据每小时收集一次，因此今天的数据会随当天时间推移而逐步完善。清单大小每天统计一次。"
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "统计数据从首次收集的当天开始，因此较长的时间范围可能从中途开始。"
 
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "阅读日志的统计数据"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "已登记书籍的数量"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "按书架划分的净变化"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "使用阅读日志功能记录的书籍总数"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "每个书架在一天内增加或减少的数量。与上面的统计不同，这里还计入了移动到其他书架的图书和被移除的图书。"
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "登记书籍的独特用户数量"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "各阅读日志书架增减情况的图表"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "使用阅读日志功能记录了至少一本书的独特用户总数"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "平均评分"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "标上星号的书籍数量"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "每个时间段内给出的星级评分的平均值。"
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "已经标上星号的书籍总数"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "随时间变化的平均星级评分图表"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "独特评分员的总数(全部时间)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "每个书架上的图书"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "人们最想要的书(这个月)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "已添加%(count)d次"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "拥有阅读日志的用户：<b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "人们最想要的书(全部时间)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "书架"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "登记最多的书"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "所有星级评分"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "阅读量最多的书(全部时间)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "评分：<b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "评分最高的书"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "评分的用户：<b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "评分最高的书(全部时间)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "平均值：<b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "评分"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "评分"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "最受期待，过去%(days)s天"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "最多阅读，过去%(days)s天"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "最多评分，过去%(days)s天"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "阅读日志不保留历史记录，因此每日统计数据是根据每本书被放入书架或评分的时间读取的。此后被移动的图书会计入其当前所在的书架，而被移除的图书则不计入，因此较早的日期显示的数值会略低。"
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "统计数据每小时收集一次，因此今天的数字会随着一天的推移逐渐完善。总数和放入书架最多的图书每天统计一次。"
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9787,12 +9820,22 @@ msgid "Per 4 weeks"
 msgstr "每4周"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "总计：%(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "今日至今，每小时更新"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "仍在进行中"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s 星"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10153,11 +10196,6 @@ msgstr "首次编辑"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "任务之外"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "总计：%(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11815,6 +11853,26 @@ msgstr "更改系列或系列中作品的人数。周视图和月视图显示每
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "出版商：%(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "已放入书架的图书"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "放入阅读日志书架的图书，按其当前所在的书架统计。此后从书架上移除的图书不计入统计。"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "星级评分"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "已获得星级评分的图书，按其当前的评分统计。此后被清除的评分不计入统计。"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "将图书放入书架或对其评分的用户。周视图和月视图中每位用户只计算一次。"
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -15307,4 +15365,47 @@ msgstr[0] "<b>%(count)s</b> 人提供了帮助"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "在任务页面保存过编辑的用户。在周视图和月视图中，同一人在多天保存只计一次。"
+
+#~ msgid "# Books Logged"
+#~ msgstr "已登记书籍的数量"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "使用阅读日志功能记录的书籍总数"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "登记书籍的独特用户数量"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "使用阅读日志功能记录了至少一本书的独特用户总数"
+
+#~ msgid "# Books Starred"
+#~ msgstr "标上星号的书籍数量"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "已经标上星号的书籍总数"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "独特评分员的总数(全部时间)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "人们最想要的书(这个月)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "已添加%(count)d次"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "人们最想要的书(全部时间)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "登记最多的书"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "阅读量最多的书(全部时间)"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "评分最高的书"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "评分最高的书(全部时间)"
 
