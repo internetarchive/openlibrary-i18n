@@ -281,7 +281,7 @@ msgstr "von Anonym"
 msgid "history"
 msgstr "Verlauf"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "Hinzugefügt"
 
@@ -927,7 +927,7 @@ msgstr "Neues Buch hinzufügen"
 msgid "Authors"
 msgstr "Autoren"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "Bücher"
 
@@ -1236,7 +1236,7 @@ msgstr[1] "Diese Bibliotheken müssen erneut verbunden werden, bevor ihre Auslei
 msgid "You've not checked out any books at this moment."
 msgstr "Sie haben im Moment keine Bücker entliehen."
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "Buch"
 
@@ -1325,21 +1325,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "Ein Buch zur Ausleihe <a href=\"/search\">suchen</a> ."
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "Lese gerade"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "Möchte ich lesen"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Bereits gelesen"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "Lesen abgebrochen"
 
@@ -1919,7 +1919,7 @@ msgid "This Week"
 msgstr "Diese Woche"
 
 # | msgid "This Edition"
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "Dieser Monat"
 
@@ -2284,7 +2284,7 @@ msgstr "Ausgeliehen am %(date)s"
 msgid "Admin Center"
 msgstr "Admin-Center"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "Personen"
 
@@ -5629,7 +5629,7 @@ msgstr "Die Zusammenführung hat nicht geklappt. Wir haben den Fehler registrier
 msgid "Merge Works"
 msgstr "Werke zusammenführen"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "Gesamtzeit"
 
@@ -6543,6 +6543,10 @@ msgstr "Metriken. Wählen Sie eine aus, um sie darzustellen."
 msgid "Per day"
 msgstr "Pro Tag"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "Jeden Teil des Diagramms ein- oder ausblenden"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "Zeitraum"
@@ -6655,74 +6659,101 @@ msgstr "Änderungen durch Bots werden nicht gezählt."
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "Zählungen werden stündlich erfasst, sodass sich die heutigen Zahlen im Laufe des Tages füllen. Listengrößen werden einmal täglich gezählt."
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "Zählungen beginnen an dem Tag, an dem sie erstmals erfasst wurden, daher können längere Zeiträume mitten im Zeitraum beginnen."
 
 # | msgid "Reading Log"
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "Lese-Logbuch Statistiken"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "# Bücher protokolliert"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "Nettoänderung nach Regal"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "Die gesamte Anzahl protokollierter Bücher aus der Leseprotokoll-Funktion"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "Wie stark jedes Regal an einem Tag gewachsen oder geschrumpft ist. Im Gegensatz zu den Zahlen oben werden hier auch in ein anderes Regal verschobene Bücher und entfernte Bücher berücksichtigt."
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "Zahl der eindeutigen Benutzer, die Bücher loggen"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "Diagramm, wie stark jedes Regal des Lesetagebuchs gewachsen oder geschrumpft ist"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "Die Gesamtzahl der Benutzer, die zumindest ein Buch mit der Leselog-Funktiongeloggt haben"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "Durchschnittliche Bewertung"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "# Bücher bewerten"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "Der Durchschnitt der in jedem Zeitraum vergebenen Sternebewertungen."
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "Die gesamte Anzahl an Büchern, welche bewertet wurden"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "Diagramm der durchschnittlichen Sternebewertung im Zeitverlauf"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "Gesamtzahl an eindeutigen Bewertern (seit Beginn)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "Bücher in jedem Regal"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "Meistgewünschte Bücher (dieser Monat)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "Insgesamt %(count)d mal hinzugefügt"
-msgstr[1] "Insgesamt %(count)d mal hinzugefügt"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "Personen mit einem Lesetagebuch: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "Meistgewünschte Bücher (seit Beginn)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "Regal"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "Meistgeloggte Bücher"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "Alle Sternebewertungen"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "Meistgelesene Bücher (jemals)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "Bewertungen: <b>%(count)s</b>"
 
-# | msgid "About the Book"
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "Meistbewertete Bücher"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "Bewertende Personen: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "Meistbewertete Bücher (seit Beginn)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "Durchschnitt: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "Bewertung"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "Bewertungen"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "Am meisten gewünscht, letzte %(days)s Tage"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "Am meisten gelesen, letzte %(days)s Tage"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "Am meisten bewertet, letzte %(days)s Tage"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "Das Lesetagebuch speichert keinen Verlauf, daher werden die täglichen Zahlen anhand des Zeitpunkts ermittelt, zu dem jedes Buch eingeordnet oder bewertet wurde. Ein seitdem verschobenes Buch zählt zu dem Regal, in dem es sich jetzt befindet, und ein entferntes Buch wird nicht gezählt, sodass ältere Tage etwas niedriger ausfallen."
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "Die Zahlen werden stündlich erfasst, sodass sich die heutigen Werte im Laufe des Tages vervollständigen. Summen und die am häufigsten eingeordneten Bücher werden einmal täglich gezählt."
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9916,12 +9947,22 @@ msgid "Per 4 weeks"
 msgstr "Pro 4 Wochen"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "Gesamt: %(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "Heute bisher, stündlich aktualisiert"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "Noch in Bearbeitung"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s Sterne"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10287,11 +10328,6 @@ msgstr "Allererste Bearbeitung"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "Außerhalb von Aufgaben"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "Gesamt: %(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11955,6 +11991,26 @@ msgstr "Personen, die eine Reihe oder deren enthaltene Werke geändert haben. Wo
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Verlag: %(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "Eingeordnete Bücher"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "Bücher, die in ein Regal des Lesetagebuchs eingeordnet wurden, nach dem Regal, in dem sie sich jetzt befinden. Seitdem aus einem Regal entfernte Bücher werden nicht gezählt."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "Sternebewertungen"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "Bücher mit einer Sternebewertung, nach der Bewertung, die sie jetzt haben. Seitdem gelöschte Bewertungen werden nicht gezählt."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "Personen, die ein Buch eingeordnet oder bewertet haben. Wochen- und Monatsansichten zählen jede Person einmal."
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -16333,4 +16389,49 @@ msgstr[1] "<b>%(count)s</b> Personen haben geholfen"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "Personen, die eine Bearbeitung über die Aufgabenseite gespeichert haben. In der Wochen- und Monatsansicht wird jemand, der an mehreren Tagen gespeichert hat, einmal gezählt."
+
+#~ msgid "# Books Logged"
+#~ msgstr "# Bücher protokolliert"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "Die gesamte Anzahl protokollierter Bücher aus der Leseprotokoll-Funktion"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "Zahl der eindeutigen Benutzer, die Bücher loggen"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "Die Gesamtzahl der Benutzer, die zumindest ein Buch mit der Leselog-Funktiongeloggt haben"
+
+#~ msgid "# Books Starred"
+#~ msgstr "# Bücher bewerten"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "Die gesamte Anzahl an Büchern, welche bewertet wurden"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "Gesamtzahl an eindeutigen Bewertern (seit Beginn)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "Meistgewünschte Bücher (dieser Monat)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "Insgesamt %(count)d mal hinzugefügt"
+#~ msgstr[1] "Insgesamt %(count)d mal hinzugefügt"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "Meistgewünschte Bücher (seit Beginn)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "Meistgeloggte Bücher"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "Meistgelesene Bücher (jemals)"
+
+# | msgid "About the Book"
+#~ msgid "Most Rated Books"
+#~ msgstr "Meistbewertete Bücher"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "Meistbewertete Bücher (seit Beginn)"
 
