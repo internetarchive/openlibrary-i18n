@@ -281,7 +281,7 @@ msgstr "अनामिकाद्वारे"
 msgid "history"
 msgstr "इतिहास"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "जोडले"
 
@@ -927,7 +927,7 @@ msgstr "नवीन पुस्तक जोडा"
 msgid "Authors"
 msgstr "लेखक"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "पुस्तके"
 
@@ -1235,7 +1235,7 @@ msgstr[1] "या लायब्ररींचे ऋण दाखवण्य
 msgid "You've not checked out any books at this moment."
 msgstr "सध्या तुम्ही कोणतेही पुस्तक चेक आउट केलेले नाही."
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "पुस्तक"
 
@@ -1324,21 +1324,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "उधार घेण्यासाठी <a href=\"/search\">पुस्तक शोधा</a>."
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "सध्या वाचत आहे"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "वाचायचे आहे"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "आधीच वाचले"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "वाचणे थांबवले"
 
@@ -1916,7 +1916,7 @@ msgstr "आज"
 msgid "This Week"
 msgstr "या आठवड्यात"
 
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "या महिन्यात"
 
@@ -2279,7 +2279,7 @@ msgstr "%(date)s रोजी उधार घेतले"
 msgid "Admin Center"
 msgstr "प्रशासन केंद्र"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "व्यक्ती"
 
@@ -5617,7 +5617,7 @@ msgstr "ते विलीनीकरण झाले नाही. ही आ
 msgid "Merge Works"
 msgstr "कृती विलीन करा"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "सर्व काळ"
 
@@ -6506,6 +6506,10 @@ msgstr "मेट्रिक्स. तक्त्यात दाखवण्
 msgid "Per day"
 msgstr "दर दिवशी"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "तक्त्याचा प्रत्येक भाग दाखवा किंवा लपवा"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "तारीख श्रेणी"
@@ -6617,72 +6621,100 @@ msgstr "बॉट्सनी केलेले बदल मोजले ज�
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "संख्या दर तासाला गोळा केली जाते, त्यामुळे आजचे आकडे दिवस जसजसा पुढे जाईल तसतसे भरले जातात. यादीचा आकार दिवसातून एकदा मोजला जातो."
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "संख्या ज्या दिवशी प्रथम गोळा केली गेली त्या दिवसापासून सुरू होते, त्यामुळे मोठ्या कालावधींची सुरुवात मध्येच होऊ शकते."
 
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "वाचन नोंद आकडेवारी"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "# नोंदवलेली पुस्तके"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "शेल्फनुसार निव्वळ बदल"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "वाचन नोंद वैशिष्ट्य वापरून नोंदवलेल्या पुस्तकांची एकूण संख्या"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "एका दिवसात प्रत्येक शेल्फ किती वाढले किंवा कमी झाले. वरील मोजणीपेक्षा वेगळे, यात दुसऱ्या शेल्फवर हलवलेली पुस्तके आणि काढून टाकलेली पुस्तके यांचा समावेश होतो."
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "# पुस्तके नोंदवणारे अनन्य वापरकर्ते"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "वाचन नोंदीचे प्रत्येक शेल्फ किती वाढले किंवा कमी झाले याचा तक्ता"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "वाचन नोंद वैशिष्ट्य वापरून किमान एक पुस्तक नोंदवलेल्या अनन्य वापरकर्त्यांची एकूण संख्या"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "सरासरी रेटिंग"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "# स्टार केलेली पुस्तके"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "प्रत्येक कालावधीत दिलेल्या स्टार रेटिंगची सरासरी."
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "स्टार केलेल्या पुस्तकांची एकूण संख्या"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "काळानुसार दिलेल्या सरासरी स्टार रेटिंगचा तक्ता"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "एकूण # अनन्य रेटिंग देणारे (सर्व काळ)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "प्रत्येक शेल्फवरील पुस्तके"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "सर्वाधिक हवी असलेली पुस्तके (या महिन्यात)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "%(count)d वेळा जोडले"
-msgstr[1] "%(count)d वेळा जोडले"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "वाचन नोंद असलेले लोक: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "सर्वाधिक हवी असलेली पुस्तके (सर्व काळ)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "शेल्फ"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "सर्वाधिक नोंदवलेली पुस्तके"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "सर्व स्टार रेटिंग"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "सर्वाधिक वाचलेली पुस्तके (सर्व काळ)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "रेटिंग: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "सर्वाधिक रेट केलेली पुस्तके"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "रेटिंग देणारे लोक: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "सर्वाधिक रेट केलेली पुस्तके (सर्व काळ)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "सरासरी: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "रेटिंग"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "रेटिंग"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "सर्वाधिक मागणी असलेले, गेल्या %(days)s दिवसांत"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "सर्वाधिक वाचलेले, गेल्या %(days)s दिवसांत"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "सर्वाधिक रेटिंग मिळालेले, गेल्या %(days)s दिवसांत"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "वाचन नोंद कोणताही इतिहास ठेवत नाही, त्यामुळे दैनंदिन मोजणी प्रत्येक पुस्तक शेल्फवर ठेवले किंवा रेटिंग दिले गेले तेव्हापासून वाचली जाते. हलवलेले पुस्तक आता ज्या शेल्फवर आहे तिथे मोजले जाते, आणि काढून टाकलेले पुस्तक मोजले जात नाही, त्यामुळे जुने दिवस थोडे कमी दिसतात."
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "मोजणी दर तासाला गोळा केली जाते, त्यामुळे आजची आकडेवारी दिवस जसजसा पुढे जातो तसतशी भरत जाते. एकूण संख्या आणि सर्वाधिक शेल्फवर ठेवलेली पुस्तके दिवसातून एकदा मोजली जातात."
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9852,12 +9884,22 @@ msgid "Per 4 weeks"
 msgstr "दर 4 आठवड्यांनी"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "एकूण: %(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "आजपर्यंत, दर तासाला अद्ययावत"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "अजूनही प्रगतीपथावर"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s तारे"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10223,11 +10265,6 @@ msgstr "पहिले संपादन"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "टास्कच्या बाहेर"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "एकूण: %(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11890,6 +11927,26 @@ msgstr "मालिका बदलणारे किंवा त्यात
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "प्रकाशक: %(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "शेल्फवर ठेवलेली पुस्तके"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "वाचन नोंदीच्या शेल्फवर ठेवलेली पुस्तके, आता ज्या शेल्फवर आहेत त्यानुसार. तेव्हापासून शेल्फवरून काढून टाकलेली पुस्तके मोजली जात नाहीत."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "स्टार रेटिंग"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "स्टार रेटिंग दिलेली पुस्तके, आता असलेल्या रेटिंगनुसार. तेव्हापासून हटवलेले रेटिंग मोजले जात नाही."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "पुस्तक शेल्फवर ठेवणारे किंवा रेटिंग देणारे लोक. आठवडा आणि महिन्याचे दृश्य प्रत्येक व्यक्तीला एकदाच मोजतात."
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -13714,4 +13771,48 @@ msgstr[1] "<b>%(count)s</b> व्यक्तींनी मदत केल�
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "कार्ये पृष्ठावरून संपादन जतन करणारे लोक. आठवडा आणि महिना दृश्यांमध्ये, अनेक दिवस जतन करणारी व्यक्ती एकदाच मोजली जाते."
+
+#~ msgid "# Books Logged"
+#~ msgstr "# नोंदवलेली पुस्तके"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "वाचन नोंद वैशिष्ट्य वापरून नोंदवलेल्या पुस्तकांची एकूण संख्या"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "# पुस्तके नोंदवणारे अनन्य वापरकर्ते"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "वाचन नोंद वैशिष्ट्य वापरून किमान एक पुस्तक नोंदवलेल्या अनन्य वापरकर्त्यांची एकूण संख्या"
+
+#~ msgid "# Books Starred"
+#~ msgstr "# स्टार केलेली पुस्तके"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "स्टार केलेल्या पुस्तकांची एकूण संख्या"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "एकूण # अनन्य रेटिंग देणारे (सर्व काळ)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "सर्वाधिक हवी असलेली पुस्तके (या महिन्यात)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "%(count)d वेळा जोडले"
+#~ msgstr[1] "%(count)d वेळा जोडले"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "सर्वाधिक हवी असलेली पुस्तके (सर्व काळ)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "सर्वाधिक नोंदवलेली पुस्तके"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "सर्वाधिक वाचलेली पुस्तके (सर्व काळ)"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "सर्वाधिक रेट केलेली पुस्तके"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "सर्वाधिक रेट केलेली पुस्तके (सर्व काळ)"
 

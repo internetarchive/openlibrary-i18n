@@ -283,7 +283,7 @@ msgstr "de Anonim"
 msgid "history"
 msgstr "istoric"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "Adăugat"
 
@@ -932,7 +932,7 @@ msgstr "Adaugă o carte nouă"
 msgid "Authors"
 msgstr "Autori"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "Cărți"
 
@@ -1244,7 +1244,7 @@ msgstr[2] "Aceste biblioteci trebuie reconectate înainte ca împrumuturile lor 
 msgid "You've not checked out any books at this moment."
 msgstr "Nu aveți nicio carte împrumutată în acest moment."
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "Carte"
 
@@ -1338,21 +1338,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Caută o carte</a> pentru a împrumuta."
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "În curs de citire"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "Doresc să citesc"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Deja citite"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "Am renunțat la citit"
 
@@ -1934,7 +1934,7 @@ msgstr "Astăzi"
 msgid "This Week"
 msgstr "Această săptămână"
 
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "Această lună"
 
@@ -2298,7 +2298,7 @@ msgstr "Împrumutat la %(date)s"
 msgid "Admin Center"
 msgstr "Centru de administrare"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "Persoane"
 
@@ -5655,7 +5655,7 @@ msgstr "Fuzionarea nu a funcționat. Este greșeala noastră și am notat-o."
 msgid "Merge Works"
 msgstr "Fuzionează opere"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "Toată perioada"
 
@@ -6551,6 +6551,10 @@ msgstr "Metrici. Alege una pentru a o reprezenta grafic."
 msgid "Per day"
 msgstr "Pe zi"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "Afișează sau ascunde fiecare parte a graficului"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "Interval de date"
@@ -6662,73 +6666,100 @@ msgstr "Modificările făcute de roboți nu sunt numărate."
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "Datele sunt colectate în fiecare oră, așa că cifrele de azi se completează pe parcursul zilei. Dimensiunile listelor sunt numărate o dată pe zi."
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "Numărătoarea începe din ziua în care a fost colectată prima dată, așa că intervalele mai lungi pot începe la jumătatea perioadei."
 
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "Statistici jurnal lectură"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "# Cărți înregistrate"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "Variație netă pe raft"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "Numărul total de cărți înregistrate folosind funcția Jurnal lectură"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "Cât de mult a crescut sau a scăzut fiecare raft într-o zi. Spre deosebire de numărătorile de mai sus, aceasta ia în calcul cărțile mutate pe alt raft și cărțile retrase."
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "# Utilizatori unici care înregistrează cărți"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "Grafic cu cât a crescut sau a scăzut fiecare raft al jurnalului de lectură"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "Numărul total de utilizatori unici care au înregistrat cel puțin o carte folosind funcția Jurnal lectură"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "Evaluare medie"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "# Cărți marcate cu stea"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "Media evaluărilor cu stele acordate în fiecare perioadă."
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "Numărul total de cărți care au fost marcate cu stea"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "Grafic al evaluării medii cu stele acordate în timp"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "Total # Evaluatori unici (toată perioada)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "Cărți pe fiecare raft"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "Cele mai dorite cărți (luna aceasta)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "Adăugat %(count)d dată"
-msgstr[1] "Adăugat %(count)d ori"
-msgstr[2] "Adăugat %(count)d de ori"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "Persoane cu un jurnal de lectură: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "Cele mai dorite cărți (toată perioada)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "Raft"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "Cărți cel mai des înregistrate"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "Toate evaluările cu stele"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "Cărți cel mai mult citite (toată perioada)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "Evaluări: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "Cărți cel mai bine evaluate"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "Persoane care evaluează: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "Cărți cel mai bine evaluate (toată perioada)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "Medie: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "Evaluare"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "Evaluări"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "Cele mai căutate, ultimele %(days)s zile"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "Cele mai citite, ultimele %(days)s zile"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "Cele mai evaluate, ultimele %(days)s zile"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "Jurnalul de lectură nu păstrează niciun istoric, astfel încât numărătorile zilnice sunt citite din momentul în care fiecare carte a fost pusă pe raft sau evaluată. O carte mutată de atunci contează pe raftul pe care se află acum, iar una retrasă nu este numărată, astfel încât zilele mai vechi apar puțin mai scăzute."
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "Numărătorile sunt adunate în fiecare oră, astfel încât cifrele de astăzi se completează pe măsură ce ziua trece. Totalurile și cărțile cele mai puse pe rafturi sunt numărate o dată pe zi."
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9919,12 +9950,22 @@ msgid "Per 4 weeks"
 msgstr "La 4 săptămâni"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "Total: %(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "Astăzi până acum, actualizat orar"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "Încă în desfășurare"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s stele"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10295,11 +10336,6 @@ msgstr "Prima editare vreodată"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "În afara Sarcinilor"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "Total: %(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11967,6 +12003,26 @@ msgstr "Persoane care au modificat o serie, sau operele incluse în ea. Vizualiz
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Editor: %(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "Cărți puse pe rafturi"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "Cărți puse pe un raft al jurnalului de lectură, în funcție de raftul pe care se află acum. Cărțile retrase de pe un raft de atunci nu sunt numărate."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "Evaluări cu stele"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "Cărți cu o evaluare cu stele, în funcție de evaluarea pe care o au acum. Evaluările șterse de atunci nu sunt numărate."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "Persoane care au pus o carte pe raft sau au evaluat-o. Vizualizările pe săptămână și pe lună numără fiecare persoană o singură dată."
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -15385,4 +15441,49 @@ msgstr[2] "<b>%(count)s</b> de persoane au ajutat"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "Persoane care au salvat o editare din pagina Sarcini. În vizualizările pe săptămână și lună, o persoană care a salvat în mai multe zile este numărată o singură dată."
+
+#~ msgid "# Books Logged"
+#~ msgstr "# Cărți înregistrate"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "Numărul total de cărți înregistrate folosind funcția Jurnal lectură"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "# Utilizatori unici care înregistrează cărți"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "Numărul total de utilizatori unici care au înregistrat cel puțin o carte folosind funcția Jurnal lectură"
+
+#~ msgid "# Books Starred"
+#~ msgstr "# Cărți marcate cu stea"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "Numărul total de cărți care au fost marcate cu stea"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "Total # Evaluatori unici (toată perioada)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "Cele mai dorite cărți (luna aceasta)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "Adăugat %(count)d dată"
+#~ msgstr[1] "Adăugat %(count)d ori"
+#~ msgstr[2] "Adăugat %(count)d de ori"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "Cele mai dorite cărți (toată perioada)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "Cărți cel mai des înregistrate"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "Cărți cel mai mult citite (toată perioada)"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "Cărți cel mai bine evaluate"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "Cărți cel mai bine evaluate (toată perioada)"
 

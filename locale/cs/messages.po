@@ -283,7 +283,7 @@ msgstr "od anonyma"
 msgid "history"
 msgstr "historie"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "Přidáno"
 
@@ -932,7 +932,7 @@ msgstr "Přidat novou knihu"
 msgid "Authors"
 msgstr "Autoři"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "Knihy"
 
@@ -1244,7 +1244,7 @@ msgstr[2] "Tyto knihovny je třeba znovu připojit, než budou moci být zobraze
 msgid "You've not checked out any books at this moment."
 msgstr "Momentálně nemáte žádné vypůjčené knihy."
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "Kniha"
 
@@ -1338,21 +1338,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">Vyhledejte knihu</a> k vypůjčení."
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "Právě čtu"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "Chci přečíst"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "Již přečteno"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "Přestal/a číst"
 
@@ -1934,7 +1934,7 @@ msgstr "Dnes"
 msgid "This Week"
 msgstr "Tento týden"
 
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "Tento měsíc"
 
@@ -2298,7 +2298,7 @@ msgstr "Vypůjčeno %(date)s"
 msgid "Admin Center"
 msgstr "Centrum správy"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "Lidé"
 
@@ -5655,7 +5655,7 @@ msgstr "Sloučení se nezdařilo. Je to naše chyba a zaznamenali jsme ji."
 msgid "Merge Works"
 msgstr "Sloučit díla"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "Celkově"
 
@@ -6551,6 +6551,10 @@ msgstr "Metriky. Vyberte jednu pro zobrazení v grafu."
 msgid "Per day"
 msgstr "Za den"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "Zobrazit nebo skrýt jednotlivé části grafu"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "Časové rozmezí"
@@ -6662,73 +6666,100 @@ msgstr "Změny provedené roboty se nepočítají."
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "Počty se sbírají každou hodinu, takže se dnešní čísla během dne doplňují. Velikosti seznamů se počítají jednou denně."
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "Počty začínají dnem, kdy byly poprvé sesbírány, takže delší období mohou začínat uprostřed."
 
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "Statistiky čtenářského deníku"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "# zaznamenané knihy"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "Čistá změna podle regálu"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "Celkový počet knih zaznamenaných pomocí funkce Čtenářský deník"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "Jak moc se každý regál za den zvětšil nebo zmenšil. Na rozdíl od počtů výše to zahrnuje knihy přesunuté do jiného regálu a knihy odebrané."
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "# unikátní uživatelé zaznamenávající knihy"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "Graf toho, jak moc se každý regál čtenářského deníku zvětšil nebo zmenšil"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "Celkový počet unikátních uživatelů, kteří zaznamenali alespoň jednu knihu pomocí funkce Čtenářský deník"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "Průměrné hodnocení"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "# knihy s hvězdičkou"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "Průměr hodnocení hvězdičkami udělených v jednotlivých obdobích."
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "Celkový počet knih označených hvězdičkou"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "Graf průměrného hodnocení hvězdičkami v průběhu času"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "Celkový počet unikátních hodnotitelů (celkově)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "Knihy v jednotlivých regálech"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "Nejžádanější knihy (tento měsíc)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "Přidáno %(count)d krát"
-msgstr[1] "Přidáno %(count)d krát"
-msgstr[2] "Přidáno %(count)d krát"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "Lidé s čtenářským deníkem: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "Nejžádanější knihy (celkově)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "Regál"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "Nejčastěji zaznamenané knihy"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "Všechna hodnocení hvězdičkami"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "Nejčtenější knihy (celkově)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "Hodnocení: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "Nejlépe hodnocené knihy"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "Lidé hodnotící: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "Nejhodnocenější knihy (celkově)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "Průměr: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "Hodnocení"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "Hodnocení"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "Nejžádanější, posledních %(days)s dní"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "Nejčtenější, posledních %(days)s dní"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "Nejhodnocenější, posledních %(days)s dní"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "Čtenářský deník si neuchovává žádnou historii, takže denní počty se čtou podle toho, kdy byla každá kniha zařazena do regálu nebo ohodnocena. Přesunutá kniha se od té doby počítá v regálu, ve kterém je nyní, a odebraná kniha se nepočítá, takže starší dny vykazují o něco nižší hodnoty."
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "Počty se sbírají každou hodinu, takže dnešní čísla se během dne postupně doplňují. Součty a nejčastěji zařazované knihy se počítají jednou denně."
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9919,12 +9950,22 @@ msgid "Per 4 weeks"
 msgstr "Za 4 týdny"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "Celkem: %(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "Dnes zatím, aktualizováno každou hodinu"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "Stále probíhá"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s hvězdiček"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10295,11 +10336,6 @@ msgstr "Vůbec první úprava"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "Mimo Úkoly"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "Celkem: %(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11967,6 +12003,26 @@ msgstr "Lidé, kteří změnili řadu nebo díla, která v ní jsou. Týdenní a
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Nakladatelství: %(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "Knihy zařazené do regálu"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "Knihy zařazené do regálu čtenářského deníku, podle regálu, ve kterém jsou nyní. Knihy od té doby odebrané z regálu se nepočítají."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "Hodnocení hvězdičkami"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "Knihy s hodnocením hvězdičkami, podle hodnocení, které mají nyní. Hodnocení od té doby zrušená se nepočítají."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "Lidé, kteří zařadili knihu do regálu nebo ji ohodnotili. Zobrazení za týden a měsíc počítají každou osobu jednou."
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -15529,4 +15585,49 @@ msgstr[2] "<b>%(count)s</b> osob pomohlo"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "Lidé, kteří uložili úpravu ze stránky Úkoly. V týdenním a měsíčním zobrazení se osoba, která ukládala ve více dnech, počítá jen jednou."
+
+#~ msgid "# Books Logged"
+#~ msgstr "# zaznamenané knihy"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "Celkový počet knih zaznamenaných pomocí funkce Čtenářský deník"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "# unikátní uživatelé zaznamenávající knihy"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "Celkový počet unikátních uživatelů, kteří zaznamenali alespoň jednu knihu pomocí funkce Čtenářský deník"
+
+#~ msgid "# Books Starred"
+#~ msgstr "# knihy s hvězdičkou"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "Celkový počet knih označených hvězdičkou"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "Celkový počet unikátních hodnotitelů (celkově)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "Nejžádanější knihy (tento měsíc)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "Přidáno %(count)d krát"
+#~ msgstr[1] "Přidáno %(count)d krát"
+#~ msgstr[2] "Přidáno %(count)d krát"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "Nejžádanější knihy (celkově)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "Nejčastěji zaznamenané knihy"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "Nejčtenější knihy (celkově)"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "Nejlépe hodnocené knihy"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "Nejhodnocenější knihy (celkově)"
 

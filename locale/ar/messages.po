@@ -285,7 +285,7 @@ msgstr "بواسطة مجهول"
 msgid "history"
 msgstr "السجل"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "تمت الإضافة"
 
@@ -943,7 +943,7 @@ msgstr "إضافة كتاب جديد"
 msgid "Authors"
 msgstr "مؤلفون"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "كتب"
 
@@ -1268,7 +1268,7 @@ msgstr[5] "تحتاج هذه المكتبات إلى إعادة الاتصال �
 msgid "You've not checked out any books at this moment."
 msgstr "لم تقم باستعارة أي كتب في الوقت الحالي."
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "كتاب"
 
@@ -1377,21 +1377,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">ابحث عن كتاب</a> للاستعارة."
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "أقرأ حالياً"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "أريد قراءته"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "قرأت بالفعل"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "توقفت عن القراءة"
 
@@ -1987,7 +1987,7 @@ msgid "This Week"
 msgstr "هذا الأسبوع"
 
 # | msgid "This Edition"
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "هذا الشهر"
 
@@ -2356,7 +2356,7 @@ msgstr "تمت الإعارة في %(date)s"
 msgid "Admin Center"
 msgstr "مركز الإدارة"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "الأشخاص"
 
@@ -5776,7 +5776,7 @@ msgstr "لم ينجح الدمج. إنها مسؤوليتنا، وقد أخذن�
 msgid "Merge Works"
 msgstr "دمج الأعمال"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "جميع الأوقات"
 
@@ -6718,6 +6718,10 @@ msgstr "المقاييس. اختر واحداً لرسمه بيانياً."
 msgid "Per day"
 msgstr "لكل يوم"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "إظهار أو إخفاء كل جزء من المخطط"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "النطاق الزمني"
@@ -6830,77 +6834,101 @@ msgstr "لا تُحتسب التغييرات التي تقوم بها الروب
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "تُجمع الإحصائيات كل ساعة، لذا تكتمل أرقام اليوم تدريجيًا مع مرور الوقت. يُحتسب حجم القوائم مرة واحدة يوميًا."
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "تبدأ الإحصائيات من اليوم الذي جُمعت فيه لأول مرة، لذا قد تبدأ النطاقات الزمنية الأطول من منتصف الفترة."
 
 # | msgid "Reading Log"
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "إحصائيات سجل القراءة"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "# كتب تم تسجيلها"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "صافي التغيير حسب الرف"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "العدد الإجمالي للكتب التي تم تسجيلها باستخدام ميزة سجل القراءة"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "مقدار نمو أو تقلص كل رف خلال يوم. على عكس الأعداد أعلاه، يأخذ هذا في الاعتبار الكتب المنقولة إلى رف آخر والكتب التي أُزيلت."
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "عدد المستخدمين الفريدين الذين قاموا بتسجيل الكتب"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "مخطط لمقدار نمو أو تقلص كل رف من سجل القراءة"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "إجمالي عدد المستخدمين الفريدين الذين قاموا بتسجيل كتاب واحد على الأقل باستخدام ميزة سجل القراءة"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "متوسط التقييم"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "# الكتب المميزة"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "متوسط التقييمات بالنجوم الممنوحة في كل فترة."
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "إجمالي عدد الكتب التي تم تمييزها"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "مخطط لمتوسط التقييم بالنجوم عبر الزمن"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "إجمالي عدد المقيمين الفريدين (منذ البداية)"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "الكتب على كل رف"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "أكثر الكتب طلباً (هذا الشهر)"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "تمت الإضافة %(count)d مرة"
-msgstr[1] "تمت الإضافة %(count)d مرة"
-msgstr[2] "تمت الإضافة %(count)d مرة"
-msgstr[3] "تمت الإضافة %(count)d مرات"
-msgstr[4] "تمت الإضافة %(count)d مرةً"
-msgstr[5] "تمت الإضافة %(count)d مرة"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "الأشخاص الذين لديهم سجل قراءة: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "أكثر الكتب طلباً (منذ البداية)"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "الرف"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "أكثر الكتب التي تم تسجيلها"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "جميع التقييمات بالنجوم"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "أكثر الكتب قراءة (منذ البداية)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "التقييمات: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "أكثر الكتب تقييماً"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "الأشخاص الذين قيّموا: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "أكثر الكتب تقييماً (منذ البداية)"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "المتوسط: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "التقييم"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "التقييمات"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "الأكثر طلبًا، آخر %(days)s يومًا"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "الأكثر قراءة، آخر %(days)s يومًا"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "الأكثر تقييمًا، آخر %(days)s يومًا"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "لا يحتفظ سجل القراءة بأي سجل تاريخي، لذا تُقرأ الأعداد اليومية من وقت وضع كل كتاب على الرف أو تقييمه. الكتاب الذي نُقل يُحتسب على الرف الذي هو عليه الآن، والكتاب الذي أُزيل لا يُحتسب، لذا تبدو أعداد الأيام الأقدم أقل قليلاً مما هي عليه فعلًا."
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "تُجمع الأعداد كل ساعة، لذا تُستكمل أرقام اليوم تدريجيًا مع مرور الوقت. أما الإجماليات وأكثر الكتب التي وُضعت على الرفوف فتُحتسب مرة واحدة يوميًا."
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -10169,12 +10197,22 @@ msgid "Per 4 weeks"
 msgstr "لكل 4 أسابيع"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "الإجمالي: %(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "اليوم حتى الآن، يتم التحديث كل ساعة"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "لا يزال قيد التنفيذ"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s نجوم"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10560,11 +10598,6 @@ msgstr "أول تعديل على الإطلاق"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "خارج المهام"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "الإجمالي: %(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -12247,6 +12280,26 @@ msgstr "الأشخاص الذين عدّلوا سلسلة أو الأعمال ا
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "الناشر: %(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "الكتب الموضوعة على الرفوف"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "الكتب الموضوعة على رف من سجل القراءة، حسب الرف الذي هي عليه الآن. الكتب التي أُزيلت من رف منذ ذلك الحين لا تُحتسب."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "التقييمات بالنجوم"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "الكتب التي حصلت على تقييم بالنجوم، حسب التقييم الذي لديها الآن. التقييمات التي أُزيلت منذ ذلك الحين لا تُحتسب."
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "الأشخاص الذين وضعوا كتابًا على رف أو قيّموه. يُحتسب كل شخص مرة واحدة فقط في عرضي الأسبوع والشهر."
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -16215,4 +16268,52 @@ msgstr[5] "ساعد <b>%(count)s</b> شخص"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "الأشخاص الذين حفظوا تعديلاً من صفحة المهام. في طريقتي عرض الأسبوع والشهر، يُحتسب الشخص الذي حفظ في عدة أيام مرة واحدة فقط."
+
+#~ msgid "# Books Logged"
+#~ msgstr "# كتب تم تسجيلها"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "العدد الإجمالي للكتب التي تم تسجيلها باستخدام ميزة سجل القراءة"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "عدد المستخدمين الفريدين الذين قاموا بتسجيل الكتب"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "إجمالي عدد المستخدمين الفريدين الذين قاموا بتسجيل كتاب واحد على الأقل باستخدام ميزة سجل القراءة"
+
+#~ msgid "# Books Starred"
+#~ msgstr "# الكتب المميزة"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "إجمالي عدد الكتب التي تم تمييزها"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "إجمالي عدد المقيمين الفريدين (منذ البداية)"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "أكثر الكتب طلباً (هذا الشهر)"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "تمت الإضافة %(count)d مرة"
+#~ msgstr[1] "تمت الإضافة %(count)d مرة"
+#~ msgstr[2] "تمت الإضافة %(count)d مرة"
+#~ msgstr[3] "تمت الإضافة %(count)d مرات"
+#~ msgstr[4] "تمت الإضافة %(count)d مرةً"
+#~ msgstr[5] "تمت الإضافة %(count)d مرة"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "أكثر الكتب طلباً (منذ البداية)"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "أكثر الكتب التي تم تسجيلها"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "أكثر الكتب قراءة (منذ البداية)"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "أكثر الكتب تقييماً"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "أكثر الكتب تقييماً (منذ البداية)"
 
