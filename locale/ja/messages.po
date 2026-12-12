@@ -281,7 +281,7 @@ msgstr "匿名による変更"
 msgid "history"
 msgstr "履歴"
 
-#: diff.html stats/lists.html.jinja
+#: diff.html stats/lists.html.jinja stats/readinglog.html.jinja
 msgid "Added"
 msgstr "追加"
 
@@ -924,7 +924,7 @@ msgstr "新しい本を追加"
 msgid "Authors"
 msgstr "著者"
 
-#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja account/sidebar.html.jinja books/custom_carousel.html.jinja contribute/admin/index.html.jinja contribute/admin/new.html.jinja contribute/admin/project.html.jinja openlibrary/plugins/upstream/mybooks.py search-modal/constants.js stats/readinglog.html.jinja work_search.html.jinja
 msgid "Books"
 msgstr "本"
 
@@ -1228,7 +1228,7 @@ msgstr[0] "%(libraries)s は貸出を表示するために再接続が必要で�
 msgid "You've not checked out any books at this moment."
 msgstr "現在、借りている本はありません。"
 
-#: account/loans.html
+#: account/loans.html stats/readinglog.html.jinja
 msgid "Book"
 msgstr "本"
 
@@ -1312,21 +1312,21 @@ msgid "<a href=\"/search\">Search for a book</a> to borrow."
 msgstr "<a href=\"/search\">本を検索</a>して借りましょう。"
 
 #. Display name for the "currently-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Currently Reading"
 msgstr "読書中"
 
-#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/sidebar.html.jinja book-state.js home/member.html.jinja lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Want to Read"
 msgstr "読みたい"
 
 #. Display name for the "already-read" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Already Read"
 msgstr "読み終わった"
 
 #. Display name for the "stopped-reading" reading log shelf used in page headings and breadcrumbs.
-#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
+#: account/mybooks.html account/readinglog_shelf_name.html account/sidebar.html.jinja book-state.js lit/OlShelfActions.js openlibrary/fastapi/readinglog_stats.py openlibrary/fastapi/trending.py openlibrary/plugins/upstream/mybooks.py openlibrary/plugins/worksearch/sort_menu.py
 msgid "Stopped Reading"
 msgstr "読むのをやめた"
 
@@ -1900,7 +1900,7 @@ msgstr "今日"
 msgid "This Week"
 msgstr "今週"
 
-#: admin/graphs.html openlibrary/fastapi/trending.py stats/readinglog.html
+#: admin/graphs.html openlibrary/fastapi/trending.py
 msgid "This Month"
 msgstr "今月"
 
@@ -2262,7 +2262,7 @@ msgstr "%(date)sに借りました"
 msgid "Admin Center"
 msgstr "管理センター"
 
-#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
+#: RelatedSubjects.html.jinja SubjectTags.html admin/menu.html admin/people/index.html admin/people/view.html contribute/admin/index.html.jinja openlibrary/fastapi/list_stats.py openlibrary/fastapi/readinglog_stats.py openlibrary/plugins/worksearch/code.py type/author/view.html type/list/view_body.html
 msgid "People"
 msgstr "ユーザー"
 
@@ -5581,7 +5581,7 @@ msgstr "統合がうまくいきませんでした。私たちのミスです。
 msgid "Merge Works"
 msgstr "作品を統合"
 
-#: merge_request_table/merge_request_stats.html.jinja stats/readinglog.html
+#: merge_request_table/merge_request_stats.html.jinja
 msgid "All time"
 msgstr "全期間"
 
@@ -6463,6 +6463,10 @@ msgstr "指標。グラフ化する項目を選んでください。"
 msgid "Per day"
 msgstr "1日ごと"
 
+#: stats/activity.html.jinja
+msgid "Show or hide each part of the chart"
+msgstr "グラフの各部分を表示または非表示にする"
+
 #: stats/activity.html.jinja stats/tasks.html.jinja
 msgid "Date range"
 msgstr "期間"
@@ -6574,71 +6578,100 @@ msgstr "ボットによる変更はカウントされません。"
 msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. List sizes are counted once a day."
 msgstr "件数は1時間ごとに集計されるため、本日の数値は時間とともに更新されます。リストのサイズは1日1回集計されます。"
 
-#: stats/lists.html.jinja stats/series.html.jinja
+#: stats/lists.html.jinja stats/readinglog.html.jinja stats/series.html.jinja
 msgid "Counts start on the day they were first gathered, so longer ranges may begin partway through."
 msgstr "件数は最初に集計された日から開始されるため、長い期間では途中から始まる場合があります。"
 
-#: stats/readinglog.html
+#: openlibrary/fastapi/readinglog_stats.py stats/readinglog.html.jinja
 msgid "Reading Log Stats"
 msgstr "読書ログ統計"
 
-#: stats/readinglog.html
-msgid "# Books Logged"
-msgstr "記録された本の数"
+#: stats/readinglog.html.jinja
+msgid "Net change by shelf"
+msgstr "棚ごとの純増減"
 
-#: stats/readinglog.html
-msgid "The total number of books logged using the Reading Log feature"
-msgstr "読書ログ機能を使って記録された本の総数"
+#: stats/readinglog.html.jinja
+msgid "How much each shelf grew or shrank in a day. Unlike the counts above, this takes in books moved to another shelf and books taken off."
+msgstr "1日ごとに各棚がどれだけ増減したか。上記の集計とは異なり、別の棚に移動された本や取り除かれた本も含まれます。"
 
-#: stats/readinglog.html
-msgid "# Unique Users Logging Books"
-msgstr "本を記録したユニークユーザー数"
+#: stats/readinglog.html.jinja
+msgid "Chart of how much each reading log shelf grew or shrank"
+msgstr "読書記録の各棚がどれだけ増減したかを示すグラフ"
 
-#: stats/readinglog.html
-msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
-msgstr "読書ログ機能を使って少なくとも1冊を記録したユニークユーザーの総数"
+#: stats/readinglog.html.jinja
+msgid "Average rating"
+msgstr "平均評価"
 
-#: stats/readinglog.html
-msgid "# Books Starred"
-msgstr "星評価された本の数"
+#: stats/readinglog.html.jinja
+msgid "The average of the star ratings given in each period."
+msgstr "各期間に付けられた星評価の平均。"
 
-#: stats/readinglog.html
-msgid "The total number of books which have been starred"
-msgstr "星評価された本の総数"
+#: stats/readinglog.html.jinja
+msgid "Chart of the average star rating given over time"
+msgstr "時間の経過に伴う平均星評価のグラフ"
 
-#: stats/readinglog.html
-msgid "Total # Unique Raters (all time)"
-msgstr "ユニーク評価者数（全期間）"
+#: stats/readinglog.html.jinja
+msgid "Books on each shelf"
+msgstr "各棚にある本"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (This Month)"
-msgstr "最も読みたい本（今月）"
-
-#: stats/readinglog.html
+#: stats/readinglog.html.jinja
 #, python-format
-msgid "Added %(count)d time"
-msgid_plural "Added %(count)d times"
-msgstr[0] "%(count)d回追加されました"
+msgid "People with a reading log: <b>%(count)s</b>"
+msgstr "読書記録を持つ人: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Wanted Books (All Time)"
-msgstr "最も読みたい本（全期間）"
+#: stats/readinglog.html.jinja
+msgid "Shelf"
+msgstr "棚"
 
-#: stats/readinglog.html
-msgid "Most Logged Books"
-msgstr "最も記録された本"
+#: stats/readinglog.html.jinja
+msgid "All star ratings"
+msgstr "すべての星評価"
 
-#: stats/readinglog.html
-msgid "Most Read Books (All Time)"
-msgstr "最も読まれた本（全期間）"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Ratings: <b>%(count)s</b>"
+msgstr "評価: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books"
-msgstr "最も評価された本"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "People rating: <b>%(count)s</b>"
+msgstr "評価した人: <b>%(count)s</b>"
 
-#: stats/readinglog.html
-msgid "Most Rated Books (All Time)"
-msgstr "最も評価された本（全期間）"
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Average: <b>%(average)s</b>"
+msgstr "平均: <b>%(average)s</b>"
+
+#: stats/readinglog.html.jinja
+msgid "Rating"
+msgstr "評価"
+
+#: stats/readinglog.html.jinja
+msgid "Ratings"
+msgstr "評価"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most wanted, last %(days)s days"
+msgstr "最も読みたい、過去%(days)s日間"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most read, last %(days)s days"
+msgstr "最も読まれた、過去%(days)s日間"
+
+#: stats/readinglog.html.jinja
+#, python-format
+msgid "Most rated, last %(days)s days"
+msgstr "最も評価された、過去%(days)s日間"
+
+#: stats/readinglog.html.jinja
+msgid "The reading log keeps no history, so the daily counts are read from when each book was shelved or rated. A book moved since counts on the shelf it's on now, and one taken off isn't counted, so older days read a little low."
+msgstr "読書記録には履歴が保存されないため、日々の集計は各本が棚に置かれた時点または評価された時点から読み取られます。その後移動された本は現在置かれている棚で数えられ、取り除かれた本は数えられないため、過去の日ほど数値がやや低く表示されます。"
+
+#: stats/readinglog.html.jinja
+msgid "Counts are gathered every hour, so today's figures fill in as the day goes on. Totals and the most shelved books are counted once a day."
+msgstr "集計は1時間ごとに行われるため、本日の数値は日中に徐々に埋まっていきます。合計と最も棚に置かれた本は1日に1回集計されます。"
 
 #: openlibrary/fastapi/list_stats.py stats/series.html.jinja
 msgid "Series Stats"
@@ -9787,12 +9820,22 @@ msgid "Per 4 weeks"
 msgstr "4週間ごと"
 
 #: activity_stats.js tasks_stats.js
+#, python-format
+msgid "Total: %(count)s"
+msgstr "合計:%(count)s"
+
+#: activity_stats.js tasks_stats.js
 msgid "Today so far, updated hourly"
 msgstr "本日分（1時間ごとに更新）"
 
 #: activity_stats.js tasks_stats.js
 msgid "Still in progress"
 msgstr "進行中"
+
+#: activity_stats.js
+#, python-format
+msgid "%(average)s stars"
+msgstr "%(average)s つ星"
 
 #: add-book.js
 msgid "Please enter a value for the selected identifier"
@@ -10153,11 +10196,6 @@ msgstr "初めての編集"
 #: tasks_stats.js
 msgid "Outside Tasks"
 msgstr "タスク以外"
-
-#: tasks_stats.js
-#, python-format
-msgid "Total: %(count)s"
-msgstr "合計:%(count)s"
 
 #: tasks_stats.js
 #, python-format
@@ -11815,6 +11853,26 @@ msgstr "シリーズまたはその中の作品を変更した人。週単位・
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "出版社：%(name)s"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books shelved"
+msgstr "棚に置かれた本"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books put on a reading log shelf, by the shelf they're on now. Books taken off a shelf since aren't counted."
+msgstr "読書記録の棚に置かれた本を、現在置かれている棚ごとに集計。その後棚から取り除かれた本は数えられません。"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Star ratings"
+msgstr "星評価"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "Books given a star rating, by the rating they have now. Ratings cleared since aren't counted."
+msgstr "星評価が付けられた本を、現在の評価ごとに集計。その後削除された評価は数えられません。"
+
+#: openlibrary/fastapi/readinglog_stats.py
+msgid "People who shelved or rated a book. Week and month views count each person once."
+msgstr "本を棚に置いた、または評価した人。週と月の表示では、各人を1回だけ数えます。"
 
 #: openlibrary/fastapi/search.py
 #, python-format
@@ -15419,4 +15477,47 @@ msgstr[0] "<b>%(count)s</b>人が協力しました"
 
 #~ msgid "People who saved an edit from the Tasks page. In week and month views, someone who saved on several days counts once."
 #~ msgstr "タスクページから編集を保存した人数です。週表示・月表示では、複数日にわたって保存した人も1人として数えます。"
+
+#~ msgid "# Books Logged"
+#~ msgstr "記録された本の数"
+
+#~ msgid "The total number of books logged using the Reading Log feature"
+#~ msgstr "読書ログ機能を使って記録された本の総数"
+
+#~ msgid "# Unique Users Logging Books"
+#~ msgstr "本を記録したユニークユーザー数"
+
+#~ msgid "The total number of unique users who have logged at least one book using the Reading Log feature"
+#~ msgstr "読書ログ機能を使って少なくとも1冊を記録したユニークユーザーの総数"
+
+#~ msgid "# Books Starred"
+#~ msgstr "星評価された本の数"
+
+#~ msgid "The total number of books which have been starred"
+#~ msgstr "星評価された本の総数"
+
+#~ msgid "Total # Unique Raters (all time)"
+#~ msgstr "ユニーク評価者数（全期間）"
+
+#~ msgid "Most Wanted Books (This Month)"
+#~ msgstr "最も読みたい本（今月）"
+
+#~ msgid "Added %(count)d time"
+#~ msgid_plural "Added %(count)d times"
+#~ msgstr[0] "%(count)d回追加されました"
+
+#~ msgid "Most Wanted Books (All Time)"
+#~ msgstr "最も読みたい本（全期間）"
+
+#~ msgid "Most Logged Books"
+#~ msgstr "最も記録された本"
+
+#~ msgid "Most Read Books (All Time)"
+#~ msgstr "最も読まれた本（全期間）"
+
+#~ msgid "Most Rated Books"
+#~ msgstr "最も評価された本"
+
+#~ msgid "Most Rated Books (All Time)"
+#~ msgstr "最も評価された本（全期間）"
 
