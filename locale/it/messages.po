@@ -693,7 +693,7 @@ msgstr "LEADER:"
 msgid "Next"
 msgstr "Avanti"
 
-#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+#: openlibrary/fastapi/snippets.py snippets.html.jinja
 msgid "Snippets"
 msgstr "Estratti"
 
@@ -781,7 +781,7 @@ msgstr "Vedi cosa i lettori della comunità aggiungono alle loro mensole"
 msgid "Earliest trending data is from October 2017"
 msgstr "I dati di tendenza più vecchi risalgono all'ottobre 2017"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
+#: openlibrary/fastapi/account.py verify_human.html.jinja
 msgid "Human Verification"
 msgstr "Verifica umana"
 
@@ -924,7 +924,7 @@ msgstr "Nessun libro o autore corrispondente"
 msgid "Add a new book"
 msgstr "Aggiungi un nuovo libro"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autori"
 
@@ -937,7 +937,7 @@ msgstr "Libri"
 msgid "Searching solr took %(count)s seconds"
 msgstr "La ricerca in Solr ha impiegato %(count)s secondi"
 
-#: about/index.html.jinja openlibrary/fastapi/about.py openlibrary/plugins/openlibrary/code.py
+#: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
 msgstr "Il team di Open Library"
 
@@ -1185,6 +1185,10 @@ msgid "Import %(count)s Book"
 msgid_plural "Import %(count)s Books"
 msgstr[0] "Importa %(count)s libro"
 msgstr[1] "Importa %(count)s libri"
+
+#: account/import.html
+msgid "Download the books that could not be imported"
+msgstr "Scarica i libri che non è stato possibile importare"
 
 #: account/import.html
 msgid "Reason"
@@ -1714,7 +1718,7 @@ msgstr "Le mie recensioni"
 msgid "My lists"
 msgstr "Le mie liste"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Liste"
 
@@ -4104,7 +4108,7 @@ msgstr "Leggilo ora"
 msgid "Back to Open Library"
 msgstr "Torna a Open Library"
 
-#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py openlibrary/plugins/worksearch/bulk_search.py search/advancedsearch.html.jinja
+#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Bulk Search (beta)"
 msgstr "Ricerca in blocco (beta)"
 
@@ -6057,7 +6061,7 @@ msgstr "Luogo"
 msgid "Person"
 msgstr "Persona"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Ricerca avanzata"
 
@@ -7498,7 +7502,7 @@ msgstr "Salvando una modifica a questo wiki, accetti che il tuo contributo venga
 msgid "Add this tag now"
 msgstr "Aggiungi questo tag ora"
 
-#: openlibrary/fastapi/tags.py openlibrary/plugins/upstream/addtag.py type/tag/index.html.jinja
+#: openlibrary/fastapi/tags.py type/tag/index.html.jinja
 msgid "Tags"
 msgstr "Tag"
 
@@ -10155,6 +10159,11 @@ msgid "Failed to set the read date"
 msgstr "Impossibile impostare la data di lettura"
 
 #: goodreads_import.js
+#, python-format
+msgid "%(imported)s imported, %(failed)s could not be imported"
+msgstr "%(imported)s importati, %(failed)s non è stato possibile importare"
+
+#: goodreads_import.js
 msgid "Imported"
 msgstr "Importato"
 
@@ -11511,7 +11520,7 @@ msgstr "Prendi libro in prestito da Internet Archive"
 msgid "Read ebook from Internet Archive"
 msgstr "Leggi ebook da Internet Archive"
 
-#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
+#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py
 msgid "Library Explorer"
 msgstr "Esploratore di libreria"
 
@@ -11864,11 +11873,23 @@ msgstr "Quanto bene un utente può stabilire se questa edizione è rilevante per
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Grazie per aver registrato un account Open Library e aver richiesto l'accesso speciale per disabilità di stampa. Riceverai un'email con i prossimi passi del processo."
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+#: openlibrary/fastapi/account.py
+msgid "Username unavailable"
+msgstr "Nome utente non disponibile"
+
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/forms.py
+msgid "Email already registered"
+msgstr "Indirizzo email già registrato"
+
+#: openlibrary/fastapi/account.py
+msgid "An Internet Archive account already exists with this email"
+msgstr "Esiste già un account Internet Archive con questa email"
+
+#: openlibrary/fastapi/account.py
 msgid "Forgot Your Email?"
 msgstr "Hai dimenticato l'email?"
 
-#: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
+#: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Scannerizzatore di codici a barre (Beta)"
 
@@ -11944,7 +11965,7 @@ msgstr "Persone al giorno"
 msgid "People who changed a series, or which works are in one. Week and month views show the daily average."
 msgstr "Persone che hanno modificato una serie, o quali opere ne fanno parte. Le visualizzazioni settimanali e mensili mostrano la media giornaliera."
 
-#: openlibrary/fastapi/publishers.py openlibrary/plugins/worksearch/publishers.py
+#: openlibrary/fastapi/publishers.py
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Editore: %(name)s"
@@ -12972,18 +12993,6 @@ msgstr "Il tentativo di accesso o registrazione ha causato un errore inatteso, r
 #, python-format
 msgid "Request failed with error code: %(error_code)s"
 msgstr "Richiesta fallita con codice di errore: %(error_code)s"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "Username unavailable"
-msgstr "Nome utente non disponibile"
-
-#: openlibrary/plugins/upstream/account.py openlibrary/plugins/upstream/forms.py
-msgid "Email already registered"
-msgstr "Indirizzo email già registrato"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "An Internet Archive account already exists with this email"
-msgstr "Esiste già un account Internet Archive con questa email"
 
 #: openlibrary/plugins/upstream/account.py
 msgid "Verification failed. The link may be invalid or expired. Please try registering again."

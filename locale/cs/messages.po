@@ -694,7 +694,7 @@ msgstr "LEADER:"
 msgid "Next"
 msgstr "Další"
 
-#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+#: openlibrary/fastapi/snippets.py snippets.html.jinja
 msgid "Snippets"
 msgstr "Úryvky"
 
@@ -783,7 +783,7 @@ msgstr "Prohlédněte si, co čtenáři z komunity přidávají do svých polič
 msgid "Earliest trending data is from October 2017"
 msgstr "Nejstarší trendová data jsou z října 2017"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
+#: openlibrary/fastapi/account.py verify_human.html.jinja
 msgid "Human Verification"
 msgstr "Ověření člověka"
 
@@ -928,7 +928,7 @@ msgstr "Žádné odpovídající knihy ani autoři"
 msgid "Add a new book"
 msgstr "Přidat novou knihu"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autoři"
 
@@ -941,7 +941,7 @@ msgstr "Knihy"
 msgid "Searching solr took %(count)s seconds"
 msgstr "Vyhledávání v Solr trvalo %(count)s sekund"
 
-#: about/index.html.jinja openlibrary/fastapi/about.py openlibrary/plugins/openlibrary/code.py
+#: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
 msgstr "Tým Open Library"
 
@@ -1190,6 +1190,10 @@ msgid_plural "Import %(count)s Books"
 msgstr[0] "Import %(count)s kniha"
 msgstr[1] "Import %(count)s knihy"
 msgstr[2] "Import %(count)s knih"
+
+#: account/import.html
+msgid "Download the books that could not be imported"
+msgstr "Stáhněte knihy, které se nepodařilo importovat"
 
 #: account/import.html
 msgid "Reason"
@@ -1730,7 +1734,7 @@ msgstr "Moje recenze"
 msgid "My lists"
 msgstr "Moje seznamy"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Seznamy"
 
@@ -4129,7 +4133,7 @@ msgstr "Číst nyní"
 msgid "Back to Open Library"
 msgstr "Zpět na Open Library"
 
-#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py openlibrary/plugins/worksearch/bulk_search.py search/advancedsearch.html.jinja
+#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Bulk Search (beta)"
 msgstr "Hromadné vyhledávání (beta)"
 
@@ -6099,7 +6103,7 @@ msgstr "Místo"
 msgid "Person"
 msgstr "Osoba"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Pokročilé vyhledávání"
 
@@ -7543,7 +7547,7 @@ msgstr "Uložením změny v tomto wiki souhlasíte, že vaše přispívání je 
 msgid "Add this tag now"
 msgstr "Přidat tento štítek nyní"
 
-#: openlibrary/fastapi/tags.py openlibrary/plugins/upstream/addtag.py type/tag/index.html.jinja
+#: openlibrary/fastapi/tags.py type/tag/index.html.jinja
 msgid "Tags"
 msgstr "Štítky"
 
@@ -10221,6 +10225,11 @@ msgid "Failed to set the read date"
 msgstr "Nepodařilo se nastavit datum přečtení"
 
 #: goodreads_import.js
+#, python-format
+msgid "%(imported)s imported, %(failed)s could not be imported"
+msgstr "%(imported)s importováno, %(failed)s se nepodařilo importovat"
+
+#: goodreads_import.js
 msgid "Imported"
 msgstr "Importováno"
 
@@ -11586,7 +11595,7 @@ msgstr "Půjčit e-knihu z Internet Archive"
 msgid "Read ebook from Internet Archive"
 msgstr "Číst e-knihu z Internet Archive"
 
-#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
+#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py
 msgid "Library Explorer"
 msgstr "Průzkumník knihovny"
 
@@ -11939,11 +11948,23 @@ msgstr "Jak dobře dokáže uživatel posoudit, zda je toto vydání relevantní
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Děkujeme za registraci účtu Open Library a žádost o speciální přístup pro postižení tisku. Měli byste obdržet e-mail s podrobnostmi o dalších krocích."
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+#: openlibrary/fastapi/account.py
+msgid "Username unavailable"
+msgstr "Uživatelské jméno není k dispozici"
+
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/forms.py
+msgid "Email already registered"
+msgstr "Email už je používán"
+
+#: openlibrary/fastapi/account.py
+msgid "An Internet Archive account already exists with this email"
+msgstr "Účet Internet Archive s tímto e-mailem již existuje"
+
+#: openlibrary/fastapi/account.py
 msgid "Forgot Your Email?"
 msgstr "Zapomněli jste svůj e-mail?"
 
-#: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
+#: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Skener čárových kódů (beta)"
 
@@ -12019,7 +12040,7 @@ msgstr "Lidé za den"
 msgid "People who changed a series, or which works are in one. Week and month views show the daily average."
 msgstr "Lidé, kteří změnili řadu nebo díla, která v ní jsou. Týdenní a měsíční pohledy ukazují denní průměr."
 
-#: openlibrary/fastapi/publishers.py openlibrary/plugins/worksearch/publishers.py
+#: openlibrary/fastapi/publishers.py
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Nakladatelství: %(name)s"
@@ -13066,18 +13087,6 @@ msgstr "Při pokusu o přihlášení nebo registraci došlo k neočekávané chy
 #, python-format
 msgid "Request failed with error code: %(error_code)s"
 msgstr "Požadavek selhal s kódem chyby: %(error_code)s"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "Username unavailable"
-msgstr "Uživatelské jméno není k dispozici"
-
-#: openlibrary/plugins/upstream/account.py openlibrary/plugins/upstream/forms.py
-msgid "Email already registered"
-msgstr "Email už je používán"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "An Internet Archive account already exists with this email"
-msgstr "Účet Internet Archive s tímto e-mailem již existuje"
 
 #: openlibrary/plugins/upstream/account.py
 msgid "Verification failed. The link may be invalid or expired. Please try registering again."

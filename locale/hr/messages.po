@@ -695,7 +695,7 @@ msgstr "PRVO POLJE:"
 msgid "Next"
 msgstr "Sljedeća"
 
-#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+#: openlibrary/fastapi/snippets.py snippets.html.jinja
 msgid "Snippets"
 msgstr "Isječci"
 
@@ -784,7 +784,7 @@ msgstr "Pogledaj što čitatelji zajednice dodaju u svoje police"
 msgid "Earliest trending data is from October 2017"
 msgstr "Najraniji podaci o trendovima su od listopada 2017."
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
+#: openlibrary/fastapi/account.py verify_human.html.jinja
 msgid "Human Verification"
 msgstr "Ljudska verifikacija"
 
@@ -929,7 +929,7 @@ msgstr "Nema odgovarajućih knjiga ili autora"
 msgid "Add a new book"
 msgstr "Dodaj novu knjigu"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "Autori"
 
@@ -942,7 +942,7 @@ msgstr "Knjige"
 msgid "Searching solr took %(count)s seconds"
 msgstr "Pretraživanje solr-a je trajalo %(count)s s"
 
-#: about/index.html.jinja openlibrary/fastapi/about.py openlibrary/plugins/openlibrary/code.py
+#: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
 msgstr "Open Library tim"
 
@@ -1191,6 +1191,10 @@ msgid_plural "Import %(count)s Books"
 msgstr[0] "Uvezi %(count)s knjigu"
 msgstr[1] "Uvezi %(count)s knjige"
 msgstr[2] "Uvezi %(count)s knjiga"
+
+#: account/import.html
+msgid "Download the books that could not be imported"
+msgstr "Preuzmite knjige koje nije bilo moguće uvesti"
 
 #: account/import.html
 msgid "Reason"
@@ -1731,7 +1735,7 @@ msgstr "Moje recenzije"
 msgid "My lists"
 msgstr "Moji popisi"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "Popisi"
 
@@ -4130,7 +4134,7 @@ msgstr "Pročitaj sada"
 msgid "Back to Open Library"
 msgstr "Natrag na Open Library"
 
-#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py openlibrary/plugins/worksearch/bulk_search.py search/advancedsearch.html.jinja
+#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Bulk Search (beta)"
 msgstr "Skupna pretraga (beta)"
 
@@ -6100,7 +6104,7 @@ msgstr "Mjesto"
 msgid "Person"
 msgstr "Osoba"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "Napredna pretraga"
 
@@ -7545,7 +7549,7 @@ msgstr "Spremanjem promjena na ovoj wiki-stranici prihvaćaš da je cijeli svije
 msgid "Add this tag now"
 msgstr "Dodaj ovu oznaku sada"
 
-#: openlibrary/fastapi/tags.py openlibrary/plugins/upstream/addtag.py type/tag/index.html.jinja
+#: openlibrary/fastapi/tags.py type/tag/index.html.jinja
 msgid "Tags"
 msgstr "Oznake"
 
@@ -10223,6 +10227,11 @@ msgid "Failed to set the read date"
 msgstr "Postavljanje datuma čitanja nije uspjelo"
 
 #: goodreads_import.js
+#, python-format
+msgid "%(imported)s imported, %(failed)s could not be imported"
+msgstr "%(imported)s uvezeno, %(failed)s nije bilo moguće uvesti"
+
+#: goodreads_import.js
 msgid "Imported"
 msgstr "Uvezeno"
 
@@ -11588,7 +11597,7 @@ msgstr "Posudi e-knjigu od Internet Archive"
 msgid "Read ebook from Internet Archive"
 msgstr "Čitaj e-knjigu od Internet Archive"
 
-#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
+#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py
 msgid "Library Explorer"
 msgstr "Pretraživač knjižnice"
 
@@ -11941,11 +11950,23 @@ msgstr "Koliko dobro korisnik može utvrditi je li ovo izdanje relevantno za nje
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Hvala ti na otvaranju Open Library računa i traženja posebnog pristupa za osobe s oštećenjem vida. Primit ćeš e-mail s detaljima o sljedećim koracima u procesu."
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+#: openlibrary/fastapi/account.py
+msgid "Username unavailable"
+msgstr "Korisničko ime je nedostupno"
+
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/forms.py
+msgid "Email already registered"
+msgstr "E-mail adresa je već registrirana"
+
+#: openlibrary/fastapi/account.py
+msgid "An Internet Archive account already exists with this email"
+msgstr "Internet Archive račun s ovom e-mail adresom već postoji"
+
+#: openlibrary/fastapi/account.py
 msgid "Forgot Your Email?"
 msgstr "Ne sjećaš se e-maila?"
 
-#: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
+#: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Skener crtičnog koda (Beta)"
 
@@ -12021,7 +12042,7 @@ msgstr "Osobe po danu"
 msgid "People who changed a series, or which works are in one. Week and month views show the daily average."
 msgstr "Osobe koje su promijenile seriju ili djela koja su u njoj. Tjedni i mjesečni prikazi pokazuju dnevni prosjek."
 
-#: openlibrary/fastapi/publishers.py openlibrary/plugins/worksearch/publishers.py
+#: openlibrary/fastapi/publishers.py
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "Izdavač: %(name)s"
@@ -13068,18 +13089,6 @@ msgstr "Neočekivana greška prilikom pokušaja prijave ili registracije. Pokuš
 #, python-format
 msgid "Request failed with error code: %(error_code)s"
 msgstr "Zahtjev nije uspio s kodom greške: %(error_code)s"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "Username unavailable"
-msgstr "Korisničko ime je nedostupno"
-
-#: openlibrary/plugins/upstream/account.py openlibrary/plugins/upstream/forms.py
-msgid "Email already registered"
-msgstr "E-mail adresa je već registrirana"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "An Internet Archive account already exists with this email"
-msgstr "Internet Archive račun s ovom e-mail adresom već postoji"
 
 #: openlibrary/plugins/upstream/account.py
 msgid "Verification failed. The link may be invalid or expired. Please try registering again."

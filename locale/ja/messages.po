@@ -692,7 +692,7 @@ msgstr "LEADER："
 msgid "Next"
 msgstr "次へ"
 
-#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+#: openlibrary/fastapi/snippets.py snippets.html.jinja
 msgid "Snippets"
 msgstr "スニペット"
 
@@ -779,7 +779,7 @@ msgstr "コミュニティの読者が本棚に追加しているものを見る
 msgid "Earliest trending data is from October 2017"
 msgstr "最も古いトレンドデータは2017年10月からです"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
+#: openlibrary/fastapi/account.py verify_human.html.jinja
 msgid "Human Verification"
 msgstr "人間認証"
 
@@ -920,7 +920,7 @@ msgstr "一致する本や著者が見つかりません"
 msgid "Add a new book"
 msgstr "新しい本を追加"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "著者"
 
@@ -933,7 +933,7 @@ msgstr "本"
 msgid "Searching solr took %(count)s seconds"
 msgstr "Solrの検索に%(count)s秒かかりました"
 
-#: about/index.html.jinja openlibrary/fastapi/about.py openlibrary/plugins/openlibrary/code.py
+#: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
 msgstr "Open Libraryチーム"
 
@@ -1180,6 +1180,10 @@ msgstr "インポート中..."
 msgid "Import %(count)s Book"
 msgid_plural "Import %(count)s Books"
 msgstr[0] "%(count)s冊の本をインポート"
+
+#: account/import.html
+msgid "Download the books that could not be imported"
+msgstr "インポートできなかった本をダウンロード"
 
 #: account/import.html
 msgid "Reason"
@@ -1698,7 +1702,7 @@ msgstr "私のレビュー"
 msgid "My lists"
 msgstr "私のリスト"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "リスト"
 
@@ -4079,7 +4083,7 @@ msgstr "今すぐ読む"
 msgid "Back to Open Library"
 msgstr "Open Libraryに戻る"
 
-#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py openlibrary/plugins/worksearch/bulk_search.py search/advancedsearch.html.jinja
+#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Bulk Search (beta)"
 msgstr "一括検索（ベータ）"
 
@@ -6015,7 +6019,7 @@ msgstr "場所"
 msgid "Person"
 msgstr "人物"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "詳細検索"
 
@@ -7453,7 +7457,7 @@ msgstr "このウィキへの変更を保存することで、あなたの貢献
 msgid "Add this tag now"
 msgstr "このタグを今すぐ追加"
 
-#: openlibrary/fastapi/tags.py openlibrary/plugins/upstream/addtag.py type/tag/index.html.jinja
+#: openlibrary/fastapi/tags.py type/tag/index.html.jinja
 msgid "Tags"
 msgstr "タグ"
 
@@ -10089,6 +10093,11 @@ msgid "Failed to set the read date"
 msgstr "読了日の設定に失敗しました"
 
 #: goodreads_import.js
+#, python-format
+msgid "%(imported)s imported, %(failed)s could not be imported"
+msgstr "%(imported)s件インポートされ、%(failed)s件インポートできませんでした"
+
+#: goodreads_import.js
 msgid "Imported"
 msgstr "インポート済み"
 
@@ -11436,7 +11445,7 @@ msgstr "Internet Archiveから電子書籍を借りる"
 msgid "Read ebook from Internet Archive"
 msgstr "Internet Archiveで電子書籍を読む"
 
-#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
+#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py
 msgid "Library Explorer"
 msgstr "ライブラリーエクスプローラー"
 
@@ -11789,11 +11798,23 @@ msgstr "利用者はアクセスする前に、この版が自分のニーズに
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "Open Libraryアカウントを登録し、印刷障害の特別アクセスをリクエストいただきありがとうございます。次のステップを詳しく説明するメールが届くはずです。"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+#: openlibrary/fastapi/account.py
+msgid "Username unavailable"
+msgstr "このユーザー名は使用できません"
+
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/forms.py
+msgid "Email already registered"
+msgstr "このメールアドレスはすでに登録されています"
+
+#: openlibrary/fastapi/account.py
+msgid "An Internet Archive account already exists with this email"
+msgstr "このメールアドレスのInternet Archiveアカウントはすでに存在します"
+
+#: openlibrary/fastapi/account.py
 msgid "Forgot Your Email?"
 msgstr "メールアドレスをお忘れですか？"
 
-#: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
+#: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "バーコードスキャナー（ベータ）"
 
@@ -11869,7 +11890,7 @@ msgstr "1日あたりの人数"
 msgid "People who changed a series, or which works are in one. Week and month views show the daily average."
 msgstr "シリーズまたはその中の作品を変更した人。週単位・月単位の表示では1日あたりの平均を表示します。"
 
-#: openlibrary/fastapi/publishers.py openlibrary/plugins/worksearch/publishers.py
+#: openlibrary/fastapi/publishers.py
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "出版社：%(name)s"
@@ -12878,18 +12899,6 @@ msgstr "ログインまたは登録試行中に予期しないエラーが発生
 #, python-format
 msgid "Request failed with error code: %(error_code)s"
 msgstr "エラーコード%(error_code)sでリクエストに失敗しました"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "Username unavailable"
-msgstr "このユーザー名は使用できません"
-
-#: openlibrary/plugins/upstream/account.py openlibrary/plugins/upstream/forms.py
-msgid "Email already registered"
-msgstr "このメールアドレスはすでに登録されています"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "An Internet Archive account already exists with this email"
-msgstr "このメールアドレスのInternet Archiveアカウントはすでに存在します"
 
 #: openlibrary/plugins/upstream/account.py
 msgid "Verification failed. The link may be invalid or expired. Please try registering again."

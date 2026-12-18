@@ -692,7 +692,7 @@ msgstr "LEADER："
 msgid "Next"
 msgstr "下一个"
 
-#: openlibrary/fastapi/snippets.py openlibrary/plugins/openlibrary/code.py snippets.html.jinja
+#: openlibrary/fastapi/snippets.py snippets.html.jinja
 msgid "Snippets"
 msgstr "摘录"
 
@@ -779,7 +779,7 @@ msgstr "查看社区读者正在添加到书架的内容"
 msgid "Earliest trending data is from October 2017"
 msgstr "最早的趋势数据来自2017年10月"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py verify_human.html.jinja
+#: openlibrary/fastapi/account.py verify_human.html.jinja
 msgid "Human Verification"
 msgstr "人机验证"
 
@@ -920,7 +920,7 @@ msgstr "没有匹配的书籍或作者"
 msgid "Add a new book"
 msgstr "添加新书"
 
-#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py openlibrary/plugins/openlibrary/authors.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
+#: SearchNavigation.html.jinja authors/index.html.jinja merge/authors.html openlibrary/fastapi/authors.py openlibrary/fastapi/list_stats.py publishers/view.html.jinja search-modal/constants.js work_search.html.jinja
 msgid "Authors"
 msgstr "作者"
 
@@ -933,7 +933,7 @@ msgstr "书籍"
 msgid "Searching solr took %(count)s seconds"
 msgstr "搜索solr耗时%(count)s秒"
 
-#: about/index.html.jinja openlibrary/fastapi/about.py openlibrary/plugins/openlibrary/code.py
+#: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
 msgstr "Open Library 团队"
 
@@ -1180,6 +1180,10 @@ msgstr "正在导入……"
 msgid "Import %(count)s Book"
 msgid_plural "Import %(count)s Books"
 msgstr[0] "导入 %(count)s 本书"
+
+#: account/import.html
+msgid "Download the books that could not be imported"
+msgstr "下载未能导入的图书"
 
 #: account/import.html
 msgid "Reason"
@@ -1698,7 +1702,7 @@ msgstr "我的书评"
 msgid "My lists"
 msgstr "我的清单"
 
-#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py openlibrary/plugins/openlibrary/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
+#: EditionNavBar.html account/sidebar.html.jinja admin/index.html lists/carousel.html.jinja lists/home.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/lists.py recentchanges/index.html recentchanges/index.html.jinja stats/lists.html.jinja type/edition/view.html type/list/embed.html type/user/view.html type/work/view.html
 msgid "Lists"
 msgstr "清单"
 
@@ -4079,7 +4083,7 @@ msgstr "立即阅读"
 msgid "Back to Open Library"
 msgstr "返回 Open Library"
 
-#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py openlibrary/plugins/worksearch/bulk_search.py search/advancedsearch.html.jinja
+#: bulk_search/bulk_search.html.jinja openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Bulk Search (beta)"
 msgstr "批量搜索（测试版）"
 
@@ -6015,7 +6019,7 @@ msgstr "地点"
 msgid "Person"
 msgstr "人物"
 
-#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py openlibrary/plugins/worksearch/code.py search/advancedsearch.html.jinja
+#: SearchNavigation.html.jinja openlibrary/core/shell/nav.py openlibrary/fastapi/search.py search/advancedsearch.html.jinja
 msgid "Advanced Search"
 msgstr "高级搜索"
 
@@ -7453,7 +7457,7 @@ msgstr "保存对此维基的更改即表示您同意根据 <a href=\"https://cr
 msgid "Add this tag now"
 msgstr "立即添加此标签"
 
-#: openlibrary/fastapi/tags.py openlibrary/plugins/upstream/addtag.py type/tag/index.html.jinja
+#: openlibrary/fastapi/tags.py type/tag/index.html.jinja
 msgid "Tags"
 msgstr "标签"
 
@@ -10089,6 +10093,11 @@ msgid "Failed to set the read date"
 msgstr "设置阅读日期失败"
 
 #: goodreads_import.js
+#, python-format
+msgid "%(imported)s imported, %(failed)s could not be imported"
+msgstr "已导入 %(imported)s 本，%(failed)s 本导入失败"
+
+#: goodreads_import.js
 msgid "Imported"
 msgstr "已导入"
 
@@ -11436,7 +11445,7 @@ msgstr "从互联网档案馆租借电子书"
 msgid "Read ebook from Internet Archive"
 msgstr "阅读互联网档案馆上的电子书"
 
-#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py openlibrary/plugins/upstream/code.py
+#: openlibrary/core/shell/nav.py openlibrary/fastapi/library_explorer.py
 msgid "Library Explorer"
 msgstr "图书馆资源管理器"
 
@@ -11789,11 +11798,23 @@ msgstr "用户在访问此版本之前能多好地判断它是否符合自己的
 msgid "Thank you for registering an Open Library account and requesting special print disability access. You should receive an email detailing next steps in the process."
 msgstr "感谢您注册Open Library账户并申请印刷障碍特殊访问权限。您应会收到一封电子邮件，详述下一步流程。"
 
-#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/account.py
+#: openlibrary/fastapi/account.py
+msgid "Username unavailable"
+msgstr "用户名不可用"
+
+#: openlibrary/fastapi/account.py openlibrary/plugins/upstream/forms.py
+msgid "Email already registered"
+msgstr "该电子邮箱已经注册"
+
+#: openlibrary/fastapi/account.py
+msgid "An Internet Archive account already exists with this email"
+msgstr "此电子邮件已存在Internet Archive账户"
+
+#: openlibrary/fastapi/account.py
 msgid "Forgot Your Email?"
 msgstr "忘记您的电子邮箱？"
 
-#: openlibrary/fastapi/barcodescanner.py openlibrary/plugins/worksearch/code.py
+#: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "条形码扫描器 (Beta)"
 
@@ -11869,7 +11890,7 @@ msgstr "每日人数"
 msgid "People who changed a series, or which works are in one. Week and month views show the daily average."
 msgstr "更改系列或系列中作品的人数。周视图和月视图显示每日平均值。"
 
-#: openlibrary/fastapi/publishers.py openlibrary/plugins/worksearch/publishers.py
+#: openlibrary/fastapi/publishers.py
 #, python-format
 msgid "Publisher: %(name)s"
 msgstr "出版商：%(name)s"
@@ -12878,18 +12899,6 @@ msgstr "登录或注册时遇到意外错误，请重试或联系info@archive.or
 #, python-format
 msgid "Request failed with error code: %(error_code)s"
 msgstr "请求失败，错误代码：%(error_code)s"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "Username unavailable"
-msgstr "用户名不可用"
-
-#: openlibrary/plugins/upstream/account.py openlibrary/plugins/upstream/forms.py
-msgid "Email already registered"
-msgstr "该电子邮箱已经注册"
-
-#: openlibrary/plugins/upstream/account.py
-msgid "An Internet Archive account already exists with this email"
-msgstr "此电子邮件已存在Internet Archive账户"
 
 #: openlibrary/plugins/upstream/account.py
 msgid "Verification failed. The link may be invalid or expired. Please try registering again."
