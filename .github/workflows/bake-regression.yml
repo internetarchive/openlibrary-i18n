@@ -1,10 +1,11 @@
 name: Verify translations deploy cleanly
 
 # Would baking this repo into openlibrary (openlibrary#13070) turn strings that
-# openlibrary shows translated into English, or ship broken placeholders?
+# the site shows translated into English, or ship broken placeholders?
 #
-# Each run compares a commit with the one before it, against one openlibrary
-# commit, and fails only on findings the earlier commit does not already have:
+# Each run compares a commit with the one before it (--against), using one
+# openlibrary commit's messages.pot and render checks, and fails only on findings
+# the earlier commit does not already have:
 # red means "this change makes the bake worse". The absolute numbers are in the
 # job summary. It is not a required check.
 #
@@ -13,7 +14,7 @@ name: Verify translations deploy cleanly
 #   schedule       main vs main as of 25 hours ago. translate.yml merges its PRs
 #                  with github.token, and pushes made with that token trigger no
 #                  workflows, so without this a bot merge would never be measured.
-#   dispatch       absolute: fails if main has any gating finding
+#   dispatch       the latest commit vs the one before it
 
 on:
   pull_request:
@@ -94,21 +95,21 @@ jobs:
             pull_request) BASE=$(git rev-parse HEAD^1) ;;
             push) BASE="$BEFORE" ;;
             schedule) BASE=$(git rev-list -1 --before="25 hours ago" HEAD) ;;
-            *) BASE="" ;;
+            *) BASE=$(git rev-parse HEAD^1) ;;
           esac
-          # A new branch (all zeros) or no commit that old: measure absolutely.
+          # A new branch (all zeros) or no commit that old: nothing to have lost.
           if [[ "$BASE" =~ ^0+$ ]] || ! git cat-file -e "${BASE:-none}^{commit}" 2>/dev/null; then
-            BASE=""
+            BASE=$(git rev-parse HEAD)
           fi
           echo "sha=$BASE" >> "$GITHUB_OUTPUT"
-          echo "comparing $(git rev-parse HEAD) against ${BASE:-nothing (absolute)}"
+          echo "comparing $(git rev-parse HEAD) against $BASE"
 
       - name: Base (the commit before this change)
-        if: steps.base.outputs.sha != ''
         run: |
           set +e
           ./i18n bake-regression --openlibrary-ref "${{ steps.ol.outputs.sha }}" \
-            --ref "${{ steps.base.outputs.sha }}" --json base.json > base.txt
+            --ref "${{ steps.base.outputs.sha }}" --against "${{ steps.base.outputs.sha }}" \
+            --json base.json > base.txt
           code=$?
           cat base.txt
           # 0 or 1 are results; 2 means the check did not run, which must not pass.
@@ -117,10 +118,9 @@ jobs:
       - name: This change
         run: |
           set +e
-          BASELINE=""
-          [ -f base.json ] && BASELINE="--baseline base.json"
           ./i18n bake-regression --openlibrary-ref "${{ steps.ol.outputs.sha }}" \
-            --ref HEAD $BASELINE --json head.json --list > head.txt
+            --ref HEAD --against "${{ steps.base.outputs.sha }}" \
+            --baseline base.json --json head.json --list > head.txt
           code=$?
           {
             echo '## Bake regression'

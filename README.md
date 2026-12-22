@@ -68,6 +68,8 @@ openlibrary-i18n/
 | `weblate` (branch in this repo) | Weblate pushing its translators' work | `weblate-review.yml`, after the abuse review, a translation-only file check, and its own repair and deploy checks. Weblate gets stuck if its PR sits open, so it is never left waiting for a person | None on GitHub |
 | Anything else that touches `locale/` (forks, staff branches) | People | A maintainer | **Yes**: the bot only posts its abuse-review comment |
 
+"Verify translations deploy cleanly" compares a change with the commit before it, and fails if a string the site showed translated would now be English, or a whole language file is gone. Taking a translation out on purpose fails it too, so that needs a person to merge.
+
 A PR labelled `no-automation` when it is opened skips `weblate-review.yml` entirely, with no review comment either. A label added later doesn't stop a run already under way.
 
 ## Contributing translations

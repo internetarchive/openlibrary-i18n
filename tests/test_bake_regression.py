@@ -758,3 +758,33 @@ class TestOpenlibraryValidators:
         (cache / f"validators-{sha}.py").write_bytes(self.STUB)
         monkeypatch.setattr(br, "OpenlibrarySource", lambda *a, **k: pytest.fail("fetched"))
         assert hasattr(br.load_openlibrary_validators(sha), "render_errors")
+
+
+class TestAgainstPreviousCommit:
+    """--against: openlibrary commits no messages.po, so this repo's past is the reference."""
+
+    def _setup(self, tmp_path, langs):
+        repo, ol_dir = tmp_path / "repo", tmp_path / "ol"
+        _pot(ol_dir, ENABLE)
+        for lang in langs:
+            _write(repo / "locale", lang, [ENABLE])
+        for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "before"]):
+            subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com",
+                            "-c", "commit.gpgsign=false", *args], check=True)
+        source = br.PreviousSource(br.DirectorySource(ol_dir), br.GitRefSource("HEAD", repo))
+        return source, repo / "locale"
+
+    def test_a_wiped_translation_fails(self, tmp_path):
+        source, locale = self._setup(tmp_path, ["es"])
+        assert br.run(source, br.LocaleDirSource(locale))["status"] == "pass"
+        _write(locale, "es", ['msgid "Enable"\nmsgstr ""'])
+        report = br.run(source, br.LocaleDirSource(locale))
+        assert report["status"] == "fail"
+        assert report["totals"]["regressions"] == 1
+
+    def test_a_removed_locale_fails(self, tmp_path):
+        source, locale = self._setup(tmp_path, ["es", "fr"])
+        (locale / "fr" / "messages.po").unlink()
+        report = br.run(source, br.LocaleDirSource(locale))
+        assert report["status"] == "fail"
+        assert [(f["kind"], f["lang"]) for f in report["findings"]] == [("removed_locale", "fr")]
