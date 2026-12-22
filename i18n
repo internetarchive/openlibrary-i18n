@@ -1025,10 +1025,15 @@ def run_tests(lang: str) -> None:
     # `-k {lang}` substring match also hit msgid text ("tr" in <strong>), so it
     # ran nearly every language (#302).
     print(f"→ pytest tests/test_po_files.py --locale {lang}")
-    subprocess.run(
+    result = subprocess.run(
         [sys.executable, "-m", "pytest", "tests/test_po_files.py", "--locale", lang, "-q"],
-        check=True, cwd=REPO_ROOT,
+        cwd=REPO_ROOT,
     )
+    # Exit 5 = no tests collected: the tests run once per translated entry, so an
+    # empty catalog (a new language) has nothing to check. An unknown language is
+    # a usage error instead (tests/conftest.py).
+    if result.returncode != 5:
+        result.check_returncode()
 
 
 # ---------------------------------------------------------------------------

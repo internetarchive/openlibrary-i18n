@@ -1577,3 +1577,19 @@ class TestAgentIssueFixes:
         errors: list[str] = []
         _apply_to_catalog(catalog, {"%(count)d works": ["a", "b"]}, errors)
         assert len(errors) == 1 and "msgid_plural" in errors[0]
+
+
+class TestRunTests:
+    def _exit_with(self, monkeypatch, returncode):
+        monkeypatch.setattr(_mod.subprocess, "run", lambda args, **kwargs: subprocess.CompletedProcess(args, returncode))
+
+    @pytest.mark.parametrize("returncode", [0, 5])
+    def test_passes_when_tests_pass_or_there_are_none(self, monkeypatch, returncode):
+        self._exit_with(monkeypatch, returncode)
+        _mod.run_tests("my")
+
+    @pytest.mark.parametrize("returncode", [1, 4])
+    def test_fails_on_a_failed_test_or_unknown_language(self, monkeypatch, returncode):
+        self._exit_with(monkeypatch, returncode)
+        with pytest.raises(subprocess.CalledProcessError):
+            _mod.run_tests("my")
