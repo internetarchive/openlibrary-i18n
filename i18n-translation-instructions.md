@@ -349,7 +349,7 @@ language's plural rule (the `Plural-Forms` header of its `.po`):
 - **Form 0 is used only for n=1** (rules like `n != 1`, or `n==1 ? 0 : …`):
   write `msgstr[0]` with the same placeholders as the **singular** English. A literal `1` is
   correct, and adding `%(count)d` is wrong: `./i18n fix` clears it as a
-  format mismatch. Today that is as, az, bn, ca, cs, de, es, hi, it, kn, mr, nl,
+  format mismatch. Today that is as, az, bn, ca, cs, de, es, hi, it, kn, mr, ne, nl,
   pl, pt, ro, sc, sq, sv, te, tl, tr.
 - **Form 0 is also used for other counts** (`nplurals=1`; fr's `n > 1`, which
   covers 0; ru/uk/hr, which reuse form 0 for 21, 31, …; ar, whose form 0 is
