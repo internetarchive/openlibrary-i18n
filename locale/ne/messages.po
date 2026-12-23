@@ -269,7 +269,7 @@ msgstr "%s मा भिन्नता"
 msgid "Revision %d"
 msgstr "संशोधन %d"
 
-#: books/check.html covers/book_cover.html diff.html jsdef/LazyWorkPreview.html
+#: books/check.html covers/book_cover.html diff.html
 msgid "by"
 msgstr "द्वारा"
 
@@ -541,16 +541,16 @@ msgstr "पासवर्ड:"
 msgid "Log in to use your free Open Library card to borrow digital books from the nonprofit Internet Archive"
 msgstr "गैर-नाफामुखी Internet Archive बाट डिजिटल पुस्तकहरू उधारो लिन आफ्नो निःशुल्क Open Library कार्ड प्रयोग गर्न लग इन गर्नुहोस्"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "OR"
 msgstr "वा"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 #, python-format
 msgid "You are already logged into Open Library as %(user)s."
 msgstr "तपाईं पहिले नै %(user)s को रूपमा Open Library मा लग इन हुनुभएको छ।"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "If you'd like to create a new, different Open Library account, you'll need to <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">log out</a> and start the signup process afresh."
 msgstr "यदि तपाईं नयाँ, फरक Open Library खाता सिर्जना गर्न चाहनुहुन्छ भने, तपाईंले <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">लग आउट</a> गरेर दर्ता प्रक्रिया फेरि सुरु गर्नुपर्नेछ।"
 
@@ -574,7 +574,7 @@ msgstr "पासवर्ड"
 msgid "Forgot your Password?"
 msgstr "आफ्नो पासवर्ड बिर्सनुभयो?"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "Toggle Password Visibility"
 msgstr "पासवर्ड दृश्यता टगल गर्नुहोस्"
 
@@ -873,7 +873,7 @@ msgstr "पढ्न मिल्ने मात्र"
 msgid "Filter by availability"
 msgstr "उपलब्धताद्वारा फिल्टर गर्नुहोस्"
 
-#: LibraryExplorer/components/LibraryToolbar.vue openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue LibraryExplorer/ddc.js openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
 msgid "Language"
 msgstr "भाषा"
 
@@ -972,7 +972,7 @@ msgstr "स्वयंसेवकहरू"
 msgid "Department:"
 msgstr "विभाग:"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Communications"
 msgstr "सञ्चार"
 
@@ -980,7 +980,7 @@ msgstr "सञ्चार"
 msgid "Design"
 msgstr "डिजाइन"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Engineering"
 msgstr "इन्जिनियरिङ"
 
@@ -996,59 +996,55 @@ msgstr "वर्ष:"
 msgid "If you volunteer with Open Library and would like to be listed as part of the team, then complete the <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library team information form</a>."
 msgstr "यदि तपाईं Open Library सँग स्वयंसेवा गर्नुहुन्छ र टोलीको भागको रूपमा सूचीबद्ध हुन चाहनुहुन्छ भने, <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library टोली जानकारी फारम</a> भर्नुहोस्।"
 
-#: account/create.html
-msgid "Sign Up to Open Library"
-msgstr "Open Library मा साइन अप गर्नुहोस्"
-
-#: account/create.html shell/header.html.jinja
-msgid "Sign Up"
-msgstr "साइन अप गर्नुहोस्"
-
-#: account/create.html
-msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
-msgstr "आफ्नो निःशुल्क Open Library कार्ड प्राप्त गर्नुहोस् र गैर-नाफामुखी Internet Archive बाट डिजिटल पुस्तकहरू उधारो लिनुहोस्"
-
-#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
+#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html.jinja librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
 msgid "Loading..."
 msgstr "लोड हुँदैछ..."
 
-#: account/create.html merge/authors.html
+#: account/create.html.jinja merge/authors.html
 msgid "Success!"
 msgstr "सफल!"
 
-#: account/create.html
+#: account/create.html.jinja shell/header.html.jinja
+msgid "Sign Up"
+msgstr "साइन अप गर्नुहोस्"
+
+#: account/create.html.jinja
+msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
+msgstr "आफ्नो निःशुल्क Open Library कार्ड प्राप्त गर्नुहोस् र गैर-नाफामुखी Internet Archive बाट डिजिटल पुस्तकहरू उधारो लिनुहोस्"
+
+#: account/create.html.jinja
 msgid "Your URL"
 msgstr "तपाईंको URL"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "screenname"
 msgstr "प्रयोगकर्ता नाम"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to receive news, announcements, and resources from the <a href=\"https://archive.org/\">Internet Archive</a>, the non-profit that runs Open Library."
 msgstr "म Open Library सञ्चालन गर्ने गैर-नाफामुखी संस्था <a href=\"https://archive.org/\">Internet Archive</a> बाट समाचार, घोषणाहरू, र स्रोतहरू प्राप्त गर्न चाहन्छु।"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to apply* for <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">special print disability access</a> through a qualifying program."
 msgstr "म योग्य कार्यक्रम मार्फत <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">विशेष प्रिन्ट अपाङ्गता पहुँच</a>को लागि आवेदन* दिन चाहन्छु।"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Select qualifying program"
 msgstr "योग्य कार्यक्रम छान्नुहोस्"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "* Please use the email address associated with this qualifying program. You will receive an email after activation with next steps."
 msgstr "* कृपया यो योग्य कार्यक्रमसँग सम्बन्धित इमेल ठेगाना प्रयोग गर्नुहोस्। सक्रियता पछि तपाईंले अर्को चरणहरू सहितको इमेल प्राप्त गर्नुहुनेछ।"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Sign Up with Email"
 msgstr "इमेलद्वारा साइन अप गर्नुहोस्"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "By signing up, you agree to the Internet Archive's <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>."
 msgstr "साइन अप गरेर, तपाईं Internet Archive को <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">सेवाका सर्तहरू</a>मा सहमत हुनुहुन्छ।"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Already have an account? <a href=\"/account/login\">Log in</a>"
 msgstr "पहिले नै खाता छ? <a href=\"/account/login\">लग इन गर्नुहोस्</a>"
 
@@ -1102,7 +1098,7 @@ msgstr "आफ्नो %(link_start)sस्टार मूल्याङ्�
 msgid "There is nothing to see here yet."
 msgstr "यहाँ अहिलेसम्म हेर्नको लागि केही छैन।"
 
-#: account/ia_thirdparty_logins.html
+#: account/ia_thirdparty_logins.html.jinja
 msgid "Sign in with a third-party account"
 msgstr "तेस्रो-पक्ष खातासँग साइन इन गर्नुहोस्"
 
@@ -1760,21 +1756,17 @@ msgstr "पुस्तक मेनु"
 msgid "Menu"
 msgstr "मेनु"
 
-#: account/verify.html
-msgid "Verification email sent"
-msgstr "प्रमाणीकरण इमेल पठाइयो"
-
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "Hi, %(user)s"
 msgstr "नमस्ते, %(user)s"
 
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "We’ve sent an email to %(email)s containing a link to verify your account. Click/tap on the link to finish creating your Internet Archive account."
 msgstr "हामीले तपाईंको खाता प्रमाणित गर्ने लिंक सहितको इमेल %(email)s मा पठाएका छौं। आफ्नो Internet Archive खाता सिर्जना पूरा गर्न लिंकमा क्लिक/ट्याप गर्नुहोस्।"
 
-#: account/verify.html
+#: account/verify.html.jinja
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "त्यसपछि, Open Library मा फर्कनुहोस् र केही उत्कृष्ट पुस्तकहरू फेला पार्नुहोस्!"
 
@@ -2833,7 +2825,7 @@ msgstr "नाम:"
 msgid "view profile"
 msgstr "प्रोफाइल हेर्नुहोस्"
 
-#: admin/people/view.html
+#: LibraryExplorer/ddc.js admin/people/view.html
 msgid "Change"
 msgstr "परिवर्तन गर्नुहोस्"
 
@@ -2911,7 +2903,7 @@ msgstr "लेखक खोज्नुहोस्"
 msgid "about %(subjects)s"
 msgstr "%(subjects)s को बारेमा"
 
-#: authors/index.html.jinja search/authors.html.jinja
+#: authors/index.html.jinja autocomplete-items.js search/authors.html.jinja
 #, python-format
 msgid "including <i>%(topwork)s</i>"
 msgstr "<i>%(topwork)s</i> सहित"
@@ -3187,7 +3179,7 @@ msgstr "उपशीर्षक थप्न <b><i>शीर्षक: उप�
 msgid "Required field"
 msgstr "आवश्यक फिल्ड"
 
-#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja
+#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Author"
 msgstr "लेखक"
 
@@ -3281,14 +3273,6 @@ msgid "Add this book now"
 msgstr "अहिले यो पुस्तक थप्नुहोस्"
 
 #: books/author-autocomplete.html
-msgid "Add a new author"
-msgstr "नयाँ लेखक थप्नुहोस्"
-
-#: books/author-autocomplete.html books/series-autocomplete.html
-msgid "Create a new record for"
-msgstr "को लागि नयाँ रेकर्ड सिर्जना गर्नुहोस्"
-
-#: books/author-autocomplete.html
 msgid "Remove this author"
 msgstr "यो लेखक हटाउनुहोस्"
 
@@ -3317,7 +3301,7 @@ msgstr "पुस्तक छान्नुअघि कृपया माथ
 msgid "Select this book"
 msgstr "यो पुस्तक छान्नुहोस्"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja autocomplete-items.js books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3529,7 +3513,7 @@ msgstr "के तपाईंलाई यो कृतिको कुनै �
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "यी पहिचायकहरू यस कृतिका सबै संस्करणहरूमा लागू हुन्छन्, जस्तै Wikidata कृति पहिचायकहरू। ISBN वा LCCN जस्ता संस्करण-विशिष्ट पहिचायकहरूको लागि, संस्करण ट्याबमा जानुहोस्।"
 
-#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja autocomplete-items.js books/edition-sort.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "%(title)s को आवरण"
@@ -3555,10 +3539,6 @@ msgid "translated by %(translator)s"
 msgstr "%(translator)s द्वारा अनुवादित"
 
 #: books/series-autocomplete.html
-msgid "Add a new series"
-msgstr "नयाँ शृंखला थप्नुहोस्"
-
-#: books/series-autocomplete.html
 msgid "Series name"
 msgstr "शृंखला नाम"
 
@@ -3573,10 +3553,6 @@ msgstr "यो शृंखला हटाउनुहोस्"
 #: books/series-autocomplete.html
 msgid "Add another series?"
 msgstr "अर्को शृंखला थप्ने हो?"
-
-#: books/edit/about.html
-msgid "Select this subject"
-msgstr "यो विषय छान्नुहोस्"
 
 #: books/edit/about.html
 msgid "How would you describe this book?"
@@ -3639,20 +3615,12 @@ msgid "For example: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subj
 msgstr "उदाहरणका लागि: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subjects/time:the_middle_ages\">मध्य युग</a>, <a href=\"/subjects/time:1810-1890\">1810-1890</a></i>"
 
 #: books/edit/edition.html
-msgid "Select this language"
-msgstr "यो भाषा छान्नुहोस्"
-
-#: books/edit/edition.html
 msgid "Remove this language"
 msgstr "यो भाषा हटाउनुहोस्"
 
 #: books/edit/edition.html
 msgid "Remove this work"
 msgstr "यो कृति हटाउनुहोस्"
-
-#: books/edit/edition.html edit.js
-msgid "-- Move to a new work"
-msgstr "-- नयाँ कृतिमा सार्नुहोस्"
 
 #: books/edit/edition.html
 msgid "This Edition"
@@ -4823,7 +4791,7 @@ msgstr "सुरु मिति"
 msgid "The project runs from the start of its start date through the end of its end date, UTC. A future start date schedules it; no start date makes it a draft. Either takes a live project off the Tasks page."
 msgstr "परियोजना यसको सुरु मितिको सुरुदेखि यसको अन्त्य मितिको अन्त्यसम्म, UTC मा चल्छ। भविष्यको सुरु मितिले यसलाई तालिका बनाउँछ; सुरु मिति नहुँदा यो ड्राफ्ट बन्छ। दुवैले लाइभ परियोजनालाई Tasks पृष्ठबाट हटाउँछ।"
 
-#: contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+#: LibraryExplorer/ddc.js contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "History"
 msgstr "इतिहास"
 
@@ -4899,10 +4867,6 @@ msgstr "आवरण तस्बिर थप्नुहोस्"
 #: covers/saved.html
 msgid "Saved!"
 msgstr "सुरक्षित भयो!"
-
-#: email/account/pd_request.html
-msgid "Qualifying for Print Disability Special Access"
-msgstr "प्रिन्ट अपाङ्गता विशेष पहुँचको लागि योग्यता"
 
 #: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
@@ -5135,18 +5099,6 @@ msgstr "हामीलाई प्रतिक्रिया पठाउन�
 #: home/welcome.html
 msgid "Your feedback will help us improve these cards"
 msgstr "तपाईंको प्रतिक्रियाले हामीलाई यी कार्डहरू सुधार गर्न मद्दत गर्नेछ"
-
-#: jsdef/LazyWorkPreview.html
-msgid "Select this work"
-msgstr "यो कृति छान्नुहोस्"
-
-#: jsdef/LazyWorkPreview.html
-msgid "1 edition"
-msgstr "1 संस्करण"
-
-#: jsdef/LazyWorkPreview.html
-msgid "editions"
-msgstr "संस्करणहरू"
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -5459,7 +5411,7 @@ msgstr "हालैको गतिविधि"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "<a href=\"%(key)s\">तपाईं</a> द्वारा"
 
-#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja autocomplete-items.js lists/preview.html.jinja lit/OlBookCover.js readinglog_stats.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "%(name)s द्वारा"
@@ -6048,7 +6000,7 @@ msgstr "सबै फिल्डहरू"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: search/advancedsearch.html.jinja
+#: search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Subject"
 msgstr "विषय"
 
@@ -6968,7 +6920,7 @@ msgstr "यस पृष्ठमा थप कृतिहरू छैनन�
 msgid "Places"
 msgstr "स्थानहरू"
 
-#: Profile.html type/author/view.html
+#: LibraryExplorer/ddc.js Profile.html type/author/view.html
 msgid "Time"
 msgstr "समय"
 
@@ -7372,6 +7324,15 @@ msgstr "Open Library मा सूची हेर्नुहोस्।"
 msgid "Remove this item?"
 msgstr "यो वस्तु हटाउने हो?"
 
+#. Label under a list item saying it is a work, meaning a book or other creative work (not one edition of it). Not "job" or "labour".
+#: type/list/view_body.html
+msgid "Work"
+msgstr "कृति"
+
+#: type/list/view_body.html type/work/editions_datatable.html
+msgid "Edition"
+msgstr "संस्करण"
+
 #: type/list/view_body.html
 #, python-format
 msgid "Edited <span>%(date)s</span>"
@@ -7454,7 +7415,7 @@ msgstr "समुदाय"
 msgid "Collection"
 msgstr "सङ्कलन"
 
-#: contribute.js openlibrary/contribute/initiatives.py type/page/view.html
+#: autocomplete-items.js contribute.js openlibrary/contribute/initiatives.py type/page/view.html
 #, python-format
 msgid "%(count)s book"
 msgid_plural "%(count)s books"
@@ -7666,7 +7627,7 @@ msgstr "कुनै सम्पादन छैन। अहिलेसम्
 msgid "Members:"
 msgstr "सदस्यहरू:"
 
-#: SearchResultsWork.html.jinja type/work/editions.html
+#: SearchResultsWork.html.jinja readinglog_stats.js type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "%(year)s मा पहिलो पटक प्रकाशित"
@@ -7699,10 +7660,6 @@ msgstr "सबै %(count)d संस्करणहरू हेर्ने �
 #: type/work/editions_datatable.html
 msgid "Search:"
 msgstr "खोज्नुहोस्:"
-
-#: type/work/editions_datatable.html
-msgid "Edition"
-msgstr "संस्करण"
 
 #: search-modal/constants.js type/work/editions_datatable.html
 msgid "Availability"
@@ -8643,6 +8600,4826 @@ msgstr "अमान्य पहिचायक"
 #: IdentifiersInput/utils/utils.js
 msgid "That ID already exists for an identifier."
 msgstr "त्यो ID पहिचायकको लागि पहिले नै अवस्थित छ।"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, information & general works"
+msgstr "कम्प्यूटर विज्ञान, सूचना तथा सामान्य कृतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, knowledge & systems"
+msgstr "कम्प्यूटर विज्ञान, ज्ञान तथा प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Knowledge"
+msgstr "ज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "The book (writing, libraries, and book-related topics)"
+msgstr "पुस्तक (लेखन, पुस्तकालय, र पुस्तक-सम्बन्धी विषयहरू)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems"
+msgstr "प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Data processing & computer science"
+msgstr "डेटा प्रशोधन तथा कम्प्यूटर विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer programming, programs & data"
+msgstr "कम्प्यूटर प्रोग्रामिङ, कार्यक्रम तथा डेटा"
+
+#: LibraryExplorer/ddc.js
+msgid "Special computer methods"
+msgstr "विशेष कम्प्यूटर विधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "009 [Unassigned]"
+msgstr "009 [अनिर्दिष्ट]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies"
+msgstr "ग्रन्थसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliography"
+msgstr "ग्रन्थसूची"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of individuals"
+msgstr "व्यक्तिहरूका ग्रन्थसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "[Unassigned]"
+msgstr "[अनिर्दिष्ट]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of anonymous & pseudonymous works"
+msgstr "अज्ञात तथा छद्मनाम कृतिहरूका ग्रन्थसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works from specific places"
+msgstr "विशिष्ट स्थानका कृतिहरूका ग्रन्थसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works on specific subjects"
+msgstr "विशिष्ट विषयमा आधारित कृतिहरूका ग्रन्थसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General subject catalogs"
+msgstr "सामान्य विषय सूचीपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Catalogs arranged by author, date, etc."
+msgstr "लेखक, मिति आदिका आधारमा मिलाइएका सूचीपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionary catalogs"
+msgstr "शब्दकोश सूचीपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Library & information sciences"
+msgstr "पुस्तकालय तथा सूचना विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Library relationships (with archives, information centers, etc.)"
+msgstr "पुस्तकालय सम्बन्ध (अभिलेखालय, सूचना केन्द्र आदिसँग)"
+
+#: LibraryExplorer/ddc.js
+msgid "Administration of physical plant"
+msgstr "भौतिक संयन्त्रको प्रशासन"
+
+#: LibraryExplorer/ddc.js
+msgid "Personnel management"
+msgstr "कर्मचारी व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Library operations"
+msgstr "पुस्तकालय सञ्चालन"
+
+#: LibraryExplorer/ddc.js
+msgid "Libraries for specific subjects"
+msgstr "विशिष्ट विषयका लागि पुस्तकालयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General libraries"
+msgstr "सामान्य पुस्तकालयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Reading & use of other information media"
+msgstr "पठन तथा अन्य सूचना माध्यमको प्रयोग"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias & books of facts"
+msgstr "विश्वकोश तथा तथ्य पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General encyclopedic works"
+msgstr "सामान्य विश्वकोशीय कृतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in American English"
+msgstr "अमेरिकी अंग्रेजीमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in English"
+msgstr "अंग्रेजीमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other Germanic languages"
+msgstr "अन्य जर्मेनिक भाषाहरूमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in French, Occitan, and Catalan"
+msgstr "फ्रान्सेली, ओक्सिटान, र कातालान भाषामा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Italian, Romanian, and related languages"
+msgstr "इटालियन, रोमानियाली, र सम्बन्धित भाषाहरूमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Spanish & Portuguese"
+msgstr "स्पेनिस तथा पोर्तुगिज भाषामा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Slavic languages"
+msgstr "स्लाभिक भाषाहरूमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Scandinavian languages"
+msgstr "स्क्यान्डिनेभियाली भाषाहरूमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other languages"
+msgstr "अन्य भाषाहरूमा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned (formerly Biographies)"
+msgstr "अनिर्दिष्ट (पहिले जीवनी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Magazines, journals & serials"
+msgstr "पत्रिका, जर्नल तथा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General serial publications"
+msgstr "सामान्य शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in American English"
+msgstr "अमेरिकी अंग्रेजीमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in English"
+msgstr "अंग्रेजीमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other Germanic languages"
+msgstr "अन्य जर्मेनिक भाषाहरूमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in French, Occitan, and Catalan"
+msgstr "फ्रान्सेली, ओक्सिटान, र कातालान भाषामा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Italian, Romanian, and related languages"
+msgstr "इटालियन, रोमानियाली, र सम्बन्धित भाषाहरूमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Spanish & Portuguese"
+msgstr "स्पेनिस तथा पोर्तुगिज भाषामा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Slavic languages"
+msgstr "स्लाभिक भाषाहरूमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Scandinavian languages"
+msgstr "स्क्यान्डिनेभियाली भाषाहरूमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other languages"
+msgstr "अन्य भाषाहरूमा शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations, organizations & museums"
+msgstr "संघ, संगठन तथा संग्रहालयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General organizations & museum science"
+msgstr "सामान्य संगठन तथा संग्रहालय विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in North America"
+msgstr "उत्तर अमेरिकामा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in British Isles; in England"
+msgstr "ब्रिटिस टापुहरूमा; इङ्ल्यान्डमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in central Europe; in Germany"
+msgstr "मध्य युरोपमा; जर्मनीमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in France & Monaco"
+msgstr "फ्रान्स तथा मोनाकोमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Italy & adjacent islands"
+msgstr "इटाली तथा नजिकका टापुहरूमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Iberian peninsula & adjacent islands"
+msgstr "आइबेरियाली प्रायद्वीप तथा नजिकका टापुहरूमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in eastern Europe; in Russia"
+msgstr "पूर्वी युरोपमा; रुसमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in other geographic areas"
+msgstr "अन्य भौगोलिक क्षेत्रहरूमा संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Museum science"
+msgstr "संग्रहालय विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism & publishing"
+msgstr "समाचार सञ्चार माध्यम, पत्रकारिता तथा प्रकाशन"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism, and publishing"
+msgstr "समाचार सञ्चार माध्यम, पत्रकारिता, र प्रकाशन"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in North America"
+msgstr "उत्तर अमेरिकामा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in British Isles; in England"
+msgstr "ब्रिटिस टापुहरूमा; इङ्ल्यान्डमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in central Europe; in Germany"
+msgstr "मध्य युरोपमा; जर्मनीमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in France & Monaco"
+msgstr "फ्रान्स तथा मोनाकोमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Italy & adjacent islands"
+msgstr "इटाली तथा नजिकका टापुहरूमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Iberian peninsula & adjacent islands"
+msgstr "आइबेरियाली प्रायद्वीप तथा नजिकका टापुहरूमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in eastern Europe; in Russia"
+msgstr "पूर्वी युरोपमा; रुसमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Scandinavia"
+msgstr "स्क्यान्डिनेभियामा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in other geographic areas"
+msgstr "अन्य भौगोलिक क्षेत्रहरूमा समाचारपत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Quotations"
+msgstr "उद्धरणहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General collections"
+msgstr "सामान्य सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in American English"
+msgstr "अमेरिकी अंग्रेजीमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in English"
+msgstr "अंग्रेजीमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other Germanic languages"
+msgstr "अन्य जर्मेनिक भाषाहरूमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in French, Occitan, Catalan"
+msgstr "फ्रान्सेली, ओक्सिटान, कातालानमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Italian, Romanian, & related languages"
+msgstr "इटालियन, रोमानियाली, र सम्बन्धित भाषाहरूमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Spanish & Portuguese"
+msgstr "स्पेनिस तथा पोर्तुगिज भाषामा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Slavic languages"
+msgstr "स्लाभिक भाषाहरूमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Scandinavian languages"
+msgstr "स्क्यान्डिनेभियाली भाषाहरूमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other languages"
+msgstr "अन्य भाषाहरूमा सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts & rare books"
+msgstr "हस्तलिपि तथा दुर्लभ पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts and rare books"
+msgstr "हस्तलिपि र दुर्लभ पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts"
+msgstr "हस्तलिपिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Block books"
+msgstr "ब्लक पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Incunabula"
+msgstr "इन्क्युनाबुला"
+
+#: LibraryExplorer/ddc.js
+msgid "Printed books"
+msgstr "मुद्रित पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for bindings"
+msgstr "बाइन्डिङका लागि उल्लेखनीय पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for illustrations"
+msgstr "चित्रहरूका लागि उल्लेखनीय पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for ownership or origin"
+msgstr "स्वामित्व वा उत्पत्तिका लागि उल्लेखनीय पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Prohibited works, forgeries, and hoaxes"
+msgstr "निषेधित कृतिहरू, जालसाजी, र धोका"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for format"
+msgstr "ढाँचाका लागि उल्लेखनीय पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & psychology"
+msgstr "दर्शनशास्त्र तथा मनोविज्ञान"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Philosophy"
+msgstr "दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Theory of philosophy"
+msgstr "दर्शनशास्त्रको सिद्धान्त"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany"
+msgstr "विविध"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries & encyclopedias"
+msgstr "शब्दकोश तथा विश्वकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications"
+msgstr "शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management"
+msgstr "संगठन तथा व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of philosophy"
+msgstr "शिक्षा, अनुसन्धान, दर्शनशास्त्रका सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Groups of people"
+msgstr "मानिसहरूका समूह"
+
+#: LibraryExplorer/ddc.js
+msgid "History & collected biography"
+msgstr "इतिहास तथा सङ्कलित जीवनी"
+
+#: LibraryExplorer/ddc.js
+msgid "Metaphysics"
+msgstr "तत्वमीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "Ontology"
+msgstr "सत्तामीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Methodology"
+msgstr "अब प्रयोगमा छैन—पहिले पद्धतिशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Cosmology (Philosophy of nature)"
+msgstr "ब्रह्माण्डविज्ञान (प्रकृतिको दर्शन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Space"
+msgstr "स्थान"
+
+#: LibraryExplorer/ddc.js
+msgid "Structure"
+msgstr "संरचना"
+
+#: LibraryExplorer/ddc.js
+msgid "Force and energy"
+msgstr "बल र ऊर्जा"
+
+#: LibraryExplorer/ddc.js
+msgid "Number and quantity"
+msgstr "संख्या र परिमाण"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology"
+msgstr "ज्ञानमीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology, causation, and humankind"
+msgstr "ज्ञानमीमांसा, कारणता, र मानवजाति"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology (Theory of knowledge)"
+msgstr "ज्ञानमीमांसा (ज्ञानको सिद्धान्त)"
+
+#: LibraryExplorer/ddc.js
+msgid "Causation"
+msgstr "कारणता"
+
+#: LibraryExplorer/ddc.js
+msgid "Determinism and indeterminism"
+msgstr "नियतिवाद र अनियतिवाद"
+
+#: LibraryExplorer/ddc.js
+msgid "Teleology"
+msgstr "प्रयोजनमीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Infinity"
+msgstr "अब प्रयोगमा छैन—पहिले अनन्तता"
+
+#: LibraryExplorer/ddc.js
+msgid "The self"
+msgstr "स्वयं"
+
+#: LibraryExplorer/ddc.js
+msgid "The unconscious & the subconscious"
+msgstr "अचेतन तथा अर्धचेतन"
+
+#: LibraryExplorer/ddc.js
+msgid "Humankind"
+msgstr "मानवजाति"
+
+#: LibraryExplorer/ddc.js
+msgid "Origin & destiny of individual souls"
+msgstr "व्यक्तिगत आत्माको उत्पत्ति र नियति"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychology & occultism"
+msgstr "परामनोविज्ञान तथा गूढ विद्या"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychological and occult methods for achieving well-being, happiness, success"
+msgstr "कल्याण, सुख, र सफलता प्राप्त गर्ने परामनोवैज्ञानिक तथा गूढ विधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental derangements"
+msgstr "अब प्रयोगमा छैन—पहिले मानसिक विकार"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in parapsychology & occultism"
+msgstr "परामनोविज्ञान तथा गूढ विद्यामा विशिष्ट विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mesmerism & Clairvoyance"
+msgstr "अब प्रयोगमा छैन—पहिले सम्मोहनविद्या तथा दूरदृष्टि"
+
+#: LibraryExplorer/ddc.js
+msgid "Dreams & mysteries"
+msgstr "सपना तथा रहस्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental characteristics"
+msgstr "अब प्रयोगमा छैन—पहिले मानसिक विशेषताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Divinatory graphology"
+msgstr "हस्तलेख भविष्यवाणी विद्या"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiognomy"
+msgstr "मुखाकृति विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Phrenology"
+msgstr "कपाल विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical schools of thought"
+msgstr "दार्शनिक विचारधाराहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific philosophical schools and viewpoints"
+msgstr "विशिष्ट दार्शनिक विचारधारा र दृष्टिकोणहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Idealism & related systems & doctrines"
+msgstr "आदर्शवाद तथा सम्बन्धित प्रणाली र सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Critical philosophy"
+msgstr "समालोचनात्मक दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Bergsonism & intuitionism"
+msgstr "बर्गसनवाद तथा अन्तर्ज्ञानवाद"
+
+#: LibraryExplorer/ddc.js
+msgid "Humanism & related systems & doctrines"
+msgstr "मानवतावाद तथा सम्बन्धित प्रणाली र सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensationalism"
+msgstr "संवेदनावाद"
+
+#: LibraryExplorer/ddc.js
+msgid "Naturalism & related systems & doctrines"
+msgstr "प्रकृतिवाद तथा सम्बन्धित प्रणाली र सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Pantheism & related systems & doctrines"
+msgstr "सर्वेश्वरवाद तथा सम्बन्धित प्रणाली र सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Dogmatism, eclecticism, liberalism, syncretism, & traditionalism"
+msgstr "हठधर्मिता, उदारचयनवाद, उदारवाद, समन्वयवाद, र परम्परावाद"
+
+#: LibraryExplorer/ddc.js
+msgid "Other philosophical systems & doctrines"
+msgstr "अन्य दार्शनिक प्रणाली र सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Psychology"
+msgstr "मनोविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Intellect"
+msgstr "अब प्रयोगमा छैन—पहिले बुद्धि"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensory perception, movement, emotions, & physiological drives"
+msgstr "इन्द्रिय बोध, चाल, भावना, र शारीरिक प्रेरणाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Conscious mental processes & intelligence"
+msgstr "सचेत मानसिक प्रक्रिया र बुद्धिमत्ता"
+
+#: LibraryExplorer/ddc.js
+msgid "Subconscious & altered states & processes"
+msgstr "अर्धचेतन तथा परिवर्तित अवस्था र प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Differential & developmental psychology"
+msgstr "भिन्नता तथा विकासात्मक मनोविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Comparative psychology"
+msgstr "तुलनात्मक मनोविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Emotions"
+msgstr "अब प्रयोगमा छैन—पहिले भावनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied psychology"
+msgstr "अनुप्रयुक्त मनोविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Will"
+msgstr "अब प्रयोगमा छैन—पहिले इच्छाशक्ति"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical logic"
+msgstr "दार्शनिक तर्कशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Induction"
+msgstr "आगमन"
+
+#: LibraryExplorer/ddc.js
+msgid "Deduction"
+msgstr "निगमन"
+
+#: LibraryExplorer/ddc.js
+msgid "164 Not assigned or no longer used"
+msgstr "164 निर्दिष्ट छैन वा अब प्रयोगमा छैन"
+
+#: LibraryExplorer/ddc.js
+msgid "Fallacies & sources of error"
+msgstr "भ्रम तथा त्रुटिका स्रोतहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Syllogisms"
+msgstr "न्यायवाक्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Hypotheses"
+msgstr "परिकल्पनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Argument & persuasion"
+msgstr "तर्क तथा अनुनय"
+
+#: LibraryExplorer/ddc.js
+msgid "Analogy"
+msgstr "सादृश्य"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Ethics"
+msgstr "नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics (Moral philosophy)"
+msgstr "नैतिकता (नैतिक दर्शन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethical systems"
+msgstr "नैतिक प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Political ethics"
+msgstr "राजनीतिक नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of family relationships"
+msgstr "पारिवारिक सम्बन्धको नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Occupational ethics"
+msgstr "व्यावसायिक नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of recreation, leisure, public performances, communication"
+msgstr "मनोरञ्जन, फुर्सद, सार्वजनिक प्रस्तुति, सञ्चारको नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of sex & reproduction"
+msgstr "यौन तथा प्रजननको नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of social relations"
+msgstr "सामाजिक सम्बन्धको नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of consumption"
+msgstr "उपभोगको नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Other ethical norms"
+msgstr "अन्य नैतिक मापदण्डहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, & Eastern philosophy"
+msgstr "प्राचीन, मध्ययुगीन, तथा पूर्वीय दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, eastern philosophy"
+msgstr "प्राचीन, मध्ययुगीन, पूर्वीय दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Eastern philosophy"
+msgstr "पूर्वीय दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Pre-Socratic Greek philosophies"
+msgstr "सुकरातपूर्व ग्रीक दर्शनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Sophistic, Socratic, related Greek philosophies"
+msgstr "सोफिस्ट, सुकरातीय, र सम्बन्धित ग्रीक दर्शनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Platonic philosophy"
+msgstr "प्लेटोनिक दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Aristotelian philosophy"
+msgstr "अरस्तूवादी दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Skeptic & Neoplatonic philosophies"
+msgstr "संशयवादी तथा नवप्लेटोनिक दर्शनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Epicurean philosophy"
+msgstr "एपिक्युरियन दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Stoic philosophy"
+msgstr "स्टोइक दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Medieval Western philosophy"
+msgstr "मध्ययुगीन पश्चिमी दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western philosophy (19th-century, 20th-century)"
+msgstr "आधुनिक पश्चिमी दर्शन (19औं शताब्दी, 20औं शताब्दी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western & other noneastern philosophy"
+msgstr "आधुनिक पश्चिमी तथा अन्य गैर-पूर्वीय दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the United States and Canada"
+msgstr "संयुक्त राज्य अमेरिका तथा क्यानाडाको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the British Isles"
+msgstr "ब्रिटिस टापुहरूको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Germany and Austria"
+msgstr "जर्मनी तथा अस्ट्रियाको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of France"
+msgstr "फ्रान्सको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Italy"
+msgstr "इटालीको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Spain and Portugal"
+msgstr "स्पेन तथा पोर्तुगलको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Russia"
+msgstr "रुसको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Scandinavia & Finland"
+msgstr "स्क्यान्डिनेभिया तथा फिनल्यान्डको दर्शन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy in other geographic areas"
+msgstr "अन्य भौगोलिक क्षेत्रहरूमा दर्शन"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Religion"
+msgstr "धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious mythology, general classes of religion, interreligious relations and attitudes, social theology"
+msgstr "धार्मिक पौराणिक कथा, धर्मका सामान्य वर्गहरू, अन्तरधार्मिक सम्बन्ध र दृष्टिकोण, सामाजिक धर्मशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrines"
+msgstr "सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship and other practices"
+msgstr "सार्वजनिक पूजा र अन्य अभ्यासहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious experience, life, practice"
+msgstr "धार्मिक अनुभव, जीवन, आचरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious ethics"
+msgstr "धार्मिक नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Leaders and organization"
+msgstr "नेतृत्व र संगठन"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions and religious education"
+msgstr "मिसन र धार्मिक शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Sources"
+msgstr "स्रोतहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Sects and reform movements"
+msgstr "सम्प्रदाय र सुधार आन्दोलन"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of religion"
+msgstr "धर्मको दर्शन तथा सिद्धान्त"
+
+#: LibraryExplorer/ddc.js
+msgid "Concepts of God"
+msgstr "ईश्वरका अवधारणाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Existence, ways of knowing God, attributes of God"
+msgstr "अस्तित्व, ईश्वरलाई चिन्ने तरिकाहरू, ईश्वरका गुणहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Creation"
+msgstr "सृष्टि"
+
+#: LibraryExplorer/ddc.js
+msgid "Theodicy"
+msgstr "धर्मन्याय"
+
+#: LibraryExplorer/ddc.js
+msgid "Science & religion"
+msgstr "विज्ञान तथा धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Evil"
+msgstr "अब प्रयोगमा छैन—पहिले दुष्टता"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prayer"
+msgstr "अब प्रयोगमा छैन—पहिले प्रार्थना"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Analogies"
+msgstr "अब प्रयोगमा छैन—पहिले सादृश्यहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "The Bible"
+msgstr "बाइबल"
+
+#: LibraryExplorer/ddc.js
+msgid "Bible"
+msgstr "बाइबल"
+
+#: LibraryExplorer/ddc.js
+msgid "Old Testament (Tanakh)"
+msgstr "पुरानो नियम (तनाख)"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical books of Old Testament"
+msgstr "पुरानो नियमका ऐतिहासिक पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Poetic books of Old Testament"
+msgstr "पुरानो नियमका काव्य पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Prophetic books of Old Testament"
+msgstr "पुरानो नियमका भविष्यवाणी पुस्तकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "New Testament"
+msgstr "नयाँ नियम"
+
+#: LibraryExplorer/ddc.js
+msgid "Gospels & Acts"
+msgstr "सुसमाचार तथा प्रेरितहरूका कामहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistles"
+msgstr "पत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Revelation (Apocalypse)"
+msgstr "प्रकाश (एपोकालिप्स)"
+
+#: LibraryExplorer/ddc.js
+msgid "Apocrypha, pseudepigrapha, & intertestamental works"
+msgstr "एपोक्रिफा, स्युडेपिग्राफा, तथा अन्तर-नियम कृतिहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Christianity"
+msgstr "ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "God"
+msgstr "ईश्वर"
+
+#: LibraryExplorer/ddc.js
+msgid "Jesus Christ & his family"
+msgstr "येशू ख्रीष्ट तथा उहाँको परिवार"
+
+#: LibraryExplorer/ddc.js
+msgid "Salvation & grace"
+msgstr "मुक्ति तथा अनुग्रह"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual beings"
+msgstr "आध्यात्मिक प्राणीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Eschatology"
+msgstr "अन्तकालमीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Future state"
+msgstr "अब प्रयोगमा छैन—पहिले भविष्य अवस्था"
+
+#: LibraryExplorer/ddc.js
+msgid "Creeds, confessions of faith, covenants, & catechisms"
+msgstr "पन्थसूत्र, आस्था स्वीकृतिहरू, प्रतिज्ञाहरू, तथा धर्मशिक्षाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Apologetics & polemics"
+msgstr "धर्मरक्षा तथा खण्डनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian practice & observance"
+msgstr "ईसाई आचरण तथा पालन"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian moral and devotional theology"
+msgstr "ईसाई नैतिक र भक्ति धर्मशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian ethics"
+msgstr "ईसाई नैतिकता"
+
+#: LibraryExplorer/ddc.js
+msgid "Devotional literature"
+msgstr "भक्ति साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Evangelistic writings for individuals and families"
+msgstr "व्यक्ति र परिवारहरूका लागि सुसमाचार प्रचार रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious fiction"
+msgstr "अब प्रयोगमा छैन—पहिले धार्मिक कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Hymnology"
+msgstr "अब प्रयोगमा छैन—पहिले भजनविद्या"
+
+#: LibraryExplorer/ddc.js
+msgid "Use of art in Christianity"
+msgstr "ईसाई धर्ममा कलाको प्रयोग"
+
+#: LibraryExplorer/ddc.js
+msgid "Church furnishings & related articles"
+msgstr "चर्चको सजावट तथा सम्बन्धित सामानहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian experience, practice, life"
+msgstr "ईसाई अनुभव, आचरण, जीवन"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian observances in family life"
+msgstr "पारिवारिक जीवनमा ईसाई पालन"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian orders & local church"
+msgstr "ईसाई धार्मिक संघ तथा स्थानीय चर्च"
+
+#: LibraryExplorer/ddc.js
+msgid "Local Christian church and Christian religious orders"
+msgstr "स्थानीय ईसाई चर्च तथा ईसाई धार्मिक संघ"
+
+#: LibraryExplorer/ddc.js
+msgid "Preaching (Homiletics)"
+msgstr "प्रवचन (उपदेशविद्या)"
+
+#: LibraryExplorer/ddc.js
+msgid "Texts of sermons"
+msgstr "प्रवचनका पाठहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral office and work (Pastoral theology)"
+msgstr "पास्टरीय पद तथा कार्य (पास्टरीय धर्मशास्त्र)"
+
+#: LibraryExplorer/ddc.js
+msgid "Parish administration"
+msgstr "पल्ली प्रशासन"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations & orders"
+msgstr "धार्मिक मण्डलीहरू तथा संघहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious societies"
+msgstr "अब प्रयोगमा छैन—पहिले धार्मिक समितिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial schools, libraries, etc."
+msgstr "अब प्रयोगमा छैन—पहिले पल्ली विद्यालय, पुस्तकालय आदि"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial medicine"
+msgstr "अब प्रयोगमा छैन—पहिले पल्ली चिकित्सा"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral care of families, of specific groups of people"
+msgstr "परिवार तथा विशिष्ट समूहहरूको पास्टरीय हेरचाह"
+
+#: LibraryExplorer/ddc.js
+msgid "Social & ecclesiastical theology"
+msgstr "सामाजिक तथा चर्च-सम्बन्धी धर्मशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian social and ecclesiastical theology"
+msgstr "ईसाई सामाजिक र चर्च-सम्बन्धी धर्मशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Social theology and interreligious relations and attitudes"
+msgstr "सामाजिक धर्मशास्त्र तथा अन्तरधार्मिक सम्बन्ध र दृष्टिकोण"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecclesiology"
+msgstr "चर्चमीमांसा"
+
+#: LibraryExplorer/ddc.js
+msgid "Days, times, places of religious observance"
+msgstr "धार्मिक पालनका दिन, समय, स्थानहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship"
+msgstr "सार्वजनिक पूजा"
+
+#: LibraryExplorer/ddc.js
+msgid "Sacraments, other rites & acts"
+msgstr "संस्कार, अन्य विधि तथा कृत्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions"
+msgstr "मिसनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations for religious work"
+msgstr "धार्मिक कार्यका लागि संघहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious education"
+msgstr "धार्मिक शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual renewal"
+msgstr "आध्यात्मिक नवीकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity"
+msgstr "ईसाई धर्मको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography of Christianity"
+msgstr "ईसाई धर्मको इतिहास, भौगोलिक विवरण, जीवनी"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations and orders in church history"
+msgstr "चर्च इतिहासमा धार्मिक मण्डली तथा संघहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Persecutions in church history"
+msgstr "चर्च इतिहासमा उत्पीडन"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrinal controversies and heresies in general church history"
+msgstr "सामान्य चर्च इतिहासमा सैद्धान्तिक विवाद तथा मतभेद"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Europe"
+msgstr "युरोपमा ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Asia"
+msgstr "एसियामा ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Africa"
+msgstr "अफ्रिकामा ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in North America"
+msgstr "उत्तर अमेरिकामा ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in South America"
+msgstr "दक्षिण अमेरिकामा ईसाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity in other areas"
+msgstr "अन्य क्षेत्रहरूमा ईसाई धर्मको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian denominations"
+msgstr "ईसाई सम्प्रदायहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Denominations and sects of Christian church"
+msgstr "ईसाई चर्चका सम्प्रदाय तथा पन्थहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Early church & Eastern churches"
+msgstr "प्रारम्भिक चर्च तथा पूर्वी चर्चहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Roman Catholic Church"
+msgstr "रोमन क्याथोलिक चर्च"
+
+#: LibraryExplorer/ddc.js
+msgid "Anglican churches"
+msgstr "एङ्ग्लिकन चर्चहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Protestant denominations of Continental origin & related body"
+msgstr "महाद्वीपीय मूलका प्रोटेस्टेन्ट सम्प्रदाय तथा सम्बन्धित निकाय"
+
+#: LibraryExplorer/ddc.js
+msgid "Presbyterian churches, Reformed churches centered in America, Congregational churches"
+msgstr "प्रेस्बिटेरियन चर्च, अमेरिका-केन्द्रित सुधारवादी चर्च, कंग्रिगेशनल चर्च"
+
+#: LibraryExplorer/ddc.js
+msgid "Baptist, Restoration Movement, Adventist churches"
+msgstr "ब्याप्टिस्ट, पुनर्स्थापना आन्दोलन, एडभेन्टिस्ट चर्च"
+
+#: LibraryExplorer/ddc.js
+msgid "Methodist churches; churches related to Methodism"
+msgstr "मेथोडिस्ट चर्च; मेथोडिज्मसँग सम्बन्धित चर्चहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Unitarian"
+msgstr "अब प्रयोगमा छैन—पहिले युनिटेरियन"
+
+#: LibraryExplorer/ddc.js
+msgid "Other denominations & sects"
+msgstr "अन्य सम्प्रदाय तथा पन्थहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other religions"
+msgstr "अन्य धर्महरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Comparative religion"
+msgstr "अब प्रयोगमा छैन—पहिले तुलनात्मक धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical religion (Greek & Roman religion)"
+msgstr "शास्त्रीय धर्म (ग्रीक तथा रोमन धर्म)"
+
+#: LibraryExplorer/ddc.js
+msgid "Germanic religion"
+msgstr "जर्मेनिक धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions of Indic origin"
+msgstr "भारतीय मूलका धर्महरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Zoroastrianism (Mazdaism, Parseeism)"
+msgstr "पारसी धर्म (जरथुस्त्र धर्म, मज्दावाद)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Judaism"
+msgstr "यहूदी धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Islam, Bábism & Bahá'í Faith"
+msgstr "इस्लाम, बाबी धर्म तथा बहाई धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mormonism"
+msgstr "अब प्रयोगमा छैन—पहिले मर्मन धर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions not provided for elsewhere"
+msgstr "अन्यत्र समावेश नगरिएका धर्महरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences"
+msgstr "सामाजिक विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences, sociology & anthropology"
+msgstr "सामाजिक विज्ञान, समाजशास्त्र तथा मानवशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Sociology & anthropology"
+msgstr "समाजशास्त्र तथा मानवशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Social interaction"
+msgstr "सामाजिक अन्तरक्रिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Social processes"
+msgstr "सामाजिक प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Factors affecting social behavior"
+msgstr "सामाजिक व्यवहारलाई प्रभाव पार्ने कारकहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Culture & institutions"
+msgstr "संस्कृति तथा संस्थाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Communities"
+msgstr "समुदायहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Polygraphy"
+msgstr "अब प्रयोगमा छैन—पहिले बहुलेखनविद्या"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly History of sociology"
+msgstr "अब प्रयोगमा छैन—पहिले समाजशास्त्रको इतिहास"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Statistics"
+msgstr "तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections of general statistics"
+msgstr "सामान्य तथ्याङ्कका सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Theory and methods"
+msgstr "अब प्रयोगमा छैन—पहिले सिद्धान्त र विधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Population"
+msgstr "अब प्रयोगमा छैन—पहिले जनसंख्या"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Special topics"
+msgstr "अब प्रयोगमा छैन—पहिले विशेष विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Europe"
+msgstr "युरोपको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Asia"
+msgstr "एसियाको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Africa"
+msgstr "अफ्रिकाको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of North America"
+msgstr "उत्तर अमेरिकाको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of South America"
+msgstr "दक्षिण अमेरिकाको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica"
+msgstr "अष्ट्रेलेसिया, प्रशान्त महासागरका टापुहरू, एट्लान्टिक महासागरका टापुहरू, आर्कटिक टापुहरू, अन्टार्कटिकाको सामान्य तथ्याङ्क"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science"
+msgstr "राजनीति विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science (Politics & government)"
+msgstr "राजनीति विज्ञान (राजनीति तथा सरकार)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems of governments & states"
+msgstr "सरकार तथा राज्यका प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Relation of state to organized groups & their members"
+msgstr "राज्यको संगठित समूह तथा तिनका सदस्यहरूसँगको सम्बन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil & political rights"
+msgstr "नागरिक तथा राजनीतिक अधिकारहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "The political process"
+msgstr "राजनीतिक प्रक्रिया"
+
+#: LibraryExplorer/ddc.js
+msgid "International migration & colonization"
+msgstr "अन्तर्राष्ट्रिय बसाइँसराइ तथा औपनिवेशीकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Slavery & emancipation"
+msgstr "दासता तथा मुक्ति"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "International relations"
+msgstr "अन्तर्राष्ट्रिय सम्बन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "The legislative process"
+msgstr "व्यवस्थापिका प्रक्रिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Not assigned or no longer used"
+msgstr "निर्दिष्ट छैन वा अब प्रयोगमा छैन"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics"
+msgstr "अर्थशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor economics"
+msgstr "श्रम अर्थशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Financial economics"
+msgstr "वित्तीय अर्थशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics of land & energy"
+msgstr "भूमि तथा ऊर्जाको अर्थशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Cooperatives"
+msgstr "सहकारी संस्थाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Socialism & related systems"
+msgstr "समाजवाद तथा सम्बन्धित प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Public finance"
+msgstr "सार्वजनिक वित्त"
+
+#: LibraryExplorer/ddc.js
+msgid "International economics"
+msgstr "अन्तर्राष्ट्रिय अर्थशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Production"
+msgstr "उत्पादन"
+
+#: LibraryExplorer/ddc.js
+msgid "Macroeconomics & related topics"
+msgstr "समष्टि अर्थशास्त्र तथा सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law"
+msgstr "कानून"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law of nations"
+msgstr "राष्ट्रहरूको कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Constitutional & administrative law"
+msgstr "संवैधानिक तथा प्रशासनिक कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Military, defense, public property, public finance, tax, commerce (trade), industrial law"
+msgstr "सैनिक, सुरक्षा, सार्वजनिक सम्पत्ति, सार्वजनिक वित्त, कर, वाणिज्य (व्यापार), औद्योगिक कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor, social service, education, cultural law"
+msgstr "श्रम, सामाजिक सेवा, शिक्षा, सांस्कृतिक कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminal law"
+msgstr "फौजदारी कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Private law"
+msgstr "निजी कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Procedure & courts"
+msgstr "कार्यविधि तथा अदालतहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Laws, regulations, cases"
+msgstr "कानून, नियमावली, मुद्दाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Law of specific jurisdictions, areas, socioeconomic regions, regional intergovernmental organizations"
+msgstr "विशिष्ट अधिकारक्षेत्र, क्षेत्र, सामाजिक-आर्थिक क्षेत्र, क्षेत्रीय अन्तरसरकारी संगठनहरूको कानून"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration & military science"
+msgstr "लोक प्रशासन तथा सैनिक विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration"
+msgstr "लोक प्रशासन"
+
+#: LibraryExplorer/ddc.js
+msgid "General considerations of public administration"
+msgstr "लोक प्रशासनका सामान्य विचारहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields of public administration"
+msgstr "लोक प्रशासनका विशिष्ट क्षेत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration of economy & environment"
+msgstr "अर्थतन्त्र तथा वातावरणको लोक प्रशासन"
+
+#: LibraryExplorer/ddc.js
+msgid "Military science"
+msgstr "सैनिक विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Foot forces & warfare"
+msgstr "पैदल सेना तथा युद्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Mounted forces & warfare"
+msgstr "घोडचढी सेना तथा युद्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Air & other specialized forces & warfare; engineering & related services"
+msgstr "हवाई तथा अन्य विशिष्ट सेना र युद्ध; इन्जिनियरिङ तथा सम्बन्धित सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Sea forces & warfare"
+msgstr "नौसेना तथा युद्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & social services"
+msgstr "सामाजिक समस्या तथा सामाजिक सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services; associations"
+msgstr "सामाजिक समस्या तथा सेवाहरू; संघहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services"
+msgstr "सामाजिक समस्या तथा सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems of & services to groups of people"
+msgstr "मानिसहरूका समूहका सामाजिक समस्या र तिनका लागि सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other social problems & services"
+msgstr "अन्य सामाजिक समस्या तथा सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminology"
+msgstr "अपराधशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Penal & related institutions"
+msgstr "दण्ड तथा सम्बन्धित संस्थाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Secret associations & societies"
+msgstr "गुप्त संघ तथा समाजहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "General clubs"
+msgstr "सामान्य क्लबहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Insurance"
+msgstr "बीमा"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations"
+msgstr "संघहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Education"
+msgstr "शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Schools & their activities; special education"
+msgstr "विद्यालय तथा तिनका क्रियाकलाप; विशेष शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Primary education (elementary education)"
+msgstr "प्राथमिक शिक्षा (आधारभूत शिक्षा)"
+
+#: LibraryExplorer/ddc.js
+msgid "Secondary education"
+msgstr "माध्यमिक शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Adult education"
+msgstr "वयस्क शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Curricula"
+msgstr "पाठ्यक्रमहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Education of women"
+msgstr "अब प्रयोगमा छैन—पहिले महिला शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Ethical education"
+msgstr "अब प्रयोगमा छैन—पहिले नैतिक शिक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Higher education (Tertiary education)"
+msgstr "उच्च शिक्षा (तृतीयक शिक्षा)"
+
+#: LibraryExplorer/ddc.js
+msgid "Public policy issues in education"
+msgstr "शिक्षामा सार्वजनिक नीति मुद्दाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, & transportation"
+msgstr "वाणिज्य, सञ्चार, तथा यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, transportation"
+msgstr "वाणिज्य, सञ्चार, यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce (Trade)"
+msgstr "वाणिज्य (व्यापार)"
+
+#: LibraryExplorer/ddc.js
+msgid "International commerce (Foreign trade)"
+msgstr "अन्तर्राष्ट्रिय वाणिज्य (विदेश व्यापार)"
+
+#: LibraryExplorer/ddc.js
+msgid "Postal communication"
+msgstr "हुलाक सञ्चार"
+
+#: LibraryExplorer/ddc.js
+msgid "Railroad transportation"
+msgstr "रेल यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Inland waterway & ferry transportation"
+msgstr "अन्तर्देशीय जलमार्ग तथा डुङ्गा यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Water, air, space transportation"
+msgstr "जल, हवाई, अन्तरिक्ष यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Transportation"
+msgstr "यातायात"
+
+#: LibraryExplorer/ddc.js
+msgid "Metrology & standardization"
+msgstr "मापविज्ञान तथा मानकीकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, & folklore"
+msgstr "रीतिरिवाज, शिष्टाचार, तथा लोककथा"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, folklore"
+msgstr "रीतिरिवाज, शिष्टाचार, लोककथा"
+
+#: LibraryExplorer/ddc.js
+msgid "Costume & personal appearance"
+msgstr "पोशाक तथा व्यक्तिगत रूपरङ्ग"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of life cycle & domestic life"
+msgstr "जीवनचक्र तथा घरेलु जीवनका रीतिरिवाज"
+
+#: LibraryExplorer/ddc.js
+msgid "Death customs"
+msgstr "मृत्यु सम्बन्धी रीतिरिवाज"
+
+#: LibraryExplorer/ddc.js
+msgid "General customs"
+msgstr "सामान्य रीतिरिवाज"
+
+#: LibraryExplorer/ddc.js
+msgid "Etiquette (Manners)"
+msgstr "शिष्टाचार (आचरण)"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Women's position and treatment"
+msgstr "अब प्रयोगमा छैन—पहिले महिलाको स्थिति तथा व्यवहार"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly outcast studies"
+msgstr "अब प्रयोगमा छैन—पहिले बहिष्कृत अध्ययन"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Folklore"
+msgstr "लोककथा"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of war & diplomacy"
+msgstr "युद्ध तथा कूटनीतिका रीतिरिवाज"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory; international languages"
+msgstr "दर्शन तथा सिद्धान्त; अन्तर्राष्ट्रिय भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances"
+msgstr "शब्दकोश, विश्वकोश, शब्दसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics of language"
+msgstr "भाषाका विशेष विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics"
+msgstr "शिक्षा, अनुसन्धान, सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Geographic treatment & biography"
+msgstr "भौगोलिक विवरण तथा जीवनी"
+
+#: LibraryExplorer/ddc.js
+msgid "Linguistics"
+msgstr "भाषाविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems of standard forms of languages"
+msgstr "भाषाका मानक रूपहरूका लेखन प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard forms of languages"
+msgstr "भाषाका मानक रूपहरूको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard forms of languages"
+msgstr "भाषाका मानक रूपहरूका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Phonology & phonetics of standard forms of languages"
+msgstr "भाषाका मानक रूपहरूको ध्वनिविज्ञान तथा स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard forms of languages"
+msgstr "भाषाका मानक रूपहरूको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prosody"
+msgstr "अब प्रयोगमा छैन—पहिले छन्दशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Dialectology & historical linguistics"
+msgstr "बोलीविज्ञान तथा ऐतिहासिक भाषाविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard usage (Prescriptive linguistics)"
+msgstr "मानक प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sign languages"
+msgstr "सङ्केत भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English languages"
+msgstr "अंग्रेजी तथा पुरानो अंग्रेजी भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon)"
+msgstr "अंग्रेजी तथा पुरानो अंग्रेजी (एङ्ग्लो-स्याक्सन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing system, phonology, phonetics of standard English"
+msgstr "मानक अंग्रेजीको लेखन प्रणाली, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard English"
+msgstr "मानक अंग्रेजीको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard English"
+msgstr "मानक अंग्रेजीका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English thesauruses"
+msgstr "अब प्रयोगमा छैन—पहिले अंग्रेजी थिसारस"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard English"
+msgstr "मानक अंग्रेजीको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English prosodies"
+msgstr "अब प्रयोगमा छैन—पहिले अंग्रेजी छन्दशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographical variations, modern nongeographic variations of English"
+msgstr "अंग्रेजीका ऐतिहासिक तथा भौगोलिक विविधताहरू, आधुनिक गैर-भौगोलिक विविधताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard English usage (Prescriptive linguistics)"
+msgstr "मानक अंग्रेजी प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon)"
+msgstr "पुरानो अंग्रेजी (एङ्ग्लो-स्याक्सन)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related languages"
+msgstr "जर्मन तथा सम्बन्धित भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "German and related languages"
+msgstr "जर्मन र सम्बन्धित भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard German"
+msgstr "मानक जर्मनका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard German"
+msgstr "मानक जर्मनको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard German"
+msgstr "मानक जर्मनका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard German"
+msgstr "मानक जर्मनको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of German"
+msgstr "जर्मनका ऐतिहासिक तथा भौगोलिक विविधताहरू, आधुनिक गैर-भौगोलिक विविधताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard German usage (Prescriptive linguistics)"
+msgstr "मानक जर्मन प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic languages"
+msgstr "अन्य जर्मेनिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related languages"
+msgstr "फ्रान्सेली तथा सम्बन्धित भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related Romance languages"
+msgstr "फ्रान्सेली तथा सम्बन्धित रोमान्स भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard French"
+msgstr "मानक फ्रान्सेलीका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard French"
+msgstr "मानक फ्रान्सेलीको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard French"
+msgstr "मानक फ्रान्सेलीका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard French"
+msgstr "मानक फ्रान्सेलीको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical and geographic variations, modern nongeographic variations of French"
+msgstr "फ्रान्सेलीका ऐतिहासिक तथा भौगोलिक विविधताहरू, आधुनिक गैर-भौगोलिक विविधताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard French usage (Prescriptive linguistics)"
+msgstr "मानक फ्रान्सेली प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan Catalan, Franco-Provençal"
+msgstr "ओक्सिटान कातालान, फ्रान्को-प्रोभेन्साल"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related languages"
+msgstr "इटालियन, रोमानियाली, तथा सम्बन्धित भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "इटालियन, डालमेसियाली, रोमानियाली, रेसियाली, सार्डिनियाली, कोर्सिकाली"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Italian"
+msgstr "मानक इटालियनका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Italian"
+msgstr "मानक इटालियनको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Italian"
+msgstr "मानक इटालियनका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Italian"
+msgstr "मानक इटालियनको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Italian"
+msgstr "इटालियनका ऐतिहासिक तथा भौगोलिक विविधताहरू, आधुनिक गैर-भौगोलिक विविधताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Italian usage (Prescriptive linguistics)"
+msgstr "मानक इटालियन प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "रोमानियाली, रेसियाली, सार्डिनियाली, कोर्सिकाली"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician"
+msgstr "स्पेनिस, पोर्तुगिज, ग्यालिसियाली"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Spanish"
+msgstr "मानक स्पेनिसका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Spanish"
+msgstr "मानक स्पेनिसको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Spanish"
+msgstr "मानक स्पेनिसका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Spanish"
+msgstr "मानक स्पेनिसको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Spanish"
+msgstr "स्पेनिसका ऐतिहासिक तथा भौगोलिक विविधताहरू, आधुनिक गैर-भौगोलिक विविधताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Spanish usage (Prescriptive linguistics)"
+msgstr "मानक स्पेनिस प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/code.py search-modal/constants.js
+msgid "Portuguese"
+msgstr "पोर्तुगाली"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic languages"
+msgstr "ल्याटिन तथा इटालिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & related Italic languages"
+msgstr "ल्याटिन तथा सम्बन्धित इटालिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Latin"
+msgstr "शास्त्रीय ल्याटिनका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Latin"
+msgstr "शास्त्रीय ल्याटिनको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Latin"
+msgstr "शास्त्रीय ल्याटिनका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Latin"
+msgstr "शास्त्रीय ल्याटिनको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Old, postclassical, Vulgar Latin"
+msgstr "प्राचीन, उत्तर-शास्त्रीय, अपभ्रंश ल्याटिन"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Latin usage (Prescriptive linguistics)"
+msgstr "शास्त्रीय ल्याटिन प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Italic languages"
+msgstr "अन्य इटालिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek languages"
+msgstr "शास्त्रीय तथा आधुनिक ग्रीक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek & related Hellenic languages"
+msgstr "शास्त्रीय ग्रीक तथा सम्बन्धित हेलेनिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Greek"
+msgstr "शास्त्रीय ग्रीकका लेखन प्रणालीहरू, ध्वनिविज्ञान, स्वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Greek"
+msgstr "शास्त्रीय ग्रीकको व्युत्पत्तिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Greek"
+msgstr "शास्त्रीय ग्रीकका शब्दकोशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Greek"
+msgstr "शास्त्रीय ग्रीकको व्याकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Preclassical & postclassical Greek"
+msgstr "पूर्व-शास्त्रीय तथा उत्तर-शास्त्रीय ग्रीक"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek usage (Prescriptive linguistics)"
+msgstr "शास्त्रीय ग्रीक प्रयोग (निर्देशात्मक भाषाविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Hellenic languages"
+msgstr "अन्य हेलेनिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other languages"
+msgstr "अन्य भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic languages"
+msgstr "पूर्वी इन्डो-युरोपेली तथा सेल्टिक भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic languages"
+msgstr "अफ्रिकी-एसियाली भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic languages"
+msgstr "गैर-सेमेटिक अफ्रिकी-एसियाली भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Altic, Uralic, Hyperborean, Dravidian languages, miscellaneous languages of south Asia"
+msgstr "अल्टाइक, युरालिक, हाइपरबोरियाली, द्रविड भाषाहरू, दक्षिण एसियाका विविध भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Languages of East & Southeast Asia"
+msgstr "पूर्वी तथा दक्षिणपूर्वी एसियाका भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "African languages"
+msgstr "अफ्रिकी भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "North American native languages"
+msgstr "उत्तर अमेरिकाका आदिवासी भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "South American native languages"
+msgstr "दक्षिण अमेरिकाका आदिवासी भाषाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Austronesian languages of Oceania, Austronesian languages, miscellaneous languages"
+msgstr "ओसियानियाका गैर-अष्ट्रोनेसियाली भाषाहरू, अष्ट्रोनेसियाली भाषाहरू, विविध भाषाहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Science"
+msgstr "विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural sciences & mathematics"
+msgstr "प्राकृतिक विज्ञान तथा गणित"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory"
+msgstr "दर्शन तथा सिद्धान्त"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history"
+msgstr "प्रकृति इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography"
+msgstr "इतिहास, भौगोलिक विवरण, जीवनी"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Mathematics"
+msgstr "गणित"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles of mathematics"
+msgstr "गणितका सामान्य सिद्धान्तहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Algebra"
+msgstr "बीजगणित"
+
+#: LibraryExplorer/ddc.js
+msgid "Arithmetic"
+msgstr "अंकगणित"
+
+#: LibraryExplorer/ddc.js
+msgid "Topology"
+msgstr "सांस्थितिविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Analysis"
+msgstr "विश्लेषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Geometry"
+msgstr "ज्यामिति"
+
+#: LibraryExplorer/ddc.js
+msgid "Numerical analysis"
+msgstr "सांख्यिक विश्लेषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Probabilities & applied mathematics"
+msgstr "सम्भाव्यता तथा अनुप्रयुक्त गणित"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Astronomy"
+msgstr "खगोलविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Astronomy & allied sciences"
+msgstr "खगोलविज्ञान तथा सम्बद्ध विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial mechanics"
+msgstr "आकाशीय यान्त्रिकी"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials"
+msgstr "प्रविधि, प्रक्रिया, उपकरण, सामग्री"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific celestial bodies & phenomena"
+msgstr "विशिष्ट आकाशीय पिण्ड तथा परिघटनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth (Astronomical geography)"
+msgstr "पृथ्वी (खगोलीय भूगोल)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mathematical geography"
+msgstr "गणितीय भूगोल"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial navigation"
+msgstr "आकाशीय नौवहन"
+
+#: LibraryExplorer/ddc.js
+msgid "Ephemerides"
+msgstr "पात्रो"
+
+#: LibraryExplorer/ddc.js
+msgid "Chronology"
+msgstr "कालक्रमविज्ञान"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Physics"
+msgstr "भौतिकशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical mechanics"
+msgstr "शास्त्रीय यान्त्रिकी"
+
+#: LibraryExplorer/ddc.js
+msgid "Fluid mechanics"
+msgstr "तरल यान्त्रिकी"
+
+#: LibraryExplorer/ddc.js
+msgid "Pneumatics (Gas mechanics)"
+msgstr "वायुयान्त्रिकी (ग्यास यान्त्रिकी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sound & related vibrations"
+msgstr "ध्वनि तथा सम्बन्धित कम्पन"
+
+#: LibraryExplorer/ddc.js
+msgid "Light & related radiation"
+msgstr "प्रकाश तथा सम्बन्धित विकिरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Heat"
+msgstr "ताप"
+
+#: LibraryExplorer/ddc.js
+msgid "Electricity & electronics"
+msgstr "विद्युत तथा इलेक्ट्रोनिक्स"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnetism"
+msgstr "चुम्बकत्व"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern physics"
+msgstr "आधुनिक भौतिकशास्त्र"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Chemistry"
+msgstr "रसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemistry & allied sciences"
+msgstr "रसायनशास्त्र तथा सम्बद्ध विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Physical chemistry"
+msgstr "भौतिक रसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Analytical chemistry"
+msgstr "विश्लेषणात्मक रसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Qualitative analysis"
+msgstr "अब प्रयोगमा छैन—पहिले गुणात्मक विश्लेषण"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Quantitative analysis"
+msgstr "अब प्रयोगमा छैन—पहिले परिमाणात्मक विश्लेषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Inorganic chemistry"
+msgstr "अकार्बनिक रसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Organic chemistry"
+msgstr "कार्बनिक रसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Crystallography"
+msgstr "क्रिस्टलविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Mineralogy"
+msgstr "खनिजविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences & geology"
+msgstr "पृथ्वी विज्ञान तथा भूविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences"
+msgstr "पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Geology, hydrology, meteorology"
+msgstr "भूविज्ञान, जलविज्ञान, मौसमविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Petrology"
+msgstr "शैलविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Economic geology"
+msgstr "आर्थिक भूविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Europe"
+msgstr "युरोपको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Asia"
+msgstr "एसियाको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Africa"
+msgstr "अफ्रिकाको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of North America"
+msgstr "उत्तर अमेरिकाको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of South America"
+msgstr "दक्षिण अमेरिकाको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "अष्ट्रेलेसिया, प्रशान्त महासागरका टापुहरू, एट्लान्टिक महासागरका टापुहरू, आर्कटिक टापुहरू, अन्टार्कटिका, अलौकिक लोकहरूको पृथ्वी विज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossils & prehistoric life"
+msgstr "जीवाश्म तथा प्रागैतिहासिक जीवन"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleontology"
+msgstr "जीवाश्मविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleobotany; fossil microorganisms"
+msgstr "पुरावनस्पतिविज्ञान; जीवाश्म सूक्ष्मजीवहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil invertebrates"
+msgstr "जीवाश्म अकशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous fossil marine & seashore invertebrates"
+msgstr "विविध जीवाश्म समुद्री तथा तटीय अकशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mollusca & Molluscoidea"
+msgstr "जीवाश्म मोलस्का तथा मोलस्कोइडिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Arthropoda"
+msgstr "जीवाश्म आर्थ्रोपोडा"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Chordata"
+msgstr "जीवाश्म कोर्डाटा"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil cold-blooded vertebrates"
+msgstr "जीवाश्म शीत-रक्त कशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Aves (birds)"
+msgstr "जीवाश्म एभिज (चरा)"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mammalia"
+msgstr "जीवाश्म मामेलिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Biology"
+msgstr "जीवविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiology & related subjects"
+msgstr "शरीरक्रियाविज्ञान तथा सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Biochemistry"
+msgstr "जैवरसायनशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific physiological systems in animals, regional histology & physiology in animals"
+msgstr "जनावरहरूमा विशिष्ट शरीरक्रियात्मक प्रणालीहरू, जनावरहरूमा क्षेत्रीय ऊतकविज्ञान तथा शरीरक्रियाविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific parts of & physiological systems in plants"
+msgstr "बिरुवाहरूका विशिष्ट भाग तथा शरीरक्रियात्मक प्रणालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Genetics and evolution"
+msgstr "आनुवंशिकी र विकास"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecology"
+msgstr "पारिस्थितिकी"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of organisms & related subjects"
+msgstr "जीवहरूको प्रकृति इतिहास तथा सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of microorganisms, fungi, algae"
+msgstr "सूक्ष्मजीव, ढुसी, शैवालको प्रकृति इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants"
+msgstr "बिरुवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of plants"
+msgstr "बिरुवाहरूको प्रकृति इतिहासमा विशिष्ट विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants noted for specific vegetative characteristics and flowers"
+msgstr "विशिष्ट वानस्पतिक विशेषता तथा फूलका लागि उल्लेखनीय बिरुवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnoliopsida (Dicotyledones)"
+msgstr "म्याग्नोलियोप्सिडा (द्विबीजपत्री)"
+
+#: LibraryExplorer/ddc.js
+msgid "Liliopsida (Monocotyledones)"
+msgstr "लिलिओप्सिडा (एकबीजपत्री)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pinophyta (Gymnosperms)"
+msgstr "पिनोफाइटा (अनावृतबीजी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cryptogamia (Seedless plants)"
+msgstr "क्रिप्टोगामिया (बीजरहित बिरुवाहरू)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pteridophyta"
+msgstr "टेरिडोफाइटा"
+
+#: LibraryExplorer/ddc.js
+msgid "Bryophyta"
+msgstr "ब्रायोफाइटा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Forestry"
+msgstr "अब प्रयोगमा छैन—पहिले वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals (Zoology)"
+msgstr "जनावर (प्राणिविज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals"
+msgstr "जनावरहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of animals"
+msgstr "जनावरहरूको प्रकृति इतिहासमा विशिष्ट विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Invertebrates"
+msgstr "अकशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous marine & seashore invertebrates"
+msgstr "विविध समुद्री तथा तटीय अकशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Mollusca & Molluscoidea"
+msgstr "मोलस्का तथा मोलस्कोइडिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Arthropoda"
+msgstr "आर्थ्रोपोडा"
+
+#: LibraryExplorer/ddc.js
+msgid "Chordata"
+msgstr "कोर्डाटा"
+
+#: LibraryExplorer/ddc.js
+msgid "Cold-blooded vertebrates"
+msgstr "शीत-रक्त कशेरुकीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Aves (Birds)"
+msgstr "एभिज (चरा)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mammalia (Mammals)"
+msgstr "मामेलिया (स्तनधारी)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Technology"
+msgstr "प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology (Applied sciences)"
+msgstr "प्रविधि (अनुप्रयुक्त विज्ञान)"
+
+#: LibraryExplorer/ddc.js
+msgid "Technical drawing, hazardous materials technology; groups of people"
+msgstr "प्राविधिक रेखाचित्र, खतरनाक सामग्री प्रविधि; मानिसहरूका समूह"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations"
+msgstr "संगठनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Patents"
+msgstr "पेटेन्टहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Medicine & health"
+msgstr "चिकित्सा तथा स्वास्थ्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Human anatomy, cytology, histology"
+msgstr "मानव शरीररचना, कोशिकाविज्ञान, ऊतकविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Human physiology"
+msgstr "मानव शरीरक्रियाविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Personal health & safety"
+msgstr "व्यक्तिगत स्वास्थ्य तथा सुरक्षा"
+
+#: LibraryExplorer/ddc.js
+msgid "Forensic medicine; incidence of injuries, wounds, disease; public preventive medicine"
+msgstr "न्यायिक चिकित्सा; चोट, घाउ, रोगको घटना; सार्वजनिक निवारक चिकित्सा"
+
+#: LibraryExplorer/ddc.js
+msgid "Pharmacology and therapeutics"
+msgstr "औषधिविज्ञान र चिकित्सा विधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Diseases"
+msgstr "रोगहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Surgery, regional medicine, dentistry, ophthalmology, otology, audiology"
+msgstr "शल्यचिकित्सा, क्षेत्रीय चिकित्सा, दन्तचिकित्सा, नेत्रविज्ञान, कर्णविज्ञान, श्रवणविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Gynecology, obstetrics, pediatrics, geriatrics"
+msgstr "स्त्रीरोगविज्ञान, प्रसूतिविज्ञान, बालरोगविज्ञान, जराचिकित्सा"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Experimental medicine"
+msgstr "अब प्रयोगमा छैन—पहिले प्रायोगिक चिकित्सा"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering & Applied operations"
+msgstr "इन्जिनियरिङ तथा अनुप्रयुक्त सञ्चालनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied physics"
+msgstr "अनुप्रयुक्त भौतिकशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Mining & related operations"
+msgstr "खनन तथा सम्बन्धित सञ्चालनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Military & nautical engineering"
+msgstr "सैनिक तथा नौवहन इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil engineering"
+msgstr "सिभिल इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering of railroads, roads"
+msgstr "रेलमार्ग, सडकको इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Hydraulic engineering"
+msgstr "जल इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Sanitary engineering"
+msgstr "सरसफाइ इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Other branches of engineering"
+msgstr "इन्जिनियरिङका अन्य शाखाहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Agriculture"
+msgstr "कृषि"
+
+#: LibraryExplorer/ddc.js
+msgid "Agriculture & related technologies"
+msgstr "कृषि तथा सम्बन्धित प्रविधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific techniques; apparatus, equipment, materials"
+msgstr "विशिष्ट प्रविधिहरू; उपकरण, सामग्री"
+
+#: LibraryExplorer/ddc.js
+msgid "Plant injuries, diseases, pests"
+msgstr "बिरुवाको क्षति, रोग, किरा"
+
+#: LibraryExplorer/ddc.js
+msgid "Field & plantation crops"
+msgstr "खेत तथा बगानका बालीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Orchards, fruits, forestry"
+msgstr "बगैंचा, फलफूल, वनविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Garden crops (Horticulture)"
+msgstr "बगैंचा बालीहरू (बागवानी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animal husbandry"
+msgstr "पशुपालन"
+
+#: LibraryExplorer/ddc.js
+msgid "Processing dairy & related products"
+msgstr "डेरी तथा सम्बन्धित उत्पादनको प्रशोधन"
+
+#: LibraryExplorer/ddc.js
+msgid "Insect culture"
+msgstr "किरा पालन"
+
+#: LibraryExplorer/ddc.js
+msgid "Hunting, fishing, conservation, related technologies"
+msgstr "शिकार, माछापालन, संरक्षण, सम्बन्धित प्रविधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Home & family management"
+msgstr "घर तथा परिवार व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Food & drink"
+msgstr "खाना तथा पेय"
+
+#: LibraryExplorer/ddc.js
+msgid "Meals & table service"
+msgstr "खाना तथा टेबल सेवा"
+
+#: LibraryExplorer/ddc.js
+msgid "Housing & household equipment"
+msgstr "आवास तथा घरायसी उपकरण"
+
+#: LibraryExplorer/ddc.js
+msgid "Household utilities"
+msgstr "घरायसी उपयोगिता"
+
+#: LibraryExplorer/ddc.js
+msgid "Household furnishings"
+msgstr "घरायसी सजावट"
+
+#: LibraryExplorer/ddc.js
+msgid "Sewing, clothing, management of personal and family life"
+msgstr "सिलाई, पोशाक, व्यक्तिगत तथा पारिवारिक जीवनको व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Management of public households (Institutional housekeeping)"
+msgstr "सार्वजनिक घरगृहस्थीको व्यवस्थापन (संस्थागत घरव्यवस्था)"
+
+#: LibraryExplorer/ddc.js
+msgid "Housekeeping"
+msgstr "घरव्यवस्था"
+
+#: LibraryExplorer/ddc.js
+msgid "Child rearing; home care of people with disabilities & illnesses"
+msgstr "बालबालिकाको हुर्काइ; अपाङ्गता तथा बिरामी व्यक्तिको घरेलु हेरचाह"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & public relations"
+msgstr "व्यवस्थापन तथा जनसम्पर्क"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & auxiliary services"
+msgstr "व्यवस्थापन तथा सहायक सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Office services"
+msgstr "कार्यालय सेवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes of written communication"
+msgstr "लिखित सञ्चारका प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Shorthand"
+msgstr "आशुलिपि"
+
+#: LibraryExplorer/ddc.js
+msgid "656 Not assigned or no longer used"
+msgstr "656 निर्दिष्ट छैन वा अब प्रयोगमा छैन"
+
+#: LibraryExplorer/ddc.js
+msgid "Accounting"
+msgstr "लेखा"
+
+#: LibraryExplorer/ddc.js
+msgid "General management"
+msgstr "सामान्य व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Advertising & public relations"
+msgstr "विज्ञापन तथा जनसम्पर्क"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering"
+msgstr "रासायनिक इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering & related technologies"
+msgstr "रासायनिक इन्जिनियरिङ तथा सम्बन्धित प्रविधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial chemicals"
+msgstr "औद्योगिक रसायनको प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of explosives, fuels, related products"
+msgstr "विस्फोटक, इन्धन, सम्बन्धित उत्पादनको प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Beverage technology"
+msgstr "पेय प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Food technology"
+msgstr "खाद्य प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial oils, fats, waxes, gases"
+msgstr "औद्योगिक तेल, बोसो, मैन, ग्यासको प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic & allied technologies"
+msgstr "सेरामिक तथा सम्बद्ध प्रविधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Cleaning, color, coating, related technologies"
+msgstr "सफाइ, रङ्ग, लेपन, सम्बन्धित प्रविधिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of other organic products"
+msgstr "अन्य कार्बनिक उत्पादनको प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallurgy"
+msgstr "धातुकर्मविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacturing"
+msgstr "उत्पादन"
+
+#: LibraryExplorer/ddc.js
+msgid "Metalworking processes & primary metal products"
+msgstr "धातुकर्म प्रक्रिया तथा प्राथमिक धातु उत्पादनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Iron, steel, other iron alloys"
+msgstr "फलाम, स्टिल, अन्य फलामे मिश्रधातुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Nonferrous metals"
+msgstr "अफलामे धातुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Lumber processing, wood products, cork"
+msgstr "काठ प्रशोधन, काठका उत्पादनहरू, कर्क"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur processing"
+msgstr "छाला तथा रौं प्रशोधन"
+
+#: LibraryExplorer/ddc.js
+msgid "Pulp & paper technology"
+msgstr "लुगदी तथा कागज प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Textiles"
+msgstr "कपडा"
+
+#: LibraryExplorer/ddc.js
+msgid "Elastomers & elastomer products"
+msgstr "इलास्टोमर तथा इलास्टोमर उत्पादनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other products of specific kinds of materials"
+msgstr "विशिष्ट प्रकारका सामग्रीका अन्य उत्पादनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture for specific uses"
+msgstr "विशिष्ट प्रयोजनका लागि उत्पादन"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture of products for specific uses"
+msgstr "विशिष्ट प्रयोजनका लागि उत्पादनहरूको निर्माण"
+
+#: LibraryExplorer/ddc.js
+msgid "Precision instruments[disambiguation needed] & other devices"
+msgstr "सटीक उपकरण[स्पष्टीकरण आवश्यक] तथा अन्य यन्त्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Small forge work (Blacksmithing)"
+msgstr "सानो भट्टी काम (लोहारगिरी)"
+
+#: LibraryExplorer/ddc.js
+msgid "Hardware & household appliances"
+msgstr "हार्डवेयर तथा घरायसी उपकरणहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Furnishings & home workshops"
+msgstr "सजावट तथा घर कार्यशालाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur goods, & related products"
+msgstr "छाला तथा रौंका सामान, तथा सम्बन्धित उत्पादनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Printing & related activities"
+msgstr "छपाइ तथा सम्बन्धित क्रियाकलापहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Clothing & accessories"
+msgstr "पोशाक तथा सहायक सामानहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other final products, & packaging technology"
+msgstr "अन्य अन्तिम उत्पादनहरू, तथा प्याकेजिङ प्रविधि"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction of buildings"
+msgstr "भवन निर्माण"
+
+#: LibraryExplorer/ddc.js
+msgid "Building materials"
+msgstr "निर्माण सामग्री"
+
+#: LibraryExplorer/ddc.js
+msgid "Auxiliary construction practices"
+msgstr "सहायक निर्माण अभ्यासहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction in specific types of materials & for specific purposes"
+msgstr "विशिष्ट प्रकारका सामग्रीमा तथा विशिष्ट प्रयोजनका लागि निर्माण"
+
+#: LibraryExplorer/ddc.js
+msgid "Wood construction"
+msgstr "काठ निर्माण"
+
+#: LibraryExplorer/ddc.js
+msgid "Roof covering"
+msgstr "छाना ओढान"
+
+#: LibraryExplorer/ddc.js
+msgid "Utilities"
+msgstr "उपयोगिताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Heating, ventilating, air-conditioning engineering"
+msgstr "ताप, हावा-प्रवाह, वातानुकूलन इन्जिनियरिङ"
+
+#: LibraryExplorer/ddc.js
+msgid "Detail finishing"
+msgstr "विस्तृत अन्तिमरूप"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts & recreation"
+msgstr "कला तथा मनोरञ्जन"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts"
+msgstr "कला"
+
+#: LibraryExplorer/ddc.js
+msgid "The Arts"
+msgstr "कलाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाको दर्शन तथा सिद्धान्त"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाको विविध"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाका शब्दकोश, विश्वकोश, शब्दसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics in fine & decorative arts"
+msgstr "ललित तथा सजावटी कलामा विशेष विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाका शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाका संगठन तथा व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाको शिक्षा, अनुसन्धान, सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Galleries, museums, private collections of fine & decorative arts"
+msgstr "ललित तथा सजावटी कलाका ग्यालरी, संग्रहालय, निजी सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning & landscape architecture"
+msgstr "क्षेत्र योजना तथा भूदृश्य वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning (Civic art)"
+msgstr "क्षेत्र योजना (नागरिक कला)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture (Landscape design)"
+msgstr "भूदृश्य वास्तुकला (भूदृश्य डिजाइन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture of trafficways"
+msgstr "यातायात मार्गको भूदृश्य वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Water features in landscape architecture"
+msgstr "भूदृश्य वास्तुकलामा जल विशेषताहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Woody plants in landscape architecture"
+msgstr "भूदृश्य वास्तुकलामा काठे बिरुवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Herbaceous plants in landscape architecture"
+msgstr "भूदृश्य वास्तुकलामा साकीय बिरुवाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Structures in landscape architecture"
+msgstr "भूदृश्य वास्तुकलामा संरचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape design of cemeteries"
+msgstr "चिहानघारीको भूदृश्य डिजाइन"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural landscapes"
+msgstr "प्राकृतिक भूदृश्यहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Architecture"
+msgstr "वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Architectural materials & structural elements"
+msgstr "वास्तुशिल्प सामग्री तथा संरचनात्मक तत्वहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from earliest times to ca. 300"
+msgstr "प्राचीनतम कालदेखि लगभग 300 सम्मको वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from ca. 300 to 1399"
+msgstr "लगभग 300 देखि 1399 सम्मको वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from 1400"
+msgstr "1400 पछिको वास्तुकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Public structures"
+msgstr "सार्वजनिक संरचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for religious & related purposes"
+msgstr "धार्मिक तथा सम्बन्धित प्रयोजनका लागि भवनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for educational & research purposes"
+msgstr "शैक्षिक तथा अनुसन्धान प्रयोजनका लागि भवनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Residential & related buildings"
+msgstr "आवासीय तथा सम्बन्धित भवनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Design & decoration of structures & accessories"
+msgstr "संरचना तथा सहायक सामानको डिजाइन तथा सजावट"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture, ceramics, & metalwork"
+msgstr "मूर्तिकला, सेरामिक, तथा धातुकर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture & related arts"
+msgstr "मूर्तिकला तथा सम्बन्धित कलाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes, forms, subjects of sculpture"
+msgstr "मूर्तिकलाका प्रक्रिया, रूप, विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from earliest times to ca. 500, sculpture of non-literate peoples"
+msgstr "प्राचीनतम कालदेखि लगभग 500 सम्मको मूर्तिकला, निरक्षर जातिहरूको मूर्तिकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Greek, Etruscan, Roman sculpture"
+msgstr "ग्रीक, एट्रस्कन, रोमन मूर्तिकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from ca. 500 to 1399"
+msgstr "लगभग 500 देखि 1399 सम्मको मूर्तिकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from 1400"
+msgstr "1400 पछिको मूर्तिकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Carving & carvings"
+msgstr "खोप्ने काम तथा खोपिएका कृतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Numismatics & sigillography"
+msgstr "मुद्राशास्त्र तथा मुद्राचिह्नविज्ञान"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic arts"
+msgstr "सेरामिक कला"
+
+#: LibraryExplorer/ddc.js
+msgid "Art metalwork"
+msgstr "कला धातुकर्म"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts & decorative arts"
+msgstr "चित्रात्मक कला तथा सजावटी कला"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts"
+msgstr "चित्रात्मक कला"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings"
+msgstr "रेखाङ्कन तथा रेखाचित्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Perspective in drawing"
+msgstr "रेखाङ्कनमा परिप्रेक्ष्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings by subject"
+msgstr "विषयअनुसार रेखाङ्कन तथा रेखाचित्रहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Decorative arts"
+msgstr "सजावटी कला"
+
+#: LibraryExplorer/ddc.js
+msgid "Textile arts"
+msgstr "वस्त्र कला"
+
+#: LibraryExplorer/ddc.js
+msgid "Interior decoration"
+msgstr "आन्तरिक सजावट"
+
+#: LibraryExplorer/ddc.js
+msgid "Glass"
+msgstr "सिसा"
+
+#: LibraryExplorer/ddc.js
+msgid "Furniture & accessories"
+msgstr "फर्निचर तथा सहायक सामानहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Painting"
+msgstr "चित्रकला"
+
+#: LibraryExplorer/ddc.js
+msgid "Painting & paintings"
+msgstr "चित्रकला तथा चित्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials, forms"
+msgstr "प्रविधि, प्रक्रिया, उपकरण, सामग्री, रूपहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Color"
+msgstr "रङ्ग"
+
+#: LibraryExplorer/ddc.js
+msgid "Symbolism, allegory, mythology, legend"
+msgstr "प्रतीकवाद, रूपक, पौराणिक कथा, जनश्रुति"
+
+#: LibraryExplorer/ddc.js
+msgid "Genre paintings"
+msgstr "शैली चित्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Human figures"
+msgstr "मानव आकृतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Nature, architectural subjects & cityscapes, other specific subjects"
+msgstr "प्रकृति, वास्तुशिल्प विषय तथा सहरी दृश्यहरू, अन्य विशिष्ट विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Printmaking & prints"
+msgstr "छपाइकला तथा छापिएका चित्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Relief processes (Block printing)"
+msgstr "उभार प्रक्रियाहरू (ब्लक छपाइ)"
+
+#: LibraryExplorer/ddc.js
+msgid "Lithographic processes (Planographic processes)"
+msgstr "लिथोग्राफिक प्रक्रियाहरू (समथर छपाइ प्रक्रियाहरू)"
+
+#: LibraryExplorer/ddc.js
+msgid "Chromolithography & serigraphy"
+msgstr "क्रोमोलिथोग्राफी तथा सेरिग्राफी"
+
+#: LibraryExplorer/ddc.js
+msgid "Metal engraving"
+msgstr "धातु नक्काशी"
+
+#: LibraryExplorer/ddc.js
+msgid "Mezzotinting, aquatinting, & related processes"
+msgstr "मेजोटिन्टिङ, एक्वाटिन्टिङ, तथा सम्बन्धित प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Etching & drypoint"
+msgstr "एचिङ तथा ड्राइपोइन्ट"
+
+#: LibraryExplorer/ddc.js
+msgid "Prints"
+msgstr "छापिएका चित्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, film, video"
+msgstr "फोटोग्राफी, कम्प्युटर कला, फिल्म, भिडियो"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, cinematography, videography"
+msgstr "फोटोग्राफी, कम्प्युटर कला, सिनेमाटोग्राफी, भिडियोग्राफी"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallic salt processes"
+msgstr "धात्विक नुनका प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Pigment processes of printing"
+msgstr "छपाइका रङ्गद्रव्य प्रक्रियाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Holography"
+msgstr "अब प्रयोगमा छैन—पहिले होलोग्राफी"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Digital photography"
+msgstr "अब प्रयोगमा छैन—पहिले डिजिटल फोटोग्राफी"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer art (Digital art)"
+msgstr "कम्प्युटर कला (डिजिटल कला)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cinematography & Videography"
+msgstr "सिनेमाटोग्राफी तथा भिडियोग्राफी"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields & special kinds of photography"
+msgstr "फोटोग्राफीका विशिष्ट क्षेत्र तथा विशेष प्रकारहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Photographic images"
+msgstr "फोटोग्राफिक छविहरू"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Music"
+msgstr "सङ्गीत"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles & musical forms"
+msgstr "सामान्य सिद्धान्त तथा सङ्गीत रूपहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Vocal music"
+msgstr "गायन सङ्गीत"
+
+#: LibraryExplorer/ddc.js
+msgid "Music for single voices"
+msgstr "एकल आवाजका लागि सङ्गीत"
+
+#: LibraryExplorer/ddc.js
+msgid "Instruments & Instrumental ensembles & their music"
+msgstr "वाद्ययन्त्र तथा वाद्यसमूह तथा तिनको सङ्गीत"
+
+#: LibraryExplorer/ddc.js
+msgid "Ensembles with only one instrument per part"
+msgstr "प्रति भाग एउटै मात्र वाद्ययन्त्र भएका समूहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Keyboard, mechanical, electrophonic, percussion instruments"
+msgstr "किबोर्ड, यान्त्रिक, इलेक्ट्रोफोनिक, आघात वाद्ययन्त्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Stringed instruments (Chordophones)"
+msgstr "तार वाद्ययन्त्रहरू (कोर्डोफोन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Wind instruments (Aerophones)"
+msgstr "हावा वाद्ययन्त्रहरू (एरोफोन)"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned or no longer used"
+msgstr "निर्दिष्ट छैन वा अब प्रयोगमा छैन"
+
+#: LibraryExplorer/ddc.js
+msgid "Outline of sports, games & entertainment"
+msgstr "खेलकुद, खेल तथा मनोरञ्जनको रूपरेखा"
+
+#: LibraryExplorer/ddc.js
+msgid "Recreational & performing arts"
+msgstr "मनोरञ्जन तथा प्रदर्शन कलाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Public performances"
+msgstr "सार्वजनिक प्रदर्शनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Stage presentations"
+msgstr "रङ्गमञ्च प्रस्तुतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games & amusements"
+msgstr "घरभित्रका खेल तथा मनोरञ्जनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games of skill"
+msgstr "सीपका घरभित्रका खेलहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Games of chance"
+msgstr "भाग्यका खेलहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Athletic & outdoor sports & games"
+msgstr "एथलेटिक तथा बाहिरी खेलकुद तथा खेलहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Aquatic & air sports"
+msgstr "जलीय तथा हवाई खेलकुदहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Equestrian sports & animal racing"
+msgstr "घोडचढी खेलकुद तथा पशु दौड"
+
+#: LibraryExplorer/ddc.js
+msgid "Fishing, hunting, shooting"
+msgstr "माछा मार्ने, शिकार, गोली हान्ने"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature"
+msgstr "साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature, rhetoric & criticism"
+msgstr "साहित्य, अलङ्कारशास्त्र तथा समालोचना"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature (Belles-lettres) & rhetoric"
+msgstr "साहित्य (ललित साहित्य) तथा अलङ्कारशास्त्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Rhetoric & collections of literary texts from more than two literatures"
+msgstr "अलङ्कारशास्त्र तथा दुई भन्दा बढी साहित्यका साहित्यिक पाठका सङ्ग्रहहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "History, description, critical appraisal of more than two literatures"
+msgstr "दुई भन्दा बढी साहित्यको इतिहास, विवरण, समालोचनात्मक मूल्याङ्कन"
+
+#: LibraryExplorer/ddc.js
+msgid "American literature in English"
+msgstr "अंग्रेजीमा अमेरिकी साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "American poetry in English"
+msgstr "अंग्रेजीमा अमेरिकी काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "American drama in English"
+msgstr "अंग्रेजीमा अमेरिकी नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "American fiction in English"
+msgstr "अंग्रेजीमा अमेरिकी कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "American essays in English"
+msgstr "अंग्रेजीमा अमेरिकी निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "American speeches in English"
+msgstr "अंग्रेजीमा अमेरिकी भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "American letters in English"
+msgstr "अंग्रेजीमा अमेरिकी पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "American humor & satire in English"
+msgstr "अंग्रेजीमा अमेरिकी हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "American miscellaneous writings in English"
+msgstr "अंग्रेजीमा अमेरिकी विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Puzzle activities"
+msgstr "अब प्रयोगमा छैन—पहिले पहेली क्रियाकलापहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English literatures"
+msgstr "अंग्रेजी तथा पुरानो अंग्रेजी साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon) literatures"
+msgstr "अंग्रेजी तथा पुरानो अंग्रेजी (एङ्ग्लो-स्याक्सन) साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "English Poetry"
+msgstr "अंग्रेजी काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "English drama"
+msgstr "अंग्रेजी नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "English fiction"
+msgstr "अंग्रेजी कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "English essays"
+msgstr "अंग्रेजी निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "English speeches"
+msgstr "अंग्रेजी भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "English letters"
+msgstr "अंग्रेजी पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "English humor & satire"
+msgstr "अंग्रेजी हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "English miscellaneous writings"
+msgstr "अंग्रेजी विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon) literature"
+msgstr "पुरानो अंग्रेजी (एङ्ग्लो-स्याक्सन) साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related literatures"
+msgstr "जर्मन तथा सम्बन्धित साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "German literature & literatures of related languages"
+msgstr "जर्मन साहित्य तथा सम्बन्धित भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "German poetry"
+msgstr "जर्मन काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "German drama"
+msgstr "जर्मन नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "German fiction"
+msgstr "जर्मन कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "German essays"
+msgstr "जर्मन निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "German speeches"
+msgstr "जर्मन भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "German letters"
+msgstr "जर्मन पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "German humor & satire"
+msgstr "जर्मन हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "German miscellaneous writings"
+msgstr "जर्मन विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic literatures"
+msgstr "अन्य जर्मेनिक साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related literatures"
+msgstr "फ्रान्सेली तथा सम्बन्धित साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "French literature & literatures of related Romance languages"
+msgstr "फ्रान्सेली साहित्य तथा सम्बन्धित रोमान्स भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "French poetry"
+msgstr "फ्रान्सेली काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "French drama"
+msgstr "फ्रान्सेली नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "French fiction"
+msgstr "फ्रान्सेली कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "French essays"
+msgstr "फ्रान्सेली निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "French speeches"
+msgstr "फ्रान्सेली भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "French letters"
+msgstr "फ्रान्सेली पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "French humor & satire"
+msgstr "फ्रान्सेली हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "French miscellaneous writings"
+msgstr "फ्रान्सेली विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan, Catalan, Franco-Provençal literatures"
+msgstr "ओक्सिटान, कातालान, फ्रान्को-प्रोभेन्साल साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related literatures"
+msgstr "इटालियन, रोमानियाली, तथा सम्बन्धित साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "इटालियन, डालमेसियाली, रोमानियाली, रेसियाली, सार्डिनियाली, कोर्सिकाली भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian poetry"
+msgstr "इटालियन काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian drama"
+msgstr "इटालियन नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian fiction"
+msgstr "इटालियन कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian essays"
+msgstr "इटालियन निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian speeches"
+msgstr "इटालियन भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian letters"
+msgstr "इटालियन पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian humor & satire"
+msgstr "इटालियन हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian miscellaneous writings"
+msgstr "इटालियन विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "रोमानियाली, रेसियाली, सार्डिनियाली, कोर्सिकाली भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician literatures"
+msgstr "स्पेनिस, पोर्तुगिज, ग्यालिसियाली साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Spanish, Portuguese, Galician languages"
+msgstr "स्पेनिस, पोर्तुगिज, ग्यालिसियाली भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish poetry"
+msgstr "स्पेनिस काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish drama"
+msgstr "स्पेनिस नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish fiction"
+msgstr "स्पेनिस कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish essays"
+msgstr "स्पेनिस निबन्ध"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish speeches"
+msgstr "स्पेनिस भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish letters"
+msgstr "स्पेनिस पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish humor & satire"
+msgstr "स्पेनिस हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish miscellaneous writings"
+msgstr "स्पेनिस विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Portuguese & Galician languages"
+msgstr "पोर्तुगिज तथा ग्यालिसियाली भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic literatures"
+msgstr "ल्याटिन तथा इटालिक साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin literature & literatures of related Italic languages"
+msgstr "ल्याटिन साहित्य तथा सम्बन्धित इटालिक भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin poetry"
+msgstr "ल्याटिन काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin dramatic poetry & drama"
+msgstr "ल्याटिन नाटकीय काव्य तथा नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin epic poetry & fiction"
+msgstr "ल्याटिन महाकाव्य तथा कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin lyric poetry"
+msgstr "ल्याटिन गीति काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin speeches"
+msgstr "ल्याटिन भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin letters"
+msgstr "ल्याटिन पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin humor & satire"
+msgstr "ल्याटिन हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin miscellaneous writings"
+msgstr "ल्याटिन विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other Italic languages"
+msgstr "अन्य इटालिक भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek literatures"
+msgstr "शास्त्रीय तथा आधुनिक ग्रीक साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek literature & literatures of related Hellenic languages"
+msgstr "शास्त्रीय ग्रीक साहित्य तथा सम्बन्धित हेलेनिक भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek poetry"
+msgstr "शास्त्रीय ग्रीक काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek drama"
+msgstr "शास्त्रीय ग्रीक नाटक"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek epic poetry & fiction"
+msgstr "शास्त्रीय ग्रीक महाकाव्य तथा कथा साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek lyric poetry"
+msgstr "शास्त्रीय ग्रीक गीति काव्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek speeches"
+msgstr "शास्त्रीय ग्रीक भाषण"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek letters"
+msgstr "शास्त्रीय ग्रीक पत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek humor & satire"
+msgstr "शास्त्रीय ग्रीक हास्य तथा व्यङ्ग्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek miscellaneous writings"
+msgstr "शास्त्रीय ग्रीक विविध रचनाहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Greek literature"
+msgstr "आधुनिक ग्रीक साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Other literatures"
+msgstr "अन्य साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other specific languages and language families"
+msgstr "अन्य विशिष्ट भाषा तथा भाषा परिवारहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic literatures"
+msgstr "पूर्वी इन्डो-युरोपेली तथा सेल्टिक साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic literatures"
+msgstr "अफ्रिकी-एसियाली साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic literatures"
+msgstr "गैर-सेमेटिक अफ्रिकी-एसियाली साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Altaic, Uralic, Hyperborean, Dravidian languages; literatures of miscellaneous languages of South Asia"
+msgstr "अल्टाइक, युरालिक, हाइपरबोरियाली, द्रविड भाषाहरूको साहित्य; दक्षिण एसियाका विविध भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of East & Southeast Asia"
+msgstr "पूर्वी तथा दक्षिणपूर्वी एसियाको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "African literatures"
+msgstr "अफ्रिकी साहित्यहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of North American native languages"
+msgstr "उत्तर अमेरिकाका आदिवासी भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of South American native languages"
+msgstr "दक्षिण अमेरिकाका आदिवासी भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of non-Austronesian languages of Oceania, of Austronesian languages, of miscellaneous languages"
+msgstr "ओसियानियाका गैर-अष्ट्रोनेसियाली भाषाहरू, अष्ट्रोनेसियाली भाषाहरू, विविध भाषाहरूको साहित्य"
+
+#: LibraryExplorer/ddc.js
+msgid "History & geography"
+msgstr "इतिहास तथा भूगोल"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geography, & auxiliary disciplines"
+msgstr "इतिहास, भूगोल, तथा सहायक विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of history"
+msgstr "इतिहासको दर्शन तथा सिद्धान्त"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of history"
+msgstr "इतिहासको विविध"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of history"
+msgstr "इतिहासका शब्दकोश, विश्वकोश, शब्दसूचीहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Collected accounts of events"
+msgstr "घटनाहरूका सङ्कलित विवरणहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of history"
+msgstr "इतिहासका शृङ्खलाबद्ध प्रकाशनहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of history"
+msgstr "इतिहासका संगठन तथा व्यवस्थापन"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of history"
+msgstr "इतिहासको शिक्षा, अनुसन्धान, सम्बन्धित विषयहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "History with respect to groups of people"
+msgstr "मानिसहरूका समूहका सन्दर्भमा इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "World history"
+msgstr "विश्व इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography & travel"
+msgstr "भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical geography"
+msgstr "ऐतिहासिक भूगोल"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic representations of surface of earth and of extraterrestrial worlds"
+msgstr "पृथ्वीको सतह र अलौकिक लोकहरूका चित्रात्मक प्रस्तुतिहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in ancient world"
+msgstr "प्राचीन विश्वको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Europe"
+msgstr "युरोपको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Asia"
+msgstr "एसियाको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Africa"
+msgstr "अफ्रिकाको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in North America"
+msgstr "उत्तर अमेरिकाको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in South America"
+msgstr "दक्षिण अमेरिकाको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, & on extraterrestrial worlds"
+msgstr "अष्ट्रेलेसिया, प्रशान्त महासागरका टापुहरू, एट्लान्टिक महासागरका टापुहरू, आर्कटिक टापुहरू, अन्टार्कटिका, तथा अलौकिक लोकहरूको भूगोल तथा यात्रा"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography & genealogy"
+msgstr "जीवनी तथा वंशावली"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography, genealogy, insignia"
+msgstr "जीवनी, वंशावली, प्रतीकचिह्न"
+
+#: LibraryExplorer/ddc.js
+msgid "928 This range is reserved as an optional location for biographies, which are shelved alphabetically by subject's last name."
+msgstr "928 यो दायरा जीवनीहरूका लागि एक वैकल्पिक स्थानका रूपमा आरक्षित छ, जसलाई विषयको थरअनुसार वर्णानुक्रममा राखिन्छ।"
+
+#: LibraryExplorer/ddc.js
+msgid "Genealogy, names, insignia"
+msgstr "वंशावली, नाम, प्रतीकचिह्न"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world (to ca. 499)"
+msgstr "प्राचीन विश्वको इतिहास (लगभग 499 सम्म)"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world to ca. 499"
+msgstr "लगभग 499 सम्म प्राचीन विश्वको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "China to 420"
+msgstr "420 सम्म चीन"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt to 640"
+msgstr "640 सम्म मिश्र"
+
+#: LibraryExplorer/ddc.js
+msgid "Palestine to 70"
+msgstr "70 सम्म प्यालेस्टाइन"
+
+#: LibraryExplorer/ddc.js
+msgid "South Asia to 647"
+msgstr "647 सम्म दक्षिण एसिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Mesopotamia to 637 & Iranian Plateau to 637"
+msgstr "637 सम्म मेसोपोटामिया तथा 637 सम्म ईरानी पठार"
+
+#: LibraryExplorer/ddc.js
+msgid "Europe north & west of Italian Peninsula to ca. 499"
+msgstr "लगभग 499 सम्म इटालियन प्रायद्वीपको उत्तर तथा पश्चिमको युरोप"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian Peninsula to 476 & adjacent territories to 476"
+msgstr "476 सम्म इटालियन प्रायद्वीप तथा 476 सम्म नजिकका क्षेत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Greece to 323"
+msgstr "323 सम्म ग्रीस"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of ancient world"
+msgstr "प्राचीन विश्वका अन्य भागहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Europe"
+msgstr "युरोपको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "British Isles"
+msgstr "ब्रिटिस टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "England & Wales"
+msgstr "इङ्ल्यान्ड तथा वेल्स"
+
+#: LibraryExplorer/ddc.js
+msgid "Germany & neighboring central European countries"
+msgstr "जर्मनी तथा नजिकका मध्य युरोपेली देशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "France & Monaco"
+msgstr "फ्रान्स तथा मोनाको"
+
+#: LibraryExplorer/ddc.js
+msgid "Italy, San Marino, Vatican City, Malta"
+msgstr "इटाली, सान मारिनो, भ्याटिकन सिटी, माल्टा"
+
+#: LibraryExplorer/ddc.js
+msgid "Spain, Andorra, Gibraltar, Portugal"
+msgstr "स्पेन, अन्डोरा, जिब्राल्टर, पोर्तुगल"
+
+#: LibraryExplorer/ddc.js
+msgid "Russia & neighboring east European countries"
+msgstr "रुस तथा नजिकका पूर्वी युरोपेली देशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Scandinavia"
+msgstr "स्क्यान्डिनेभिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of Europe"
+msgstr "युरोपका अन्य भागहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Asia"
+msgstr "एसियाको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "China & adjacent areas"
+msgstr "चीन तथा नजिकका क्षेत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Japan"
+msgstr "जापान"
+
+#: LibraryExplorer/ddc.js
+msgid "Arabian Peninsula & adjacent areas"
+msgstr "अरब प्रायद्वीप तथा नजिकका क्षेत्रहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "India & neighboring south Asian countries;"
+msgstr "भारत तथा नजिकका दक्षिण एसियाली देशहरू;"
+
+#: LibraryExplorer/ddc.js
+msgid "Iran"
+msgstr "इरान"
+
+#: LibraryExplorer/ddc.js
+msgid "Middle East (Near East)"
+msgstr "मध्यपूर्व (नियरईस्ट)"
+
+#: LibraryExplorer/ddc.js
+msgid "Siberia (Asiatic Russia)"
+msgstr "साइबेरिया (एसियाली रुस)"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Asia"
+msgstr "मध्य एसिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeast Asia"
+msgstr "दक्षिणपूर्वी एसिया"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Africa"
+msgstr "अफ्रिकाको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "Tunisia & Libya"
+msgstr "ट्युनिसिया तथा लिबिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt, Sudan, South Sudan"
+msgstr "मिश्र, सुडान, दक्षिण सुडान"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethiopia & Eritrea"
+msgstr "इथियोपिया तथा एरिट्रिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Morocco, Ceuta, Melilla Western Sahara, Canary Islands"
+msgstr "मोरक्को, सेउता, मेलिला, पश्चिमी सहारा, क्यानरी टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Algeria"
+msgstr "अल्जेरिया"
+
+#: LibraryExplorer/ddc.js
+msgid "West Africa & offshore islands"
+msgstr "पश्चिम अफ्रिका तथा समुद्रपारिका टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Africa & offshore islands"
+msgstr "मध्य अफ्रिका तथा समुद्रपारिका टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Republic of South Africa & neighboring southern African countries"
+msgstr "दक्षिण अफ्रिका गणतन्त्र तथा नजिकका दक्षिणी अफ्रिकी देशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "South Indian Ocean islands"
+msgstr "दक्षिण हिन्द महासागरका टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "History of North America"
+msgstr "उत्तर अमेरिकाको इतिहास"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Canada"
+msgstr "क्यानाडा"
+
+#: LibraryExplorer/ddc.js
+msgid "Mexico, Central America, West Indies, Bermuda"
+msgstr "मेक्सिको, मध्य अमेरिका, वेस्ट इन्डिज, बर्मुडा"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "United States"
+msgstr "संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/ddc.js
+msgid "Northeastern United States (New England & Middle Atlantic states)"
+msgstr "उत्तरपूर्वी संयुक्त राज्य अमेरिका (न्यु इङ्ल्यान्ड तथा मध्य एट्लान्टिक राज्यहरू)"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeastern United States (South Atlantic states)"
+msgstr "दक्षिणपूर्वी संयुक्त राज्य अमेरिका (दक्षिण एट्लान्टिक राज्यहरू)"
+
+#: LibraryExplorer/ddc.js
+msgid "South central United States"
+msgstr "दक्षिण मध्य संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/ddc.js
+msgid "North central United States"
+msgstr "उत्तर मध्य संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/ddc.js
+msgid "Western United States"
+msgstr "पश्चिमी संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/ddc.js
+msgid "Great Basin & Pacific Slope region of United States"
+msgstr "संयुक्त राज्य अमेरिकाको ग्रेट बेसिन तथा प्रशान्त ढलान क्षेत्र"
+
+#: LibraryExplorer/ddc.js
+msgid "History of South America"
+msgstr "दक्षिण अमेरिकाको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "Brazil"
+msgstr "ब्राजिल"
+
+#: LibraryExplorer/ddc.js
+msgid "Argentina"
+msgstr "अर्जेन्टिना"
+
+#: LibraryExplorer/ddc.js
+msgid "Chile"
+msgstr "चिली"
+
+#: LibraryExplorer/ddc.js
+msgid "Bolivia"
+msgstr "बोलिभिया"
+
+#: LibraryExplorer/ddc.js
+msgid "Peru"
+msgstr "पेरु"
+
+#: LibraryExplorer/ddc.js
+msgid "Colombia & Ecuador"
+msgstr "कोलम्बिया तथा इक्वेडोर"
+
+#: LibraryExplorer/ddc.js
+msgid "Venezuela"
+msgstr "भेनेजुएला"
+
+#: LibraryExplorer/ddc.js
+msgid "Guiana"
+msgstr "गुयाना"
+
+#: LibraryExplorer/ddc.js
+msgid "Paraguay & Uruguay"
+msgstr "पाराग्वे तथा उरुग्वे"
+
+#: LibraryExplorer/ddc.js
+msgid "History of other areas"
+msgstr "अन्य क्षेत्रहरूको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "अष्ट्रेलेसिया, प्रशान्त महासागरका टापुहरू, एट्लान्टिक महासागरका टापुहरू, आर्कटिक टापुहरू, अन्टार्कटिका, अलौकिक लोकहरूको इतिहास"
+
+#: LibraryExplorer/ddc.js
+msgid "992 Not assigned or no longer used"
+msgstr "992 निर्दिष्ट छैन वा अब प्रयोगमा छैन"
+
+#: LibraryExplorer/ddc.js
+msgid "New Zealand"
+msgstr "न्युजिल्यान्ड"
+
+#: LibraryExplorer/ddc.js
+msgid "Australia"
+msgstr "अष्ट्रेलिया"
+
+#: LibraryExplorer/ddc.js
+msgid "New Guinea & neighboring countries of Melanesia"
+msgstr "न्यु गिनी तथा मेलानेसियाका नजिकका देशहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Polynesia & other Pacific Ocean islands"
+msgstr "पोलिनेसिया तथा अन्य प्रशान्त महासागरका टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Atlantic Ocean islands"
+msgstr "एट्लान्टिक महासागरका टापुहरू"
+
+#: LibraryExplorer/ddc.js
+msgid "Arctic islands & Antarctica"
+msgstr "आर्कटिक टापुहरू तथा अन्टार्कटिका"
+
+#: LibraryExplorer/ddc.js
+msgid "Extraterrestrial worlds"
+msgstr "अलौकिक लोकहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "General Works"
+msgstr "सामान्य रचनाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Collections. Series. Collected works"
+msgstr "सङ्ग्रह। शृङ्खला। सङ्कलित रचनाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Encyclopedias"
+msgstr "विश्वकोशहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Dictionaries and other general reference works"
+msgstr "शब्दकोश तथा अन्य सामान्य सन्दर्भ रचनाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Indexes"
+msgstr "सूचीहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Museums. Collectors and collecting"
+msgstr "संग्रहालय। सङ्ग्रहकर्ता तथा सङ्ग्रहण"
+
+#: LibraryExplorer/lcc.js
+msgid "Newspapers"
+msgstr "समाचारपत्रहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Periodicals"
+msgstr "आवधिक पत्रिकाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Academies and learned societies"
+msgstr "प्रज्ञा प्रतिष्ठानहरू तथा विद्वत् समितिहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Yearbooks. Almanacs. Directories"
+msgstr "वार्षिकी। पात्रो। निर्देशिकाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "History of scholarship and learning. The humanities"
+msgstr "विद्वता तथा ज्ञानको इतिहास। मानविकी"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy. Psychology. Religion"
+msgstr "दर्शनशास्त्र। मनोविज्ञान। धर्म"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy (General)"
+msgstr "दर्शनशास्त्र (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Logic"
+msgstr "तर्कशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Speculative philosophy"
+msgstr "चिन्तनात्मक दर्शन"
+
+#: LibraryExplorer/lcc.js
+msgid "Aesthetics"
+msgstr "सौन्दर्यशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Religions. Mythology. Rationalism"
+msgstr "धर्म। पौराणिक कथा। बुद्धिवाद"
+
+#: LibraryExplorer/lcc.js
+msgid "Islam. Bahaism. Theosophy, etc."
+msgstr "इस्लाम। बहाई धर्म। थियोसोफी आदि।"
+
+#: LibraryExplorer/lcc.js
+msgid "Buddhism"
+msgstr "बौद्ध धर्म"
+
+#: LibraryExplorer/lcc.js
+msgid "Doctrinal theology"
+msgstr "सैद्धान्तिक धर्मशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Practical Theology"
+msgstr "व्यावहारिक धर्मशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Christian Denominations"
+msgstr "ईसाई सम्प्रदायहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Auxiliary Sciences of History"
+msgstr "इतिहासका सहायक विज्ञानहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "History of Civilization"
+msgstr "सभ्यताको इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "Archaeology"
+msgstr "पुरातत्वविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Diplomatics. Archives. Seals"
+msgstr "राजनयिकी। अभिलेखालय। छापहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Technical Chronology. Calendar"
+msgstr "प्राविधिक कालक्रमविज्ञान। पात्रो"
+
+#: LibraryExplorer/lcc.js
+msgid "Numismatics"
+msgstr "मुद्राशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Inscriptions. Epigraphy"
+msgstr "अभिलेखहरू। अभिलेखविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Heraldry"
+msgstr "कुलचिह्नविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Genealogy"
+msgstr "वंशावली"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Biography"
+msgstr "जीवनी"
+
+#: LibraryExplorer/lcc.js
+msgid "World History and History of Europe, Asia, Africa, Australia, New Zealand, etc."
+msgstr "विश्व इतिहास तथा युरोप, एसिया, अफ्रिका, अष्ट्रेलिया, न्युजिल्यान्ड आदिको इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "History (General)"
+msgstr "इतिहास (सामान्य)"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Great Britain"
+msgstr "ग्रेट ब्रिटेन"
+
+#: LibraryExplorer/lcc.js
+msgid "Central Europe"
+msgstr "मध्य युरोप"
+
+#: LibraryExplorer/lcc.js
+msgid "Austria – Liechtenstein – Hungary – Czechoslovakia"
+msgstr "अस्ट्रिया – लिस्टेन्स्टाइन – हङ्गेरी – चेकोस्लोभाकिया"
+
+#: LibraryExplorer/lcc.js
+msgid "France – Andorra – Monaco"
+msgstr "फ्रान्स – अन्डोरा – मोनाको"
+
+#: LibraryExplorer/lcc.js
+msgid "Germany"
+msgstr "जर्मनी"
+
+#: LibraryExplorer/lcc.js
+msgid "Greco-Roman World"
+msgstr "ग्रीक-रोमन विश्व"
+
+#: LibraryExplorer/lcc.js
+msgid "Greece"
+msgstr "ग्रीस"
+
+#: LibraryExplorer/lcc.js
+msgid "Italy – Malta"
+msgstr "इटाली – माल्टा"
+
+#: LibraryExplorer/lcc.js
+msgid "Low Countries – Benelux Countries"
+msgstr "लो कन्ट्रिज – बेनेलक्स देशहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Netherlands (Holland)"
+msgstr "नेदरल्यान्ड्स (हल्यान्ड)"
+
+#: LibraryExplorer/lcc.js
+msgid "Eastern Europe (General)"
+msgstr "पूर्वी युरोप (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Russia. Soviet Union. Former Soviet Republics – Poland"
+msgstr "रुस। सोभियत सङ्घ। पूर्व सोभियत गणतन्त्रहरू – पोल्यान्ड"
+
+#: LibraryExplorer/lcc.js
+msgid "Northern Europe. Scandinavia"
+msgstr "उत्तरी युरोप। स्क्यान्डिनेभिया"
+
+#: LibraryExplorer/lcc.js
+msgid "Spain – Portugal"
+msgstr "स्पेन – पोर्तुगल"
+
+#: LibraryExplorer/lcc.js
+msgid "Switzerland"
+msgstr "स्विट्जरल्यान्ड"
+
+#: LibraryExplorer/lcc.js
+msgid "Balkan Peninsula"
+msgstr "बाल्कन प्रायद्वीप"
+
+#: LibraryExplorer/lcc.js
+msgid "Asia"
+msgstr "एसिया"
+
+#: LibraryExplorer/lcc.js
+msgid "Africa"
+msgstr "अफ्रिका"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceania (South Seas)"
+msgstr "ओसियानिया (दक्षिण सागर)"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanies"
+msgstr "रोमानी जाति"
+
+#: LibraryExplorer/lcc.js
+msgid "History of America"
+msgstr "अमेरिकाको इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "E does not have any subclasses"
+msgstr "E को कुनै उपश्रेणी छैन"
+
+#: LibraryExplorer/lcc.js
+msgid "Local History of the Americas"
+msgstr "अमेरिका महाद्वीपहरूको स्थानीय इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "F does not have any official subclasses"
+msgstr "F को कुनै आधिकारिक उपश्रेणी छैन"
+
+#: LibraryExplorer/lcc.js
+msgid "Canadian History (Unofficial)"
+msgstr "क्यानाडाली इतिहास (अनाधिकारिक)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography, Anthropology, Recreation"
+msgstr "भूगोल, मानवशास्त्र, मनोरञ्जन"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography (General). Atlases. Maps"
+msgstr "भूगोल (सामान्य)। एट्लास। नक्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Mathematical geography. Cartography"
+msgstr "गणितीय भूगोल। नक्साविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Physical geography"
+msgstr "भौतिक भूगोल"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceanography"
+msgstr "सामुद्रिक विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental Sciences"
+msgstr "वातावरणीय विज्ञानहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Human ecology. Anthropogeography"
+msgstr "मानव पारिस्थितिकी। मानव-भूगोल"
+
+#: LibraryExplorer/lcc.js
+msgid "Anthropology"
+msgstr "मानवशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Manners and customs (General)"
+msgstr "आचरण तथा रीतिरिवाज (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Recreation. Leisure"
+msgstr "मनोरञ्जन। फुर्सद"
+
+#: LibraryExplorer/lcc.js
+msgid "Social Sciences"
+msgstr "सामाजिक विज्ञानहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Social sciences (General)"
+msgstr "सामाजिक विज्ञान (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic theory. Demography"
+msgstr "आर्थिक सिद्धान्त। जनसाङ्ख्यिकी"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic history and conditions"
+msgstr "आर्थिक इतिहास तथा अवस्थाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Industries. Land use. Labor"
+msgstr "उद्योगहरू। भूमि उपयोग। श्रम"
+
+#: LibraryExplorer/lcc.js
+msgid "Transportation and communications"
+msgstr "यातायात तथा सञ्चार"
+
+#: LibraryExplorer/lcc.js
+msgid "Commerce"
+msgstr "वाणिज्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Finance"
+msgstr "वित्त"
+
+#: LibraryExplorer/lcc.js
+msgid "Sociology (General)"
+msgstr "समाजशास्त्र (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Social history and conditions. Social problems. Social reform"
+msgstr "सामाजिक इतिहास तथा अवस्थाहरू। सामाजिक समस्याहरू। सामाजिक सुधार"
+
+#: LibraryExplorer/lcc.js
+msgid "The family. Marriage, Women and Sexuality"
+msgstr "परिवार। विवाह, महिला तथा यौनिकता"
+
+#: LibraryExplorer/lcc.js
+msgid "Societies: secret, benevolent, etc."
+msgstr "समाजहरू: गुप्त, परोपकारी आदि"
+
+#: LibraryExplorer/lcc.js
+msgid "Communities. Classes. Races"
+msgstr "समुदाय। वर्ग। जातिहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Social pathology. Social and public welfare. Criminology"
+msgstr "सामाजिक विकृतिविज्ञान। सामाजिक तथा जनकल्याण। अपराधशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Socialism. Communism. Anarchism"
+msgstr "समाजवाद। साम्यवाद। अराजकतावाद"
+
+#: LibraryExplorer/lcc.js
+msgid "Political Science"
+msgstr "राजनीति विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "General legislative and executive papers"
+msgstr "सामान्य व्यवस्थापिका तथा कार्यकारी कागजातहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Political science (General)"
+msgstr "राजनीति विज्ञान (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political theory"
+msgstr "राजनीतिक सिद्धान्त"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (North America)"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन (उत्तर अमेरिका)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (United States)"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन (संयुक्त राज्य अमेरिका)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Canada, Latin America, etc.)"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन (क्यानाडा, ल्याटिन अमेरिका आदि)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Europe)"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन (युरोप)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Asia, Africa, Australia, Pacific Area, etc.)"
+msgstr "राजनीतिक संस्था तथा लोक प्रशासन (एसिया, अफ्रिका, अष्ट्रेलिया, प्रशान्त क्षेत्र आदि)"
+
+#: LibraryExplorer/lcc.js
+msgid "Local government. Municipal government"
+msgstr "स्थानीय सरकार। नगरपालिका सरकार"
+
+#: LibraryExplorer/lcc.js
+msgid "Colonies and colonization. Emigration and immigration. International migration"
+msgstr "उपनिवेश तथा उपनिवेशीकरण। उत्प्रवास तथा आप्रवास। अन्तर्राष्ट्रिय बसाइँसराइ"
+
+#: LibraryExplorer/lcc.js
+msgid "International law, see JZ and KZ (obsolete)"
+msgstr "अन्तर्राष्ट्रिय कानून, हेर्नुहोस् JZ तथा KZ (पुरानो)"
+
+#: LibraryExplorer/lcc.js
+msgid "Law in general. Comparative and uniform law. Jurisprudence"
+msgstr "सामान्य कानून। तुलनात्मक तथा एकसमान कानून। न्यायशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Religious law in general. Comparative religious law. Jurisprudence"
+msgstr "सामान्य धार्मिक कानून। तुलनात्मक धार्मिक कानून। न्यायशास्त्र"
+
+#: LibraryExplorer/lcc.js
+msgid "Jewish law"
+msgstr "यहूदी कानून"
+
+#: LibraryExplorer/lcc.js
+msgid "Islamic law"
+msgstr "इस्लामी कानून"
+
+#: LibraryExplorer/lcc.js
+msgid "History of canon law"
+msgstr "क्यानन कानूनको इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern churches"
+msgstr "पूर्वी चर्चहरूको क्यानन कानून"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern Rite Churches in Communion with the Holy See of Rome"
+msgstr "रोमको पवित्र आसनसँग सहभागितामा रहेका पूर्वी संस्कार चर्चहरूको क्यानन कानून"
+
+#: LibraryExplorer/lcc.js
+msgid "Law of the Roman Catholic Church. The Holy See"
+msgstr "रोमन क्याथोलिक चर्चको कानून। पवित्र आसन"
+
+#: LibraryExplorer/lcc.js
+msgid "KD/KDK - United Kingdom and Ireland"
+msgstr "KD/KDK - युनाइटेड किंगडम तथा आयरल्यान्ड"
+
+#: LibraryExplorer/lcc.js
+msgid "America. North America"
+msgstr "अमेरिका। उत्तर अमेरिका"
+
+#: LibraryExplorer/lcc.js
+msgid "Latin America – Mexico and Central America – West Indies. Caribbean area"
+msgstr "ल्याटिन अमेरिका – मेक्सिको तथा मध्य अमेरिका – वेस्ट इन्डिज। क्यारिबियाली क्षेत्र"
+
+#: LibraryExplorer/lcc.js
+msgid "South America"
+msgstr "दक्षिण अमेरिका"
+
+#: LibraryExplorer/lcc.js
+msgid "KJ-KKZ – Europe"
+msgstr "KJ-KKZ – युरोप"
+
+#: LibraryExplorer/lcc.js
+msgid "KL-KWX – Asia and Eurasia, Africa, Pacific Area, and Antarctica"
+msgstr "KL-KWX – एसिया तथा युरेसिया, अफ्रिका, प्रशान्त क्षेत्र, तथा अन्टार्कटिका"
+
+#: LibraryExplorer/lcc.js
+msgid "KU/KUQ – Law of Australia and New Zealand"
+msgstr "KU/KUQ – अष्ट्रेलिया तथा न्युजिल्यान्डको कानून"
+
+#: LibraryExplorer/lcc.js
+msgid "Education (General)"
+msgstr "शिक्षा (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "History of education"
+msgstr "शिक्षाको इतिहास"
+
+#: LibraryExplorer/lcc.js
+msgid "Theory and practice of education"
+msgstr "शिक्षाको सिद्धान्त तथा अभ्यास"
+
+#: LibraryExplorer/lcc.js
+msgid "Special aspects of education"
+msgstr "शिक्षाका विशेष पक्षहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – United States"
+msgstr "व्यक्तिगत संस्थाहरू – संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – America (except United States)"
+msgstr "व्यक्तिगत संस्थाहरू – अमेरिका (संयुक्त राज्य अमेरिका बाहेक)"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Europe"
+msgstr "व्यक्तिगत संस्थाहरू – युरोप"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Asia, Africa, Indian Ocean islands, Australia, New Zealand, Pacific islands"
+msgstr "व्यक्तिगत संस्थाहरू – एसिया, अफ्रिका, हिन्द महासागरका टापुहरू, अष्ट्रेलिया, न्युजिल्यान्ड, प्रशान्त टापुहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "College and school magazines and papers"
+msgstr "क्याम्पस तथा विद्यालय पत्रिका तथा पत्रहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Student fraternities and societies, United States"
+msgstr "विद्यार्थी भ्रातृसङ्घ तथा समितिहरू, संयुक्त राज्य अमेरिका"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Textbooks"
+msgstr "पाठ्यपुस्तकहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature on music"
+msgstr "सङ्गीतमा आधारित साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Instruction and study"
+msgstr "निर्देशन तथा अध्ययन"
+
+#: LibraryExplorer/lcc.js
+msgid "Fine Arts"
+msgstr "ललित कला"
+
+#: LibraryExplorer/lcc.js
+msgid "Visual arts"
+msgstr "दृश्य कला"
+
+#: LibraryExplorer/lcc.js
+msgid "Sculpture"
+msgstr "मूर्तिकला"
+
+#: LibraryExplorer/lcc.js
+msgid "Drawing. Design. Illustration"
+msgstr "रेखाङ्कन। डिजाइन। चित्रण"
+
+#: LibraryExplorer/lcc.js
+msgid "Print media"
+msgstr "छापा माध्यम"
+
+#: LibraryExplorer/lcc.js
+msgid "Arts in general"
+msgstr "सामान्य कलाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Language and Literature"
+msgstr "भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Philology. Linguistics"
+msgstr "भाषाशास्त्र। भाषाविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Greek language and literature. Latin language and literature"
+msgstr "ग्रीक भाषा तथा साहित्य। ल्याटिन भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Modern languages. Celtic languages and literature"
+msgstr "आधुनिक भाषाहरू। सेल्टिक भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanic languages"
+msgstr "रोमान्स भाषाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Germanic languages. Scandinavian languages"
+msgstr "जर्मेनिक भाषाहरू। स्क्यान्डिनेभियाली भाषाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "English language"
+msgstr "अंग्रेजी भाषा"
+
+#: LibraryExplorer/lcc.js
+msgid "West Germanic languages"
+msgstr "पश्चिमी जर्मेनिक भाषाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Slavic languages and literatures. Baltic languages. Albanian language"
+msgstr "स्लाभिक भाषा तथा साहित्य। बाल्टिक भाषाहरू। अल्बानियाली भाषा"
+
+#: LibraryExplorer/lcc.js
+msgid "Uralic languages. Basque language"
+msgstr "युरालिक भाषाहरू। बास्क भाषा"
+
+#: LibraryExplorer/lcc.js
+msgid "Oriental languages and literatures"
+msgstr "प्राच्य भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Indo-Iranian languages and literatures"
+msgstr "भारतीय-ईरानी भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Languages and literatures of Eastern Asia, Africa, Oceania"
+msgstr "पूर्वी एसिया, अफ्रिका, ओसियानियाका भाषा तथा साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Hyperborean, Native American, and artificial languages"
+msgstr "हाइपरबोरियाली, मूल अमेरिकी, तथा कृत्रिम भाषाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature (General)"
+msgstr "साहित्य (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "French literature – Italian literature – Spanish literature – Portuguese literature"
+msgstr "फ्रान्सेली साहित्य – इटालियन साहित्य – स्पेनिस साहित्य – पोर्तुगिज साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "English literature"
+msgstr "अंग्रेजी साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "American literature"
+msgstr "अमेरिकी साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "German literature – Dutch literature – Flemish literature since 1830 – Afrikaans literature -Scandinavian literature – Old Norse literature: Old Icelandic and Old Norwegian – Modern Icelandic literature – Faroese literature – Danish literature – Norwegian literature – Swedish literature"
+msgstr "जर्मन साहित्य – डच साहित्य – 1830 पछिको फ्लेमिस साहित्य – अफ्रिकान्स साहित्य – स्क्यान्डिनेभियाली साहित्य – पुरानो नर्स साहित्य: पुरानो आइसल्यान्डिक तथा पुरानो नर्वेजियाली – आधुनिक आइसल्यान्डिक साहित्य – फारोईज साहित्य – ड्यानिस साहित्य – नर्वेजियाली साहित्य – स्विडिस साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Fiction and juvenile belles lettres"
+msgstr "कथा साहित्य तथा बाल ललित साहित्य"
+
+#: LibraryExplorer/lcc.js
+msgid "Science (General)"
+msgstr "विज्ञान (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geology"
+msgstr "भूविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Natural history – Biology"
+msgstr "प्रकृति इतिहास – जीवविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Botany"
+msgstr "वनस्पतिविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Zoology"
+msgstr "प्राणिविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Human anatomy"
+msgstr "मानव शरीररचना"
+
+#: LibraryExplorer/lcc.js
+msgid "Physiology"
+msgstr "शरीरक्रियाविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Microbiology"
+msgstr "सूक्ष्मजीवविज्ञान"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Medicine"
+msgstr "चिकित्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Medicine (General)"
+msgstr "चिकित्सा (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Public aspects of medicine"
+msgstr "चिकित्साका सार्वजनिक पक्षहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Pathology"
+msgstr "रोगविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Internal medicine"
+msgstr "आन्तरिक चिकित्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Surgery"
+msgstr "शल्यचिकित्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Ophthalmology"
+msgstr "नेत्रविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Otorhinolaryngology"
+msgstr "कान-नाक-घाँटी विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Gynecology and Obstetrics"
+msgstr "स्त्रीरोगविज्ञान तथा प्रसूतिविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Pediatrics"
+msgstr "बालरोगविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Dentistry"
+msgstr "दन्तचिकित्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Dermatology"
+msgstr "छालारोगविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Therapeutics. Pharmacology"
+msgstr "चिकित्सा विधि। औषधिविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Pharmacy and materia medica"
+msgstr "फार्मेसी तथा औषध सामग्री"
+
+#: LibraryExplorer/lcc.js
+msgid "Nursing"
+msgstr "नर्सिङ"
+
+#: LibraryExplorer/lcc.js
+msgid "Botanic, Thomsonian, and Eclectic medicine"
+msgstr "वानस्पतिक, थम्सनवादी, तथा एक्लेक्टिक चिकित्सा"
+
+#: LibraryExplorer/lcc.js
+msgid "Homeopathy"
+msgstr "होमियोप्याथी"
+
+#: LibraryExplorer/lcc.js
+msgid "Other systems of medicine"
+msgstr "चिकित्साका अन्य प्रणालीहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Agriculture (General)"
+msgstr "कृषि (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Horticulture. Plant propagation. Plant breeding"
+msgstr "बागवानी। बिरुवा वृद्धि। बिरुवा प्रजनन"
+
+#: LibraryExplorer/lcc.js
+msgid "Forestry. Arboriculture. Silviculture"
+msgstr "वनविज्ञान। रुख खेती। वनपालन"
+
+#: LibraryExplorer/lcc.js
+msgid "Animal husbandry. Animal science"
+msgstr "पशुपालन। पशुविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Aquaculture. Fisheries. Angling"
+msgstr "जलकृषि। मत्स्यपालन। माछा मार्ने"
+
+#: LibraryExplorer/lcc.js
+msgid "Hunting"
+msgstr "शिकार"
+
+#: LibraryExplorer/lcc.js
+msgid "Technology (General)"
+msgstr "प्रविधि (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Engineering Civil engineering (General)."
+msgstr "इन्जिनियरिङ सिभिल इन्जिनियरिङ (सामान्य)।"
+
+#: LibraryExplorer/lcc.js
+msgid "Hydraulic engineering. Ocean engineering"
+msgstr "जल इन्जिनियरिङ। महासागर इन्जिनियरिङ"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental technology. Sanitary engineering"
+msgstr "वातावरणीय प्रविधि। सरसफाइ इन्जिनियरिङ"
+
+#: LibraryExplorer/lcc.js
+msgid "Highway engineering. Roads and pavements"
+msgstr "राजमार्ग इन्जिनियरिङ। सडक तथा फुटपाथ"
+
+#: LibraryExplorer/lcc.js
+msgid "Railroad engineering and operation"
+msgstr "रेल इन्जिनियरिङ तथा सञ्चालन"
+
+#: LibraryExplorer/lcc.js
+msgid "Bridges"
+msgstr "पुलहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Building construction"
+msgstr "भवन निर्माण"
+
+#: LibraryExplorer/lcc.js
+msgid "Mechanical engineering and machinery"
+msgstr "मेकानिकल इन्जिनियरिङ तथा मेसिनरी"
+
+#: LibraryExplorer/lcc.js
+msgid "Electrical engineering. Electronics. Nuclear engineering"
+msgstr "विद्युतीय इन्जिनियरिङ। इलेक्ट्रोनिक्स। आणविक इन्जिनियरिङ"
+
+#: LibraryExplorer/lcc.js
+msgid "Motor vehicles. Aeronautics. Astronautics"
+msgstr "मोटर सवारीसाधन। वैमानिकी। अन्तरिक्ष यात्राविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Mining engineering. Metallurgy"
+msgstr "खनन इन्जिनियरिङ। धातुकर्मविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Chemical technology"
+msgstr "रासायनिक प्रविधि"
+
+#: LibraryExplorer/lcc.js
+msgid "Photography"
+msgstr "फोटोग्राफी"
+
+#: LibraryExplorer/lcc.js
+msgid "Manufacturing engineering. Mass production"
+msgstr "उत्पादन इन्जिनियरिङ। ठूलो मात्रामा उत्पादन"
+
+#: LibraryExplorer/lcc.js
+msgid "Handicrafts. Arts and crafts"
+msgstr "हस्तकला। कला तथा शिल्प"
+
+#: LibraryExplorer/lcc.js
+msgid "Home economics"
+msgstr "गृहविज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Military Science"
+msgstr "सैनिक विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Military science (General)"
+msgstr "सैनिक विज्ञान (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Armies: Organization, distribution, military situation"
+msgstr "सेनाहरू: संगठन, वितरण, सैनिक अवस्था"
+
+#: LibraryExplorer/lcc.js
+msgid "Military administration"
+msgstr "सैनिक प्रशासन"
+
+#: LibraryExplorer/lcc.js
+msgid "Military maintenance and transportation"
+msgstr "सैनिक अनुरक्षण तथा यातायात"
+
+#: LibraryExplorer/lcc.js
+msgid "Infantry"
+msgstr "पैदल सेना"
+
+#: LibraryExplorer/lcc.js
+msgid "Cavalry. Armor"
+msgstr "घोडचढी सेना। कवच सेना"
+
+#: LibraryExplorer/lcc.js
+msgid "Artillery"
+msgstr "तोपखाना"
+
+#: LibraryExplorer/lcc.js
+msgid "Military engineering. Air forces"
+msgstr "सैनिक इन्जिनियरिङ। वायुसेना"
+
+#: LibraryExplorer/lcc.js
+msgid "Other military services"
+msgstr "अन्य सैनिक सेवाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval Science"
+msgstr "नौसेना विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval science (General)"
+msgstr "नौसेना विज्ञान (सामान्य)"
+
+#: LibraryExplorer/lcc.js
+msgid "Navies: Organization, distribution, naval situation"
+msgstr "नौसेनाहरू: संगठन, वितरण, नौसैनिक अवस्था"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval administration"
+msgstr "नौसैनिक प्रशासन"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval maintenance"
+msgstr "नौसैनिक अनुरक्षण"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval seamen"
+msgstr "नौसैनिक नाविकहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Marines"
+msgstr "मरिन"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval ordnance"
+msgstr "नौसैनिक हतियार"
+
+#: LibraryExplorer/lcc.js
+msgid "Minor services of navies"
+msgstr "नौसेनाहरूका साना सेवाहरू"
+
+#: LibraryExplorer/lcc.js
+msgid "Navigation. Merchant marine"
+msgstr "नौवहन। व्यापारिक नौसेना"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval architecture. Shipbuilding. Marine engineering"
+msgstr "नौसंरचना। जहाज निर्माण। सामुद्रिक इन्जिनियरिङ"
+
+#: LibraryExplorer/lcc.js
+msgid "Bibliography, Library Science"
+msgstr "ग्रन्थसूची, पुस्तकालय विज्ञान"
+
+#: LibraryExplorer/lcc.js
+msgid "Books (General). Writing. Paleography. Book industries and trade. Libraries. Bibliography"
+msgstr "पुस्तक (सामान्य)। लेखन। पुरालेखविज्ञान। पुस्तक उद्योग तथा व्यापार। पुस्तकालय। ग्रन्थसूची"
+
+#: LibraryExplorer/lcc.js
+msgid "Information resources/materials"
+msgstr "सूचना स्रोत/सामग्री"
 
 #: LibraryExplorer/components/BookRoom.vue
 msgid "Go up"
@@ -9983,6 +14760,49 @@ msgstr "चयन गरिएका खाताहरूलाई विश्
 msgid "%(count)s selected"
 msgstr "%(count)s चयन गरियो"
 
+#: autocomplete-items.js
+msgid "Select this language"
+msgstr "यो भाषा छान्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Select this subject"
+msgstr "यो विषय छान्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Add a new author"
+msgstr "नयाँ लेखक थप्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Add a new series"
+msgstr "नयाँ शृंखला थप्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Create a new record for"
+msgstr "को लागि नयाँ रेकर्ड सिर्जना गर्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Select this work"
+msgstr "यो कृति छान्नुहोस्"
+
+#: autocomplete-items.js
+msgid "Select this author"
+msgstr "यो लेखक चयन गर्नुहोस्"
+
+#: autocomplete-items.js
+#, python-format
+msgid "Subjects: %(subjects)s"
+msgstr "विषयहरू: %(subjects)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "No books associated with %(name)s"
+msgstr "%(name)s सँग सम्बन्धित कुनै पुस्तक छैन"
+
+#: autocomplete-items.js
+#, python-format
+msgid "titled <i>%(topwork)s</i>"
+msgstr "शीर्षक <i>%(topwork)s</i>"
+
 #: autocomplete.js
 #, python-format
 msgid "Enter the new position (1-%(total)s):"
@@ -10099,6 +14919,10 @@ msgstr "कृपया सुझावहरूबाट लेखक छान
 #: edit.js
 msgid "Please choose a series from the suggestions, or choose \"Create a new record for\" to add it."
 msgstr "कृपया सुझावहरूबाट शृङ्खला छान्नुहोस्, वा यसलाई थप्न \"यसको लागि नयाँ रेकर्ड सिर्जना गर्नुहोस्\" छान्नुहोस्।"
+
+#: edit.js
+msgid "-- Move to a new work"
+msgstr "-- नयाँ कृतिमा सार्नुहोस्"
 
 #: edit.js
 msgid "Please choose a book from the suggestions."
@@ -10226,6 +15050,13 @@ msgstr "%(year)s मा प्रकाशित"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "%(first)s र %(last)s बीचमा प्रकाशित।"
+
+#: readinglog_stats.js
+#, python-format
+msgid "%(count)s work excluded due to missing data"
+msgid_plural "%(count)s works excluded due to missing data"
+msgstr[0] "डेटा नपुगेकोले %(count)s कृति बहिष्कृत गरियो"
+msgstr[1] "डेटा नपुगेकोले %(count)s कृति बहिष्कृत गरिए"
 
 #: series-enumerate.js
 #, python-format
@@ -10733,10 +15564,6 @@ msgid "Spanish"
 msgstr "स्पेनिस"
 
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
-msgid "Portuguese"
-msgstr "पोर्तुगाली"
-
-#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Italian"
 msgstr "इटालियन"
 
@@ -10803,6 +15630,10 @@ msgstr "मूल्याङ्कन अद्यावधिक असफल 
 #: stats/index.js
 msgid "<span class=\"login-counts\">0</span> patrons have logged in at least once over the past 30 days."
 msgstr "<span class=\"login-counts\">0</span> संरक्षकहरूले विगत 30 दिनमा कम्तीमा एक पटक लगइन गरेका छन्।"
+
+#: openlibrary/accounts/model.py
+msgid "Qualifying for Print Disability Special Access"
+msgstr "प्रिन्ट अपाङ्गता विशेष पहुँचको लागि योग्यता"
 
 #: openlibrary/contribute/feed.py
 msgid "Edited this book"
@@ -11896,6 +16727,14 @@ msgstr "यो इमेलसँग पहिले नै Internet Archive ख
 msgid "Forgot Your Email?"
 msgstr "तपाईंको इमेल बिर्सनुभयो?"
 
+#: openlibrary/fastapi/account.py
+msgid "Sign Up to Open Library"
+msgstr "Open Library मा साइन अप गर्नुहोस्"
+
+#: openlibrary/fastapi/account.py
+msgid "Verification email sent"
+msgstr "प्रमाणीकरण इमेल पठाइयो"
+
 #: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "बारकोड स्क्यानर (बिटा)"
@@ -12285,10 +17124,6 @@ msgstr "बालबालिका"
 msgid "Thrillers"
 msgstr "थ्रिलरहरू"
 
-#: openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Textbooks"
-msgstr "पाठ्यपुस्तकहरू"
-
 #: openlibrary/plugins/openlibrary/code.py
 #, python-format
 msgid "Re-queued %(count)d failed item."
@@ -12634,40 +17469,12 @@ msgid "Children"
 msgstr "बालबालिका"
 
 #: openlibrary/plugins/openlibrary/home.py
-msgid "Medicine"
-msgstr "चिकित्सा"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Religion"
-msgstr "धर्म"
-
-#: openlibrary/plugins/openlibrary/home.py
 msgid "Mystery and Detective Stories"
 msgstr "रहस्य र जासुसी कथाहरू"
 
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Plays"
 msgstr "नाटकहरू"
-
-#: openlibrary/plugins/openlibrary/home.py
-msgid "Music"
-msgstr "सङ्गीत"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Science"
-msgstr "विज्ञान"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Biography"
-msgstr "जीवनी"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Philosophy"
-msgstr "दर्शन"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Psychology"
-msgstr "मनोविज्ञान"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Poetry"
@@ -12704,14 +17511,6 @@ msgstr "चित्र पुस्तकहरू"
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Humor"
 msgstr "हास्य"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "United States"
-msgstr "संयुक्त राज्य अमेरिका"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Great Britain"
-msgstr "ग्रेट ब्रिटेन"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "World War II"
@@ -13318,6 +18117,19 @@ msgstr "सबैभन्दा हालैको"
 msgid "Work Title (beta: Librarian only)"
 msgstr "कृति शीर्षक (बिटा: लाइब्रेरियन मात्र)"
 
+#: openlibrary/tests/core/test_i18n.py
+msgid "book"
+msgid_plural "books"
+msgstr[0] "पुस्तक"
+msgstr[1] "पुस्तकहरू"
+
+#: openlibrary/tests/core/test_i18n.py
+#, python-format
+msgid "one book"
+msgid_plural "%(n)d books"
+msgstr[0] "एउटा पुस्तक"
+msgstr[1] "%(n)d वटा पुस्तक"
+
 #: openlibrary/views/loanstats.py
 msgid "Changes people, not bots, saved to editions and works, from the Tasks page or anywhere else."
 msgstr "कार्य पृष्ठ वा अन्य कुनै ठाउँबाट, बोटहरू होइन, मानिसहरूले संस्करण र कृतिहरूमा सुरक्षित गरेका परिवर्तनहरू।"
@@ -13388,4 +18200,10 @@ msgid "<b>%(count)s</b> person has helped"
 msgid_plural "<b>%(count)s</b> people have helped"
 msgstr[0] "<b>%(count)s</b> व्यक्तिले मद्दत गरेको छ"
 msgstr[1] "<b>%(count)s</b> मानिसहरूले मद्दत गरेका छन्"
+
+#~ msgid "1 edition"
+#~ msgstr "1 संस्करण"
+
+#~ msgid "editions"
+#~ msgstr "संस्करणहरू"
 
