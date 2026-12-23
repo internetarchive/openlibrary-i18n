@@ -556,7 +556,17 @@ class PreviousSource:
         lang, _, name = path.partition("/")
         if name != "messages.po":
             return self.openlibrary.fetch(path)
-        return self.previous.fetch(path) if lang in self._languages else None
+        if lang not in self._languages:
+            return None
+        data = self.previous.fetch(path)
+        # A catalog that is empty or does not compile rendered nothing, so nothing
+        # can be lost; an error here would also fail the PR that repairs it.
+        try:
+            catalog = _parse(data, path)
+            compile_catalog(catalog)
+        except Exception:
+            return None
+        return data if any(m.id for m in catalog) else None
 
     def languages(self) -> list[str]:
         return self._languages
@@ -832,7 +842,7 @@ def run(openlibrary_source, baked_source, baseline: dict | None = None) -> dict:
     if isinstance(openlibrary_source, PreviousSource):
         # Nothing else supplies a language this repo drops.
         for lang in not_baked:
-            previous = _parse(openlibrary_source.fetch(f"{lang}/messages.po"), f"previous {lang}/messages.po")
+            previous = _parse(openlibrary_source.fetch(f"{lang}/messages.po") or b"", f"previous {lang}/messages.po")
             languages[lang] = _empty_result(count_translated(previous, live), [Finding(
                 kind="removed_locale", lang=lang, msgctxt=None, msgid="",
                 reason=f"locale/{lang}/messages.po was removed",

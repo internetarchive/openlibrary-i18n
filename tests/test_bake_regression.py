@@ -788,3 +788,14 @@ class TestAgainstPreviousCommit:
         report = br.run(source, br.LocaleDirSource(locale))
         assert report["status"] == "fail"
         assert [(f["kind"], f["lang"]) for f in report["findings"]] == [("removed_locale", "fr")]
+
+    def test_an_empty_or_unreadable_previous_catalog_does_not_stop_the_check(self, tmp_path):
+        for lang, content in (("yy", b'msgid "Enable"\nmsgstr "\xff"\n'), ("zz", _po_text().encode())):
+            path = tmp_path / "repo" / "locale" / lang / "messages.po"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(content)
+        source, locale = self._setup(tmp_path, ["es"])
+        base = br.run(source, br.LocaleDirSource(locale))
+        assert br.run(source, br.LocaleDirSource(locale), base)["status"] == "pass"
+        _write(locale, "es", ['msgid "Enable"\nmsgstr ""'])
+        assert br.run(source, br.LocaleDirSource(locale), base)["status"] == "fail"
