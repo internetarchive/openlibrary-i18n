@@ -763,7 +763,7 @@ def _english_copy_or_empty(string, msgid) -> bool:
 
 
 def de_regress(langs: list[str], openlibrary_ref: str = "master",
-               baseline_path: str | None = None) -> dict:
+               baseline_path: str | None = None, against: str | None = None) -> dict:
     """Back-fill openlibrary's LIVE translations wherever baking this catalog would
     regress a string to English.
 
@@ -776,9 +776,14 @@ def de_regress(langs: list[str], openlibrary_ref: str = "master",
     our side carries no genuine translation (empty / english-copy), so a
     contributor's real work is never overwritten. Lossless by construction:
     translated count can only rise. Operates on the working tree. Returns stats.
+
+    With ``against``, the translations restored are this repo's own at that ref,
+    not openlibrary's.
     """
     br = _bake_regression()
     ol_source = br.OpenlibrarySource(openlibrary_ref)
+    if against:
+        ol_source = br.PreviousSource(ol_source, br.GitRefSource(against))
     baked_source = br.LocaleDirSource(LOCALE_DIR)
     baseline = json.loads(Path(baseline_path).read_text()) if baseline_path else None
     report = br.run(ol_source, baked_source, baseline)
@@ -1088,6 +1093,7 @@ def main() -> None:
     p.add_argument("langs", nargs="*", help="Language codes to de-regress; omit for all")
     p.add_argument("--openlibrary-ref", default="master")
     p.add_argument("--baseline", default=None, help="A bake-regression --json report; only clear findings NEW vs it")
+    p.add_argument("--against", default=None, help="Restore this repo's translations at this git ref, not openlibrary's")
 
     p = sub.add_parser("fix", help="Fix HTML attrs and format-string errors")
     p.add_argument("lang")
@@ -1148,7 +1154,7 @@ def main() -> None:
 
     elif args.cmd == "de-regress":
         stats = de_regress(args.langs, openlibrary_ref=args.openlibrary_ref,
-                           baseline_path=args.baseline)
+                           baseline_path=args.baseline, against=args.against)
         print(f"de-regress: restored {stats['restored']} live translation(s) "
               f"across {stats['langs'] or 'no langs'}; "
               f"{stats['skipped']} genuine translation(s) left untouched; "

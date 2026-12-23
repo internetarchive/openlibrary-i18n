@@ -17,6 +17,10 @@ openlibrary then compiles each catalog with babel's write_mo() at its default us
 are compiled with write_mo() and loaded with babel.support.Translations -- the
 same calls openlibrary makes -- and asked for each string.
 
+With --against REF, "openlibrary" below means instead this repo's own catalogs
+at REF: what the site rendered before this change. messages.pot and the render
+checks still come from openlibrary, which needs no messages.po for this.
+
 Findings, per language:
   regression           openlibrary renders a translation for (msgctxt, msgid),
                        at some n for plurals, and the baked catalog renders the
@@ -36,6 +40,8 @@ Findings, per language:
                        declared forms. Reported, not gating.
   new_locale           a locale openlibrary does not have; the bake installs it.
                        Reported, not gating.
+  removed_locale       with --against only: a locale that had a catalog at REF and
+                       has none now. Gates.
 
 Findings are compared by what exactly is wrong (which n, which placeholders),
 not only by entry: a new defect on an entry that already has one is new.
@@ -535,6 +541,37 @@ class LocaleDirSource(DirectorySource):
     """A locale/ directory on disk, for checking uncommitted work."""
 
 
+class PreviousSource:
+    """openlibrary's messages.pot and validators.py, with this repo's catalogs at an earlier commit."""
+
+    def __init__(self, openlibrary_source, previous: GitRefSource):
+        self.openlibrary = openlibrary_source
+        self.previous = previous
+        self._languages = previous.languages()
+
+    def describe(self) -> dict:
+        return {**self.openlibrary.describe(), "against": self.previous.sha}
+
+    def fetch(self, path: str) -> bytes | None:
+        lang, _, name = path.partition("/")
+        if name != "messages.po":
+            return self.openlibrary.fetch(path)
+        if lang not in self._languages:
+            return None
+        data = self.previous.fetch(path)
+        # A catalog that is empty or does not compile rendered nothing, so nothing
+        # can be lost; an error here would also fail the PR that repairs it.
+        try:
+            catalog = _parse(data, path)
+            compile_catalog(catalog)
+        except Exception:
+            return None
+        return data if any(m.id for m in catalog) else None
+
+    def languages(self) -> list[str]:
+        return self._languages
+
+
 def _github_headers() -> dict:
     headers = {"Accept": "application/vnd.github+json"}
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
@@ -655,6 +692,8 @@ def validators_for(openlibrary_source) -> types.ModuleType:
     """The checks of the openlibrary side being compared: the same commit, or for a
     local directory its own validators.py when it has one (an openlibrary/i18n
     checkout does)."""
+    if isinstance(openlibrary_source, PreviousSource):
+        openlibrary_source = openlibrary_source.openlibrary
     if isinstance(openlibrary_source, OpenlibrarySource):
         return load_openlibrary_validators(openlibrary_source.sha)
     data = openlibrary_source.fetch("validators.py")
@@ -800,6 +839,15 @@ def run(openlibrary_source, baked_source, baseline: dict | None = None) -> dict:
 
     ol_langs = openlibrary_source.languages()
     not_baked = None if ol_langs is None else sorted(set(ol_langs) - set(langs))
+    if isinstance(openlibrary_source, PreviousSource):
+        # Nothing else supplies a language this repo drops.
+        for lang in not_baked:
+            previous = _parse(openlibrary_source.fetch(f"{lang}/messages.po") or b"", f"previous {lang}/messages.po")
+            languages[lang] = _empty_result(count_translated(previous, live), [Finding(
+                kind="removed_locale", lang=lang, msgctxt=None, msgid="",
+                reason=f"locale/{lang}/messages.po was removed",
+            )])
+        not_baked = []
 
     findings = [
         f for r in languages.values()
@@ -846,9 +894,9 @@ def run(openlibrary_source, baked_source, baseline: dict | None = None) -> dict:
 def _check_comparable(baseline: dict, openlibrary: dict, languages: dict) -> None:
     """A baseline only means something against the same openlibrary side."""
     base_ol = baseline.get("openlibrary", {})
-    if base_ol.get("sha") != openlibrary.get("sha") or base_ol.get("dir") != openlibrary.get("dir"):
+    if any(base_ol.get(key) != openlibrary.get(key) for key in ("sha", "dir", "against")):
         raise CheckError(f"baseline compared against openlibrary {base_ol}, this run against "
-                         f"{openlibrary}; both runs must use the same openlibrary commit")
+                         f"{openlibrary}; both runs must use the same openlibrary commit and --against")
     for lang, r in languages.items():
         before = baseline.get("languages", {}).get(lang, {}).get("openlibrary_translated")
         if before is not None and before != r["openlibrary_translated"]:
@@ -864,9 +912,11 @@ def format_report(report: dict) -> str:
                  + (f" ({ol['ref']})" if ol.get("ref") else ""))
     lines.append(f"baked:       openlibrary-i18n@{baked.get('sha') or baked.get('dir')}"
                  + (f" ({baked['ref']})" if baked.get("ref") else ""))
+    if ol.get("against"):
+        lines.append(f"compared with: openlibrary-i18n@{ol['against']} (the translations before this change)")
     lines.append(f"live msgids in openlibrary messages.pot: {report['live_msgids']}")
     lines.append("")
-    lines.append(f"{'lang':<6}{'ol translated':>15}{'regressions':>13}"
+    lines.append(f"{'lang':<6}{'before' if ol.get('against') else 'ol translated':>15}{'regressions':>13}"
                  f"{'placeholder new':>17}{'placeholder all':>17}")
     for lang, r in report["languages"].items():
         lines.append(f"{lang:<6}{r['openlibrary_translated']:>15}{r['regressions']:>13}"
@@ -883,6 +933,7 @@ def format_report(report: dict) -> str:
     lines.append(f"placeholder defects not already in openlibrary: "
                  f"{totals['placeholder_defects_new']}")
     lines.append(f"rejected locales:       {totals['rejected_locales']}")
+    lines.extend(f"removed locale:         {f['lang']}" for f in report["findings"] if f["kind"] == "removed_locale")
     lines.append(f"gating total:           {totals['gating']}")
     lines.append("")
     lines.append("reported, not gating:")
@@ -931,6 +982,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="openlibrary branch, tag or SHA to compare against (default: master)")
     ol.add_argument("--openlibrary-dir", type=Path,
                     help="a local directory laid out like openlibrary/i18n, instead of fetching")
+    parser.add_argument("--against", metavar="REF",
+                        help="compare with this repo's locale/ at REF instead of openlibrary's messages.po")
     baked = parser.add_mutually_exclusive_group()
     baked.add_argument("--ref", default="HEAD",
                        help="git ref of this repo to bake (default: HEAD)")
@@ -946,6 +999,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         ol_source = (DirectorySource(args.openlibrary_dir) if args.openlibrary_dir
                      else OpenlibrarySource(args.openlibrary_ref))
+        if args.against:
+            ol_source = PreviousSource(ol_source, GitRefSource(args.against))
         baked_source = (LocaleDirSource(args.locale_dir) if args.locale_dir
                         else GitRefSource(args.ref))
         baseline = json.loads(args.baseline.read_text()) if args.baseline else None
