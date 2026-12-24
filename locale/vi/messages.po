@@ -268,7 +268,7 @@ msgstr "Khác biệt trên %s"
 msgid "Revision %d"
 msgstr "Phiên bản %d"
 
-#: books/check.html covers/book_cover.html diff.html jsdef/LazyWorkPreview.html
+#: books/check.html covers/book_cover.html diff.html
 msgid "by"
 msgstr "bởi"
 
@@ -540,16 +540,16 @@ msgstr "mật khẩu:"
 msgid "Log in to use your free Open Library card to borrow digital books from the nonprofit Internet Archive"
 msgstr "Đăng nhập để sử dụng thẻ Open Library miễn phí của bạn để mượn sách điện tử từ tổ chức phi lợi nhuận Internet Archive"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "OR"
 msgstr "HOẶC"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 #, python-format
 msgid "You are already logged into Open Library as %(user)s."
 msgstr "Bạn đã đăng nhập vào Open Library với tên %(user)s."
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "If you'd like to create a new, different Open Library account, you'll need to <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">log out</a> and start the signup process afresh."
 msgstr "Nếu bạn muốn tạo một tài khoản Open Library mới, khác, bạn cần phải <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">đăng xuất</a> và bắt đầu lại quá trình đăng ký."
 
@@ -573,7 +573,7 @@ msgstr "Mật khẩu"
 msgid "Forgot your Password?"
 msgstr "Quên mật khẩu?"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "Toggle Password Visibility"
 msgstr "Bật/tắt hiển thị mật khẩu"
 
@@ -871,7 +871,7 @@ msgstr "Chỉ có thể đọc"
 msgid "Filter by availability"
 msgstr "Lọc theo tình trạng sẵn có"
 
-#: LibraryExplorer/components/LibraryToolbar.vue openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue LibraryExplorer/ddc.js openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -929,8 +929,8 @@ msgstr "Sách"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Tìm kiếm solr mất %(count)s giây"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Tìm kiếm %(engine)s mất %(count)s giây"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -968,7 +968,7 @@ msgstr "Tình nguyện viên"
 msgid "Department:"
 msgstr "Phòng ban:"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Communications"
 msgstr "Truyền thông"
 
@@ -976,7 +976,7 @@ msgstr "Truyền thông"
 msgid "Design"
 msgstr "Thiết kế"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Engineering"
 msgstr "Kỹ thuật"
 
@@ -992,59 +992,55 @@ msgstr "Năm:"
 msgid "If you volunteer with Open Library and would like to be listed as part of the team, then complete the <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library team information form</a>."
 msgstr "Nếu bạn là tình nguyện viên của Open Library và muốn được liệt kê là thành viên của đội ngũ, hãy hoàn thành <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">biểu mẫu thông tin đội ngũ Open Library</a>."
 
-#: account/create.html
-msgid "Sign Up to Open Library"
-msgstr "Đăng ký Open Library"
-
-#: account/create.html shell/header.html.jinja
-msgid "Sign Up"
-msgstr "Đăng ký"
-
-#: account/create.html
-msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
-msgstr "Nhận thẻ Open Library miễn phí và mượn sách điện tử từ tổ chức phi lợi nhuận Internet Archive"
-
-#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
+#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html.jinja librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
 msgid "Loading..."
 msgstr "Đang tải..."
 
-#: account/create.html merge/authors.html
+#: account/create.html.jinja merge/authors.html
 msgid "Success!"
 msgstr "Thành công!"
 
-#: account/create.html
+#: account/create.html.jinja shell/header.html.jinja
+msgid "Sign Up"
+msgstr "Đăng ký"
+
+#: account/create.html.jinja
+msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
+msgstr "Nhận thẻ Open Library miễn phí và mượn sách điện tử từ tổ chức phi lợi nhuận Internet Archive"
+
+#: account/create.html.jinja
 msgid "Your URL"
 msgstr "URL của bạn"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "screenname"
 msgstr "tên hiển thị"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to receive news, announcements, and resources from the <a href=\"https://archive.org/\">Internet Archive</a>, the non-profit that runs Open Library."
 msgstr "Tôi muốn nhận tin tức, thông báo và tài nguyên từ <a href=\"https://archive.org/\">Internet Archive</a>, tổ chức phi lợi nhuận điều hành Open Library."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to apply* for <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">special print disability access</a> through a qualifying program."
 msgstr "Tôi muốn đăng ký* <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">quyền truy cập đặc biệt cho người khuyết tật về in ấn</a> thông qua một chương trình đủ điều kiện."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Select qualifying program"
 msgstr "Chọn chương trình đủ điều kiện"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "* Please use the email address associated with this qualifying program. You will receive an email after activation with next steps."
 msgstr "* Vui lòng sử dụng địa chỉ email liên kết với chương trình đủ điều kiện này. Bạn sẽ nhận được email sau khi kích hoạt với các bước tiếp theo."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Sign Up with Email"
 msgstr "Đăng ký bằng Email"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "By signing up, you agree to the Internet Archive's <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>."
 msgstr "Bằng việc đăng ký, bạn đồng ý với <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Điều khoản dịch vụ</a> của Internet Archive."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Already have an account? <a href=\"/account/login\">Log in</a>"
 msgstr "Đã có tài khoản? <a href=\"/account/login\">Đăng nhập</a>"
 
@@ -1098,7 +1094,7 @@ msgstr "Tải xuống một bản sao %(link_start)sxếp hạng sao%(link_end)s
 msgid "There is nothing to see here yet."
 msgstr "Chưa có gì để xem ở đây."
 
-#: account/ia_thirdparty_logins.html
+#: account/ia_thirdparty_logins.html.jinja
 msgid "Sign in with a third-party account"
 msgstr "Đăng nhập bằng tài khoản bên thứ ba"
 
@@ -1743,21 +1739,17 @@ msgstr "Menu sách"
 msgid "Menu"
 msgstr "Menu"
 
-#: account/verify.html
-msgid "Verification email sent"
-msgstr "Đã gửi email xác minh"
-
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "Hi, %(user)s"
 msgstr "Chào, %(user)s"
 
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "We’ve sent an email to %(email)s containing a link to verify your account. Click/tap on the link to finish creating your Internet Archive account."
 msgstr "Chúng tôi đã gửi một email đến %(email)s chứa liên kết để xác minh tài khoản của bạn. Nhấp/chạm vào liên kết để hoàn tất việc tạo tài khoản Internet Archive của bạn."
 
-#: account/verify.html
+#: account/verify.html.jinja
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "Sau đó, hãy quay lại Open Library và tìm những cuốn sách tuyệt vời!"
 
@@ -2811,7 +2803,7 @@ msgstr "Tên:"
 msgid "view profile"
 msgstr "xem hồ sơ"
 
-#: admin/people/view.html
+#: LibraryExplorer/ddc.js admin/people/view.html
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -2889,7 +2881,7 @@ msgstr "Tìm kiếm tác giả"
 msgid "about %(subjects)s"
 msgstr "về %(subjects)s"
 
-#: authors/index.html.jinja search/authors.html.jinja
+#: authors/index.html.jinja autocomplete-items.js search/authors.html.jinja
 #, python-format
 msgid "including <i>%(topwork)s</i>"
 msgstr "bao gồm <i>%(topwork)s</i>"
@@ -3164,7 +3156,7 @@ msgstr "Dùng <b><i>Tiêu đề: Phụ đề</i></b> để thêm phụ đề."
 msgid "Required field"
 msgstr "Trường bắt buộc"
 
-#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja
+#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Author"
 msgstr "Tác giả"
 
@@ -3258,14 +3250,6 @@ msgid "Add this book now"
 msgstr "Thêm cuốn sách này ngay"
 
 #: books/author-autocomplete.html
-msgid "Add a new author"
-msgstr "Thêm tác giả mới"
-
-#: books/author-autocomplete.html books/series-autocomplete.html
-msgid "Create a new record for"
-msgstr "Tạo bản ghi mới cho"
-
-#: books/author-autocomplete.html
 msgid "Remove this author"
 msgstr "Xóa tác giả này"
 
@@ -3294,7 +3278,7 @@ msgstr "Vui lòng hoàn thành reCAPTCHA ở trên trước khi chọn sách."
 msgid "Select this book"
 msgstr "Chọn cuốn sách này"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja autocomplete-items.js books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3504,7 +3488,7 @@ msgstr "Bạn có biết mã định danh nào cho tác phẩm này không?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Các mã định danh này áp dụng cho tất cả các ấn bản của tác phẩm này, ví dụ như mã định danh tác phẩm Wikidata. Đối với các mã định danh riêng của từng ấn bản, như ISBN hoặc LCCN, hãy chuyển sang tab ấn bản."
 
-#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja autocomplete-items.js books/edition-sort.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Bìa của: %(title)s"
@@ -3530,10 +3514,6 @@ msgid "translated by %(translator)s"
 msgstr "được dịch bởi %(translator)s"
 
 #: books/series-autocomplete.html
-msgid "Add a new series"
-msgstr "Thêm bộ sách mới"
-
-#: books/series-autocomplete.html
 msgid "Series name"
 msgstr "Tên bộ sách"
 
@@ -3548,10 +3528,6 @@ msgstr "Xóa bộ sách này"
 #: books/series-autocomplete.html
 msgid "Add another series?"
 msgstr "Thêm bộ sách khác?"
-
-#: books/edit/about.html
-msgid "Select this subject"
-msgstr "Chọn chủ đề này"
 
 #: books/edit/about.html
 msgid "How would you describe this book?"
@@ -3614,20 +3590,12 @@ msgid "For example: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subj
 msgstr "Ví dụ: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subjects/time:the_middle_ages\">Thời Trung cổ</a>, <a href=\"/subjects/time:1810-1890\">1810-1890</a></i>"
 
 #: books/edit/edition.html
-msgid "Select this language"
-msgstr "Chọn ngôn ngữ này"
-
-#: books/edit/edition.html
 msgid "Remove this language"
 msgstr "Xóa ngôn ngữ này"
 
 #: books/edit/edition.html
 msgid "Remove this work"
 msgstr "Xóa tác phẩm này"
-
-#: books/edit/edition.html edit.js
-msgid "-- Move to a new work"
-msgstr "-- Chuyển sang tác phẩm mới"
 
 #: books/edit/edition.html
 msgid "This Edition"
@@ -4796,7 +4764,7 @@ msgstr "Ngày bắt đầu"
 msgid "The project runs from the start of its start date through the end of its end date, UTC. A future start date schedules it; no start date makes it a draft. Either takes a live project off the Tasks page."
 msgstr "Dự án chạy từ đầu ngày bắt đầu đến cuối ngày kết thúc, theo UTC. Một ngày bắt đầu trong tương lai sẽ lên lịch cho nó; không có ngày bắt đầu sẽ biến nó thành bản nháp. Cả hai đều đưa một dự án đang hoạt động ra khỏi trang Nhiệm vụ."
 
-#: contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+#: LibraryExplorer/ddc.js contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "History"
 msgstr "Lịch sử"
 
@@ -4873,10 +4841,6 @@ msgstr "Thêm ảnh bìa"
 msgid "Saved!"
 msgstr "Đã lưu!"
 
-#: email/account/pd_request.html
-msgid "Qualifying for Print Disability Special Access"
-msgstr "Đủ điều kiện truy cập đặc biệt dành cho người khuyết tật về in ấn"
-
 #: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "Theo dõi"
@@ -4893,23 +4857,23 @@ msgstr "Thể loại khác"
 msgid "Suggested by the subjects"
 msgstr "Được đề xuất theo chủ đề"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "Về dự án"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library là một danh mục thư viện mở, có thể chỉnh sửa, hướng tới việc xây dựng một trang web cho mọi cuốn sách từng được xuất bản."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Thêm"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Giống như Wikipedia, bạn có thể đóng góp thông tin mới hoặc sửa đổi cho danh mục. Bạn có thể duyệt theo <a href=\"/subjects\">chủ đề</a>, <a href=\"/authors\">tác giả</a> hoặc <a href=\"/lists\">danh sách</a> do các thành viên tạo ra. Nếu bạn yêu sách, tại sao không giúp xây dựng một thư viện?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Bài viết blog mới nhất"
 
@@ -4946,10 +4910,6 @@ msgstr "Đánh giá cao nhất"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Sắp xếp theo"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Chào mừng đến với Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5046,6 +5006,11 @@ msgid "Your shelves"
 msgstr "Kệ sách của bạn"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Chào mừng trở lại, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Chào mừng trở lại"
 
@@ -5053,73 +5018,69 @@ msgstr "Chào mừng trở lại"
 msgid "Loading your books"
 msgstr "Đang tải sách của bạn"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Chào mừng đến với Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Đọc sách thư viện miễn phí trực tuyến"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Hàng triệu cuốn sách có sẵn thông qua Cho mượn kỹ thuật số có kiểm soát"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Đặt mục tiêu đọc hàng năm"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Tìm hiểu cách đặt mục tiêu đọc hàng năm và theo dõi những gì bạn đã đọc"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Theo dõi những cuốn sách yêu thích của bạn"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Sắp xếp sách của bạn bằng Danh sách & Nhật ký đọc"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Thử Trình khám phá thư viện ảo"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Kệ sách kỹ thuật số được sắp xếp như một thư viện vật lý"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Thử tìm kiếm toàn văn"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Tìm kết quả khớp trong nội dung của hàng triệu cuốn sách"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Tình nguyện tại Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Khám phá cơ hội để cải thiện thư viện"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Gửi phản hồi cho chúng tôi"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Phản hồi của bạn sẽ giúp chúng tôi cải thiện các thẻ này"
 
-#: jsdef/LazyWorkPreview.html
-msgid "Select this work"
-msgstr "Chọn tác phẩm này"
-
-#: jsdef/LazyWorkPreview.html
-msgid "1 edition"
-msgstr "1 ấn bản"
-
-#: jsdef/LazyWorkPreview.html
-msgid "editions"
-msgstr "ấn bản"
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Số lượng tác phẩm theo từng ngôn ngữ hiện không khả dụng."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -5423,7 +5384,7 @@ msgstr "Hoạt động gần đây"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "bởi <a href=\"%(key)s\">Bạn</a>"
 
-#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja autocomplete-items.js lists/preview.html.jinja lit/OlBookCover.js readinglog_stats.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "bởi %(name)s"
@@ -6006,7 +5967,7 @@ msgstr "Tất cả các trường"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: search/advancedsearch.html.jinja
+#: search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Subject"
 msgstr "Chủ đề"
 
@@ -6924,7 +6885,7 @@ msgstr "Không còn tác phẩm nào trên trang này. %(link_start)sQuay lại 
 msgid "Places"
 msgstr "Địa điểm"
 
-#: Profile.html type/author/view.html
+#: LibraryExplorer/ddc.js Profile.html type/author/view.html
 msgid "Time"
 msgstr "Thời gian"
 
@@ -7016,11 +6977,6 @@ msgstr "Một ấn bản của"
 #, python-format
 msgid "First published in %s"
 msgstr "Xuất bản lần đầu vào %s"
-
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Sách %s"
 
 #: type/edition/view.html type/work/view.html
 #, python-format
@@ -7328,6 +7284,15 @@ msgstr "Xem danh sách trên Open Library."
 msgid "Remove this item?"
 msgstr "Xóa mục này?"
 
+#. Label under a list item saying it is a work, meaning a book or other creative work (not one edition of it). Not "job" or "labour".
+#: type/list/view_body.html
+msgid "Work"
+msgstr "Tác phẩm"
+
+#: type/list/view_body.html type/work/editions_datatable.html
+msgid "Edition"
+msgstr "Ấn bản"
+
 #: type/list/view_body.html
 #, python-format
 msgid "Edited <span>%(date)s</span>"
@@ -7410,7 +7375,7 @@ msgstr "Cộng đồng"
 msgid "Collection"
 msgstr "Bộ sưu tập"
 
-#: contribute.js openlibrary/contribute/initiatives.py type/page/view.html
+#: autocomplete-items.js contribute.js openlibrary/contribute/initiatives.py type/page/view.html
 #, python-format
 msgid "%(count)s book"
 msgid_plural "%(count)s books"
@@ -7621,7 +7586,7 @@ msgstr "Chưa có chỉnh sửa nào."
 msgid "Members:"
 msgstr "Thành viên:"
 
-#: SearchResultsWork.html.jinja type/work/editions.html
+#: SearchResultsWork.html.jinja readinglog_stats.js type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Xuất bản lần đầu vào năm %(year)s"
@@ -7653,10 +7618,6 @@ msgstr "Xem tất cả %(count)d ấn bản?"
 #: type/work/editions_datatable.html
 msgid "Search:"
 msgstr "Tìm kiếm:"
-
-#: type/work/editions_datatable.html
-msgid "Edition"
-msgstr "Ấn bản"
 
 #: search-modal/constants.js type/work/editions_datatable.html
 msgid "Availability"
@@ -7815,7 +7776,7 @@ msgstr "Sách liên quan"
 msgid "Go to next section"
 msgstr "Đi đến phần tiếp theo"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Hết hạn"
 
@@ -7842,15 +7803,6 @@ msgstr "Đã mượn từ Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Chỉ báo đang tải"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Bạn là người <strong>tiếp theo</strong> trong danh sách chờ"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Bạn đang ở vị trí <strong>#%(spot)d</strong> trong số %(wlsize)d trong danh sách chờ."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7957,11 +7909,6 @@ msgid "added to"
 msgstr "đã thêm vào"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Sách %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Hiển thị thêm"
 
@@ -7981,6 +7928,31 @@ msgstr "Điều này chỉ hiển thị cho thủ thư."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Tiêu đề tác phẩm"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Có thể đọc bằng %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s trong số %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s trong số %(total)s trong %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s trong %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8196,24 +8168,6 @@ msgid "Buy this book"
 msgstr "Mua cuốn sách này"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "một trong %(count)s ấn bản của tác phẩm này"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "Tại sao cuốn sách này: có trên kệ sách của khoảng %(count)s độc giả."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Đi đến trang sách"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Đi đến trang chỉnh sửa"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Vừa lưu xong"
 
@@ -8226,6 +8180,10 @@ msgstr "%(field)s đã thêm: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s đã thêm"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Đi đến trang sách"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8302,6 +8260,10 @@ msgstr "Nếu ấn bản này thực sự có cùng ISBN, hãy lưu lại."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Xem bản quét"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Đi đến trang chỉnh sửa"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -8586,6 +8548,4826 @@ msgstr "Mã định danh không hợp lệ"
 #: IdentifiersInput/utils/utils.js
 msgid "That ID already exists for an identifier."
 msgstr "ID đó đã tồn tại cho một mã định danh."
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, information & general works"
+msgstr "Khoa học máy tính, thông tin & tác phẩm tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, knowledge & systems"
+msgstr "Khoa học máy tính, tri thức & hệ thống"
+
+#: LibraryExplorer/ddc.js
+msgid "Knowledge"
+msgstr "Tri thức"
+
+#: LibraryExplorer/ddc.js
+msgid "The book (writing, libraries, and book-related topics)"
+msgstr "Sách (chữ viết, thư viện và các chủ đề liên quan đến sách)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems"
+msgstr "Hệ thống"
+
+#: LibraryExplorer/ddc.js
+msgid "Data processing & computer science"
+msgstr "Xử lý dữ liệu & khoa học máy tính"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer programming, programs & data"
+msgstr "Lập trình máy tính, chương trình & dữ liệu"
+
+#: LibraryExplorer/ddc.js
+msgid "Special computer methods"
+msgstr "Phương pháp máy tính đặc biệt"
+
+#: LibraryExplorer/ddc.js
+msgid "009 [Unassigned]"
+msgstr "009 [Chưa phân loại]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies"
+msgstr "Thư mục"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliography"
+msgstr "Thư mục"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of individuals"
+msgstr "Thư mục cá nhân"
+
+#: LibraryExplorer/ddc.js
+msgid "[Unassigned]"
+msgstr "[Chưa phân loại]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of anonymous & pseudonymous works"
+msgstr "Thư mục các tác phẩm khuyết danh & bút danh"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works from specific places"
+msgstr "Thư mục các tác phẩm theo địa phương cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works on specific subjects"
+msgstr "Thư mục các tác phẩm theo chủ đề cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "General subject catalogs"
+msgstr "Mục lục chủ đề tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Catalogs arranged by author, date, etc."
+msgstr "Mục lục sắp xếp theo tác giả, ngày tháng, v.v."
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionary catalogs"
+msgstr "Mục lục dạng từ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Library & information sciences"
+msgstr "Thư viện học & khoa học thông tin"
+
+#: LibraryExplorer/ddc.js
+msgid "Library relationships (with archives, information centers, etc.)"
+msgstr "Quan hệ thư viện (với lưu trữ, trung tâm thông tin, v.v.)"
+
+#: LibraryExplorer/ddc.js
+msgid "Administration of physical plant"
+msgstr "Quản lý cơ sở vật chất"
+
+#: LibraryExplorer/ddc.js
+msgid "Personnel management"
+msgstr "Quản lý nhân sự"
+
+#: LibraryExplorer/ddc.js
+msgid "Library operations"
+msgstr "Hoạt động thư viện"
+
+#: LibraryExplorer/ddc.js
+msgid "Libraries for specific subjects"
+msgstr "Thư viện theo chủ đề cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "General libraries"
+msgstr "Thư viện tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Reading & use of other information media"
+msgstr "Đọc & sử dụng các phương tiện thông tin khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias & books of facts"
+msgstr "Bách khoa toàn thư & sách tổng hợp dữ kiện"
+
+#: LibraryExplorer/ddc.js
+msgid "General encyclopedic works"
+msgstr "Tác phẩm bách khoa toàn thư tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in American English"
+msgstr "Bách khoa toàn thư bằng tiếng Anh Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in English"
+msgstr "Bách khoa toàn thư bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other Germanic languages"
+msgstr "Bách khoa toàn thư bằng các ngôn ngữ German khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in French, Occitan, and Catalan"
+msgstr "Bách khoa toàn thư bằng tiếng Pháp, Occitan và Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Italian, Romanian, and related languages"
+msgstr "Bách khoa toàn thư bằng tiếng Ý, Romania và các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Spanish & Portuguese"
+msgstr "Bách khoa toàn thư bằng tiếng Tây Ban Nha & Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Slavic languages"
+msgstr "Bách khoa toàn thư bằng các ngôn ngữ Slav"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Scandinavian languages"
+msgstr "Bách khoa toàn thư bằng các ngôn ngữ Scandinavia"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other languages"
+msgstr "Bách khoa toàn thư bằng các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned (formerly Biographies)"
+msgstr "Chưa phân loại (trước đây là Tiểu sử)"
+
+#: LibraryExplorer/ddc.js
+msgid "Magazines, journals & serials"
+msgstr "Tạp chí, tập san & ấn phẩm định kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "General serial publications"
+msgstr "Ấn phẩm định kỳ tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in American English"
+msgstr "Ấn phẩm định kỳ bằng tiếng Anh Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in English"
+msgstr "Ấn phẩm định kỳ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other Germanic languages"
+msgstr "Ấn phẩm định kỳ bằng các ngôn ngữ German khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in French, Occitan, and Catalan"
+msgstr "Ấn phẩm định kỳ bằng tiếng Pháp, Occitan và Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Italian, Romanian, and related languages"
+msgstr "Ấn phẩm định kỳ bằng tiếng Ý, Romania và các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Spanish & Portuguese"
+msgstr "Ấn phẩm định kỳ bằng tiếng Tây Ban Nha & Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Slavic languages"
+msgstr "Ấn phẩm định kỳ bằng các ngôn ngữ Slav"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Scandinavian languages"
+msgstr "Ấn phẩm định kỳ bằng các ngôn ngữ Scandinavia"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other languages"
+msgstr "Ấn phẩm định kỳ bằng các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations, organizations & museums"
+msgstr "Hiệp hội, tổ chức & bảo tàng"
+
+#: LibraryExplorer/ddc.js
+msgid "General organizations & museum science"
+msgstr "Tổ chức tổng quát & bảo tàng học"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in North America"
+msgstr "Tổ chức ở Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in British Isles; in England"
+msgstr "Tổ chức ở quần đảo Anh; ở Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in central Europe; in Germany"
+msgstr "Tổ chức ở Trung Âu; ở Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in France & Monaco"
+msgstr "Tổ chức ở Pháp & Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Italy & adjacent islands"
+msgstr "Tổ chức ở Ý & các đảo lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Iberian peninsula & adjacent islands"
+msgstr "Tổ chức ở bán đảo Iberia & các đảo lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in eastern Europe; in Russia"
+msgstr "Tổ chức ở Đông Âu; ở Nga"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in other geographic areas"
+msgstr "Tổ chức ở các khu vực địa lý khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Museum science"
+msgstr "Bảo tàng học"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism & publishing"
+msgstr "Truyền thông tin tức, báo chí & xuất bản"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism, and publishing"
+msgstr "Truyền thông tin tức, báo chí và xuất bản"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in North America"
+msgstr "Báo ở Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in British Isles; in England"
+msgstr "Báo ở quần đảo Anh; ở Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in central Europe; in Germany"
+msgstr "Báo ở Trung Âu; ở Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in France & Monaco"
+msgstr "Báo ở Pháp & Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Italy & adjacent islands"
+msgstr "Báo ở Ý & các đảo lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Iberian peninsula & adjacent islands"
+msgstr "Báo ở bán đảo Iberia & các đảo lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in eastern Europe; in Russia"
+msgstr "Báo ở Đông Âu; ở Nga"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Scandinavia"
+msgstr "Báo ở Scandinavia"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in other geographic areas"
+msgstr "Báo ở các khu vực địa lý khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Quotations"
+msgstr "Trích dẫn"
+
+#: LibraryExplorer/ddc.js
+msgid "General collections"
+msgstr "Tuyển tập tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in American English"
+msgstr "Tuyển tập bằng tiếng Anh Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in English"
+msgstr "Tuyển tập bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other Germanic languages"
+msgstr "Tuyển tập bằng các ngôn ngữ German khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in French, Occitan, Catalan"
+msgstr "Tuyển tập bằng tiếng Pháp, Occitan, Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Italian, Romanian, & related languages"
+msgstr "Tuyển tập bằng tiếng Ý, Romania & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Spanish & Portuguese"
+msgstr "Tuyển tập bằng tiếng Tây Ban Nha & Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Slavic languages"
+msgstr "Tuyển tập bằng các ngôn ngữ Slav"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Scandinavian languages"
+msgstr "Tuyển tập bằng các ngôn ngữ Scandinavia"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other languages"
+msgstr "Tuyển tập bằng các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts & rare books"
+msgstr "Bản thảo & sách quý hiếm"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts and rare books"
+msgstr "Bản thảo và sách quý hiếm"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts"
+msgstr "Bản thảo"
+
+#: LibraryExplorer/ddc.js
+msgid "Block books"
+msgstr "Sách in mộc bản"
+
+#: LibraryExplorer/ddc.js
+msgid "Incunabula"
+msgstr "Sách cổ bản (incunabula)"
+
+#: LibraryExplorer/ddc.js
+msgid "Printed books"
+msgstr "Sách in"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for bindings"
+msgstr "Sách nổi tiếng về đóng bìa"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for illustrations"
+msgstr "Sách nổi tiếng về minh họa"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for ownership or origin"
+msgstr "Sách nổi tiếng về quyền sở hữu hoặc nguồn gốc"
+
+#: LibraryExplorer/ddc.js
+msgid "Prohibited works, forgeries, and hoaxes"
+msgstr "Tác phẩm bị cấm, giả mạo và trò lừa bịp"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for format"
+msgstr "Sách nổi tiếng về hình thức"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & psychology"
+msgstr "Triết học & tâm lý học"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Philosophy"
+msgstr "Triết học"
+
+#: LibraryExplorer/ddc.js
+msgid "Theory of philosophy"
+msgstr "Lý thuyết triết học"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany"
+msgstr "Tạp lục"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries & encyclopedias"
+msgstr "Từ điển & bách khoa toàn thư"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications"
+msgstr "Ấn phẩm định kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management"
+msgstr "Tổ chức & quản lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of philosophy"
+msgstr "Giáo dục, nghiên cứu, các chủ đề liên quan của triết học"
+
+#: LibraryExplorer/ddc.js
+msgid "Groups of people"
+msgstr "Nhóm người"
+
+#: LibraryExplorer/ddc.js
+msgid "History & collected biography"
+msgstr "Lịch sử & tiểu sử tổng hợp"
+
+#: LibraryExplorer/ddc.js
+msgid "Metaphysics"
+msgstr "Siêu hình học"
+
+#: LibraryExplorer/ddc.js
+msgid "Ontology"
+msgstr "Bản thể luận"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Methodology"
+msgstr "Không còn sử dụng—trước đây là Phương pháp luận"
+
+#: LibraryExplorer/ddc.js
+msgid "Cosmology (Philosophy of nature)"
+msgstr "Vũ trụ học (Triết học tự nhiên)"
+
+#: LibraryExplorer/ddc.js
+msgid "Space"
+msgstr "Không gian"
+
+#: LibraryExplorer/ddc.js
+msgid "Structure"
+msgstr "Cấu trúc"
+
+#: LibraryExplorer/ddc.js
+msgid "Force and energy"
+msgstr "Lực và năng lượng"
+
+#: LibraryExplorer/ddc.js
+msgid "Number and quantity"
+msgstr "Số và lượng"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology"
+msgstr "Nhận thức luận"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology, causation, and humankind"
+msgstr "Nhận thức luận, nhân quả và nhân loại"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology (Theory of knowledge)"
+msgstr "Nhận thức luận (Lý thuyết tri thức)"
+
+#: LibraryExplorer/ddc.js
+msgid "Causation"
+msgstr "Nhân quả"
+
+#: LibraryExplorer/ddc.js
+msgid "Determinism and indeterminism"
+msgstr "Thuyết tất định và thuyết bất định"
+
+#: LibraryExplorer/ddc.js
+msgid "Teleology"
+msgstr "Mục đích luận"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Infinity"
+msgstr "Không còn sử dụng—trước đây là Vô hạn"
+
+#: LibraryExplorer/ddc.js
+msgid "The self"
+msgstr "Bản ngã"
+
+#: LibraryExplorer/ddc.js
+msgid "The unconscious & the subconscious"
+msgstr "Vô thức & tiềm thức"
+
+#: LibraryExplorer/ddc.js
+msgid "Humankind"
+msgstr "Nhân loại"
+
+#: LibraryExplorer/ddc.js
+msgid "Origin & destiny of individual souls"
+msgstr "Nguồn gốc & số phận của linh hồn cá nhân"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychology & occultism"
+msgstr "Cận tâm lý học & huyền bí học"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychological and occult methods for achieving well-being, happiness, success"
+msgstr "Các phương pháp cận tâm lý và huyền bí để đạt được hạnh phúc, thành công"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental derangements"
+msgstr "Không còn sử dụng—trước đây là Rối loạn tâm thần"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in parapsychology & occultism"
+msgstr "Các chủ đề cụ thể trong cận tâm lý học & huyền bí học"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mesmerism & Clairvoyance"
+msgstr "Không còn sử dụng—trước đây là Thôi miên & Thần giao cách cảm"
+
+#: LibraryExplorer/ddc.js
+msgid "Dreams & mysteries"
+msgstr "Giấc mơ & những điều bí ẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental characteristics"
+msgstr "Không còn sử dụng—trước đây là Đặc điểm tâm lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Divinatory graphology"
+msgstr "Bói chữ viết tay"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiognomy"
+msgstr "Nhân tướng học"
+
+#: LibraryExplorer/ddc.js
+msgid "Phrenology"
+msgstr "Sọ tướng học"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical schools of thought"
+msgstr "Các trường phái tư tưởng triết học"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific philosophical schools and viewpoints"
+msgstr "Các trường phái và quan điểm triết học cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Idealism & related systems & doctrines"
+msgstr "Chủ nghĩa duy tâm & các hệ thống, học thuyết liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Critical philosophy"
+msgstr "Triết học phê phán"
+
+#: LibraryExplorer/ddc.js
+msgid "Bergsonism & intuitionism"
+msgstr "Chủ nghĩa Bergson & trực giác luận"
+
+#: LibraryExplorer/ddc.js
+msgid "Humanism & related systems & doctrines"
+msgstr "Chủ nghĩa nhân văn & các hệ thống, học thuyết liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensationalism"
+msgstr "Chủ nghĩa cảm giác"
+
+#: LibraryExplorer/ddc.js
+msgid "Naturalism & related systems & doctrines"
+msgstr "Chủ nghĩa tự nhiên & các hệ thống, học thuyết liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Pantheism & related systems & doctrines"
+msgstr "Chủ nghĩa phiếm thần & các hệ thống, học thuyết liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Dogmatism, eclecticism, liberalism, syncretism, & traditionalism"
+msgstr "Chủ nghĩa giáo điều, chủ nghĩa chiết trung, chủ nghĩa tự do, chủ nghĩa dung hợp & chủ nghĩa truyền thống"
+
+#: LibraryExplorer/ddc.js
+msgid "Other philosophical systems & doctrines"
+msgstr "Các hệ thống & học thuyết triết học khác"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Psychology"
+msgstr "Tâm lý học"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Intellect"
+msgstr "Không còn sử dụng—trước đây là Trí tuệ"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensory perception, movement, emotions, & physiological drives"
+msgstr "Nhận thức giác quan, vận động, cảm xúc & động lực sinh lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Conscious mental processes & intelligence"
+msgstr "Các quá trình tâm thần có ý thức & trí thông minh"
+
+#: LibraryExplorer/ddc.js
+msgid "Subconscious & altered states & processes"
+msgstr "Tiềm thức & các trạng thái, quá trình biến đổi"
+
+#: LibraryExplorer/ddc.js
+msgid "Differential & developmental psychology"
+msgstr "Tâm lý học khác biệt & tâm lý học phát triển"
+
+#: LibraryExplorer/ddc.js
+msgid "Comparative psychology"
+msgstr "Tâm lý học so sánh"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Emotions"
+msgstr "Không còn sử dụng—trước đây là Cảm xúc"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied psychology"
+msgstr "Tâm lý học ứng dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Will"
+msgstr "Không còn sử dụng—trước đây là Ý chí"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical logic"
+msgstr "Logic triết học"
+
+#: LibraryExplorer/ddc.js
+msgid "Induction"
+msgstr "Quy nạp"
+
+#: LibraryExplorer/ddc.js
+msgid "Deduction"
+msgstr "Diễn dịch"
+
+#: LibraryExplorer/ddc.js
+msgid "164 Not assigned or no longer used"
+msgstr "164 Chưa phân loại hoặc không còn sử dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Fallacies & sources of error"
+msgstr "Ngụy biện & nguồn gốc sai lầm"
+
+#: LibraryExplorer/ddc.js
+msgid "Syllogisms"
+msgstr "Tam đoạn luận"
+
+#: LibraryExplorer/ddc.js
+msgid "Hypotheses"
+msgstr "Giả thuyết"
+
+#: LibraryExplorer/ddc.js
+msgid "Argument & persuasion"
+msgstr "Lập luận & thuyết phục"
+
+#: LibraryExplorer/ddc.js
+msgid "Analogy"
+msgstr "Loại suy"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Ethics"
+msgstr "Đạo đức học"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics (Moral philosophy)"
+msgstr "Đạo đức học (Triết học đạo đức)"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethical systems"
+msgstr "Hệ thống đạo đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Political ethics"
+msgstr "Đạo đức chính trị"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of family relationships"
+msgstr "Đạo đức trong quan hệ gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Occupational ethics"
+msgstr "Đạo đức nghề nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of recreation, leisure, public performances, communication"
+msgstr "Đạo đức trong giải trí, thời gian rảnh, biểu diễn công cộng, truyền thông"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of sex & reproduction"
+msgstr "Đạo đức về tình dục & sinh sản"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of social relations"
+msgstr "Đạo đức trong quan hệ xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of consumption"
+msgstr "Đạo đức tiêu dùng"
+
+#: LibraryExplorer/ddc.js
+msgid "Other ethical norms"
+msgstr "Các chuẩn mực đạo đức khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, & Eastern philosophy"
+msgstr "Triết học cổ đại, trung cổ & phương Đông"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, eastern philosophy"
+msgstr "Triết học cổ đại, trung cổ, phương Đông"
+
+#: LibraryExplorer/ddc.js
+msgid "Eastern philosophy"
+msgstr "Triết học phương Đông"
+
+#: LibraryExplorer/ddc.js
+msgid "Pre-Socratic Greek philosophies"
+msgstr "Các triết học Hy Lạp tiền Socrates"
+
+#: LibraryExplorer/ddc.js
+msgid "Sophistic, Socratic, related Greek philosophies"
+msgstr "Triết học ngụy biện, Socrates và các triết học Hy Lạp liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Platonic philosophy"
+msgstr "Triết học Plato"
+
+#: LibraryExplorer/ddc.js
+msgid "Aristotelian philosophy"
+msgstr "Triết học Aristotle"
+
+#: LibraryExplorer/ddc.js
+msgid "Skeptic & Neoplatonic philosophies"
+msgstr "Triết học hoài nghi & Tân Plato"
+
+#: LibraryExplorer/ddc.js
+msgid "Epicurean philosophy"
+msgstr "Triết học Epicurus"
+
+#: LibraryExplorer/ddc.js
+msgid "Stoic philosophy"
+msgstr "Triết học Khắc kỷ"
+
+#: LibraryExplorer/ddc.js
+msgid "Medieval Western philosophy"
+msgstr "Triết học phương Tây trung cổ"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western philosophy (19th-century, 20th-century)"
+msgstr "Triết học phương Tây hiện đại (thế kỷ 19, thế kỷ 20)"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western & other noneastern philosophy"
+msgstr "Triết học phương Tây hiện đại & các triết học phi phương Đông khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the United States and Canada"
+msgstr "Triết học Hoa Kỳ và Canada"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the British Isles"
+msgstr "Triết học quần đảo Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Germany and Austria"
+msgstr "Triết học Đức và Áo"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of France"
+msgstr "Triết học Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Italy"
+msgstr "Triết học Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Spain and Portugal"
+msgstr "Triết học Tây Ban Nha và Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Russia"
+msgstr "Triết học Nga"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Scandinavia & Finland"
+msgstr "Triết học Scandinavia & Phần Lan"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy in other geographic areas"
+msgstr "Triết học ở các khu vực địa lý khác"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Religion"
+msgstr "Tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious mythology, general classes of religion, interreligious relations and attitudes, social theology"
+msgstr "Thần thoại tôn giáo, các loại hình tôn giáo tổng quát, quan hệ và thái độ liên tôn giáo, thần học xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrines"
+msgstr "Giáo lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship and other practices"
+msgstr "Thờ phụng công cộng và các thực hành khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious experience, life, practice"
+msgstr "Trải nghiệm, đời sống và thực hành tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious ethics"
+msgstr "Đạo đức tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Leaders and organization"
+msgstr "Lãnh đạo và tổ chức"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions and religious education"
+msgstr "Truyền giáo và giáo dục tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Sources"
+msgstr "Nguồn"
+
+#: LibraryExplorer/ddc.js
+msgid "Sects and reform movements"
+msgstr "Giáo phái và các phong trào cải cách"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of religion"
+msgstr "Triết học & lý thuyết tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Concepts of God"
+msgstr "Các khái niệm về Thượng đế"
+
+#: LibraryExplorer/ddc.js
+msgid "Existence, ways of knowing God, attributes of God"
+msgstr "Sự tồn tại, cách nhận biết Thượng đế, thuộc tính của Thượng đế"
+
+#: LibraryExplorer/ddc.js
+msgid "Creation"
+msgstr "Sáng thế"
+
+#: LibraryExplorer/ddc.js
+msgid "Theodicy"
+msgstr "Thần nghĩa luận"
+
+#: LibraryExplorer/ddc.js
+msgid "Science & religion"
+msgstr "Khoa học & tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Evil"
+msgstr "Không còn sử dụng—trước đây là Cái ác"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prayer"
+msgstr "Không còn sử dụng—trước đây là Cầu nguyện"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Analogies"
+msgstr "Không còn sử dụng—trước đây là Phép loại suy"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "The Bible"
+msgstr "Kinh Thánh"
+
+#: LibraryExplorer/ddc.js
+msgid "Bible"
+msgstr "Kinh Thánh"
+
+#: LibraryExplorer/ddc.js
+msgid "Old Testament (Tanakh)"
+msgstr "Cựu Ước (Tanakh)"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical books of Old Testament"
+msgstr "Các sách lịch sử của Cựu Ước"
+
+#: LibraryExplorer/ddc.js
+msgid "Poetic books of Old Testament"
+msgstr "Các sách thi ca của Cựu Ước"
+
+#: LibraryExplorer/ddc.js
+msgid "Prophetic books of Old Testament"
+msgstr "Các sách tiên tri của Cựu Ước"
+
+#: LibraryExplorer/ddc.js
+msgid "New Testament"
+msgstr "Tân Ước"
+
+#: LibraryExplorer/ddc.js
+msgid "Gospels & Acts"
+msgstr "Phúc Âm & Công Vụ Tông Đồ"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistles"
+msgstr "Các thư tín"
+
+#: LibraryExplorer/ddc.js
+msgid "Revelation (Apocalypse)"
+msgstr "Khải Huyền (Apocalypse)"
+
+#: LibraryExplorer/ddc.js
+msgid "Apocrypha, pseudepigrapha, & intertestamental works"
+msgstr "Ngụy kinh, ngụy thư và các tác phẩm giữa hai thời kỳ Kinh Thánh"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Christianity"
+msgstr "Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "God"
+msgstr "Thiên Chúa"
+
+#: LibraryExplorer/ddc.js
+msgid "Jesus Christ & his family"
+msgstr "Chúa Giêsu Kitô & gia đình Ngài"
+
+#: LibraryExplorer/ddc.js
+msgid "Salvation & grace"
+msgstr "Ơn cứu độ & ân sủng"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual beings"
+msgstr "Các thực thể thiêng liêng"
+
+#: LibraryExplorer/ddc.js
+msgid "Eschatology"
+msgstr "Cánh chung luận"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Future state"
+msgstr "Không còn sử dụng—trước đây là Trạng thái tương lai"
+
+#: LibraryExplorer/ddc.js
+msgid "Creeds, confessions of faith, covenants, & catechisms"
+msgstr "Tín điều, tuyên xưng đức tin, giao ước & giáo lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Apologetics & polemics"
+msgstr "Hộ giáo học & luận chiến"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian practice & observance"
+msgstr "Thực hành & nghi lễ Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian moral and devotional theology"
+msgstr "Thần học đạo đức và tu đức Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian ethics"
+msgstr "Đạo đức học Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Devotional literature"
+msgstr "Văn học tu đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Evangelistic writings for individuals and families"
+msgstr "Tác phẩm truyền giáo dành cho cá nhân và gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious fiction"
+msgstr "Không còn sử dụng—trước đây là Tiểu thuyết tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Hymnology"
+msgstr "Không còn sử dụng—trước đây là Thánh ca học"
+
+#: LibraryExplorer/ddc.js
+msgid "Use of art in Christianity"
+msgstr "Việc sử dụng nghệ thuật trong Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Church furnishings & related articles"
+msgstr "Đồ nội thất nhà thờ & các vật dụng liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian experience, practice, life"
+msgstr "Trải nghiệm, thực hành, đời sống Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian observances in family life"
+msgstr "Nghi lễ Kitô giáo trong đời sống gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian orders & local church"
+msgstr "Các dòng tu Kitô giáo & giáo xứ địa phương"
+
+#: LibraryExplorer/ddc.js
+msgid "Local Christian church and Christian religious orders"
+msgstr "Giáo xứ Kitô giáo địa phương và các dòng tu Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Preaching (Homiletics)"
+msgstr "Giảng thuyết (Giảng thuyết học)"
+
+#: LibraryExplorer/ddc.js
+msgid "Texts of sermons"
+msgstr "Văn bản bài giảng"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral office and work (Pastoral theology)"
+msgstr "Chức vụ và công việc mục vụ (Thần học mục vụ)"
+
+#: LibraryExplorer/ddc.js
+msgid "Parish administration"
+msgstr "Quản trị giáo xứ"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations & orders"
+msgstr "Các cộng đoàn & dòng tu tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious societies"
+msgstr "Không còn sử dụng—trước đây là Hội đoàn tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial schools, libraries, etc."
+msgstr "Không còn sử dụng—trước đây là Trường học, thư viện giáo xứ, v.v."
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial medicine"
+msgstr "Không còn sử dụng—trước đây là Y tế giáo xứ"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral care of families, of specific groups of people"
+msgstr "Mục vụ chăm sóc gia đình, các nhóm người cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Social & ecclesiastical theology"
+msgstr "Thần học xã hội & giáo hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian social and ecclesiastical theology"
+msgstr "Thần học xã hội và giáo hội Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Social theology and interreligious relations and attitudes"
+msgstr "Thần học xã hội và quan hệ, thái độ liên tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecclesiology"
+msgstr "Giáo hội học"
+
+#: LibraryExplorer/ddc.js
+msgid "Days, times, places of religious observance"
+msgstr "Ngày, thời gian, địa điểm cử hành nghi lễ tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship"
+msgstr "Thờ phụng công cộng"
+
+#: LibraryExplorer/ddc.js
+msgid "Sacraments, other rites & acts"
+msgstr "Bí tích, các nghi thức & hành động khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions"
+msgstr "Truyền giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations for religious work"
+msgstr "Hiệp hội hoạt động tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious education"
+msgstr "Giáo dục tôn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual renewal"
+msgstr "Canh tân tâm linh"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity"
+msgstr "Lịch sử Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography of Christianity"
+msgstr "Lịch sử, khảo sát địa lý, tiểu sử về Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations and orders in church history"
+msgstr "Các cộng đoàn và dòng tu tôn giáo trong lịch sử giáo hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Persecutions in church history"
+msgstr "Các cuộc bách hại trong lịch sử giáo hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrinal controversies and heresies in general church history"
+msgstr "Các tranh luận giáo lý và dị giáo trong lịch sử giáo hội nói chung"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Europe"
+msgstr "Kitô giáo ở châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Asia"
+msgstr "Kitô giáo ở châu Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Africa"
+msgstr "Kitô giáo ở châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in North America"
+msgstr "Kitô giáo ở Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in South America"
+msgstr "Kitô giáo ở Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity in other areas"
+msgstr "Lịch sử Kitô giáo ở các khu vực khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian denominations"
+msgstr "Các giáo phái Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Denominations and sects of Christian church"
+msgstr "Các giáo phái và chi phái của giáo hội Kitô giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Early church & Eastern churches"
+msgstr "Giáo hội sơ khai & các giáo hội Đông phương"
+
+#: LibraryExplorer/ddc.js
+msgid "Roman Catholic Church"
+msgstr "Giáo hội Công giáo Rôma"
+
+#: LibraryExplorer/ddc.js
+msgid "Anglican churches"
+msgstr "Các giáo hội Anh giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Protestant denominations of Continental origin & related body"
+msgstr "Các giáo phái Tin Lành có nguồn gốc lục địa & các tổ chức liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Presbyterian churches, Reformed churches centered in America, Congregational churches"
+msgstr "Giáo hội Trưởng Lão, Giáo hội Cải cách tại Mỹ, Giáo hội Công đoàn"
+
+#: LibraryExplorer/ddc.js
+msgid "Baptist, Restoration Movement, Adventist churches"
+msgstr "Giáo hội Báp-tít, Phong trào Phục hưng, Giáo hội Cơ Đốc Phục Lâm"
+
+#: LibraryExplorer/ddc.js
+msgid "Methodist churches; churches related to Methodism"
+msgstr "Giáo hội Giám Lý; các giáo hội liên quan đến Giám Lý"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Unitarian"
+msgstr "Không còn sử dụng—trước đây là Nhất Thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Other denominations & sects"
+msgstr "Các giáo phái & chi phái khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Other religions"
+msgstr "Các tôn giáo khác"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Comparative religion"
+msgstr "Không còn sử dụng—trước đây là Tôn giáo học so sánh"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical religion (Greek & Roman religion)"
+msgstr "Tôn giáo cổ điển (tôn giáo Hy Lạp & La Mã)"
+
+#: LibraryExplorer/ddc.js
+msgid "Germanic religion"
+msgstr "Tôn giáo German"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions of Indic origin"
+msgstr "Các tôn giáo có nguồn gốc Ấn Độ"
+
+#: LibraryExplorer/ddc.js
+msgid "Zoroastrianism (Mazdaism, Parseeism)"
+msgstr "Hỏa giáo (Zoroastrianism)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Judaism"
+msgstr "Do Thái giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Islam, Bábism & Bahá'í Faith"
+msgstr "Hồi giáo, Bábism & Bahá'í giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mormonism"
+msgstr "Không còn sử dụng—trước đây là Mặc Môn giáo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions not provided for elsewhere"
+msgstr "Các tôn giáo không được phân loại ở nơi khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences"
+msgstr "Khoa học xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences, sociology & anthropology"
+msgstr "Khoa học xã hội, xã hội học & nhân học"
+
+#: LibraryExplorer/ddc.js
+msgid "Sociology & anthropology"
+msgstr "Xã hội học & nhân học"
+
+#: LibraryExplorer/ddc.js
+msgid "Social interaction"
+msgstr "Tương tác xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Social processes"
+msgstr "Quá trình xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Factors affecting social behavior"
+msgstr "Các yếu tố ảnh hưởng đến hành vi xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Culture & institutions"
+msgstr "Văn hóa & thể chế"
+
+#: LibraryExplorer/ddc.js
+msgid "Communities"
+msgstr "Cộng đồng"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Polygraphy"
+msgstr "Không còn sử dụng—trước đây là Đa thư"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly History of sociology"
+msgstr "Không còn sử dụng—trước đây là Lịch sử xã hội học"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Statistics"
+msgstr "Thống kê"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections of general statistics"
+msgstr "Tuyển tập thống kê tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Theory and methods"
+msgstr "Không còn sử dụng—trước đây là Lý thuyết và phương pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Population"
+msgstr "Không còn sử dụng—trước đây là Dân số"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Special topics"
+msgstr "Không còn sử dụng—trước đây là Chủ đề đặc biệt"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Europe"
+msgstr "Thống kê tổng quát châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Asia"
+msgstr "Thống kê tổng quát châu Á"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Africa"
+msgstr "Thống kê tổng quát châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of North America"
+msgstr "Thống kê tổng quát Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of South America"
+msgstr "Thống kê tổng quát Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica"
+msgstr "Thống kê tổng quát Australasia, các đảo Thái Bình Dương, các đảo Đại Tây Dương, các đảo Bắc Cực, Nam Cực"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science"
+msgstr "Khoa học chính trị"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science (Politics & government)"
+msgstr "Khoa học chính trị (Chính trị & chính quyền)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems of governments & states"
+msgstr "Hệ thống chính quyền & nhà nước"
+
+#: LibraryExplorer/ddc.js
+msgid "Relation of state to organized groups & their members"
+msgstr "Quan hệ giữa nhà nước và các nhóm có tổ chức & thành viên của họ"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil & political rights"
+msgstr "Quyền dân sự & chính trị"
+
+#: LibraryExplorer/ddc.js
+msgid "The political process"
+msgstr "Tiến trình chính trị"
+
+#: LibraryExplorer/ddc.js
+msgid "International migration & colonization"
+msgstr "Di cư quốc tế & thực dân hóa"
+
+#: LibraryExplorer/ddc.js
+msgid "Slavery & emancipation"
+msgstr "Chế độ nô lệ & giải phóng nô lệ"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "International relations"
+msgstr "Quan hệ quốc tế"
+
+#: LibraryExplorer/ddc.js
+msgid "The legislative process"
+msgstr "Tiến trình lập pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "Not assigned or no longer used"
+msgstr "Chưa phân loại hoặc không còn sử dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics"
+msgstr "Kinh tế học"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor economics"
+msgstr "Kinh tế lao động"
+
+#: LibraryExplorer/ddc.js
+msgid "Financial economics"
+msgstr "Kinh tế tài chính"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics of land & energy"
+msgstr "Kinh tế đất đai & năng lượng"
+
+#: LibraryExplorer/ddc.js
+msgid "Cooperatives"
+msgstr "Hợp tác xã"
+
+#: LibraryExplorer/ddc.js
+msgid "Socialism & related systems"
+msgstr "Chủ nghĩa xã hội & các hệ thống liên quan"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Public finance"
+msgstr "Tài chính công"
+
+#: LibraryExplorer/ddc.js
+msgid "International economics"
+msgstr "Kinh tế quốc tế"
+
+#: LibraryExplorer/ddc.js
+msgid "Production"
+msgstr "Sản xuất"
+
+#: LibraryExplorer/ddc.js
+msgid "Macroeconomics & related topics"
+msgstr "Kinh tế vĩ mô & các chủ đề liên quan"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law"
+msgstr "Luật"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law of nations"
+msgstr "Công pháp quốc tế"
+
+#: LibraryExplorer/ddc.js
+msgid "Constitutional & administrative law"
+msgstr "Luật hiến pháp & luật hành chính"
+
+#: LibraryExplorer/ddc.js
+msgid "Military, defense, public property, public finance, tax, commerce (trade), industrial law"
+msgstr "Luật quân sự, quốc phòng, tài sản công, tài chính công, thuế, thương mại, công nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor, social service, education, cultural law"
+msgstr "Luật lao động, dịch vụ xã hội, giáo dục, văn hóa"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminal law"
+msgstr "Luật hình sự"
+
+#: LibraryExplorer/ddc.js
+msgid "Private law"
+msgstr "Luật tư"
+
+#: LibraryExplorer/ddc.js
+msgid "Procedure & courts"
+msgstr "Thủ tục tố tụng & tòa án"
+
+#: LibraryExplorer/ddc.js
+msgid "Laws, regulations, cases"
+msgstr "Luật, quy định, án lệ"
+
+#: LibraryExplorer/ddc.js
+msgid "Law of specific jurisdictions, areas, socioeconomic regions, regional intergovernmental organizations"
+msgstr "Luật của các khu vực pháp lý, vùng, khu vực kinh tế xã hội, tổ chức liên chính phủ khu vực cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration & military science"
+msgstr "Hành chính công & khoa học quân sự"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration"
+msgstr "Hành chính công"
+
+#: LibraryExplorer/ddc.js
+msgid "General considerations of public administration"
+msgstr "Những vấn đề tổng quát về hành chính công"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields of public administration"
+msgstr "Các lĩnh vực cụ thể của hành chính công"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration of economy & environment"
+msgstr "Hành chính công về kinh tế & môi trường"
+
+#: LibraryExplorer/ddc.js
+msgid "Military science"
+msgstr "Khoa học quân sự"
+
+#: LibraryExplorer/ddc.js
+msgid "Foot forces & warfare"
+msgstr "Bộ binh & chiến tranh bộ binh"
+
+#: LibraryExplorer/ddc.js
+msgid "Mounted forces & warfare"
+msgstr "Kỵ binh & chiến tranh kỵ binh"
+
+#: LibraryExplorer/ddc.js
+msgid "Air & other specialized forces & warfare; engineering & related services"
+msgstr "Không quân & các lực lượng chuyên biệt khác; công binh & các dịch vụ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Sea forces & warfare"
+msgstr "Hải quân & chiến tranh hải quân"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & social services"
+msgstr "Vấn đề xã hội & dịch vụ xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services; associations"
+msgstr "Vấn đề & dịch vụ xã hội; hiệp hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services"
+msgstr "Vấn đề & dịch vụ xã hội"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems of & services to groups of people"
+msgstr "Vấn đề và dịch vụ xã hội dành cho các nhóm người"
+
+#: LibraryExplorer/ddc.js
+msgid "Other social problems & services"
+msgstr "Các vấn đề & dịch vụ xã hội khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminology"
+msgstr "Tội phạm học"
+
+#: LibraryExplorer/ddc.js
+msgid "Penal & related institutions"
+msgstr "Trại giam & các cơ sở liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Secret associations & societies"
+msgstr "Hội kín & tổ chức bí mật"
+
+#: LibraryExplorer/ddc.js
+msgid "General clubs"
+msgstr "Câu lạc bộ tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Insurance"
+msgstr "Bảo hiểm"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations"
+msgstr "Hiệp hội"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Education"
+msgstr "Giáo dục"
+
+#: LibraryExplorer/ddc.js
+msgid "Schools & their activities; special education"
+msgstr "Trường học & các hoạt động của trường; giáo dục đặc biệt"
+
+#: LibraryExplorer/ddc.js
+msgid "Primary education (elementary education)"
+msgstr "Giáo dục tiểu học"
+
+#: LibraryExplorer/ddc.js
+msgid "Secondary education"
+msgstr "Giáo dục trung học"
+
+#: LibraryExplorer/ddc.js
+msgid "Adult education"
+msgstr "Giáo dục người lớn"
+
+#: LibraryExplorer/ddc.js
+msgid "Curricula"
+msgstr "Chương trình giảng dạy"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Education of women"
+msgstr "Không còn sử dụng—trước đây là Giáo dục phụ nữ"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Ethical education"
+msgstr "Không còn sử dụng—trước đây là Giáo dục đạo đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Higher education (Tertiary education)"
+msgstr "Giáo dục đại học"
+
+#: LibraryExplorer/ddc.js
+msgid "Public policy issues in education"
+msgstr "Các vấn đề chính sách công trong giáo dục"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, & transportation"
+msgstr "Thương mại, truyền thông & giao thông vận tải"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, transportation"
+msgstr "Thương mại, truyền thông, giao thông vận tải"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce (Trade)"
+msgstr "Thương mại"
+
+#: LibraryExplorer/ddc.js
+msgid "International commerce (Foreign trade)"
+msgstr "Thương mại quốc tế (Ngoại thương)"
+
+#: LibraryExplorer/ddc.js
+msgid "Postal communication"
+msgstr "Bưu chính"
+
+#: LibraryExplorer/ddc.js
+msgid "Railroad transportation"
+msgstr "Giao thông đường sắt"
+
+#: LibraryExplorer/ddc.js
+msgid "Inland waterway & ferry transportation"
+msgstr "Giao thông đường thủy nội địa & phà"
+
+#: LibraryExplorer/ddc.js
+msgid "Water, air, space transportation"
+msgstr "Giao thông đường thủy, hàng không, vũ trụ"
+
+#: LibraryExplorer/ddc.js
+msgid "Transportation"
+msgstr "Giao thông vận tải"
+
+#: LibraryExplorer/ddc.js
+msgid "Metrology & standardization"
+msgstr "Đo lường học & tiêu chuẩn hóa"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, & folklore"
+msgstr "Phong tục, nghi thức xã giao & văn hóa dân gian"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, folklore"
+msgstr "Phong tục, nghi thức xã giao, văn hóa dân gian"
+
+#: LibraryExplorer/ddc.js
+msgid "Costume & personal appearance"
+msgstr "Trang phục & diện mạo cá nhân"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of life cycle & domestic life"
+msgstr "Phong tục vòng đời & đời sống gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Death customs"
+msgstr "Phong tục tang lễ"
+
+#: LibraryExplorer/ddc.js
+msgid "General customs"
+msgstr "Phong tục tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Etiquette (Manners)"
+msgstr "Nghi thức xã giao"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Women's position and treatment"
+msgstr "Không còn sử dụng—trước đây là Vị thế và cách đối xử với phụ nữ"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly outcast studies"
+msgstr "Không còn sử dụng—trước đây là Nghiên cứu về người bị ruồng bỏ"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Folklore"
+msgstr "Văn hóa dân gian"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of war & diplomacy"
+msgstr "Phong tục chiến tranh & ngoại giao"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory; international languages"
+msgstr "Triết học & lý thuyết; ngôn ngữ quốc tế"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances"
+msgstr "Từ điển, bách khoa toàn thư, từ điển tham chiếu"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics of language"
+msgstr "Các chủ đề đặc biệt về ngôn ngữ"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics"
+msgstr "Giáo dục, nghiên cứu, các chủ đề liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Geographic treatment & biography"
+msgstr "Khảo sát địa lý & tiểu sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Linguistics"
+msgstr "Ngôn ngữ học"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems of standard forms of languages"
+msgstr "Hệ thống chữ viết của các hình thức ngôn ngữ chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard forms of languages"
+msgstr "Từ nguyên học của các hình thức ngôn ngữ chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard forms of languages"
+msgstr "Từ điển của các hình thức ngôn ngữ chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Phonology & phonetics of standard forms of languages"
+msgstr "Âm vị học & ngữ âm học của các hình thức ngôn ngữ chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard forms of languages"
+msgstr "Ngữ pháp của các hình thức ngôn ngữ chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prosody"
+msgstr "Không còn sử dụng—trước đây là Thi luật"
+
+#: LibraryExplorer/ddc.js
+msgid "Dialectology & historical linguistics"
+msgstr "Phương ngữ học & ngôn ngữ học lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard usage (Prescriptive linguistics)"
+msgstr "Cách dùng chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sign languages"
+msgstr "Ngôn ngữ ký hiệu"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English languages"
+msgstr "Tiếng Anh & tiếng Anh cổ"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon)"
+msgstr "Tiếng Anh & tiếng Anh cổ (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing system, phonology, phonetics of standard English"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Anh chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard English"
+msgstr "Từ nguyên học của tiếng Anh chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard English"
+msgstr "Từ điển tiếng Anh chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English thesauruses"
+msgstr "Không còn sử dụng—trước đây là Từ điển đồng nghĩa tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard English"
+msgstr "Ngữ pháp tiếng Anh chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English prosodies"
+msgstr "Không còn sử dụng—trước đây là Thi luật tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographical variations, modern nongeographic variations of English"
+msgstr "Các biến thể lịch sử & địa lý, các biến thể phi địa lý hiện đại của tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard English usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Anh chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon)"
+msgstr "Tiếng Anh cổ (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related languages"
+msgstr "Tiếng Đức & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "German and related languages"
+msgstr "Tiếng Đức và các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard German"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Đức chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard German"
+msgstr "Từ nguyên học của tiếng Đức chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard German"
+msgstr "Từ điển tiếng Đức chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard German"
+msgstr "Ngữ pháp tiếng Đức chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of German"
+msgstr "Các biến thể lịch sử & địa lý, các biến thể phi địa lý hiện đại của tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard German usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Đức chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic languages"
+msgstr "Các ngôn ngữ German khác"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related languages"
+msgstr "Tiếng Pháp & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related Romance languages"
+msgstr "Tiếng Pháp & các ngôn ngữ Rôman liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard French"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Pháp chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard French"
+msgstr "Từ nguyên học của tiếng Pháp chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard French"
+msgstr "Từ điển tiếng Pháp chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard French"
+msgstr "Ngữ pháp tiếng Pháp chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical and geographic variations, modern nongeographic variations of French"
+msgstr "Các biến thể lịch sử và địa lý, các biến thể phi địa lý hiện đại của tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard French usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Pháp chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan Catalan, Franco-Provençal"
+msgstr "Tiếng Occitan Catalan, Franco-Provençal"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related languages"
+msgstr "Tiếng Ý, Romania & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Tiếng Ý, Dalmatia, Romania, Rhaetia, Sardinia, Corsica"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Italian"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Ý chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Italian"
+msgstr "Từ nguyên học của tiếng Ý chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Italian"
+msgstr "Từ điển tiếng Ý chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Italian"
+msgstr "Ngữ pháp tiếng Ý chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Italian"
+msgstr "Các biến thể lịch sử & địa lý, các biến thể phi địa lý hiện đại của tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Italian usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Ý chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Tiếng Romania, Rhaetia, Sardinia, Corsica"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician"
+msgstr "Tiếng Tây Ban Nha, Bồ Đào Nha, Galicia"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Spanish"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Tây Ban Nha chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Spanish"
+msgstr "Từ nguyên học của tiếng Tây Ban Nha chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Spanish"
+msgstr "Từ điển tiếng Tây Ban Nha chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Spanish"
+msgstr "Ngữ pháp tiếng Tây Ban Nha chuẩn"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Spanish"
+msgstr "Các biến thể lịch sử & địa lý, các biến thể phi địa lý hiện đại của tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Spanish usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Tây Ban Nha chuẩn (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/code.py search-modal/constants.js
+msgid "Portuguese"
+msgstr "Tiếng Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic languages"
+msgstr "Tiếng Latin & các ngôn ngữ Italic"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & related Italic languages"
+msgstr "Tiếng Latin & các ngôn ngữ Italic liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Latin"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Latin cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Latin"
+msgstr "Từ nguyên học của tiếng Latin cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Latin"
+msgstr "Từ điển tiếng Latin cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Latin"
+msgstr "Ngữ pháp tiếng Latin cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Old, postclassical, Vulgar Latin"
+msgstr "Tiếng Latin cổ, hậu cổ điển, Latin bình dân"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Latin usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Latin cổ điển (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Italic languages"
+msgstr "Các ngôn ngữ Italic khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek languages"
+msgstr "Tiếng Hy Lạp cổ điển & hiện đại"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek & related Hellenic languages"
+msgstr "Tiếng Hy Lạp cổ điển & các ngôn ngữ Hellenic liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Greek"
+msgstr "Hệ thống chữ viết, âm vị học, ngữ âm học của tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Greek"
+msgstr "Từ nguyên học của tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Greek"
+msgstr "Từ điển tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Greek"
+msgstr "Ngữ pháp tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Preclassical & postclassical Greek"
+msgstr "Tiếng Hy Lạp tiền cổ điển & hậu cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek usage (Prescriptive linguistics)"
+msgstr "Cách dùng tiếng Hy Lạp cổ điển (Ngôn ngữ học quy chuẩn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Hellenic languages"
+msgstr "Các ngôn ngữ Hellenic khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Other languages"
+msgstr "Các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic languages"
+msgstr "Các ngôn ngữ Ấn-Âu phía Đông & Celt"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic languages"
+msgstr "Các ngôn ngữ Phi-Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic languages"
+msgstr "Các ngôn ngữ Phi-Á phi Semit"
+
+#: LibraryExplorer/ddc.js
+msgid "Altic, Uralic, Hyperborean, Dravidian languages, miscellaneous languages of south Asia"
+msgstr "Các ngôn ngữ Altai, Ural, Hyperborean, Dravidia, và các ngôn ngữ khác của Nam Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Languages of East & Southeast Asia"
+msgstr "Các ngôn ngữ Đông Á & Đông Nam Á"
+
+#: LibraryExplorer/ddc.js
+msgid "African languages"
+msgstr "Các ngôn ngữ châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "North American native languages"
+msgstr "Các ngôn ngữ bản địa Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "South American native languages"
+msgstr "Các ngôn ngữ bản địa Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Austronesian languages of Oceania, Austronesian languages, miscellaneous languages"
+msgstr "Các ngôn ngữ phi Nam Đảo của châu Đại Dương, các ngôn ngữ Nam Đảo, và các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Science"
+msgstr "Khoa học"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural sciences & mathematics"
+msgstr "Khoa học tự nhiên & toán học"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory"
+msgstr "Triết học & lý thuyết"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history"
+msgstr "Lịch sử tự nhiên"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography"
+msgstr "Lịch sử, khảo sát địa lý, tiểu sử"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Mathematics"
+msgstr "Toán học"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles of mathematics"
+msgstr "Các nguyên lý tổng quát của toán học"
+
+#: LibraryExplorer/ddc.js
+msgid "Algebra"
+msgstr "Đại số"
+
+#: LibraryExplorer/ddc.js
+msgid "Arithmetic"
+msgstr "Số học"
+
+#: LibraryExplorer/ddc.js
+msgid "Topology"
+msgstr "Tô pô học"
+
+#: LibraryExplorer/ddc.js
+msgid "Analysis"
+msgstr "Giải tích"
+
+#: LibraryExplorer/ddc.js
+msgid "Geometry"
+msgstr "Hình học"
+
+#: LibraryExplorer/ddc.js
+msgid "Numerical analysis"
+msgstr "Giải tích số"
+
+#: LibraryExplorer/ddc.js
+msgid "Probabilities & applied mathematics"
+msgstr "Xác suất & toán học ứng dụng"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Astronomy"
+msgstr "Thiên văn học"
+
+#: LibraryExplorer/ddc.js
+msgid "Astronomy & allied sciences"
+msgstr "Thiên văn học & các khoa học liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial mechanics"
+msgstr "Cơ học thiên thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials"
+msgstr "Kỹ thuật, quy trình, thiết bị, dụng cụ, vật liệu"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific celestial bodies & phenomena"
+msgstr "Các thiên thể & hiện tượng cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth (Astronomical geography)"
+msgstr "Trái Đất (Địa lý thiên văn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mathematical geography"
+msgstr "Địa lý toán học"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial navigation"
+msgstr "Hàng hải thiên văn"
+
+#: LibraryExplorer/ddc.js
+msgid "Ephemerides"
+msgstr "Lịch thiên văn"
+
+#: LibraryExplorer/ddc.js
+msgid "Chronology"
+msgstr "Niên đại học"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Physics"
+msgstr "Vật lý học"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical mechanics"
+msgstr "Cơ học cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Fluid mechanics"
+msgstr "Cơ học chất lỏng"
+
+#: LibraryExplorer/ddc.js
+msgid "Pneumatics (Gas mechanics)"
+msgstr "Khí nén học (Cơ học khí)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sound & related vibrations"
+msgstr "Âm thanh & các dao động liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Light & related radiation"
+msgstr "Ánh sáng & các bức xạ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Heat"
+msgstr "Nhiệt"
+
+#: LibraryExplorer/ddc.js
+msgid "Electricity & electronics"
+msgstr "Điện & điện tử"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnetism"
+msgstr "Từ học"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern physics"
+msgstr "Vật lý hiện đại"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Chemistry"
+msgstr "Hóa học"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemistry & allied sciences"
+msgstr "Hóa học & các khoa học liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Physical chemistry"
+msgstr "Hóa lý"
+
+#: LibraryExplorer/ddc.js
+msgid "Analytical chemistry"
+msgstr "Hóa phân tích"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Qualitative analysis"
+msgstr "Không còn sử dụng—trước đây là Phân tích định tính"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Quantitative analysis"
+msgstr "Không còn sử dụng—trước đây là Phân tích định lượng"
+
+#: LibraryExplorer/ddc.js
+msgid "Inorganic chemistry"
+msgstr "Hóa vô cơ"
+
+#: LibraryExplorer/ddc.js
+msgid "Organic chemistry"
+msgstr "Hóa hữu cơ"
+
+#: LibraryExplorer/ddc.js
+msgid "Crystallography"
+msgstr "Tinh thể học"
+
+#: LibraryExplorer/ddc.js
+msgid "Mineralogy"
+msgstr "Khoáng vật học"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences & geology"
+msgstr "Khoa học Trái Đất & địa chất học"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences"
+msgstr "Khoa học Trái Đất"
+
+#: LibraryExplorer/ddc.js
+msgid "Geology, hydrology, meteorology"
+msgstr "Địa chất học, thủy văn học, khí tượng học"
+
+#: LibraryExplorer/ddc.js
+msgid "Petrology"
+msgstr "Thạch học"
+
+#: LibraryExplorer/ddc.js
+msgid "Economic geology"
+msgstr "Địa chất kinh tế"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Europe"
+msgstr "Khoa học Trái Đất ở châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Asia"
+msgstr "Khoa học Trái Đất ở châu Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Africa"
+msgstr "Khoa học Trái Đất ở châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of North America"
+msgstr "Khoa học Trái Đất ở Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of South America"
+msgstr "Khoa học Trái Đất ở Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Khoa học Trái Đất ở Australasia, các đảo Thái Bình Dương, các đảo Đại Tây Dương, các đảo Bắc Cực, Nam Cực, các thế giới ngoài Trái Đất"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossils & prehistoric life"
+msgstr "Hóa thạch & sự sống tiền sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleontology"
+msgstr "Cổ sinh vật học"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleobotany; fossil microorganisms"
+msgstr "Cổ thực vật học; vi sinh vật hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil invertebrates"
+msgstr "Động vật không xương sống hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous fossil marine & seashore invertebrates"
+msgstr "Các động vật không xương sống biển & ven biển hóa thạch khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mollusca & Molluscoidea"
+msgstr "Thân mềm & Giả thân mềm hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Arthropoda"
+msgstr "Chân khớp hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Chordata"
+msgstr "Động vật có dây sống hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil cold-blooded vertebrates"
+msgstr "Động vật có xương sống máu lạnh hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Aves (birds)"
+msgstr "Chim hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mammalia"
+msgstr "Động vật có vú hóa thạch"
+
+#: LibraryExplorer/ddc.js
+msgid "Biology"
+msgstr "Sinh học"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiology & related subjects"
+msgstr "Sinh lý học & các chủ đề liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Biochemistry"
+msgstr "Hóa sinh"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific physiological systems in animals, regional histology & physiology in animals"
+msgstr "Các hệ thống sinh lý cụ thể ở động vật, mô học & sinh lý học theo vùng ở động vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific parts of & physiological systems in plants"
+msgstr "Các bộ phận cụ thể & hệ thống sinh lý ở thực vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Genetics and evolution"
+msgstr "Di truyền học và tiến hóa"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecology"
+msgstr "Sinh thái học"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of organisms & related subjects"
+msgstr "Lịch sử tự nhiên của sinh vật & các chủ đề liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of microorganisms, fungi, algae"
+msgstr "Lịch sử tự nhiên của vi sinh vật, nấm, tảo"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants"
+msgstr "Thực vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of plants"
+msgstr "Các chủ đề cụ thể trong lịch sử tự nhiên của thực vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants noted for specific vegetative characteristics and flowers"
+msgstr "Thực vật nổi bật về đặc điểm sinh dưỡng và hoa"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnoliopsida (Dicotyledones)"
+msgstr "Lớp Ngọc Lan (Song tử diệp)"
+
+#: LibraryExplorer/ddc.js
+msgid "Liliopsida (Monocotyledones)"
+msgstr "Lớp Hành (Đơn tử diệp)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pinophyta (Gymnosperms)"
+msgstr "Ngành Thông (Thực vật hạt trần)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cryptogamia (Seedless plants)"
+msgstr "Thực vật ẩn hoa (Thực vật không hạt)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pteridophyta"
+msgstr "Ngành Dương xỉ"
+
+#: LibraryExplorer/ddc.js
+msgid "Bryophyta"
+msgstr "Ngành Rêu"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Forestry"
+msgstr "Không còn sử dụng—trước đây là Lâm nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals (Zoology)"
+msgstr "Động vật (Động vật học)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals"
+msgstr "Động vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of animals"
+msgstr "Các chủ đề cụ thể trong lịch sử tự nhiên của động vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Invertebrates"
+msgstr "Động vật không xương sống"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous marine & seashore invertebrates"
+msgstr "Các động vật không xương sống biển & ven biển khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Mollusca & Molluscoidea"
+msgstr "Thân mềm & Giả thân mềm"
+
+#: LibraryExplorer/ddc.js
+msgid "Arthropoda"
+msgstr "Chân khớp"
+
+#: LibraryExplorer/ddc.js
+msgid "Chordata"
+msgstr "Động vật có dây sống"
+
+#: LibraryExplorer/ddc.js
+msgid "Cold-blooded vertebrates"
+msgstr "Động vật có xương sống máu lạnh"
+
+#: LibraryExplorer/ddc.js
+msgid "Aves (Birds)"
+msgstr "Chim"
+
+#: LibraryExplorer/ddc.js
+msgid "Mammalia (Mammals)"
+msgstr "Động vật có vú"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Technology"
+msgstr "Công nghệ"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology (Applied sciences)"
+msgstr "Công nghệ (Khoa học ứng dụng)"
+
+#: LibraryExplorer/ddc.js
+msgid "Technical drawing, hazardous materials technology; groups of people"
+msgstr "Vẽ kỹ thuật, công nghệ vật liệu nguy hiểm; các nhóm người"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations"
+msgstr "Tổ chức"
+
+#: LibraryExplorer/ddc.js
+msgid "Patents"
+msgstr "Bằng sáng chế"
+
+#: LibraryExplorer/ddc.js
+msgid "Medicine & health"
+msgstr "Y học & sức khỏe"
+
+#: LibraryExplorer/ddc.js
+msgid "Human anatomy, cytology, histology"
+msgstr "Giải phẫu học, tế bào học, mô học người"
+
+#: LibraryExplorer/ddc.js
+msgid "Human physiology"
+msgstr "Sinh lý học người"
+
+#: LibraryExplorer/ddc.js
+msgid "Personal health & safety"
+msgstr "Sức khỏe & an toàn cá nhân"
+
+#: LibraryExplorer/ddc.js
+msgid "Forensic medicine; incidence of injuries, wounds, disease; public preventive medicine"
+msgstr "Y học pháp y; tỷ lệ mắc chấn thương, vết thương, bệnh tật; y học dự phòng cộng đồng"
+
+#: LibraryExplorer/ddc.js
+msgid "Pharmacology and therapeutics"
+msgstr "Dược lý học và trị liệu học"
+
+#: LibraryExplorer/ddc.js
+msgid "Diseases"
+msgstr "Bệnh tật"
+
+#: LibraryExplorer/ddc.js
+msgid "Surgery, regional medicine, dentistry, ophthalmology, otology, audiology"
+msgstr "Phẫu thuật, y học khu vực, nha khoa, nhãn khoa, tai học, thính học"
+
+#: LibraryExplorer/ddc.js
+msgid "Gynecology, obstetrics, pediatrics, geriatrics"
+msgstr "Phụ khoa, sản khoa, nhi khoa, lão khoa"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Experimental medicine"
+msgstr "Không còn sử dụng—trước đây là Y học thực nghiệm"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering & Applied operations"
+msgstr "Kỹ thuật & các hoạt động ứng dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied physics"
+msgstr "Vật lý ứng dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Mining & related operations"
+msgstr "Khai thác mỏ & các hoạt động liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Military & nautical engineering"
+msgstr "Kỹ thuật quân sự & hàng hải"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil engineering"
+msgstr "Kỹ thuật xây dựng dân dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering of railroads, roads"
+msgstr "Kỹ thuật đường sắt, đường bộ"
+
+#: LibraryExplorer/ddc.js
+msgid "Hydraulic engineering"
+msgstr "Kỹ thuật thủy lực"
+
+#: LibraryExplorer/ddc.js
+msgid "Sanitary engineering"
+msgstr "Kỹ thuật vệ sinh môi trường"
+
+#: LibraryExplorer/ddc.js
+msgid "Other branches of engineering"
+msgstr "Các ngành kỹ thuật khác"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Agriculture"
+msgstr "Nông nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Agriculture & related technologies"
+msgstr "Nông nghiệp & các công nghệ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific techniques; apparatus, equipment, materials"
+msgstr "Các kỹ thuật cụ thể; thiết bị, dụng cụ, vật liệu"
+
+#: LibraryExplorer/ddc.js
+msgid "Plant injuries, diseases, pests"
+msgstr "Tổn thương, bệnh tật, sâu bệnh ở thực vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Field & plantation crops"
+msgstr "Cây trồng đồng ruộng & cây công nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Orchards, fruits, forestry"
+msgstr "Vườn cây ăn trái, trái cây, lâm nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Garden crops (Horticulture)"
+msgstr "Cây trồng vườn (Nghề làm vườn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animal husbandry"
+msgstr "Chăn nuôi"
+
+#: LibraryExplorer/ddc.js
+msgid "Processing dairy & related products"
+msgstr "Chế biến sữa & các sản phẩm liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Insect culture"
+msgstr "Nuôi côn trùng"
+
+#: LibraryExplorer/ddc.js
+msgid "Hunting, fishing, conservation, related technologies"
+msgstr "Săn bắn, đánh bắt cá, bảo tồn, các công nghệ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Home & family management"
+msgstr "Quản lý gia đình & nhà cửa"
+
+#: LibraryExplorer/ddc.js
+msgid "Food & drink"
+msgstr "Thực phẩm & đồ uống"
+
+#: LibraryExplorer/ddc.js
+msgid "Meals & table service"
+msgstr "Bữa ăn & phục vụ bàn ăn"
+
+#: LibraryExplorer/ddc.js
+msgid "Housing & household equipment"
+msgstr "Nhà ở & thiết bị gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Household utilities"
+msgstr "Tiện ích gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Household furnishings"
+msgstr "Đồ nội thất gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Sewing, clothing, management of personal and family life"
+msgstr "May vá, trang phục, quản lý đời sống cá nhân và gia đình"
+
+#: LibraryExplorer/ddc.js
+msgid "Management of public households (Institutional housekeeping)"
+msgstr "Quản lý hộ gia đình công cộng (Quản gia tổ chức)"
+
+#: LibraryExplorer/ddc.js
+msgid "Housekeeping"
+msgstr "Quản gia"
+
+#: LibraryExplorer/ddc.js
+msgid "Child rearing; home care of people with disabilities & illnesses"
+msgstr "Nuôi dạy con cái; chăm sóc tại nhà cho người khuyết tật & bệnh tật"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & public relations"
+msgstr "Quản lý & quan hệ công chúng"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & auxiliary services"
+msgstr "Quản lý & dịch vụ hỗ trợ"
+
+#: LibraryExplorer/ddc.js
+msgid "Office services"
+msgstr "Dịch vụ văn phòng"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes of written communication"
+msgstr "Các quy trình giao tiếp bằng văn bản"
+
+#: LibraryExplorer/ddc.js
+msgid "Shorthand"
+msgstr "Tốc ký"
+
+#: LibraryExplorer/ddc.js
+msgid "656 Not assigned or no longer used"
+msgstr "656 Chưa phân loại hoặc không còn sử dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Accounting"
+msgstr "Kế toán"
+
+#: LibraryExplorer/ddc.js
+msgid "General management"
+msgstr "Quản lý tổng quát"
+
+#: LibraryExplorer/ddc.js
+msgid "Advertising & public relations"
+msgstr "Quảng cáo & quan hệ công chúng"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering"
+msgstr "Kỹ thuật hóa học"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering & related technologies"
+msgstr "Kỹ thuật hóa học & các công nghệ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial chemicals"
+msgstr "Công nghệ hóa chất công nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of explosives, fuels, related products"
+msgstr "Công nghệ chất nổ, nhiên liệu, các sản phẩm liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Beverage technology"
+msgstr "Công nghệ đồ uống"
+
+#: LibraryExplorer/ddc.js
+msgid "Food technology"
+msgstr "Công nghệ thực phẩm"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial oils, fats, waxes, gases"
+msgstr "Công nghệ dầu, mỡ, sáp, khí công nghiệp"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic & allied technologies"
+msgstr "Công nghệ gốm sứ & các công nghệ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Cleaning, color, coating, related technologies"
+msgstr "Công nghệ tẩy rửa, màu sắc, phủ bề mặt, và các công nghệ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of other organic products"
+msgstr "Công nghệ các sản phẩm hữu cơ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallurgy"
+msgstr "Luyện kim"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacturing"
+msgstr "Sản xuất chế tạo"
+
+#: LibraryExplorer/ddc.js
+msgid "Metalworking processes & primary metal products"
+msgstr "Quy trình gia công kim loại & sản phẩm kim loại sơ cấp"
+
+#: LibraryExplorer/ddc.js
+msgid "Iron, steel, other iron alloys"
+msgstr "Sắt, thép, các hợp kim sắt khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Nonferrous metals"
+msgstr "Kim loại màu"
+
+#: LibraryExplorer/ddc.js
+msgid "Lumber processing, wood products, cork"
+msgstr "Chế biến gỗ xẻ, sản phẩm gỗ, bần"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur processing"
+msgstr "Chế biến da & lông thú"
+
+#: LibraryExplorer/ddc.js
+msgid "Pulp & paper technology"
+msgstr "Công nghệ bột giấy & giấy"
+
+#: LibraryExplorer/ddc.js
+msgid "Textiles"
+msgstr "Dệt may"
+
+#: LibraryExplorer/ddc.js
+msgid "Elastomers & elastomer products"
+msgstr "Vật liệu đàn hồi & các sản phẩm từ vật liệu đàn hồi"
+
+#: LibraryExplorer/ddc.js
+msgid "Other products of specific kinds of materials"
+msgstr "Các sản phẩm khác từ các loại vật liệu cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture for specific uses"
+msgstr "Sản xuất cho các mục đích sử dụng cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture of products for specific uses"
+msgstr "Sản xuất sản phẩm cho các mục đích sử dụng cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Precision instruments[disambiguation needed] & other devices"
+msgstr "Thiết bị chính xác[disambiguation needed] & các thiết bị khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Small forge work (Blacksmithing)"
+msgstr "Rèn thủ công (Nghề rèn)"
+
+#: LibraryExplorer/ddc.js
+msgid "Hardware & household appliances"
+msgstr "Phần cứng & thiết bị gia dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Furnishings & home workshops"
+msgstr "Nội thất & xưởng làm việc tại nhà"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur goods, & related products"
+msgstr "Hàng da & lông thú, và các sản phẩm liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Printing & related activities"
+msgstr "In ấn & các hoạt động liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Clothing & accessories"
+msgstr "Trang phục & phụ kiện"
+
+#: LibraryExplorer/ddc.js
+msgid "Other final products, & packaging technology"
+msgstr "Các sản phẩm hoàn thiện khác, & công nghệ đóng gói"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction of buildings"
+msgstr "Xây dựng công trình"
+
+#: LibraryExplorer/ddc.js
+msgid "Building materials"
+msgstr "Vật liệu xây dựng"
+
+#: LibraryExplorer/ddc.js
+msgid "Auxiliary construction practices"
+msgstr "Các thực hành xây dựng hỗ trợ"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction in specific types of materials & for specific purposes"
+msgstr "Xây dựng bằng các loại vật liệu cụ thể & cho các mục đích cụ thể"
+
+#: LibraryExplorer/ddc.js
+msgid "Wood construction"
+msgstr "Xây dựng bằng gỗ"
+
+#: LibraryExplorer/ddc.js
+msgid "Roof covering"
+msgstr "Mái che"
+
+#: LibraryExplorer/ddc.js
+msgid "Utilities"
+msgstr "Tiện ích công cộng"
+
+#: LibraryExplorer/ddc.js
+msgid "Heating, ventilating, air-conditioning engineering"
+msgstr "Kỹ thuật sưởi ấm, thông gió, điều hòa không khí"
+
+#: LibraryExplorer/ddc.js
+msgid "Detail finishing"
+msgstr "Hoàn thiện chi tiết"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts & recreation"
+msgstr "Nghệ thuật & giải trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts"
+msgstr "Nghệ thuật"
+
+#: LibraryExplorer/ddc.js
+msgid "The Arts"
+msgstr "Nghệ thuật"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of fine & decorative arts"
+msgstr "Triết học & lý thuyết về mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of fine & decorative arts"
+msgstr "Tạp lục về mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of fine & decorative arts"
+msgstr "Từ điển, bách khoa toàn thư, từ điển tham chiếu về mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics in fine & decorative arts"
+msgstr "Các chủ đề đặc biệt trong mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of fine & decorative arts"
+msgstr "Ấn phẩm định kỳ về mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of fine & decorative arts"
+msgstr "Tổ chức & quản lý mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of fine & decorative arts"
+msgstr "Giáo dục, nghiên cứu, các chủ đề liên quan của mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Galleries, museums, private collections of fine & decorative arts"
+msgstr "Phòng trưng bày, bảo tàng, bộ sưu tập tư nhân về mỹ thuật & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning & landscape architecture"
+msgstr "Quy hoạch khu vực & kiến trúc cảnh quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning (Civic art)"
+msgstr "Quy hoạch khu vực (Nghệ thuật đô thị)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture (Landscape design)"
+msgstr "Kiến trúc cảnh quan (Thiết kế cảnh quan)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture of trafficways"
+msgstr "Kiến trúc cảnh quan đường giao thông"
+
+#: LibraryExplorer/ddc.js
+msgid "Water features in landscape architecture"
+msgstr "Yếu tố nước trong kiến trúc cảnh quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Woody plants in landscape architecture"
+msgstr "Cây thân gỗ trong kiến trúc cảnh quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Herbaceous plants in landscape architecture"
+msgstr "Cây thân thảo trong kiến trúc cảnh quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Structures in landscape architecture"
+msgstr "Công trình trong kiến trúc cảnh quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape design of cemeteries"
+msgstr "Thiết kế cảnh quan nghĩa trang"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural landscapes"
+msgstr "Cảnh quan tự nhiên"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Architecture"
+msgstr "Kiến trúc"
+
+#: LibraryExplorer/ddc.js
+msgid "Architectural materials & structural elements"
+msgstr "Vật liệu kiến trúc & các yếu tố kết cấu"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from earliest times to ca. 300"
+msgstr "Kiến trúc từ thời kỳ sớm nhất đến khoảng năm 300"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from ca. 300 to 1399"
+msgstr "Kiến trúc từ khoảng năm 300 đến 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from 1400"
+msgstr "Kiến trúc từ năm 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Public structures"
+msgstr "Công trình công cộng"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for religious & related purposes"
+msgstr "Công trình tôn giáo & các mục đích liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for educational & research purposes"
+msgstr "Công trình giáo dục & nghiên cứu"
+
+#: LibraryExplorer/ddc.js
+msgid "Residential & related buildings"
+msgstr "Công trình nhà ở & các công trình liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Design & decoration of structures & accessories"
+msgstr "Thiết kế & trang trí công trình & phụ kiện"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture, ceramics, & metalwork"
+msgstr "Điêu khắc, gốm sứ & kim hoàn"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture & related arts"
+msgstr "Điêu khắc & các nghệ thuật liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes, forms, subjects of sculpture"
+msgstr "Quy trình, hình thức, chủ đề của điêu khắc"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from earliest times to ca. 500, sculpture of non-literate peoples"
+msgstr "Điêu khắc từ thời kỳ sớm nhất đến khoảng năm 500, điêu khắc của các dân tộc không có chữ viết"
+
+#: LibraryExplorer/ddc.js
+msgid "Greek, Etruscan, Roman sculpture"
+msgstr "Điêu khắc Hy Lạp, Etruria, La Mã"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from ca. 500 to 1399"
+msgstr "Điêu khắc từ khoảng năm 500 đến 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from 1400"
+msgstr "Điêu khắc từ năm 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Carving & carvings"
+msgstr "Chạm khắc & tác phẩm chạm khắc"
+
+#: LibraryExplorer/ddc.js
+msgid "Numismatics & sigillography"
+msgstr "Tiền học & ấn chương học"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic arts"
+msgstr "Nghệ thuật gốm sứ"
+
+#: LibraryExplorer/ddc.js
+msgid "Art metalwork"
+msgstr "Nghệ thuật kim hoàn"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts & decorative arts"
+msgstr "Nghệ thuật đồ họa & nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts"
+msgstr "Nghệ thuật đồ họa"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings"
+msgstr "Vẽ & tranh vẽ"
+
+#: LibraryExplorer/ddc.js
+msgid "Perspective in drawing"
+msgstr "Phối cảnh trong hội họa"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings by subject"
+msgstr "Tranh vẽ theo chủ đề"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Decorative arts"
+msgstr "Nghệ thuật trang trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Textile arts"
+msgstr "Nghệ thuật dệt"
+
+#: LibraryExplorer/ddc.js
+msgid "Interior decoration"
+msgstr "Trang trí nội thất"
+
+#: LibraryExplorer/ddc.js
+msgid "Glass"
+msgstr "Thủy tinh"
+
+#: LibraryExplorer/ddc.js
+msgid "Furniture & accessories"
+msgstr "Đồ nội thất & phụ kiện"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Painting"
+msgstr "Hội họa"
+
+#: LibraryExplorer/ddc.js
+msgid "Painting & paintings"
+msgstr "Hội họa & tranh vẽ"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials, forms"
+msgstr "Kỹ thuật, quy trình, thiết bị, dụng cụ, vật liệu, hình thức"
+
+#: LibraryExplorer/ddc.js
+msgid "Color"
+msgstr "Màu sắc"
+
+#: LibraryExplorer/ddc.js
+msgid "Symbolism, allegory, mythology, legend"
+msgstr "Biểu tượng, ngụ ngôn, thần thoại, truyền thuyết"
+
+#: LibraryExplorer/ddc.js
+msgid "Genre paintings"
+msgstr "Tranh sinh hoạt (Genre)"
+
+#: LibraryExplorer/ddc.js
+msgid "Human figures"
+msgstr "Hình tượng con người"
+
+#: LibraryExplorer/ddc.js
+msgid "Nature, architectural subjects & cityscapes, other specific subjects"
+msgstr "Thiên nhiên, chủ đề kiến trúc & cảnh đô thị, các chủ đề cụ thể khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Printmaking & prints"
+msgstr "Nghệ thuật in ấn & tranh in"
+
+#: LibraryExplorer/ddc.js
+msgid "Relief processes (Block printing)"
+msgstr "Kỹ thuật in nổi (In mộc bản)"
+
+#: LibraryExplorer/ddc.js
+msgid "Lithographic processes (Planographic processes)"
+msgstr "Kỹ thuật in đá (In phẳng)"
+
+#: LibraryExplorer/ddc.js
+msgid "Chromolithography & serigraphy"
+msgstr "In đá màu & in lụa"
+
+#: LibraryExplorer/ddc.js
+msgid "Metal engraving"
+msgstr "Khắc kim loại"
+
+#: LibraryExplorer/ddc.js
+msgid "Mezzotinting, aquatinting, & related processes"
+msgstr "Kỹ thuật in mezzotint, aquatint, & các kỹ thuật liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Etching & drypoint"
+msgstr "Khắc axit & khắc khô"
+
+#: LibraryExplorer/ddc.js
+msgid "Prints"
+msgstr "Tranh in"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, film, video"
+msgstr "Nhiếp ảnh, nghệ thuật số, điện ảnh, video"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, cinematography, videography"
+msgstr "Nhiếp ảnh, nghệ thuật số, điện ảnh, quay phim"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallic salt processes"
+msgstr "Kỹ thuật muối kim loại"
+
+#: LibraryExplorer/ddc.js
+msgid "Pigment processes of printing"
+msgstr "Kỹ thuật in bằng sắc tố"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Holography"
+msgstr "Không còn sử dụng—trước đây là Toàn ký (Holography)"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Digital photography"
+msgstr "Không còn sử dụng—trước đây là Nhiếp ảnh kỹ thuật số"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer art (Digital art)"
+msgstr "Nghệ thuật máy tính (Nghệ thuật số)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cinematography & Videography"
+msgstr "Điện ảnh & quay phim"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields & special kinds of photography"
+msgstr "Các lĩnh vực cụ thể & các loại nhiếp ảnh đặc biệt"
+
+#: LibraryExplorer/ddc.js
+msgid "Photographic images"
+msgstr "Hình ảnh nhiếp ảnh"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Music"
+msgstr "Âm nhạc"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles & musical forms"
+msgstr "Các nguyên lý tổng quát & hình thức âm nhạc"
+
+#: LibraryExplorer/ddc.js
+msgid "Vocal music"
+msgstr "Thanh nhạc"
+
+#: LibraryExplorer/ddc.js
+msgid "Music for single voices"
+msgstr "Âm nhạc cho giọng đơn"
+
+#: LibraryExplorer/ddc.js
+msgid "Instruments & Instrumental ensembles & their music"
+msgstr "Nhạc cụ & hòa tấu nhạc cụ & âm nhạc của chúng"
+
+#: LibraryExplorer/ddc.js
+msgid "Ensembles with only one instrument per part"
+msgstr "Hòa tấu với mỗi bè chỉ có một nhạc cụ"
+
+#: LibraryExplorer/ddc.js
+msgid "Keyboard, mechanical, electrophonic, percussion instruments"
+msgstr "Nhạc cụ phím, cơ khí, điện tử, gõ"
+
+#: LibraryExplorer/ddc.js
+msgid "Stringed instruments (Chordophones)"
+msgstr "Nhạc cụ dây (Chordophone)"
+
+#: LibraryExplorer/ddc.js
+msgid "Wind instruments (Aerophones)"
+msgstr "Nhạc cụ hơi (Aerophone)"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned or no longer used"
+msgstr "Chưa phân loại hoặc không còn sử dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "Outline of sports, games & entertainment"
+msgstr "Tổng quan về thể thao, trò chơi & giải trí"
+
+#: LibraryExplorer/ddc.js
+msgid "Recreational & performing arts"
+msgstr "Nghệ thuật giải trí & biểu diễn"
+
+#: LibraryExplorer/ddc.js
+msgid "Public performances"
+msgstr "Biểu diễn công cộng"
+
+#: LibraryExplorer/ddc.js
+msgid "Stage presentations"
+msgstr "Trình diễn sân khấu"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games & amusements"
+msgstr "Trò chơi & giải trí trong nhà"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games of skill"
+msgstr "Trò chơi kỹ năng trong nhà"
+
+#: LibraryExplorer/ddc.js
+msgid "Games of chance"
+msgstr "Trò chơi may rủi"
+
+#: LibraryExplorer/ddc.js
+msgid "Athletic & outdoor sports & games"
+msgstr "Thể thao & trò chơi vận động, ngoài trời"
+
+#: LibraryExplorer/ddc.js
+msgid "Aquatic & air sports"
+msgstr "Thể thao dưới nước & trên không"
+
+#: LibraryExplorer/ddc.js
+msgid "Equestrian sports & animal racing"
+msgstr "Thể thao cưỡi ngựa & đua động vật"
+
+#: LibraryExplorer/ddc.js
+msgid "Fishing, hunting, shooting"
+msgstr "Câu cá, săn bắn, bắn súng"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature"
+msgstr "Văn học"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature, rhetoric & criticism"
+msgstr "Văn học, hùng biện & phê bình"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature (Belles-lettres) & rhetoric"
+msgstr "Văn học (Belles-lettres) & hùng biện"
+
+#: LibraryExplorer/ddc.js
+msgid "Rhetoric & collections of literary texts from more than two literatures"
+msgstr "Hùng biện & tuyển tập văn bản văn học từ hơn hai nền văn học"
+
+#: LibraryExplorer/ddc.js
+msgid "History, description, critical appraisal of more than two literatures"
+msgstr "Lịch sử, mô tả, đánh giá phê bình của hơn hai nền văn học"
+
+#: LibraryExplorer/ddc.js
+msgid "American literature in English"
+msgstr "Văn học Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American poetry in English"
+msgstr "Thơ Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American drama in English"
+msgstr "Kịch Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American fiction in English"
+msgstr "Tiểu thuyết Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American essays in English"
+msgstr "Tiểu luận Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American speeches in English"
+msgstr "Diễn văn Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American letters in English"
+msgstr "Thư từ Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American humor & satire in English"
+msgstr "Văn trào phúng & châm biếm Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "American miscellaneous writings in English"
+msgstr "Các tác phẩm tạp lục Mỹ bằng tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Puzzle activities"
+msgstr "Không còn sử dụng—trước đây là Hoạt động giải đố"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English literatures"
+msgstr "Văn học tiếng Anh & tiếng Anh cổ"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon) literatures"
+msgstr "Văn học tiếng Anh & tiếng Anh cổ (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "English Poetry"
+msgstr "Thơ tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English drama"
+msgstr "Kịch tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English fiction"
+msgstr "Tiểu thuyết tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English essays"
+msgstr "Tiểu luận tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English speeches"
+msgstr "Diễn văn tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English letters"
+msgstr "Thư từ tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "English miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon) literature"
+msgstr "Văn học tiếng Anh cổ (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related literatures"
+msgstr "Văn học tiếng Đức & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "German literature & literatures of related languages"
+msgstr "Văn học tiếng Đức & văn học các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "German poetry"
+msgstr "Thơ tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German drama"
+msgstr "Kịch tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German fiction"
+msgstr "Tiểu thuyết tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German essays"
+msgstr "Tiểu luận tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German speeches"
+msgstr "Diễn văn tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German letters"
+msgstr "Thư từ tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "German miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Đức"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic literatures"
+msgstr "Văn học các ngôn ngữ German khác"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related literatures"
+msgstr "Văn học tiếng Pháp & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "French literature & literatures of related Romance languages"
+msgstr "Văn học tiếng Pháp & văn học các ngôn ngữ Rôman liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "French poetry"
+msgstr "Thơ tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French drama"
+msgstr "Kịch tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French fiction"
+msgstr "Tiểu thuyết tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French essays"
+msgstr "Tiểu luận tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French speeches"
+msgstr "Diễn văn tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French letters"
+msgstr "Thư từ tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "French miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Pháp"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan, Catalan, Franco-Provençal literatures"
+msgstr "Văn học tiếng Occitan, Catalan, Franco-Provençal"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related literatures"
+msgstr "Văn học tiếng Ý, Romania, & các ngôn ngữ liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Văn học các tiếng Ý, Dalmatia, Romania, Rhaetia, Sardinia, Corsica"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian poetry"
+msgstr "Thơ tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian drama"
+msgstr "Kịch tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian fiction"
+msgstr "Tiểu thuyết tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian essays"
+msgstr "Tiểu luận tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian speeches"
+msgstr "Diễn văn tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian letters"
+msgstr "Thư từ tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Ý"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Văn học các tiếng Romania, Rhaetia, Sardinia, Corsica"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician literatures"
+msgstr "Văn học tiếng Tây Ban Nha, Bồ Đào Nha, Galicia"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Spanish, Portuguese, Galician languages"
+msgstr "Văn học các tiếng Tây Ban Nha, Bồ Đào Nha, Galicia"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish poetry"
+msgstr "Thơ tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish drama"
+msgstr "Kịch tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish fiction"
+msgstr "Tiểu thuyết tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish essays"
+msgstr "Tiểu luận tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish speeches"
+msgstr "Diễn văn tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish letters"
+msgstr "Thư từ tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Tây Ban Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Portuguese & Galician languages"
+msgstr "Văn học các tiếng Bồ Đào Nha & Galicia"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic literatures"
+msgstr "Văn học tiếng Latin & Italic"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin literature & literatures of related Italic languages"
+msgstr "Văn học tiếng Latin & văn học các ngôn ngữ Italic liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin poetry"
+msgstr "Thơ tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin dramatic poetry & drama"
+msgstr "Thơ kịch & kịch tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin epic poetry & fiction"
+msgstr "Thơ sử thi & tiểu thuyết tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin lyric poetry"
+msgstr "Thơ trữ tình tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin speeches"
+msgstr "Diễn văn tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin letters"
+msgstr "Thư từ tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other Italic languages"
+msgstr "Văn học các ngôn ngữ Italic khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek literatures"
+msgstr "Văn học tiếng Hy Lạp cổ điển & hiện đại"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek literature & literatures of related Hellenic languages"
+msgstr "Văn học tiếng Hy Lạp cổ điển & văn học các ngôn ngữ Hellenic liên quan"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek poetry"
+msgstr "Thơ tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek drama"
+msgstr "Kịch tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek epic poetry & fiction"
+msgstr "Thơ sử thi & tiểu thuyết tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek lyric poetry"
+msgstr "Thơ trữ tình tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek speeches"
+msgstr "Diễn văn tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek letters"
+msgstr "Thư từ tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek humor & satire"
+msgstr "Văn trào phúng & châm biếm tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek miscellaneous writings"
+msgstr "Các tác phẩm tạp lục tiếng Hy Lạp cổ điển"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Greek literature"
+msgstr "Văn học tiếng Hy Lạp hiện đại"
+
+#: LibraryExplorer/ddc.js
+msgid "Other literatures"
+msgstr "Các nền văn học khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other specific languages and language families"
+msgstr "Văn học của các ngôn ngữ và ngữ hệ cụ thể khác"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic literatures"
+msgstr "Văn học Ấn-Âu phía Đông & Celt"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic literatures"
+msgstr "Văn học Phi-Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic literatures"
+msgstr "Văn học Phi-Á phi Semit"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Altaic, Uralic, Hyperborean, Dravidian languages; literatures of miscellaneous languages of South Asia"
+msgstr "Văn học các ngôn ngữ Altai, Ural, Hyperborean, Dravidia; văn học các ngôn ngữ khác của Nam Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of East & Southeast Asia"
+msgstr "Văn học Đông Á & Đông Nam Á"
+
+#: LibraryExplorer/ddc.js
+msgid "African literatures"
+msgstr "Văn học châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of North American native languages"
+msgstr "Văn học các ngôn ngữ bản địa Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of South American native languages"
+msgstr "Văn học các ngôn ngữ bản địa Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of non-Austronesian languages of Oceania, of Austronesian languages, of miscellaneous languages"
+msgstr "Văn học các ngôn ngữ phi Nam Đảo của châu Đại Dương, các ngôn ngữ Nam Đảo, và các ngôn ngữ khác"
+
+#: LibraryExplorer/ddc.js
+msgid "History & geography"
+msgstr "Lịch sử & địa lý"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geography, & auxiliary disciplines"
+msgstr "Lịch sử, địa lý, & các ngành phụ trợ"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of history"
+msgstr "Triết học & lý thuyết lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of history"
+msgstr "Tạp lục lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of history"
+msgstr "Từ điển, bách khoa toàn thư, từ điển tham chiếu lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Collected accounts of events"
+msgstr "Tuyển tập ghi chép sự kiện"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of history"
+msgstr "Ấn phẩm định kỳ lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of history"
+msgstr "Tổ chức & quản lý lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of history"
+msgstr "Giáo dục, nghiên cứu, các chủ đề liên quan của lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "History with respect to groups of people"
+msgstr "Lịch sử liên quan đến các nhóm người"
+
+#: LibraryExplorer/ddc.js
+msgid "World history"
+msgstr "Lịch sử thế giới"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography & travel"
+msgstr "Địa lý & du lịch"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical geography"
+msgstr "Địa lý lịch sử"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic representations of surface of earth and of extraterrestrial worlds"
+msgstr "Biểu diễn đồ họa bề mặt Trái Đất và các thế giới ngoài Trái Đất"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in ancient world"
+msgstr "Địa lý & du lịch thế giới cổ đại"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Europe"
+msgstr "Địa lý & du lịch châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Asia"
+msgstr "Địa lý & du lịch châu Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Africa"
+msgstr "Địa lý & du lịch châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in North America"
+msgstr "Địa lý & du lịch Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in South America"
+msgstr "Địa lý & du lịch Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, & on extraterrestrial worlds"
+msgstr "Địa lý & du lịch Australasia, các đảo Thái Bình Dương, các đảo Đại Tây Dương, các đảo Bắc Cực, Nam Cực, & các thế giới ngoài Trái Đất"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography & genealogy"
+msgstr "Tiểu sử & phả hệ"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography, genealogy, insignia"
+msgstr "Tiểu sử, phả hệ, huy hiệu"
+
+#: LibraryExplorer/ddc.js
+msgid "928 This range is reserved as an optional location for biographies, which are shelved alphabetically by subject's last name."
+msgstr "928 Phạm vi này được dành riêng làm vị trí tùy chọn cho các tiểu sử, được xếp theo thứ tự chữ cái theo họ của nhân vật."
+
+#: LibraryExplorer/ddc.js
+msgid "Genealogy, names, insignia"
+msgstr "Phả hệ, tên gọi, huy hiệu"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world (to ca. 499)"
+msgstr "Lịch sử thế giới cổ đại (đến khoảng năm 499)"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world to ca. 499"
+msgstr "Lịch sử thế giới cổ đại đến khoảng năm 499"
+
+#: LibraryExplorer/ddc.js
+msgid "China to 420"
+msgstr "Trung Quốc đến năm 420"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt to 640"
+msgstr "Ai Cập đến năm 640"
+
+#: LibraryExplorer/ddc.js
+msgid "Palestine to 70"
+msgstr "Palestine đến năm 70"
+
+#: LibraryExplorer/ddc.js
+msgid "South Asia to 647"
+msgstr "Nam Á đến năm 647"
+
+#: LibraryExplorer/ddc.js
+msgid "Mesopotamia to 637 & Iranian Plateau to 637"
+msgstr "Lưỡng Hà đến năm 637 & Cao nguyên Iran đến năm 637"
+
+#: LibraryExplorer/ddc.js
+msgid "Europe north & west of Italian Peninsula to ca. 499"
+msgstr "Châu Âu phía bắc & phía tây bán đảo Ý đến khoảng năm 499"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian Peninsula to 476 & adjacent territories to 476"
+msgstr "Bán đảo Ý đến năm 476 & các vùng lãnh thổ lân cận đến năm 476"
+
+#: LibraryExplorer/ddc.js
+msgid "Greece to 323"
+msgstr "Hy Lạp đến năm 323"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of ancient world"
+msgstr "Các vùng khác của thế giới cổ đại"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Europe"
+msgstr "Lịch sử châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "British Isles"
+msgstr "Quần đảo Anh"
+
+#: LibraryExplorer/ddc.js
+msgid "England & Wales"
+msgstr "Anh & xứ Wales"
+
+#: LibraryExplorer/ddc.js
+msgid "Germany & neighboring central European countries"
+msgstr "Đức & các nước Trung Âu lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "France & Monaco"
+msgstr "Pháp & Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Italy, San Marino, Vatican City, Malta"
+msgstr "Ý, San Marino, Thành Vatican, Malta"
+
+#: LibraryExplorer/ddc.js
+msgid "Spain, Andorra, Gibraltar, Portugal"
+msgstr "Tây Ban Nha, Andorra, Gibraltar, Bồ Đào Nha"
+
+#: LibraryExplorer/ddc.js
+msgid "Russia & neighboring east European countries"
+msgstr "Nga & các nước Đông Âu lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Scandinavia"
+msgstr "Scandinavia"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of Europe"
+msgstr "Các vùng khác của châu Âu"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Asia"
+msgstr "Lịch sử châu Á"
+
+#: LibraryExplorer/ddc.js
+msgid "China & adjacent areas"
+msgstr "Trung Quốc & các khu vực lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "Japan"
+msgstr "Nhật Bản"
+
+#: LibraryExplorer/ddc.js
+msgid "Arabian Peninsula & adjacent areas"
+msgstr "Bán đảo Ả Rập & các khu vực lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "India & neighboring south Asian countries;"
+msgstr "Ấn Độ & các nước Nam Á lân cận;"
+
+#: LibraryExplorer/ddc.js
+msgid "Iran"
+msgstr "Iran"
+
+#: LibraryExplorer/ddc.js
+msgid "Middle East (Near East)"
+msgstr "Trung Đông (Cận Đông)"
+
+#: LibraryExplorer/ddc.js
+msgid "Siberia (Asiatic Russia)"
+msgstr "Siberia (Nga thuộc châu Á)"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Asia"
+msgstr "Trung Á"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeast Asia"
+msgstr "Đông Nam Á"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Africa"
+msgstr "Lịch sử châu Phi"
+
+#: LibraryExplorer/ddc.js
+msgid "Tunisia & Libya"
+msgstr "Tunisia & Libya"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt, Sudan, South Sudan"
+msgstr "Ai Cập, Sudan, Nam Sudan"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethiopia & Eritrea"
+msgstr "Ethiopia & Eritrea"
+
+#: LibraryExplorer/ddc.js
+msgid "Morocco, Ceuta, Melilla Western Sahara, Canary Islands"
+msgstr "Maroc, Ceuta, Melilla, Tây Sahara, quần đảo Canary"
+
+#: LibraryExplorer/ddc.js
+msgid "Algeria"
+msgstr "Algeria"
+
+#: LibraryExplorer/ddc.js
+msgid "West Africa & offshore islands"
+msgstr "Tây Phi & các đảo ngoài khơi"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Africa & offshore islands"
+msgstr "Trung Phi & các đảo ngoài khơi"
+
+#: LibraryExplorer/ddc.js
+msgid "Republic of South Africa & neighboring southern African countries"
+msgstr "Cộng hòa Nam Phi & các nước Nam Phi lân cận"
+
+#: LibraryExplorer/ddc.js
+msgid "South Indian Ocean islands"
+msgstr "Các đảo Nam Ấn Độ Dương"
+
+#: LibraryExplorer/ddc.js
+msgid "History of North America"
+msgstr "Lịch sử Bắc Mỹ"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Canada"
+msgstr "Canada"
+
+#: LibraryExplorer/ddc.js
+msgid "Mexico, Central America, West Indies, Bermuda"
+msgstr "Mexico, Trung Mỹ, Tây Ấn, Bermuda"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "United States"
+msgstr "Hoa Kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "Northeastern United States (New England & Middle Atlantic states)"
+msgstr "Đông Bắc Hoa Kỳ (New England & các bang Trung Đại Tây Dương)"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeastern United States (South Atlantic states)"
+msgstr "Đông Nam Hoa Kỳ (các bang Nam Đại Tây Dương)"
+
+#: LibraryExplorer/ddc.js
+msgid "South central United States"
+msgstr "Trung Nam Hoa Kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "North central United States"
+msgstr "Trung Bắc Hoa Kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "Western United States"
+msgstr "Miền Tây Hoa Kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "Great Basin & Pacific Slope region of United States"
+msgstr "Khu vực Great Basin & sườn Thái Bình Dương của Hoa Kỳ"
+
+#: LibraryExplorer/ddc.js
+msgid "History of South America"
+msgstr "Lịch sử Nam Mỹ"
+
+#: LibraryExplorer/ddc.js
+msgid "Brazil"
+msgstr "Brazil"
+
+#: LibraryExplorer/ddc.js
+msgid "Argentina"
+msgstr "Argentina"
+
+#: LibraryExplorer/ddc.js
+msgid "Chile"
+msgstr "Chile"
+
+#: LibraryExplorer/ddc.js
+msgid "Bolivia"
+msgstr "Bolivia"
+
+#: LibraryExplorer/ddc.js
+msgid "Peru"
+msgstr "Peru"
+
+#: LibraryExplorer/ddc.js
+msgid "Colombia & Ecuador"
+msgstr "Colombia & Ecuador"
+
+#: LibraryExplorer/ddc.js
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: LibraryExplorer/ddc.js
+msgid "Guiana"
+msgstr "Guiana"
+
+#: LibraryExplorer/ddc.js
+msgid "Paraguay & Uruguay"
+msgstr "Paraguay & Uruguay"
+
+#: LibraryExplorer/ddc.js
+msgid "History of other areas"
+msgstr "Lịch sử các khu vực khác"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Lịch sử Australasia, các đảo Thái Bình Dương, các đảo Đại Tây Dương, các đảo Bắc Cực, Nam Cực, các thế giới ngoài Trái Đất"
+
+#: LibraryExplorer/ddc.js
+msgid "992 Not assigned or no longer used"
+msgstr "992 Chưa phân loại hoặc không còn sử dụng"
+
+#: LibraryExplorer/ddc.js
+msgid "New Zealand"
+msgstr "New Zealand"
+
+#: LibraryExplorer/ddc.js
+msgid "Australia"
+msgstr "Úc"
+
+#: LibraryExplorer/ddc.js
+msgid "New Guinea & neighboring countries of Melanesia"
+msgstr "New Guinea & các nước lân cận Melanesia"
+
+#: LibraryExplorer/ddc.js
+msgid "Polynesia & other Pacific Ocean islands"
+msgstr "Polynesia & các đảo Thái Bình Dương khác"
+
+#: LibraryExplorer/ddc.js
+msgid "Atlantic Ocean islands"
+msgstr "Các đảo Đại Tây Dương"
+
+#: LibraryExplorer/ddc.js
+msgid "Arctic islands & Antarctica"
+msgstr "Các đảo Bắc Cực & Nam Cực"
+
+#: LibraryExplorer/ddc.js
+msgid "Extraterrestrial worlds"
+msgstr "Các thế giới ngoài Trái Đất"
+
+#: LibraryExplorer/lcc.js
+msgid "General Works"
+msgstr "Tác phẩm tổng quát"
+
+#: LibraryExplorer/lcc.js
+msgid "Collections. Series. Collected works"
+msgstr "Tuyển tập. Bộ sách. Toàn tập"
+
+#: LibraryExplorer/lcc.js
+msgid "Encyclopedias"
+msgstr "Bách khoa toàn thư"
+
+#: LibraryExplorer/lcc.js
+msgid "Dictionaries and other general reference works"
+msgstr "Từ điển và các tài liệu tham khảo tổng quát khác"
+
+#: LibraryExplorer/lcc.js
+msgid "Indexes"
+msgstr "Mục lục"
+
+#: LibraryExplorer/lcc.js
+msgid "Museums. Collectors and collecting"
+msgstr "Bảo tàng. Nhà sưu tập và sưu tầm"
+
+#: LibraryExplorer/lcc.js
+msgid "Newspapers"
+msgstr "Báo"
+
+#: LibraryExplorer/lcc.js
+msgid "Periodicals"
+msgstr "Ấn phẩm định kỳ"
+
+#: LibraryExplorer/lcc.js
+msgid "Academies and learned societies"
+msgstr "Viện hàn lâm và hội học thuật"
+
+#: LibraryExplorer/lcc.js
+msgid "Yearbooks. Almanacs. Directories"
+msgstr "Niên giám. Lịch niên giám. Danh bạ"
+
+#: LibraryExplorer/lcc.js
+msgid "History of scholarship and learning. The humanities"
+msgstr "Lịch sử học thuật và tri thức. Nhân văn học"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy. Psychology. Religion"
+msgstr "Triết học. Tâm lý học. Tôn giáo"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy (General)"
+msgstr "Triết học (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Logic"
+msgstr "Logic học"
+
+#: LibraryExplorer/lcc.js
+msgid "Speculative philosophy"
+msgstr "Triết học tư biện"
+
+#: LibraryExplorer/lcc.js
+msgid "Aesthetics"
+msgstr "Mỹ học"
+
+#: LibraryExplorer/lcc.js
+msgid "Religions. Mythology. Rationalism"
+msgstr "Tôn giáo. Thần thoại. Chủ nghĩa duy lý"
+
+#: LibraryExplorer/lcc.js
+msgid "Islam. Bahaism. Theosophy, etc."
+msgstr "Hồi giáo. Bahá'í giáo. Thông thiên học, v.v."
+
+#: LibraryExplorer/lcc.js
+msgid "Buddhism"
+msgstr "Phật giáo"
+
+#: LibraryExplorer/lcc.js
+msgid "Doctrinal theology"
+msgstr "Thần học giáo lý"
+
+#: LibraryExplorer/lcc.js
+msgid "Practical Theology"
+msgstr "Thần học thực hành"
+
+#: LibraryExplorer/lcc.js
+msgid "Christian Denominations"
+msgstr "Các giáo phái Kitô giáo"
+
+#: LibraryExplorer/lcc.js
+msgid "Auxiliary Sciences of History"
+msgstr "Các khoa học phụ trợ của lịch sử"
+
+#: LibraryExplorer/lcc.js
+msgid "History of Civilization"
+msgstr "Lịch sử văn minh"
+
+#: LibraryExplorer/lcc.js
+msgid "Archaeology"
+msgstr "Khảo cổ học"
+
+#: LibraryExplorer/lcc.js
+msgid "Diplomatics. Archives. Seals"
+msgstr "Cổ văn thư học. Lưu trữ. Ấn triện"
+
+#: LibraryExplorer/lcc.js
+msgid "Technical Chronology. Calendar"
+msgstr "Niên đại học kỹ thuật. Lịch"
+
+#: LibraryExplorer/lcc.js
+msgid "Numismatics"
+msgstr "Tiền học"
+
+#: LibraryExplorer/lcc.js
+msgid "Inscriptions. Epigraphy"
+msgstr "Văn bia. Văn khắc học"
+
+#: LibraryExplorer/lcc.js
+msgid "Heraldry"
+msgstr "Huy hiệu học"
+
+#: LibraryExplorer/lcc.js
+msgid "Genealogy"
+msgstr "Phả hệ học"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Biography"
+msgstr "Tiểu sử"
+
+#: LibraryExplorer/lcc.js
+msgid "World History and History of Europe, Asia, Africa, Australia, New Zealand, etc."
+msgstr "Lịch sử thế giới và lịch sử châu Âu, châu Á, châu Phi, Úc, New Zealand, v.v."
+
+#: LibraryExplorer/lcc.js
+msgid "History (General)"
+msgstr "Lịch sử (Tổng quát)"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Great Britain"
+msgstr "Vương quốc Anh"
+
+#: LibraryExplorer/lcc.js
+msgid "Central Europe"
+msgstr "Trung Âu"
+
+#: LibraryExplorer/lcc.js
+msgid "Austria – Liechtenstein – Hungary – Czechoslovakia"
+msgstr "Áo – Liechtenstein – Hungary – Tiệp Khắc"
+
+#: LibraryExplorer/lcc.js
+msgid "France – Andorra – Monaco"
+msgstr "Pháp – Andorra – Monaco"
+
+#: LibraryExplorer/lcc.js
+msgid "Germany"
+msgstr "Đức"
+
+#: LibraryExplorer/lcc.js
+msgid "Greco-Roman World"
+msgstr "Thế giới Hy Lạp-La Mã"
+
+#: LibraryExplorer/lcc.js
+msgid "Greece"
+msgstr "Hy Lạp"
+
+#: LibraryExplorer/lcc.js
+msgid "Italy – Malta"
+msgstr "Ý – Malta"
+
+#: LibraryExplorer/lcc.js
+msgid "Low Countries – Benelux Countries"
+msgstr "Vùng đất thấp – Các nước Benelux"
+
+#: LibraryExplorer/lcc.js
+msgid "Netherlands (Holland)"
+msgstr "Hà Lan"
+
+#: LibraryExplorer/lcc.js
+msgid "Eastern Europe (General)"
+msgstr "Đông Âu (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Russia. Soviet Union. Former Soviet Republics – Poland"
+msgstr "Nga. Liên Xô. Các nước cộng hòa Xô viết cũ – Ba Lan"
+
+#: LibraryExplorer/lcc.js
+msgid "Northern Europe. Scandinavia"
+msgstr "Bắc Âu. Scandinavia"
+
+#: LibraryExplorer/lcc.js
+msgid "Spain – Portugal"
+msgstr "Tây Ban Nha – Bồ Đào Nha"
+
+#: LibraryExplorer/lcc.js
+msgid "Switzerland"
+msgstr "Thụy Sĩ"
+
+#: LibraryExplorer/lcc.js
+msgid "Balkan Peninsula"
+msgstr "Bán đảo Balkan"
+
+#: LibraryExplorer/lcc.js
+msgid "Asia"
+msgstr "Châu Á"
+
+#: LibraryExplorer/lcc.js
+msgid "Africa"
+msgstr "Châu Phi"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceania (South Seas)"
+msgstr "Châu Đại Dương (Nam Hải)"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanies"
+msgstr "Người Roma"
+
+#: LibraryExplorer/lcc.js
+msgid "History of America"
+msgstr "Lịch sử châu Mỹ"
+
+#: LibraryExplorer/lcc.js
+msgid "E does not have any subclasses"
+msgstr "E không có phân lớp con nào"
+
+#: LibraryExplorer/lcc.js
+msgid "Local History of the Americas"
+msgstr "Lịch sử địa phương châu Mỹ"
+
+#: LibraryExplorer/lcc.js
+msgid "F does not have any official subclasses"
+msgstr "F không có phân lớp con chính thức nào"
+
+#: LibraryExplorer/lcc.js
+msgid "Canadian History (Unofficial)"
+msgstr "Lịch sử Canada (Không chính thức)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography, Anthropology, Recreation"
+msgstr "Địa lý, Nhân học, Giải trí"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography (General). Atlases. Maps"
+msgstr "Địa lý (Tổng quát). Tập bản đồ. Bản đồ"
+
+#: LibraryExplorer/lcc.js
+msgid "Mathematical geography. Cartography"
+msgstr "Địa lý toán học. Bản đồ học"
+
+#: LibraryExplorer/lcc.js
+msgid "Physical geography"
+msgstr "Địa lý tự nhiên"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceanography"
+msgstr "Hải dương học"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental Sciences"
+msgstr "Khoa học môi trường"
+
+#: LibraryExplorer/lcc.js
+msgid "Human ecology. Anthropogeography"
+msgstr "Sinh thái học nhân văn. Địa lý nhân văn"
+
+#: LibraryExplorer/lcc.js
+msgid "Anthropology"
+msgstr "Nhân học"
+
+#: LibraryExplorer/lcc.js
+msgid "Manners and customs (General)"
+msgstr "Phong tục tập quán (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Recreation. Leisure"
+msgstr "Giải trí. Thời gian rảnh"
+
+#: LibraryExplorer/lcc.js
+msgid "Social Sciences"
+msgstr "Khoa học xã hội"
+
+#: LibraryExplorer/lcc.js
+msgid "Social sciences (General)"
+msgstr "Khoa học xã hội (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic theory. Demography"
+msgstr "Lý thuyết kinh tế. Nhân khẩu học"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic history and conditions"
+msgstr "Lịch sử và tình hình kinh tế"
+
+#: LibraryExplorer/lcc.js
+msgid "Industries. Land use. Labor"
+msgstr "Công nghiệp. Sử dụng đất. Lao động"
+
+#: LibraryExplorer/lcc.js
+msgid "Transportation and communications"
+msgstr "Giao thông vận tải và truyền thông"
+
+#: LibraryExplorer/lcc.js
+msgid "Commerce"
+msgstr "Thương mại"
+
+#: LibraryExplorer/lcc.js
+msgid "Finance"
+msgstr "Tài chính"
+
+#: LibraryExplorer/lcc.js
+msgid "Sociology (General)"
+msgstr "Xã hội học (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Social history and conditions. Social problems. Social reform"
+msgstr "Lịch sử và tình hình xã hội. Vấn đề xã hội. Cải cách xã hội"
+
+#: LibraryExplorer/lcc.js
+msgid "The family. Marriage, Women and Sexuality"
+msgstr "Gia đình. Hôn nhân, Phụ nữ và Giới tính"
+
+#: LibraryExplorer/lcc.js
+msgid "Societies: secret, benevolent, etc."
+msgstr "Hội đoàn: bí mật, từ thiện, v.v."
+
+#: LibraryExplorer/lcc.js
+msgid "Communities. Classes. Races"
+msgstr "Cộng đồng. Giai cấp. Chủng tộc"
+
+#: LibraryExplorer/lcc.js
+msgid "Social pathology. Social and public welfare. Criminology"
+msgstr "Bệnh lý xã hội. Phúc lợi xã hội và công cộng. Tội phạm học"
+
+#: LibraryExplorer/lcc.js
+msgid "Socialism. Communism. Anarchism"
+msgstr "Chủ nghĩa xã hội. Chủ nghĩa cộng sản. Chủ nghĩa vô chính phủ"
+
+#: LibraryExplorer/lcc.js
+msgid "Political Science"
+msgstr "Khoa học chính trị"
+
+#: LibraryExplorer/lcc.js
+msgid "General legislative and executive papers"
+msgstr "Văn kiện lập pháp và hành pháp tổng quát"
+
+#: LibraryExplorer/lcc.js
+msgid "Political science (General)"
+msgstr "Khoa học chính trị (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political theory"
+msgstr "Lý thuyết chính trị"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration"
+msgstr "Thể chế chính trị và hành chính công"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (North America)"
+msgstr "Thể chế chính trị và hành chính công (Bắc Mỹ)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (United States)"
+msgstr "Thể chế chính trị và hành chính công (Hoa Kỳ)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Canada, Latin America, etc.)"
+msgstr "Thể chế chính trị và hành chính công (Canada, Mỹ Latinh, v.v.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Europe)"
+msgstr "Thể chế chính trị và hành chính công (châu Âu)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Asia, Africa, Australia, Pacific Area, etc.)"
+msgstr "Thể chế chính trị và hành chính công (châu Á, châu Phi, Úc, khu vực Thái Bình Dương, v.v.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Local government. Municipal government"
+msgstr "Chính quyền địa phương. Chính quyền đô thị"
+
+#: LibraryExplorer/lcc.js
+msgid "Colonies and colonization. Emigration and immigration. International migration"
+msgstr "Thuộc địa và thực dân hóa. Di cư và nhập cư. Di cư quốc tế"
+
+#: LibraryExplorer/lcc.js
+msgid "International law, see JZ and KZ (obsolete)"
+msgstr "Công pháp quốc tế, xem JZ và KZ (đã lỗi thời)"
+
+#: LibraryExplorer/lcc.js
+msgid "Law in general. Comparative and uniform law. Jurisprudence"
+msgstr "Luật nói chung. Luật so sánh và luật thống nhất. Luật học"
+
+#: LibraryExplorer/lcc.js
+msgid "Religious law in general. Comparative religious law. Jurisprudence"
+msgstr "Luật tôn giáo nói chung. Luật tôn giáo so sánh. Luật học"
+
+#: LibraryExplorer/lcc.js
+msgid "Jewish law"
+msgstr "Luật Do Thái"
+
+#: LibraryExplorer/lcc.js
+msgid "Islamic law"
+msgstr "Luật Hồi giáo"
+
+#: LibraryExplorer/lcc.js
+msgid "History of canon law"
+msgstr "Lịch sử giáo luật"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern churches"
+msgstr "Giáo luật của các giáo hội Đông phương"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern Rite Churches in Communion with the Holy See of Rome"
+msgstr "Giáo luật của các giáo hội nghi lễ Đông phương hiệp thông với Tòa Thánh Rôma"
+
+#: LibraryExplorer/lcc.js
+msgid "Law of the Roman Catholic Church. The Holy See"
+msgstr "Luật của Giáo hội Công giáo Rôma. Tòa Thánh"
+
+#: LibraryExplorer/lcc.js
+msgid "KD/KDK - United Kingdom and Ireland"
+msgstr "KD/KDK - Vương quốc Anh và Ireland"
+
+#: LibraryExplorer/lcc.js
+msgid "America. North America"
+msgstr "Châu Mỹ. Bắc Mỹ"
+
+#: LibraryExplorer/lcc.js
+msgid "Latin America – Mexico and Central America – West Indies. Caribbean area"
+msgstr "Mỹ Latinh – Mexico và Trung Mỹ – Tây Ấn. Khu vực Caribe"
+
+#: LibraryExplorer/lcc.js
+msgid "South America"
+msgstr "Nam Mỹ"
+
+#: LibraryExplorer/lcc.js
+msgid "KJ-KKZ – Europe"
+msgstr "KJ-KKZ – Châu Âu"
+
+#: LibraryExplorer/lcc.js
+msgid "KL-KWX – Asia and Eurasia, Africa, Pacific Area, and Antarctica"
+msgstr "KL-KWX – Châu Á và Âu-Á, châu Phi, khu vực Thái Bình Dương, và Nam Cực"
+
+#: LibraryExplorer/lcc.js
+msgid "KU/KUQ – Law of Australia and New Zealand"
+msgstr "KU/KUQ – Luật của Úc và New Zealand"
+
+#: LibraryExplorer/lcc.js
+msgid "Education (General)"
+msgstr "Giáo dục (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "History of education"
+msgstr "Lịch sử giáo dục"
+
+#: LibraryExplorer/lcc.js
+msgid "Theory and practice of education"
+msgstr "Lý thuyết và thực hành giáo dục"
+
+#: LibraryExplorer/lcc.js
+msgid "Special aspects of education"
+msgstr "Các khía cạnh đặc biệt của giáo dục"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – United States"
+msgstr "Các cơ sở giáo dục cụ thể – Hoa Kỳ"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – America (except United States)"
+msgstr "Các cơ sở giáo dục cụ thể – Châu Mỹ (trừ Hoa Kỳ)"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Europe"
+msgstr "Các cơ sở giáo dục cụ thể – Châu Âu"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Asia, Africa, Indian Ocean islands, Australia, New Zealand, Pacific islands"
+msgstr "Các cơ sở giáo dục cụ thể – Châu Á, châu Phi, các đảo Ấn Độ Dương, Úc, New Zealand, các đảo Thái Bình Dương"
+
+#: LibraryExplorer/lcc.js
+msgid "College and school magazines and papers"
+msgstr "Tạp chí và báo của trường đại học và trường học"
+
+#: LibraryExplorer/lcc.js
+msgid "Student fraternities and societies, United States"
+msgstr "Hội sinh viên và hiệp hội, Hoa Kỳ"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Textbooks"
+msgstr "Sách giáo khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature on music"
+msgstr "Tài liệu về âm nhạc"
+
+#: LibraryExplorer/lcc.js
+msgid "Instruction and study"
+msgstr "Giảng dạy và học tập"
+
+#: LibraryExplorer/lcc.js
+msgid "Fine Arts"
+msgstr "Mỹ thuật"
+
+#: LibraryExplorer/lcc.js
+msgid "Visual arts"
+msgstr "Nghệ thuật thị giác"
+
+#: LibraryExplorer/lcc.js
+msgid "Sculpture"
+msgstr "Điêu khắc"
+
+#: LibraryExplorer/lcc.js
+msgid "Drawing. Design. Illustration"
+msgstr "Vẽ. Thiết kế. Minh họa"
+
+#: LibraryExplorer/lcc.js
+msgid "Print media"
+msgstr "Phương tiện in ấn"
+
+#: LibraryExplorer/lcc.js
+msgid "Arts in general"
+msgstr "Nghệ thuật nói chung"
+
+#: LibraryExplorer/lcc.js
+msgid "Language and Literature"
+msgstr "Ngôn ngữ và Văn học"
+
+#: LibraryExplorer/lcc.js
+msgid "Philology. Linguistics"
+msgstr "Ngữ văn học. Ngôn ngữ học"
+
+#: LibraryExplorer/lcc.js
+msgid "Greek language and literature. Latin language and literature"
+msgstr "Ngôn ngữ và văn học Hy Lạp. Ngôn ngữ và văn học Latin"
+
+#: LibraryExplorer/lcc.js
+msgid "Modern languages. Celtic languages and literature"
+msgstr "Ngôn ngữ hiện đại. Ngôn ngữ và văn học Celt"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanic languages"
+msgstr "Các ngôn ngữ Rôman"
+
+#: LibraryExplorer/lcc.js
+msgid "Germanic languages. Scandinavian languages"
+msgstr "Các ngôn ngữ German. Các ngôn ngữ Scandinavia"
+
+#: LibraryExplorer/lcc.js
+msgid "English language"
+msgstr "Tiếng Anh"
+
+#: LibraryExplorer/lcc.js
+msgid "West Germanic languages"
+msgstr "Các ngôn ngữ German Tây"
+
+#: LibraryExplorer/lcc.js
+msgid "Slavic languages and literatures. Baltic languages. Albanian language"
+msgstr "Các ngôn ngữ và văn học Slav. Các ngôn ngữ Baltic. Tiếng Albania"
+
+#: LibraryExplorer/lcc.js
+msgid "Uralic languages. Basque language"
+msgstr "Các ngôn ngữ Ural. Tiếng Basque"
+
+#: LibraryExplorer/lcc.js
+msgid "Oriental languages and literatures"
+msgstr "Các ngôn ngữ và văn học phương Đông"
+
+#: LibraryExplorer/lcc.js
+msgid "Indo-Iranian languages and literatures"
+msgstr "Các ngôn ngữ và văn học Ấn-Iran"
+
+#: LibraryExplorer/lcc.js
+msgid "Languages and literatures of Eastern Asia, Africa, Oceania"
+msgstr "Các ngôn ngữ và văn học Đông Á, châu Phi, châu Đại Dương"
+
+#: LibraryExplorer/lcc.js
+msgid "Hyperborean, Native American, and artificial languages"
+msgstr "Các ngôn ngữ Hyperborean, bản địa châu Mỹ, và ngôn ngữ nhân tạo"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature (General)"
+msgstr "Văn học (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "French literature – Italian literature – Spanish literature – Portuguese literature"
+msgstr "Văn học Pháp – Văn học Ý – Văn học Tây Ban Nha – Văn học Bồ Đào Nha"
+
+#: LibraryExplorer/lcc.js
+msgid "English literature"
+msgstr "Văn học Anh"
+
+#: LibraryExplorer/lcc.js
+msgid "American literature"
+msgstr "Văn học Mỹ"
+
+#: LibraryExplorer/lcc.js
+msgid "German literature – Dutch literature – Flemish literature since 1830 – Afrikaans literature -Scandinavian literature – Old Norse literature: Old Icelandic and Old Norwegian – Modern Icelandic literature – Faroese literature – Danish literature – Norwegian literature – Swedish literature"
+msgstr "Văn học Đức – Văn học Hà Lan – Văn học Flemish từ 1830 – Văn học Afrikaans – Văn học Scandinavia – Văn học Bắc Âu cổ: tiếng Iceland cổ và tiếng Na Uy cổ – Văn học Iceland hiện đại – Văn học Faroe – Văn học Đan Mạch – Văn học Na Uy – Văn học Thụy Điển"
+
+#: LibraryExplorer/lcc.js
+msgid "Fiction and juvenile belles lettres"
+msgstr "Tiểu thuyết và văn học thiếu nhi"
+
+#: LibraryExplorer/lcc.js
+msgid "Science (General)"
+msgstr "Khoa học (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geology"
+msgstr "Địa chất học"
+
+#: LibraryExplorer/lcc.js
+msgid "Natural history – Biology"
+msgstr "Lịch sử tự nhiên – Sinh học"
+
+#: LibraryExplorer/lcc.js
+msgid "Botany"
+msgstr "Thực vật học"
+
+#: LibraryExplorer/lcc.js
+msgid "Zoology"
+msgstr "Động vật học"
+
+#: LibraryExplorer/lcc.js
+msgid "Human anatomy"
+msgstr "Giải phẫu học người"
+
+#: LibraryExplorer/lcc.js
+msgid "Physiology"
+msgstr "Sinh lý học"
+
+#: LibraryExplorer/lcc.js
+msgid "Microbiology"
+msgstr "Vi sinh vật học"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Medicine"
+msgstr "Y học"
+
+#: LibraryExplorer/lcc.js
+msgid "Medicine (General)"
+msgstr "Y học (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Public aspects of medicine"
+msgstr "Các khía cạnh công cộng của y học"
+
+#: LibraryExplorer/lcc.js
+msgid "Pathology"
+msgstr "Bệnh học"
+
+#: LibraryExplorer/lcc.js
+msgid "Internal medicine"
+msgstr "Nội khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Surgery"
+msgstr "Phẫu thuật"
+
+#: LibraryExplorer/lcc.js
+msgid "Ophthalmology"
+msgstr "Nhãn khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Otorhinolaryngology"
+msgstr "Tai mũi họng"
+
+#: LibraryExplorer/lcc.js
+msgid "Gynecology and Obstetrics"
+msgstr "Phụ khoa và Sản khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Pediatrics"
+msgstr "Nhi khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Dentistry"
+msgstr "Nha khoa"
+
+#: LibraryExplorer/lcc.js
+msgid "Dermatology"
+msgstr "Da liễu"
+
+#: LibraryExplorer/lcc.js
+msgid "Therapeutics. Pharmacology"
+msgstr "Trị liệu học. Dược lý học"
+
+#: LibraryExplorer/lcc.js
+msgid "Pharmacy and materia medica"
+msgstr "Dược học và dược liệu"
+
+#: LibraryExplorer/lcc.js
+msgid "Nursing"
+msgstr "Điều dưỡng"
+
+#: LibraryExplorer/lcc.js
+msgid "Botanic, Thomsonian, and Eclectic medicine"
+msgstr "Y học thực vật, Thomson, và chiết trung"
+
+#: LibraryExplorer/lcc.js
+msgid "Homeopathy"
+msgstr "Vi lượng đồng căn"
+
+#: LibraryExplorer/lcc.js
+msgid "Other systems of medicine"
+msgstr "Các hệ thống y học khác"
+
+#: LibraryExplorer/lcc.js
+msgid "Agriculture (General)"
+msgstr "Nông nghiệp (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Horticulture. Plant propagation. Plant breeding"
+msgstr "Nghề làm vườn. Nhân giống cây trồng. Chọn giống cây trồng"
+
+#: LibraryExplorer/lcc.js
+msgid "Forestry. Arboriculture. Silviculture"
+msgstr "Lâm nghiệp. Trồng cây. Lâm sinh học"
+
+#: LibraryExplorer/lcc.js
+msgid "Animal husbandry. Animal science"
+msgstr "Chăn nuôi. Khoa học động vật"
+
+#: LibraryExplorer/lcc.js
+msgid "Aquaculture. Fisheries. Angling"
+msgstr "Nuôi trồng thủy sản. Ngư nghiệp. Câu cá"
+
+#: LibraryExplorer/lcc.js
+msgid "Hunting"
+msgstr "Săn bắn"
+
+#: LibraryExplorer/lcc.js
+msgid "Technology (General)"
+msgstr "Công nghệ (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Engineering Civil engineering (General)."
+msgstr "Kỹ thuật xây dựng dân dụng (Tổng quát)."
+
+#: LibraryExplorer/lcc.js
+msgid "Hydraulic engineering. Ocean engineering"
+msgstr "Kỹ thuật thủy lực. Kỹ thuật đại dương"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental technology. Sanitary engineering"
+msgstr "Công nghệ môi trường. Kỹ thuật vệ sinh"
+
+#: LibraryExplorer/lcc.js
+msgid "Highway engineering. Roads and pavements"
+msgstr "Kỹ thuật đường cao tốc. Đường và mặt đường"
+
+#: LibraryExplorer/lcc.js
+msgid "Railroad engineering and operation"
+msgstr "Kỹ thuật và vận hành đường sắt"
+
+#: LibraryExplorer/lcc.js
+msgid "Bridges"
+msgstr "Cầu"
+
+#: LibraryExplorer/lcc.js
+msgid "Building construction"
+msgstr "Xây dựng công trình"
+
+#: LibraryExplorer/lcc.js
+msgid "Mechanical engineering and machinery"
+msgstr "Kỹ thuật cơ khí và máy móc"
+
+#: LibraryExplorer/lcc.js
+msgid "Electrical engineering. Electronics. Nuclear engineering"
+msgstr "Kỹ thuật điện. Điện tử. Kỹ thuật hạt nhân"
+
+#: LibraryExplorer/lcc.js
+msgid "Motor vehicles. Aeronautics. Astronautics"
+msgstr "Phương tiện cơ giới. Hàng không học. Du hành vũ trụ"
+
+#: LibraryExplorer/lcc.js
+msgid "Mining engineering. Metallurgy"
+msgstr "Kỹ thuật khai mỏ. Luyện kim"
+
+#: LibraryExplorer/lcc.js
+msgid "Chemical technology"
+msgstr "Công nghệ hóa học"
+
+#: LibraryExplorer/lcc.js
+msgid "Photography"
+msgstr "Nhiếp ảnh"
+
+#: LibraryExplorer/lcc.js
+msgid "Manufacturing engineering. Mass production"
+msgstr "Kỹ thuật sản xuất. Sản xuất hàng loạt"
+
+#: LibraryExplorer/lcc.js
+msgid "Handicrafts. Arts and crafts"
+msgstr "Thủ công. Nghệ thuật và thủ công mỹ nghệ"
+
+#: LibraryExplorer/lcc.js
+msgid "Home economics"
+msgstr "Kinh tế gia đình"
+
+#: LibraryExplorer/lcc.js
+msgid "Military Science"
+msgstr "Khoa học quân sự"
+
+#: LibraryExplorer/lcc.js
+msgid "Military science (General)"
+msgstr "Khoa học quân sự (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Armies: Organization, distribution, military situation"
+msgstr "Lục quân: Tổ chức, phân bố, tình hình quân sự"
+
+#: LibraryExplorer/lcc.js
+msgid "Military administration"
+msgstr "Hành chính quân sự"
+
+#: LibraryExplorer/lcc.js
+msgid "Military maintenance and transportation"
+msgstr "Bảo trì và vận chuyển quân sự"
+
+#: LibraryExplorer/lcc.js
+msgid "Infantry"
+msgstr "Bộ binh"
+
+#: LibraryExplorer/lcc.js
+msgid "Cavalry. Armor"
+msgstr "Kỵ binh. Thiết giáp"
+
+#: LibraryExplorer/lcc.js
+msgid "Artillery"
+msgstr "Pháo binh"
+
+#: LibraryExplorer/lcc.js
+msgid "Military engineering. Air forces"
+msgstr "Công binh quân sự. Không quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Other military services"
+msgstr "Các quân chủng khác"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval Science"
+msgstr "Khoa học hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval science (General)"
+msgstr "Khoa học hải quân (Tổng quát)"
+
+#: LibraryExplorer/lcc.js
+msgid "Navies: Organization, distribution, naval situation"
+msgstr "Hải quân: Tổ chức, phân bố, tình hình hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval administration"
+msgstr "Hành chính hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval maintenance"
+msgstr "Bảo trì hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval seamen"
+msgstr "Thủy thủ hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Marines"
+msgstr "Thủy quân lục chiến"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval ordnance"
+msgstr "Vũ khí hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Minor services of navies"
+msgstr "Các bộ phận phụ trợ của hải quân"
+
+#: LibraryExplorer/lcc.js
+msgid "Navigation. Merchant marine"
+msgstr "Hàng hải. Hải quân thương mại"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval architecture. Shipbuilding. Marine engineering"
+msgstr "Kiến trúc hải quân. Đóng tàu. Kỹ thuật hàng hải"
+
+#: LibraryExplorer/lcc.js
+msgid "Bibliography, Library Science"
+msgstr "Thư mục học, Thư viện học"
+
+#: LibraryExplorer/lcc.js
+msgid "Books (General). Writing. Paleography. Book industries and trade. Libraries. Bibliography"
+msgstr "Sách (Tổng quát). Chữ viết. Cổ văn tự học. Công nghiệp và thương mại sách. Thư viện. Thư mục học"
+
+#: LibraryExplorer/lcc.js
+msgid "Information resources/materials"
+msgstr "Tài nguyên/tài liệu thông tin"
 
 #: LibraryExplorer/components/BookRoom.vue
 msgid "Go up"
@@ -9822,6 +14604,11 @@ msgstr "Một đoạn trích nổi bật từ một cuốn sách"
 msgid "Delete snippet"
 msgstr "Xóa đoạn trích"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "một trong %(count)s ấn bản của tác phẩm này"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Xác nhận"
@@ -9917,6 +14704,49 @@ msgstr "Đánh dấu các tài khoản đã chọn là đáng tin cậy? Chúng 
 #, python-format
 msgid "%(count)s selected"
 msgstr "%(count)s đã chọn"
+
+#: autocomplete-items.js
+msgid "Select this language"
+msgstr "Chọn ngôn ngữ này"
+
+#: autocomplete-items.js
+msgid "Select this subject"
+msgstr "Chọn chủ đề này"
+
+#: autocomplete-items.js
+msgid "Add a new author"
+msgstr "Thêm tác giả mới"
+
+#: autocomplete-items.js
+msgid "Add a new series"
+msgstr "Thêm bộ sách mới"
+
+#: autocomplete-items.js
+msgid "Create a new record for"
+msgstr "Tạo bản ghi mới cho"
+
+#: autocomplete-items.js
+msgid "Select this work"
+msgstr "Chọn tác phẩm này"
+
+#: autocomplete-items.js
+msgid "Select this author"
+msgstr "Chọn tác giả này"
+
+#: autocomplete-items.js
+#, python-format
+msgid "Subjects: %(subjects)s"
+msgstr "Chủ đề: %(subjects)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "No books associated with %(name)s"
+msgstr "Không có sách nào liên quan đến %(name)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "titled <i>%(topwork)s</i>"
+msgstr "có tựa đề <i>%(topwork)s</i>"
 
 #: autocomplete.js
 #, python-format
@@ -10035,6 +14865,10 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "Vui lòng chọn một bộ sách từ các gợi ý, hoặc chọn \"Tạo bản ghi mới cho\" để thêm."
 
 #: edit.js
+msgid "-- Move to a new work"
+msgstr "-- Chuyển sang tác phẩm mới"
+
+#: edit.js
 msgid "Please choose a book from the suggestions."
 msgstr "Vui lòng chọn một cuốn sách từ các gợi ý."
 
@@ -10148,6 +14982,15 @@ msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "Hợp nhất %(count)s tác giả"
 
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Bạn là người <strong>tiếp theo</strong> trong danh sách chờ"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Bạn đang ở vị trí <strong>#%(spot)d</strong> trong số %(wlsize)d trong danh sách chờ."
+
 #: publishing_history.js
 #, python-format
 msgid "Published in %(year)s"
@@ -10157,6 +15000,12 @@ msgstr "Xuất bản vào năm %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Xuất bản trong khoảng %(first)s & %(last)s."
+
+#: readinglog_stats.js
+#, python-format
+msgid "%(count)s work excluded due to missing data"
+msgid_plural "%(count)s works excluded due to missing data"
+msgstr[0] "%(count)s tác phẩm bị loại trừ do thiếu dữ liệu"
 
 #: series-enumerate.js
 #, python-format
@@ -10589,11 +15438,6 @@ msgid "Readable"
 msgstr "Có thể đọc"
 
 #: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Có thể đọc bằng %(language)s"
-
-#: search-modal/constants.js
 msgid "Recent searches"
 msgstr "Tìm kiếm gần đây"
 
@@ -10656,10 +15500,6 @@ msgstr "Tiếng Đức"
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Spanish"
 msgstr "Tiếng Tây Ban Nha"
-
-#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
-msgid "Portuguese"
-msgstr "Tiếng Bồ Đào Nha"
 
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Italian"
@@ -10728,6 +15568,10 @@ msgstr "Cập nhật xếp hạng thất bại"
 #: stats/index.js
 msgid "<span class=\"login-counts\">0</span> patrons have logged in at least once over the past 30 days."
 msgstr "<span class=\"login-counts\">0</span> người dùng đã đăng nhập ít nhất một lần trong 30 ngày qua."
+
+#: openlibrary/accounts/model.py
+msgid "Qualifying for Print Disability Special Access"
+msgstr "Đủ điều kiện truy cập đặc biệt dành cho người khuyết tật về in ấn"
 
 #: openlibrary/contribute/feed.py
 msgid "Edited this book"
@@ -11821,6 +16665,14 @@ msgstr "Đã tồn tại một tài khoản Internet Archive với email này"
 msgid "Forgot Your Email?"
 msgstr "Quên email của bạn?"
 
+#: openlibrary/fastapi/account.py
+msgid "Sign Up to Open Library"
+msgstr "Đăng ký Open Library"
+
+#: openlibrary/fastapi/account.py
+msgid "Verification email sent"
+msgstr "Đã gửi email xác minh"
+
 #: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Máy quét mã vạch (Beta)"
@@ -12200,10 +17052,6 @@ msgstr "Thiếu nhi"
 msgid "Thrillers"
 msgstr "Trinh thám giật gân"
 
-#: openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Textbooks"
-msgstr "Sách giáo khoa"
-
 #: openlibrary/plugins/openlibrary/code.py
 #, python-format
 msgid "Re-queued %(count)d failed item."
@@ -12271,6 +17119,10 @@ msgstr "Tiếng Ukraina"
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Marathi"
 msgstr "Tiếng Marathi"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Nepali"
+msgstr "Tiếng Nepal"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Assamese"
@@ -12509,11 +17361,6 @@ msgstr "Danh sách đã cập nhật"
 msgid "Lists Created"
 msgstr "Danh sách đã tạo"
 
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Chào mừng trở lại, %(name)s"
-
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
 msgstr "Nghệ thuật"
@@ -12539,40 +17386,12 @@ msgid "Children"
 msgstr "Thiếu nhi"
 
 #: openlibrary/plugins/openlibrary/home.py
-msgid "Medicine"
-msgstr "Y học"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Religion"
-msgstr "Tôn giáo"
-
-#: openlibrary/plugins/openlibrary/home.py
 msgid "Mystery and Detective Stories"
 msgstr "Truyện trinh thám và bí ẩn"
 
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Plays"
 msgstr "Kịch"
-
-#: openlibrary/plugins/openlibrary/home.py
-msgid "Music"
-msgstr "Âm nhạc"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Science"
-msgstr "Khoa học"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Biography"
-msgstr "Tiểu sử"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Philosophy"
-msgstr "Triết học"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Psychology"
-msgstr "Tâm lý học"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Poetry"
@@ -12609,14 +17428,6 @@ msgstr "Sách tranh"
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Humor"
 msgstr "Hài hước"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "United States"
-msgstr "Hoa Kỳ"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Great Britain"
-msgstr "Vương quốc Anh"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "World War II"
@@ -13220,6 +18031,17 @@ msgstr "Gần đây nhất"
 msgid "Work Title (beta: Librarian only)"
 msgstr "Tiêu đề tác phẩm (thử nghiệm: chỉ dành cho Thủ thư)"
 
+#: openlibrary/tests/core/test_i18n.py
+msgid "book"
+msgid_plural "books"
+msgstr[0] "sách"
+
+#: openlibrary/tests/core/test_i18n.py
+#, python-format
+msgid "one book"
+msgid_plural "%(n)d books"
+msgstr[0] "%(n)d sách"
+
 #: openlibrary/views/loanstats.py
 msgid "Changes people, not bots, saved to editions and works, from the Tasks page or anywhere else."
 msgstr "Các thay đổi do con người, không phải bot, lưu vào ấn bản và tác phẩm, từ trang Tasks hoặc bất kỳ nơi nào khác."
@@ -13289,4 +18111,22 @@ msgstr "<b>—</b> người đã giúp đỡ"
 msgid "<b>%(count)s</b> person has helped"
 msgid_plural "<b>%(count)s</b> people have helped"
 msgstr[0] "<b>%(count)s</b> người đã giúp đỡ"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Tìm kiếm solr mất %(count)s giây"
+
+#~ msgid "1 edition"
+#~ msgstr "1 ấn bản"
+
+#~ msgid "editions"
+#~ msgstr "ấn bản"
+
+#~ msgid "Book %s"
+#~ msgstr "Sách %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Sách %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "Tại sao cuốn sách này: có trên kệ sách của khoảng %(count)s độc giả."
 
