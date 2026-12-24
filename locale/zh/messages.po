@@ -269,7 +269,7 @@ msgstr "不同于 %s"
 msgid "Revision %d"
 msgstr "修订 %d"
 
-#: books/check.html covers/book_cover.html diff.html jsdef/LazyWorkPreview.html
+#: books/check.html covers/book_cover.html diff.html
 msgid "by"
 msgstr "出自于"
 
@@ -541,16 +541,16 @@ msgstr "密码："
 msgid "Log in to use your free Open Library card to borrow digital books from the nonprofit Internet Archive"
 msgstr "登录以使用你的免费开放图书馆卡从非盈利组织Internet Archive里借阅电子书。"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "OR"
 msgstr "或"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 #, python-format
 msgid "You are already logged into Open Library as %(user)s."
 msgstr "您已经以 %(user)s 登录开放图书馆了。"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "If you'd like to create a new, different Open Library account, you'll need to <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">log out</a> and start the signup process afresh."
 msgstr "如果您想创建一个新的、不同的 Open Library 账户，您需要先<a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">退出登录</a>，然后重新开始注册流程。"
 
@@ -574,7 +574,7 @@ msgstr "密码"
 msgid "Forgot your Password?"
 msgstr "忘记您的密码？"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "Toggle Password Visibility"
 msgstr "切换密码可见性"
 
@@ -872,7 +872,7 @@ msgstr "仅可阅读"
 msgid "Filter by availability"
 msgstr "按可用性筛选"
 
-#: LibraryExplorer/components/LibraryToolbar.vue openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue LibraryExplorer/ddc.js openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
 msgid "Language"
 msgstr "语言"
 
@@ -930,8 +930,8 @@ msgstr "书籍"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "搜索solr耗时%(count)s秒"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "搜索 %(engine)s 用时 %(count)s 秒"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -969,7 +969,7 @@ msgstr "志愿者"
 msgid "Department:"
 msgstr "部门："
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Communications"
 msgstr "传播"
 
@@ -977,7 +977,7 @@ msgstr "传播"
 msgid "Design"
 msgstr "设计"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Engineering"
 msgstr "工程"
 
@@ -993,59 +993,55 @@ msgstr "年份："
 msgid "If you volunteer with Open Library and would like to be listed as part of the team, then complete the <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library team information form</a>."
 msgstr "如果您是Open Library的志愿者并希望作为团队成员列出，请填写<a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library团队信息表</a>。"
 
-#: account/create.html
-msgid "Sign Up to Open Library"
-msgstr "注册开放图使馆账号"
-
-#: account/create.html shell/header.html.jinja
-msgid "Sign Up"
-msgstr "注册"
-
-#: account/create.html
-msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
-msgstr "获取您的免费 Open Library 卡，从非营利组织 Internet Archive 借阅数字图书"
-
-#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
+#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html.jinja librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
 msgid "Loading..."
 msgstr "加载中..."
 
-#: account/create.html merge/authors.html
+#: account/create.html.jinja merge/authors.html
 msgid "Success!"
 msgstr "成功了！"
 
-#: account/create.html
+#: account/create.html.jinja shell/header.html.jinja
+msgid "Sign Up"
+msgstr "注册"
+
+#: account/create.html.jinja
+msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
+msgstr "获取您的免费 Open Library 卡，从非营利组织 Internet Archive 借阅数字图书"
+
+#: account/create.html.jinja
 msgid "Your URL"
 msgstr "您的URL"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "screenname"
 msgstr "网名"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to receive news, announcements, and resources from the <a href=\"https://archive.org/\">Internet Archive</a>, the non-profit that runs Open Library."
 msgstr "<a href=\"https://archive.org/\">互联网档案馆</a>是运营了开放图书馆的非营利性组织，我想收到来自互联网档案馆的新闻，公告，和资源。"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to apply* for <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">special print disability access</a> through a qualifying program."
 msgstr "我想申请* <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">此项目</a>的访问权限"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Select qualifying program"
 msgstr "选择符合条件的项目"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "* Please use the email address associated with this qualifying program. You will receive an email after activation with next steps."
 msgstr "* 请使用与此符合条件项目关联的电子邮件地址。激活后，您将收到一封包含说明的电子邮件。"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Sign Up with Email"
 msgstr "使用电子邮件注册"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "By signing up, you agree to the Internet Archive's <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>."
 msgstr "注册即表示您同意 Internet Archive 的<a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">服务条款</a>。"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Already have an account? <a href=\"/account/login\">Log in</a>"
 msgstr "已有账户？<a href=\"/account/login\">登录</a>"
 
@@ -1099,7 +1095,7 @@ msgstr "下载您的%(link_start)s星级评分%(link_end)s副本。"
 msgid "There is nothing to see here yet."
 msgstr "这里暂时还没有内容。"
 
-#: account/ia_thirdparty_logins.html
+#: account/ia_thirdparty_logins.html.jinja
 msgid "Sign in with a third-party account"
 msgstr "使用第三方账户登录"
 
@@ -1744,21 +1740,17 @@ msgstr "图书菜单"
 msgid "Menu"
 msgstr "菜单"
 
-#: account/verify.html
-msgid "Verification email sent"
-msgstr "已发送验证邮件"
-
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "Hi, %(user)s"
 msgstr "你好， %(user)s"
 
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "We’ve sent an email to %(email)s containing a link to verify your account. Click/tap on the link to finish creating your Internet Archive account."
 msgstr "我们已向%(email)s发送了一封包含链接的邮件，用于验证您的账户。点击/点按该链接以完成账户创建。"
 
-#: account/verify.html
+#: account/verify.html.jinja
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "然后，回到Open Library，找一些好书吧！"
 
@@ -2812,7 +2804,7 @@ msgstr "名字:"
 msgid "view profile"
 msgstr "查看个人资料"
 
-#: admin/people/view.html
+#: LibraryExplorer/ddc.js admin/people/view.html
 msgid "Change"
 msgstr "更改"
 
@@ -2890,7 +2882,7 @@ msgstr "搜索作者"
 msgid "about %(subjects)s"
 msgstr "关于%(subjects)s"
 
-#: authors/index.html.jinja search/authors.html.jinja
+#: authors/index.html.jinja autocomplete-items.js search/authors.html.jinja
 #, python-format
 msgid "including <i>%(topwork)s</i>"
 msgstr "包含<i>%(topwork)s</i>"
@@ -3165,7 +3157,7 @@ msgstr "使用<b><i>标题: 副标题</i></b>来添加一个副标题。"
 msgid "Required field"
 msgstr "必须填写"
 
-#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja
+#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Author"
 msgstr "作者"
 
@@ -3259,14 +3251,6 @@ msgid "Add this book now"
 msgstr "立即添加此书"
 
 #: books/author-autocomplete.html
-msgid "Add a new author"
-msgstr "添加新作者"
-
-#: books/author-autocomplete.html books/series-autocomplete.html
-msgid "Create a new record for"
-msgstr "创建一份新的记录，用于"
-
-#: books/author-autocomplete.html
 msgid "Remove this author"
 msgstr "移除此作者"
 
@@ -3295,7 +3279,7 @@ msgstr "请在选择图书之前完成上方的 reCAPTCHA 验证。"
 msgid "Select this book"
 msgstr "选择此书籍"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja autocomplete-items.js books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3505,7 +3489,7 @@ msgstr "您知道这部作品的任何标识符吗？"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "这些标识符适用于此作品的所有版本，例如Wikidata作品标识符。版本特定的标识符请使用版本编辑页面。"
 
-#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja autocomplete-items.js books/edition-sort.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "%(title)s封面"
@@ -3531,10 +3515,6 @@ msgid "translated by %(translator)s"
 msgstr "由 %(translator)s 翻译"
 
 #: books/series-autocomplete.html
-msgid "Add a new series"
-msgstr "添加新系列"
-
-#: books/series-autocomplete.html
 msgid "Series name"
 msgstr "系列名称"
 
@@ -3549,10 +3529,6 @@ msgstr "移除此系列"
 #: books/series-autocomplete.html
 msgid "Add another series?"
 msgstr "添加另一个系列？"
-
-#: books/edit/about.html
-msgid "Select this subject"
-msgstr "选择此主题"
 
 #: books/edit/about.html
 msgid "How would you describe this book?"
@@ -3615,20 +3591,12 @@ msgid "For example: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subj
 msgstr "例如：<i><a href=\"/subjects/time:1984\">1984年</a>，<a href=\"/subjects/time:the_middle_ages\">中世纪</a>，<a href=\"/subjects/time:1810-1890\">1810-1890年</a></i>"
 
 #: books/edit/edition.html
-msgid "Select this language"
-msgstr "选择此语言"
-
-#: books/edit/edition.html
 msgid "Remove this language"
 msgstr "删除此语言"
 
 #: books/edit/edition.html
 msgid "Remove this work"
 msgstr "删除这份作品"
-
-#: books/edit/edition.html edit.js
-msgid "-- Move to a new work"
-msgstr "-- 转移到新的作品"
 
 #: books/edit/edition.html
 msgid "This Edition"
@@ -4797,7 +4765,7 @@ msgstr "开始日期"
 msgid "The project runs from the start of its start date through the end of its end date, UTC. A future start date schedules it; no start date makes it a draft. Either takes a live project off the Tasks page."
 msgstr "项目从开始日期的起始到结束日期的结束运行，均以 UTC 为准。未来的开始日期会使其成为计划中的项目；未设置开始日期则使其成为草稿。两者都会使正在进行的项目从任务页面移除。"
 
-#: contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+#: LibraryExplorer/ddc.js contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "History"
 msgstr "历史"
 
@@ -4874,10 +4842,6 @@ msgstr "添加封面图片"
 msgid "Saved!"
 msgstr "已保存!"
 
-#: email/account/pd_request.html
-msgid "Qualifying for Print Disability Special Access"
-msgstr "符合印刷障碍特殊访问资格"
-
 #: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "关注"
@@ -4894,23 +4858,23 @@ msgstr "其他类型"
 msgid "Suggested by the subjects"
 msgstr "由主题建议"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "关于该项目"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "开放图书馆是一个开放的、可编辑的图书馆目录，为有史以来出版的每本书建立一个网页。"
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "更多"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "就像维基百科一样，你可以向目录贡献新的信息或提供更正。您可以通过<a href=\"/subjects\">主题</a>, <a href=\"/authors\">作者</a> 或者 <a href=\"/lists\">榜单</a>来浏览成员已经创建的信息。如果热爱书籍，为什么不帮忙建立一个图书馆呢？"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "最新的博客文章"
 
@@ -4947,10 +4911,6 @@ msgstr "评分最高"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "排序方式"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "欢迎来到开放图书馆"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5047,6 +5007,11 @@ msgid "Your shelves"
 msgstr "您的书架"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "欢迎回来，%(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "欢迎回来"
 
@@ -5054,73 +5019,69 @@ msgstr "欢迎回来"
 msgid "Loading your books"
 msgstr "正在加载您的书籍"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "欢迎来到开放图书馆"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "在线阅读免费图书馆书籍"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "通过可控数字借阅提供数百万册图书"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "设置一个年度阅读目标"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "了解如何设置年度阅读目标并追踪您的阅读内容"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "追踪您喜爱的书籍"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "使用清单和阅读日志来整理您的书籍"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "试试虚拟图书馆资源管理器"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "像实体图书馆一样组织起来的数字书架"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "尝试全文搜索"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "在数百万本书的文本中查找匹配结果"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "在 Open Library 做志愿者"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "发现改善图书馆的机会"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "给我们发送反馈意见"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "您的反馈将帮助我们改进这些卡片"
 
-#: jsdef/LazyWorkPreview.html
-msgid "Select this work"
-msgstr "选择此作品"
-
-#: jsdef/LazyWorkPreview.html
-msgid "1 edition"
-msgstr "1 个版本"
-
-#: jsdef/LazyWorkPreview.html
-msgid "editions"
-msgstr "个版本"
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "暂时无法获取各语言作品的数量。"
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -5424,7 +5385,7 @@ msgstr "近期的活动"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "由<a href=\"%(key)s\">您</a>"
 
-#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja autocomplete-items.js lists/preview.html.jinja lit/OlBookCover.js readinglog_stats.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "来自%(name)s"
@@ -6007,7 +5968,7 @@ msgstr "所有字段"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: search/advancedsearch.html.jinja
+#: search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Subject"
 msgstr "主题"
 
@@ -6925,7 +6886,7 @@ msgstr "此页面没有更多作品了。%(link_start)s返回第1页%(link_end)s
 msgid "Places"
 msgstr "地点"
 
-#: Profile.html type/author/view.html
+#: LibraryExplorer/ddc.js Profile.html type/author/view.html
 msgid "Time"
 msgstr "时间"
 
@@ -7017,11 +6978,6 @@ msgstr "版本"
 #, python-format
 msgid "First published in %s"
 msgstr "首次出版于%s"
-
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "图书 %s"
 
 #: type/edition/view.html type/work/view.html
 #, python-format
@@ -7329,6 +7285,15 @@ msgstr "查看在开放图书馆中的清单。"
 msgid "Remove this item?"
 msgstr "要删除这个项目吗？"
 
+#. Label under a list item saying it is a work, meaning a book or other creative work (not one edition of it). Not "job" or "labour".
+#: type/list/view_body.html
+msgid "Work"
+msgstr "作品"
+
+#: type/list/view_body.html type/work/editions_datatable.html
+msgid "Edition"
+msgstr "版本"
+
 #: type/list/view_body.html
 #, python-format
 msgid "Edited <span>%(date)s</span>"
@@ -7411,7 +7376,7 @@ msgstr "社区"
 msgid "Collection"
 msgstr "收藏"
 
-#: contribute.js openlibrary/contribute/initiatives.py type/page/view.html
+#: autocomplete-items.js contribute.js openlibrary/contribute/initiatives.py type/page/view.html
 #, python-format
 msgid "%(count)s book"
 msgid_plural "%(count)s books"
@@ -7622,7 +7587,7 @@ msgstr "当前还没有编辑。"
 msgid "Members:"
 msgstr "成员："
 
-#: SearchResultsWork.html.jinja type/work/editions.html
+#: SearchResultsWork.html.jinja readinglog_stats.js type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "首次出版于%(year)s"
@@ -7654,10 +7619,6 @@ msgstr "查看所有%(count)d个版本？"
 #: type/work/editions_datatable.html
 msgid "Search:"
 msgstr "搜索:"
-
-#: type/work/editions_datatable.html
-msgid "Edition"
-msgstr "版本"
 
 #: search-modal/constants.js type/work/editions_datatable.html
 msgid "Availability"
@@ -7816,7 +7777,7 @@ msgstr "相关图书"
 msgid "Go to next section"
 msgstr "前往下一部分"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "到期的"
 
@@ -7843,15 +7804,6 @@ msgstr "从互联网档案馆借阅：%(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "加载指示器"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "您是等候名单上的<strong>下一个</strong>"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "在这个有着%(wlsize)d位等候者的等候名单中，您排在第<strong>#%(spot)d</strong>位。"
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7958,11 +7910,6 @@ msgid "added to"
 msgstr "已添加到"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "第%(position)s本书"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "显示更多"
 
@@ -7982,6 +7929,31 @@ msgstr "此内容仅对馆员可见。"
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "作品标题"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "可用 %(language)s 阅读"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "第 %(position)s 部，共 %(total)s 部"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "%(series)s 系列第 %(position)s 部，共 %(total)s 部"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "%(series)s 系列第 %(position)s 部"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s：%(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8197,24 +8169,6 @@ msgid "Buy this book"
 msgstr "购买这本书"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "此作品 %(count)s 个版本中的一个"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "推荐理由：大约 %(count)s 位读者将其加入书架。"
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "前往图书页面"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "前往编辑页面"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "刚刚保存"
 
@@ -8227,6 +8181,10 @@ msgstr "已添加%(field)s：%(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "已添加%(field)s"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "前往图书页面"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8303,6 +8261,10 @@ msgstr "如果此版本确实有相同的ISBN，请再次保存。"
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "查看扫描件"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "前往编辑页面"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -8587,6 +8549,4826 @@ msgstr "无效的标识符"
 #: IdentifiersInput/utils/utils.js
 msgid "That ID already exists for an identifier."
 msgstr "该ID已存在于某个标识符中。"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, information & general works"
+msgstr "计算机科学、信息与综合性著作"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, knowledge & systems"
+msgstr "计算机科学、知识与系统"
+
+#: LibraryExplorer/ddc.js
+msgid "Knowledge"
+msgstr "知识"
+
+#: LibraryExplorer/ddc.js
+msgid "The book (writing, libraries, and book-related topics)"
+msgstr "图书（写作、图书馆及相关主题）"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems"
+msgstr "系统"
+
+#: LibraryExplorer/ddc.js
+msgid "Data processing & computer science"
+msgstr "数据处理与计算机科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer programming, programs & data"
+msgstr "计算机编程、程序与数据"
+
+#: LibraryExplorer/ddc.js
+msgid "Special computer methods"
+msgstr "特殊计算机方法"
+
+#: LibraryExplorer/ddc.js
+msgid "009 [Unassigned]"
+msgstr "009 [未分配]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies"
+msgstr "目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliography"
+msgstr "目录学"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of individuals"
+msgstr "个人著作目录"
+
+#: LibraryExplorer/ddc.js
+msgid "[Unassigned]"
+msgstr "[未分配]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of anonymous & pseudonymous works"
+msgstr "匿名及化名著作目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works from specific places"
+msgstr "特定地区著作目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works on specific subjects"
+msgstr "特定主题著作目录"
+
+#: LibraryExplorer/ddc.js
+msgid "General subject catalogs"
+msgstr "综合性主题目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Catalogs arranged by author, date, etc."
+msgstr "按作者、日期等编排的目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionary catalogs"
+msgstr "字典式目录"
+
+#: LibraryExplorer/ddc.js
+msgid "Library & information sciences"
+msgstr "图书馆学与信息科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Library relationships (with archives, information centers, etc.)"
+msgstr "图书馆关系（与档案馆、信息中心等）"
+
+#: LibraryExplorer/ddc.js
+msgid "Administration of physical plant"
+msgstr "建筑设施管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Personnel management"
+msgstr "人事管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Library operations"
+msgstr "图书馆业务"
+
+#: LibraryExplorer/ddc.js
+msgid "Libraries for specific subjects"
+msgstr "专题图书馆"
+
+#: LibraryExplorer/ddc.js
+msgid "General libraries"
+msgstr "综合性图书馆"
+
+#: LibraryExplorer/ddc.js
+msgid "Reading & use of other information media"
+msgstr "阅读与其他信息媒介的使用"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias & books of facts"
+msgstr "百科全书与事实手册"
+
+#: LibraryExplorer/ddc.js
+msgid "General encyclopedic works"
+msgstr "综合性百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in American English"
+msgstr "美式英语百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in English"
+msgstr "英语百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other Germanic languages"
+msgstr "其他日耳曼语系百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in French, Occitan, and Catalan"
+msgstr "法语、奥克语及加泰罗尼亚语百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Italian, Romanian, and related languages"
+msgstr "意大利语、罗马尼亚语及相关语言百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Spanish & Portuguese"
+msgstr "西班牙语与葡萄牙语百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Slavic languages"
+msgstr "斯拉夫语系百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Scandinavian languages"
+msgstr "斯堪的纳维亚语系百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other languages"
+msgstr "其他语言百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned (formerly Biographies)"
+msgstr "未分配（原传记类）"
+
+#: LibraryExplorer/ddc.js
+msgid "Magazines, journals & serials"
+msgstr "杂志、期刊与连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "General serial publications"
+msgstr "综合性连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in American English"
+msgstr "美式英语连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in English"
+msgstr "英语连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other Germanic languages"
+msgstr "其他日耳曼语系连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in French, Occitan, and Catalan"
+msgstr "法语、奥克语及加泰罗尼亚语连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Italian, Romanian, and related languages"
+msgstr "意大利语、罗马尼亚语及相关语言连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Spanish & Portuguese"
+msgstr "西班牙语与葡萄牙语连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Slavic languages"
+msgstr "斯拉夫语系连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Scandinavian languages"
+msgstr "斯堪的纳维亚语系连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other languages"
+msgstr "其他语言连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations, organizations & museums"
+msgstr "协会、组织与博物馆"
+
+#: LibraryExplorer/ddc.js
+msgid "General organizations & museum science"
+msgstr "综合性组织与博物馆学"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in North America"
+msgstr "北美地区组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in British Isles; in England"
+msgstr "不列颠群岛（英格兰）组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in central Europe; in Germany"
+msgstr "中欧（德国）组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in France & Monaco"
+msgstr "法国与摩纳哥组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Italy & adjacent islands"
+msgstr "意大利及邻近岛屿组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Iberian peninsula & adjacent islands"
+msgstr "伊比利亚半岛及邻近岛屿组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in eastern Europe; in Russia"
+msgstr "东欧（俄罗斯）组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in other geographic areas"
+msgstr "其他地区组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Museum science"
+msgstr "博物馆学"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism & publishing"
+msgstr "新闻媒体、新闻学与出版"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism, and publishing"
+msgstr "新闻媒体、新闻学与出版"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in North America"
+msgstr "北美地区报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in British Isles; in England"
+msgstr "不列颠群岛（英格兰）报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in central Europe; in Germany"
+msgstr "中欧（德国）报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in France & Monaco"
+msgstr "法国与摩纳哥报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Italy & adjacent islands"
+msgstr "意大利及邻近岛屿报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Iberian peninsula & adjacent islands"
+msgstr "伊比利亚半岛及邻近岛屿报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in eastern Europe; in Russia"
+msgstr "东欧（俄罗斯）报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Scandinavia"
+msgstr "斯堪的纳维亚报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in other geographic areas"
+msgstr "其他地区报纸"
+
+#: LibraryExplorer/ddc.js
+msgid "Quotations"
+msgstr "语录"
+
+#: LibraryExplorer/ddc.js
+msgid "General collections"
+msgstr "综合性文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in American English"
+msgstr "美式英语文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in English"
+msgstr "英语文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other Germanic languages"
+msgstr "其他日耳曼语系文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in French, Occitan, Catalan"
+msgstr "法语、奥克语、加泰罗尼亚语文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Italian, Romanian, & related languages"
+msgstr "意大利语、罗马尼亚语及相关语言文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Spanish & Portuguese"
+msgstr "西班牙语与葡萄牙语文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Slavic languages"
+msgstr "斯拉夫语系文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Scandinavian languages"
+msgstr "斯堪的纳维亚语系文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other languages"
+msgstr "其他语言文集"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts & rare books"
+msgstr "手稿与珍本图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts and rare books"
+msgstr "手稿与珍本图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts"
+msgstr "手稿"
+
+#: LibraryExplorer/ddc.js
+msgid "Block books"
+msgstr "雕版印刷书"
+
+#: LibraryExplorer/ddc.js
+msgid "Incunabula"
+msgstr "摇篮本"
+
+#: LibraryExplorer/ddc.js
+msgid "Printed books"
+msgstr "印刷图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for bindings"
+msgstr "以装帧著称的图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for illustrations"
+msgstr "以插图著称的图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for ownership or origin"
+msgstr "以藏书来源或出处著称的图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Prohibited works, forgeries, and hoaxes"
+msgstr "禁书、伪书与骗局著作"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for format"
+msgstr "以装帧形式著称的图书"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & psychology"
+msgstr "哲学与心理学"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Philosophy"
+msgstr "哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Theory of philosophy"
+msgstr "哲学理论"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany"
+msgstr "杂记"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries & encyclopedias"
+msgstr "词典与百科全书"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications"
+msgstr "连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management"
+msgstr "组织与管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of philosophy"
+msgstr "哲学教育、研究及相关主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Groups of people"
+msgstr "人群"
+
+#: LibraryExplorer/ddc.js
+msgid "History & collected biography"
+msgstr "历史与合传"
+
+#: LibraryExplorer/ddc.js
+msgid "Metaphysics"
+msgstr "形而上学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ontology"
+msgstr "本体论"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Methodology"
+msgstr "已停用——原为方法论"
+
+#: LibraryExplorer/ddc.js
+msgid "Cosmology (Philosophy of nature)"
+msgstr "宇宙论（自然哲学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Space"
+msgstr "空间"
+
+#: LibraryExplorer/ddc.js
+msgid "Structure"
+msgstr "结构"
+
+#: LibraryExplorer/ddc.js
+msgid "Force and energy"
+msgstr "力与能量"
+
+#: LibraryExplorer/ddc.js
+msgid "Number and quantity"
+msgstr "数与量"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology"
+msgstr "认识论"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology, causation, and humankind"
+msgstr "认识论、因果论与人类学"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology (Theory of knowledge)"
+msgstr "认识论（知识论）"
+
+#: LibraryExplorer/ddc.js
+msgid "Causation"
+msgstr "因果论"
+
+#: LibraryExplorer/ddc.js
+msgid "Determinism and indeterminism"
+msgstr "决定论与非决定论"
+
+#: LibraryExplorer/ddc.js
+msgid "Teleology"
+msgstr "目的论"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Infinity"
+msgstr "已停用——原为无限论"
+
+#: LibraryExplorer/ddc.js
+msgid "The self"
+msgstr "自我"
+
+#: LibraryExplorer/ddc.js
+msgid "The unconscious & the subconscious"
+msgstr "无意识与潜意识"
+
+#: LibraryExplorer/ddc.js
+msgid "Humankind"
+msgstr "人类"
+
+#: LibraryExplorer/ddc.js
+msgid "Origin & destiny of individual souls"
+msgstr "个体灵魂的起源与归宿"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychology & occultism"
+msgstr "超心理学与神秘学"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychological and occult methods for achieving well-being, happiness, success"
+msgstr "通过超心理学与神秘学方法获得幸福、快乐与成功"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental derangements"
+msgstr "已停用——原为精神错乱"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in parapsychology & occultism"
+msgstr "超心理学与神秘学的特定主题"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mesmerism & Clairvoyance"
+msgstr "已停用——原为催眠术与千里眼"
+
+#: LibraryExplorer/ddc.js
+msgid "Dreams & mysteries"
+msgstr "梦境与奥秘"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental characteristics"
+msgstr "已停用——原为精神特质"
+
+#: LibraryExplorer/ddc.js
+msgid "Divinatory graphology"
+msgstr "占卜笔迹学"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiognomy"
+msgstr "相面术"
+
+#: LibraryExplorer/ddc.js
+msgid "Phrenology"
+msgstr "颅相学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical schools of thought"
+msgstr "哲学流派"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific philosophical schools and viewpoints"
+msgstr "特定哲学流派与观点"
+
+#: LibraryExplorer/ddc.js
+msgid "Idealism & related systems & doctrines"
+msgstr "唯心主义及相关体系与学说"
+
+#: LibraryExplorer/ddc.js
+msgid "Critical philosophy"
+msgstr "批判哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Bergsonism & intuitionism"
+msgstr "柏格森主义与直觉主义"
+
+#: LibraryExplorer/ddc.js
+msgid "Humanism & related systems & doctrines"
+msgstr "人文主义及相关体系与学说"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensationalism"
+msgstr "感觉主义"
+
+#: LibraryExplorer/ddc.js
+msgid "Naturalism & related systems & doctrines"
+msgstr "自然主义及相关体系与学说"
+
+#: LibraryExplorer/ddc.js
+msgid "Pantheism & related systems & doctrines"
+msgstr "泛神论及相关体系与学说"
+
+#: LibraryExplorer/ddc.js
+msgid "Dogmatism, eclecticism, liberalism, syncretism, & traditionalism"
+msgstr "教条主义、折衷主义、自由主义、融合主义与传统主义"
+
+#: LibraryExplorer/ddc.js
+msgid "Other philosophical systems & doctrines"
+msgstr "其他哲学体系与学说"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Psychology"
+msgstr "心理学"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Intellect"
+msgstr "已停用——原为智力"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensory perception, movement, emotions, & physiological drives"
+msgstr "感觉知觉、运动、情绪与生理驱力"
+
+#: LibraryExplorer/ddc.js
+msgid "Conscious mental processes & intelligence"
+msgstr "意识心理过程与智力"
+
+#: LibraryExplorer/ddc.js
+msgid "Subconscious & altered states & processes"
+msgstr "潜意识与变异状态及过程"
+
+#: LibraryExplorer/ddc.js
+msgid "Differential & developmental psychology"
+msgstr "差异心理学与发展心理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Comparative psychology"
+msgstr "比较心理学"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Emotions"
+msgstr "已停用——原为情绪"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied psychology"
+msgstr "应用心理学"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Will"
+msgstr "已停用——原为意志"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical logic"
+msgstr "哲学逻辑"
+
+#: LibraryExplorer/ddc.js
+msgid "Induction"
+msgstr "归纳法"
+
+#: LibraryExplorer/ddc.js
+msgid "Deduction"
+msgstr "演绎法"
+
+#: LibraryExplorer/ddc.js
+msgid "164 Not assigned or no longer used"
+msgstr "164 未分配或已停用"
+
+#: LibraryExplorer/ddc.js
+msgid "Fallacies & sources of error"
+msgstr "谬误与错误根源"
+
+#: LibraryExplorer/ddc.js
+msgid "Syllogisms"
+msgstr "三段论"
+
+#: LibraryExplorer/ddc.js
+msgid "Hypotheses"
+msgstr "假设"
+
+#: LibraryExplorer/ddc.js
+msgid "Argument & persuasion"
+msgstr "论证与说服"
+
+#: LibraryExplorer/ddc.js
+msgid "Analogy"
+msgstr "类比"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Ethics"
+msgstr "伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics (Moral philosophy)"
+msgstr "伦理学（道德哲学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethical systems"
+msgstr "伦理体系"
+
+#: LibraryExplorer/ddc.js
+msgid "Political ethics"
+msgstr "政治伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of family relationships"
+msgstr "家庭关系伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Occupational ethics"
+msgstr "职业伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of recreation, leisure, public performances, communication"
+msgstr "娱乐、休闲、公共表演与传播伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of sex & reproduction"
+msgstr "性与生殖伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of social relations"
+msgstr "社会关系伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of consumption"
+msgstr "消费伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Other ethical norms"
+msgstr "其他伦理规范"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, & Eastern philosophy"
+msgstr "古代、中世纪与东方哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, eastern philosophy"
+msgstr "古代、中世纪、东方哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Eastern philosophy"
+msgstr "东方哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Pre-Socratic Greek philosophies"
+msgstr "前苏格拉底希腊哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Sophistic, Socratic, related Greek philosophies"
+msgstr "诡辩派、苏格拉底学派及相关希腊哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Platonic philosophy"
+msgstr "柏拉图哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Aristotelian philosophy"
+msgstr "亚里士多德哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Skeptic & Neoplatonic philosophies"
+msgstr "怀疑主义与新柏拉图主义哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Epicurean philosophy"
+msgstr "伊壁鸠鲁哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Stoic philosophy"
+msgstr "斯多葛哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Medieval Western philosophy"
+msgstr "中世纪西方哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western philosophy (19th-century, 20th-century)"
+msgstr "现代西方哲学（19世纪、20世纪）"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western & other noneastern philosophy"
+msgstr "现代西方及其他非东方哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the United States and Canada"
+msgstr "美国与加拿大哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the British Isles"
+msgstr "不列颠群岛哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Germany and Austria"
+msgstr "德国与奥地利哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of France"
+msgstr "法国哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Italy"
+msgstr "意大利哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Spain and Portugal"
+msgstr "西班牙与葡萄牙哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Russia"
+msgstr "俄罗斯哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Scandinavia & Finland"
+msgstr "斯堪的纳维亚与芬兰哲学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy in other geographic areas"
+msgstr "其他地区哲学"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Religion"
+msgstr "宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious mythology, general classes of religion, interreligious relations and attitudes, social theology"
+msgstr "宗教神话、宗教总类、宗教间关系与态度、社会神学"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrines"
+msgstr "教义"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship and other practices"
+msgstr "公共礼拜与其他宗教活动"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious experience, life, practice"
+msgstr "宗教体验、生活与实践"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious ethics"
+msgstr "宗教伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Leaders and organization"
+msgstr "领袖与组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions and religious education"
+msgstr "传教与宗教教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Sources"
+msgstr "经典文献"
+
+#: LibraryExplorer/ddc.js
+msgid "Sects and reform movements"
+msgstr "教派与改革运动"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of religion"
+msgstr "宗教哲学与理论"
+
+#: LibraryExplorer/ddc.js
+msgid "Concepts of God"
+msgstr "上帝概念"
+
+#: LibraryExplorer/ddc.js
+msgid "Existence, ways of knowing God, attributes of God"
+msgstr "上帝的存在、认识方式与属性"
+
+#: LibraryExplorer/ddc.js
+msgid "Creation"
+msgstr "创世论"
+
+#: LibraryExplorer/ddc.js
+msgid "Theodicy"
+msgstr "神义论"
+
+#: LibraryExplorer/ddc.js
+msgid "Science & religion"
+msgstr "科学与宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Evil"
+msgstr "已停用——原为恶的问题"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prayer"
+msgstr "已停用——原为祈祷"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Analogies"
+msgstr "已停用——原为类比"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "The Bible"
+msgstr "圣经"
+
+#: LibraryExplorer/ddc.js
+msgid "Bible"
+msgstr "圣经"
+
+#: LibraryExplorer/ddc.js
+msgid "Old Testament (Tanakh)"
+msgstr "旧约（塔纳赫）"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical books of Old Testament"
+msgstr "旧约历史书"
+
+#: LibraryExplorer/ddc.js
+msgid "Poetic books of Old Testament"
+msgstr "旧约诗歌书"
+
+#: LibraryExplorer/ddc.js
+msgid "Prophetic books of Old Testament"
+msgstr "旧约先知书"
+
+#: LibraryExplorer/ddc.js
+msgid "New Testament"
+msgstr "新约"
+
+#: LibraryExplorer/ddc.js
+msgid "Gospels & Acts"
+msgstr "福音书与使徒行传"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistles"
+msgstr "书信"
+
+#: LibraryExplorer/ddc.js
+msgid "Revelation (Apocalypse)"
+msgstr "启示录"
+
+#: LibraryExplorer/ddc.js
+msgid "Apocrypha, pseudepigrapha, & intertestamental works"
+msgstr "次经、伪经与两约之间著作"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Christianity"
+msgstr "基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "God"
+msgstr "上帝"
+
+#: LibraryExplorer/ddc.js
+msgid "Jesus Christ & his family"
+msgstr "耶稣基督及其家人"
+
+#: LibraryExplorer/ddc.js
+msgid "Salvation & grace"
+msgstr "救恩与恩典"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual beings"
+msgstr "灵体"
+
+#: LibraryExplorer/ddc.js
+msgid "Eschatology"
+msgstr "末世论"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Future state"
+msgstr "已停用——原为来世状态"
+
+#: LibraryExplorer/ddc.js
+msgid "Creeds, confessions of faith, covenants, & catechisms"
+msgstr "信经、信仰告白、圣约与教理问答"
+
+#: LibraryExplorer/ddc.js
+msgid "Apologetics & polemics"
+msgstr "护教学与论战"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian practice & observance"
+msgstr "基督教实践与仪式"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian moral and devotional theology"
+msgstr "基督教道德与灵修神学"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian ethics"
+msgstr "基督教伦理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Devotional literature"
+msgstr "灵修文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Evangelistic writings for individuals and families"
+msgstr "面向个人与家庭的布道著作"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious fiction"
+msgstr "已停用——原为宗教小说"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Hymnology"
+msgstr "已停用——原为赞美诗学"
+
+#: LibraryExplorer/ddc.js
+msgid "Use of art in Christianity"
+msgstr "基督教中艺术的运用"
+
+#: LibraryExplorer/ddc.js
+msgid "Church furnishings & related articles"
+msgstr "教堂陈设及相关物品"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian experience, practice, life"
+msgstr "基督教体验、实践与生活"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian observances in family life"
+msgstr "家庭生活中的基督教仪式"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian orders & local church"
+msgstr "基督教修会与地方教会"
+
+#: LibraryExplorer/ddc.js
+msgid "Local Christian church and Christian religious orders"
+msgstr "地方基督教会与基督教修会"
+
+#: LibraryExplorer/ddc.js
+msgid "Preaching (Homiletics)"
+msgstr "讲道学"
+
+#: LibraryExplorer/ddc.js
+msgid "Texts of sermons"
+msgstr "讲道文稿"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral office and work (Pastoral theology)"
+msgstr "牧职与牧养工作（牧灵神学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Parish administration"
+msgstr "堂区管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations & orders"
+msgstr "宗教团体与修会"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious societies"
+msgstr "已停用——原为宗教社团"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial schools, libraries, etc."
+msgstr "已停用——原为教区学校、图书馆等"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial medicine"
+msgstr "已停用——原为教区医疗"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral care of families, of specific groups of people"
+msgstr "对家庭及特定人群的牧养关怀"
+
+#: LibraryExplorer/ddc.js
+msgid "Social & ecclesiastical theology"
+msgstr "社会与教会神学"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian social and ecclesiastical theology"
+msgstr "基督教社会与教会神学"
+
+#: LibraryExplorer/ddc.js
+msgid "Social theology and interreligious relations and attitudes"
+msgstr "社会神学与宗教间关系及态度"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecclesiology"
+msgstr "教会论"
+
+#: LibraryExplorer/ddc.js
+msgid "Days, times, places of religious observance"
+msgstr "宗教仪式的日期、时间与场所"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship"
+msgstr "公共礼拜"
+
+#: LibraryExplorer/ddc.js
+msgid "Sacraments, other rites & acts"
+msgstr "圣礼及其他仪式与礼节"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions"
+msgstr "传教"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations for religious work"
+msgstr "宗教工作团体"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious education"
+msgstr "宗教教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual renewal"
+msgstr "灵性更新"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity"
+msgstr "基督教历史"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography of Christianity"
+msgstr "基督教历史、地区概况与人物传记"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations and orders in church history"
+msgstr "教会历史中的宗教团体与修会"
+
+#: LibraryExplorer/ddc.js
+msgid "Persecutions in church history"
+msgstr "教会历史中的迫害"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrinal controversies and heresies in general church history"
+msgstr "教会通史中的教义争论与异端"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Europe"
+msgstr "欧洲的基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Asia"
+msgstr "亚洲的基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Africa"
+msgstr "非洲的基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in North America"
+msgstr "北美洲的基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in South America"
+msgstr "南美洲的基督教"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity in other areas"
+msgstr "其他地区基督教历史"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian denominations"
+msgstr "基督教教派"
+
+#: LibraryExplorer/ddc.js
+msgid "Denominations and sects of Christian church"
+msgstr "基督教会的教派与宗派"
+
+#: LibraryExplorer/ddc.js
+msgid "Early church & Eastern churches"
+msgstr "早期教会与东方教会"
+
+#: LibraryExplorer/ddc.js
+msgid "Roman Catholic Church"
+msgstr "罗马天主教会"
+
+#: LibraryExplorer/ddc.js
+msgid "Anglican churches"
+msgstr "圣公会"
+
+#: LibraryExplorer/ddc.js
+msgid "Protestant denominations of Continental origin & related body"
+msgstr "源自欧洲大陆的新教教派及相关团体"
+
+#: LibraryExplorer/ddc.js
+msgid "Presbyterian churches, Reformed churches centered in America, Congregational churches"
+msgstr "长老会、以美国为中心的归正会与公理会"
+
+#: LibraryExplorer/ddc.js
+msgid "Baptist, Restoration Movement, Adventist churches"
+msgstr "浸信会、恢复运动教会与基督复临安息日会"
+
+#: LibraryExplorer/ddc.js
+msgid "Methodist churches; churches related to Methodism"
+msgstr "卫理公会及与卫斯理宗相关的教会"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Unitarian"
+msgstr "已停用——原为一位论派"
+
+#: LibraryExplorer/ddc.js
+msgid "Other denominations & sects"
+msgstr "其他教派与宗派"
+
+#: LibraryExplorer/ddc.js
+msgid "Other religions"
+msgstr "其他宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Comparative religion"
+msgstr "已停用——原为比较宗教学"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical religion (Greek & Roman religion)"
+msgstr "古典宗教（希腊与罗马宗教）"
+
+#: LibraryExplorer/ddc.js
+msgid "Germanic religion"
+msgstr "日耳曼宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions of Indic origin"
+msgstr "源自印度的宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "Zoroastrianism (Mazdaism, Parseeism)"
+msgstr "琐罗亚斯德教（拜火教）"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Judaism"
+msgstr "犹太教"
+
+#: LibraryExplorer/ddc.js
+msgid "Islam, Bábism & Bahá'í Faith"
+msgstr "伊斯兰教、巴比教与巴哈伊信仰"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mormonism"
+msgstr "已停用——原为摩门教"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions not provided for elsewhere"
+msgstr "其他未列明宗教"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences"
+msgstr "社会科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences, sociology & anthropology"
+msgstr "社会科学、社会学与人类学"
+
+#: LibraryExplorer/ddc.js
+msgid "Sociology & anthropology"
+msgstr "社会学与人类学"
+
+#: LibraryExplorer/ddc.js
+msgid "Social interaction"
+msgstr "社会互动"
+
+#: LibraryExplorer/ddc.js
+msgid "Social processes"
+msgstr "社会过程"
+
+#: LibraryExplorer/ddc.js
+msgid "Factors affecting social behavior"
+msgstr "影响社会行为的因素"
+
+#: LibraryExplorer/ddc.js
+msgid "Culture & institutions"
+msgstr "文化与制度"
+
+#: LibraryExplorer/ddc.js
+msgid "Communities"
+msgstr "社区"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Polygraphy"
+msgstr "已停用——原为综合类著作"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly History of sociology"
+msgstr "已停用——原为社会学史"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Statistics"
+msgstr "统计学"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections of general statistics"
+msgstr "综合统计资料集"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Theory and methods"
+msgstr "已停用——原为理论与方法"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Population"
+msgstr "已停用——原为人口"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Special topics"
+msgstr "已停用——原为特殊主题"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Europe"
+msgstr "欧洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Asia"
+msgstr "亚洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Africa"
+msgstr "非洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of North America"
+msgstr "北美洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of South America"
+msgstr "南美洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica"
+msgstr "澳大拉西亚、太平洋岛屿、大西洋岛屿、北极岛屿及南极洲综合统计资料"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science"
+msgstr "政治学"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science (Politics & government)"
+msgstr "政治学（政治与政府）"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems of governments & states"
+msgstr "政府与国家体制"
+
+#: LibraryExplorer/ddc.js
+msgid "Relation of state to organized groups & their members"
+msgstr "国家与有组织团体及其成员的关系"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil & political rights"
+msgstr "公民权与政治权利"
+
+#: LibraryExplorer/ddc.js
+msgid "The political process"
+msgstr "政治过程"
+
+#: LibraryExplorer/ddc.js
+msgid "International migration & colonization"
+msgstr "国际移民与殖民"
+
+#: LibraryExplorer/ddc.js
+msgid "Slavery & emancipation"
+msgstr "奴隶制与废奴"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "International relations"
+msgstr "国际关系"
+
+#: LibraryExplorer/ddc.js
+msgid "The legislative process"
+msgstr "立法过程"
+
+#: LibraryExplorer/ddc.js
+msgid "Not assigned or no longer used"
+msgstr "未分配或已停用"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics"
+msgstr "经济学"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor economics"
+msgstr "劳动经济学"
+
+#: LibraryExplorer/ddc.js
+msgid "Financial economics"
+msgstr "金融经济学"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics of land & energy"
+msgstr "土地与能源经济学"
+
+#: LibraryExplorer/ddc.js
+msgid "Cooperatives"
+msgstr "合作社"
+
+#: LibraryExplorer/ddc.js
+msgid "Socialism & related systems"
+msgstr "社会主义及相关体系"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Public finance"
+msgstr "公共财政"
+
+#: LibraryExplorer/ddc.js
+msgid "International economics"
+msgstr "国际经济学"
+
+#: LibraryExplorer/ddc.js
+msgid "Production"
+msgstr "生产"
+
+#: LibraryExplorer/ddc.js
+msgid "Macroeconomics & related topics"
+msgstr "宏观经济学及相关主题"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law"
+msgstr "法律"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law of nations"
+msgstr "国际法"
+
+#: LibraryExplorer/ddc.js
+msgid "Constitutional & administrative law"
+msgstr "宪法与行政法"
+
+#: LibraryExplorer/ddc.js
+msgid "Military, defense, public property, public finance, tax, commerce (trade), industrial law"
+msgstr "军事、国防、公共财产、公共财政、税收、商业（贸易）与工业法"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor, social service, education, cultural law"
+msgstr "劳动、社会服务、教育与文化法"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminal law"
+msgstr "刑法"
+
+#: LibraryExplorer/ddc.js
+msgid "Private law"
+msgstr "私法"
+
+#: LibraryExplorer/ddc.js
+msgid "Procedure & courts"
+msgstr "诉讼程序与法院"
+
+#: LibraryExplorer/ddc.js
+msgid "Laws, regulations, cases"
+msgstr "法律、法规与案例"
+
+#: LibraryExplorer/ddc.js
+msgid "Law of specific jurisdictions, areas, socioeconomic regions, regional intergovernmental organizations"
+msgstr "特定司法管辖区、地区、社会经济区域及区域政府间组织的法律"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration & military science"
+msgstr "公共行政与军事科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration"
+msgstr "公共行政"
+
+#: LibraryExplorer/ddc.js
+msgid "General considerations of public administration"
+msgstr "公共行政总论"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields of public administration"
+msgstr "公共行政特定领域"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration of economy & environment"
+msgstr "经济与环境的公共行政"
+
+#: LibraryExplorer/ddc.js
+msgid "Military science"
+msgstr "军事科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Foot forces & warfare"
+msgstr "步兵与步兵战"
+
+#: LibraryExplorer/ddc.js
+msgid "Mounted forces & warfare"
+msgstr "骑兵与骑兵战"
+
+#: LibraryExplorer/ddc.js
+msgid "Air & other specialized forces & warfare; engineering & related services"
+msgstr "空军及其他特种部队与作战；工程兵及相关勤务"
+
+#: LibraryExplorer/ddc.js
+msgid "Sea forces & warfare"
+msgstr "海军与海战"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & social services"
+msgstr "社会问题与社会服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services; associations"
+msgstr "社会问题与服务；社团"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services"
+msgstr "社会问题与服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems of & services to groups of people"
+msgstr "特定人群的社会问题与服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Other social problems & services"
+msgstr "其他社会问题与服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminology"
+msgstr "犯罪学"
+
+#: LibraryExplorer/ddc.js
+msgid "Penal & related institutions"
+msgstr "刑罚及相关机构"
+
+#: LibraryExplorer/ddc.js
+msgid "Secret associations & societies"
+msgstr "秘密社团与会社"
+
+#: LibraryExplorer/ddc.js
+msgid "General clubs"
+msgstr "综合性俱乐部"
+
+#: LibraryExplorer/ddc.js
+msgid "Insurance"
+msgstr "保险"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations"
+msgstr "社团"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Education"
+msgstr "教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Schools & their activities; special education"
+msgstr "学校及其活动；特殊教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Primary education (elementary education)"
+msgstr "初等教育（小学教育）"
+
+#: LibraryExplorer/ddc.js
+msgid "Secondary education"
+msgstr "中等教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Adult education"
+msgstr "成人教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Curricula"
+msgstr "课程"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Education of women"
+msgstr "已停用——原为女子教育"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Ethical education"
+msgstr "已停用——原为道德教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Higher education (Tertiary education)"
+msgstr "高等教育"
+
+#: LibraryExplorer/ddc.js
+msgid "Public policy issues in education"
+msgstr "教育公共政策问题"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, & transportation"
+msgstr "商业、通信与交通"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, transportation"
+msgstr "商业、通信、交通"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce (Trade)"
+msgstr "商业（贸易）"
+
+#: LibraryExplorer/ddc.js
+msgid "International commerce (Foreign trade)"
+msgstr "国际商业（对外贸易）"
+
+#: LibraryExplorer/ddc.js
+msgid "Postal communication"
+msgstr "邮政通信"
+
+#: LibraryExplorer/ddc.js
+msgid "Railroad transportation"
+msgstr "铁路运输"
+
+#: LibraryExplorer/ddc.js
+msgid "Inland waterway & ferry transportation"
+msgstr "内河航运与渡运"
+
+#: LibraryExplorer/ddc.js
+msgid "Water, air, space transportation"
+msgstr "水运、空运与航天运输"
+
+#: LibraryExplorer/ddc.js
+msgid "Transportation"
+msgstr "交通运输"
+
+#: LibraryExplorer/ddc.js
+msgid "Metrology & standardization"
+msgstr "计量学与标准化"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, & folklore"
+msgstr "习俗、礼仪与民俗"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, folklore"
+msgstr "习俗、礼仪、民俗"
+
+#: LibraryExplorer/ddc.js
+msgid "Costume & personal appearance"
+msgstr "服饰与仪容"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of life cycle & domestic life"
+msgstr "生命周期与家庭生活习俗"
+
+#: LibraryExplorer/ddc.js
+msgid "Death customs"
+msgstr "丧葬习俗"
+
+#: LibraryExplorer/ddc.js
+msgid "General customs"
+msgstr "一般习俗"
+
+#: LibraryExplorer/ddc.js
+msgid "Etiquette (Manners)"
+msgstr "礼仪（礼节）"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Women's position and treatment"
+msgstr "已停用——原为妇女地位与待遇"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly outcast studies"
+msgstr "已停用——原为贱民研究"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Folklore"
+msgstr "民俗学"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of war & diplomacy"
+msgstr "战争与外交习俗"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory; international languages"
+msgstr "语言哲学与理论；国际语"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances"
+msgstr "词典、百科全书与语词索引"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics of language"
+msgstr "语言特殊主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics"
+msgstr "教育、研究及相关主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Geographic treatment & biography"
+msgstr "地区概况与人物传记"
+
+#: LibraryExplorer/ddc.js
+msgid "Linguistics"
+msgstr "语言学"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems of standard forms of languages"
+msgstr "标准语书写系统"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard forms of languages"
+msgstr "标准语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard forms of languages"
+msgstr "标准语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Phonology & phonetics of standard forms of languages"
+msgstr "标准语音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard forms of languages"
+msgstr "标准语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prosody"
+msgstr "已停用——原为韵律学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dialectology & historical linguistics"
+msgstr "方言学与历史语言学"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard usage (Prescriptive linguistics)"
+msgstr "标准用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Sign languages"
+msgstr "手语"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English languages"
+msgstr "英语与古英语"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon)"
+msgstr "英语与古英语（盎格鲁撒克逊语）"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing system, phonology, phonetics of standard English"
+msgstr "标准英语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard English"
+msgstr "标准英语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard English"
+msgstr "标准英语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English thesauruses"
+msgstr "已停用——原为英语同义词词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard English"
+msgstr "标准英语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English prosodies"
+msgstr "已停用——原为英语韵律学"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographical variations, modern nongeographic variations of English"
+msgstr "英语的历史与地域变体、现代非地域变体"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard English usage (Prescriptive linguistics)"
+msgstr "标准英语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon)"
+msgstr "古英语（盎格鲁撒克逊语）"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related languages"
+msgstr "德语及相关语言"
+
+#: LibraryExplorer/ddc.js
+msgid "German and related languages"
+msgstr "德语及相关语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard German"
+msgstr "标准德语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard German"
+msgstr "标准德语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard German"
+msgstr "标准德语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard German"
+msgstr "标准德语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of German"
+msgstr "德语的历史与地域变体、现代非地域变体"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard German usage (Prescriptive linguistics)"
+msgstr "标准德语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic languages"
+msgstr "其他日耳曼语"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related languages"
+msgstr "法语及相关语言"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related Romance languages"
+msgstr "法语及相关罗曼语"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard French"
+msgstr "标准法语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard French"
+msgstr "标准法语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard French"
+msgstr "标准法语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard French"
+msgstr "标准法语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical and geographic variations, modern nongeographic variations of French"
+msgstr "法语的历史与地域变体、现代非地域变体"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard French usage (Prescriptive linguistics)"
+msgstr "标准法语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan Catalan, Franco-Provençal"
+msgstr "奥克语、加泰罗尼亚语、法兰克-普罗旺斯语"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related languages"
+msgstr "意大利语、罗马尼亚语及相关语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "意大利语、达尔马提亚语、罗马尼亚语、拉丁-罗曼什语、撒丁语、科西嘉语"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Italian"
+msgstr "标准意大利语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Italian"
+msgstr "标准意大利语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Italian"
+msgstr "标准意大利语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Italian"
+msgstr "标准意大利语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Italian"
+msgstr "意大利语的历史与地域变体、现代非地域变体"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Italian usage (Prescriptive linguistics)"
+msgstr "标准意大利语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "罗马尼亚语、拉丁-罗曼什语、撒丁语、科西嘉语"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician"
+msgstr "西班牙语、葡萄牙语、加利西亚语"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Spanish"
+msgstr "标准西班牙语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Spanish"
+msgstr "标准西班牙语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Spanish"
+msgstr "标准西班牙语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Spanish"
+msgstr "标准西班牙语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Spanish"
+msgstr "西班牙语的历史与地域变体、现代非地域变体"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Spanish usage (Prescriptive linguistics)"
+msgstr "标准西班牙语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/code.py search-modal/constants.js
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic languages"
+msgstr "拉丁语与意大利语族语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & related Italic languages"
+msgstr "拉丁语及相关意大利语族语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Latin"
+msgstr "古典拉丁语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Latin"
+msgstr "古典拉丁语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Latin"
+msgstr "古典拉丁语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Latin"
+msgstr "古典拉丁语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Old, postclassical, Vulgar Latin"
+msgstr "古拉丁语、后古典拉丁语、通俗拉丁语"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Latin usage (Prescriptive linguistics)"
+msgstr "古典拉丁语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Italic languages"
+msgstr "其他意大利语族语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek languages"
+msgstr "古典希腊语与现代希腊语"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek & related Hellenic languages"
+msgstr "古典希腊语及相关希腊语族语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Greek"
+msgstr "古典希腊语书写系统、音系学与语音学"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Greek"
+msgstr "古典希腊语词源学"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Greek"
+msgstr "古典希腊语词典"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Greek"
+msgstr "古典希腊语语法"
+
+#: LibraryExplorer/ddc.js
+msgid "Preclassical & postclassical Greek"
+msgstr "前古典希腊语与后古典希腊语"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek usage (Prescriptive linguistics)"
+msgstr "古典希腊语用法（规范语言学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Hellenic languages"
+msgstr "其他希腊语族语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Other languages"
+msgstr "其他语言"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic languages"
+msgstr "东印欧语系与凯尔特语"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic languages"
+msgstr "亚非语系"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic languages"
+msgstr "非闪米特亚非语系语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Altic, Uralic, Hyperborean, Dravidian languages, miscellaneous languages of south Asia"
+msgstr "阿尔泰语系、乌拉尔语系、极北语言、达罗毗荼语系及南亚其他语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Languages of East & Southeast Asia"
+msgstr "东亚与东南亚语言"
+
+#: LibraryExplorer/ddc.js
+msgid "African languages"
+msgstr "非洲语言"
+
+#: LibraryExplorer/ddc.js
+msgid "North American native languages"
+msgstr "北美原住民语言"
+
+#: LibraryExplorer/ddc.js
+msgid "South American native languages"
+msgstr "南美原住民语言"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Austronesian languages of Oceania, Austronesian languages, miscellaneous languages"
+msgstr "大洋洲非南岛语言、南岛语系及其他语言"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Science"
+msgstr "科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural sciences & mathematics"
+msgstr "自然科学与数学"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory"
+msgstr "哲学与理论"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history"
+msgstr "自然史"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography"
+msgstr "历史、地区概况与人物传记"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Mathematics"
+msgstr "数学"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles of mathematics"
+msgstr "数学总论"
+
+#: LibraryExplorer/ddc.js
+msgid "Algebra"
+msgstr "代数学"
+
+#: LibraryExplorer/ddc.js
+msgid "Arithmetic"
+msgstr "算术"
+
+#: LibraryExplorer/ddc.js
+msgid "Topology"
+msgstr "拓扑学"
+
+#: LibraryExplorer/ddc.js
+msgid "Analysis"
+msgstr "分析学"
+
+#: LibraryExplorer/ddc.js
+msgid "Geometry"
+msgstr "几何学"
+
+#: LibraryExplorer/ddc.js
+msgid "Numerical analysis"
+msgstr "数值分析"
+
+#: LibraryExplorer/ddc.js
+msgid "Probabilities & applied mathematics"
+msgstr "概率论与应用数学"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Astronomy"
+msgstr "天文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Astronomy & allied sciences"
+msgstr "天文学及相关科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial mechanics"
+msgstr "天体力学"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials"
+msgstr "技术、方法、仪器、设备与材料"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific celestial bodies & phenomena"
+msgstr "特定天体与天象"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth (Astronomical geography)"
+msgstr "地球（天文地理学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Mathematical geography"
+msgstr "数理地理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial navigation"
+msgstr "天文导航"
+
+#: LibraryExplorer/ddc.js
+msgid "Ephemerides"
+msgstr "星历表"
+
+#: LibraryExplorer/ddc.js
+msgid "Chronology"
+msgstr "年代学"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Physics"
+msgstr "物理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical mechanics"
+msgstr "经典力学"
+
+#: LibraryExplorer/ddc.js
+msgid "Fluid mechanics"
+msgstr "流体力学"
+
+#: LibraryExplorer/ddc.js
+msgid "Pneumatics (Gas mechanics)"
+msgstr "气体力学"
+
+#: LibraryExplorer/ddc.js
+msgid "Sound & related vibrations"
+msgstr "声学与相关振动"
+
+#: LibraryExplorer/ddc.js
+msgid "Light & related radiation"
+msgstr "光学与相关辐射"
+
+#: LibraryExplorer/ddc.js
+msgid "Heat"
+msgstr "热学"
+
+#: LibraryExplorer/ddc.js
+msgid "Electricity & electronics"
+msgstr "电学与电子学"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnetism"
+msgstr "磁学"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern physics"
+msgstr "现代物理学"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Chemistry"
+msgstr "化学"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemistry & allied sciences"
+msgstr "化学及相关科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Physical chemistry"
+msgstr "物理化学"
+
+#: LibraryExplorer/ddc.js
+msgid "Analytical chemistry"
+msgstr "分析化学"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Qualitative analysis"
+msgstr "已停用——原为定性分析"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Quantitative analysis"
+msgstr "已停用——原为定量分析"
+
+#: LibraryExplorer/ddc.js
+msgid "Inorganic chemistry"
+msgstr "无机化学"
+
+#: LibraryExplorer/ddc.js
+msgid "Organic chemistry"
+msgstr "有机化学"
+
+#: LibraryExplorer/ddc.js
+msgid "Crystallography"
+msgstr "晶体学"
+
+#: LibraryExplorer/ddc.js
+msgid "Mineralogy"
+msgstr "矿物学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences & geology"
+msgstr "地球科学与地质学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences"
+msgstr "地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Geology, hydrology, meteorology"
+msgstr "地质学、水文学、气象学"
+
+#: LibraryExplorer/ddc.js
+msgid "Petrology"
+msgstr "岩石学"
+
+#: LibraryExplorer/ddc.js
+msgid "Economic geology"
+msgstr "经济地质学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Europe"
+msgstr "欧洲地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Asia"
+msgstr "亚洲地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Africa"
+msgstr "非洲地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of North America"
+msgstr "北美洲地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of South America"
+msgstr "南美洲地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "澳大拉西亚、太平洋岛屿、大西洋岛屿、北极岛屿、南极洲及地外世界的地球科学"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossils & prehistoric life"
+msgstr "化石与史前生物"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleontology"
+msgstr "古生物学"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleobotany; fossil microorganisms"
+msgstr "古植物学；微生物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil invertebrates"
+msgstr "无脊椎动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous fossil marine & seashore invertebrates"
+msgstr "其他海洋与海滨无脊椎动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mollusca & Molluscoidea"
+msgstr "软体动物与类软体动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Arthropoda"
+msgstr "节肢动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Chordata"
+msgstr "脊索动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil cold-blooded vertebrates"
+msgstr "冷血脊椎动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Aves (birds)"
+msgstr "鸟类化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mammalia"
+msgstr "哺乳动物化石"
+
+#: LibraryExplorer/ddc.js
+msgid "Biology"
+msgstr "生物学"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiology & related subjects"
+msgstr "生理学及相关学科"
+
+#: LibraryExplorer/ddc.js
+msgid "Biochemistry"
+msgstr "生物化学"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific physiological systems in animals, regional histology & physiology in animals"
+msgstr "动物特定生理系统、局部组织学与生理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific parts of & physiological systems in plants"
+msgstr "植物特定部位与生理系统"
+
+#: LibraryExplorer/ddc.js
+msgid "Genetics and evolution"
+msgstr "遗传学与进化论"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecology"
+msgstr "生态学"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of organisms & related subjects"
+msgstr "生物自然史及相关学科"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of microorganisms, fungi, algae"
+msgstr "微生物、真菌、藻类自然史"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants"
+msgstr "植物"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of plants"
+msgstr "植物自然史特殊主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants noted for specific vegetative characteristics and flowers"
+msgstr "以特定营养特征与花朵著称的植物"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnoliopsida (Dicotyledones)"
+msgstr "木兰纲（双子叶植物纲）"
+
+#: LibraryExplorer/ddc.js
+msgid "Liliopsida (Monocotyledones)"
+msgstr "百合纲（单子叶植物纲）"
+
+#: LibraryExplorer/ddc.js
+msgid "Pinophyta (Gymnosperms)"
+msgstr "松杉门（裸子植物）"
+
+#: LibraryExplorer/ddc.js
+msgid "Cryptogamia (Seedless plants)"
+msgstr "隐花植物（无种子植物）"
+
+#: LibraryExplorer/ddc.js
+msgid "Pteridophyta"
+msgstr "蕨类植物门"
+
+#: LibraryExplorer/ddc.js
+msgid "Bryophyta"
+msgstr "苔藓植物门"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Forestry"
+msgstr "已停用——原为林学"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals (Zoology)"
+msgstr "动物（动物学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals"
+msgstr "动物"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of animals"
+msgstr "动物自然史特殊主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Invertebrates"
+msgstr "无脊椎动物"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous marine & seashore invertebrates"
+msgstr "其他海洋与海滨无脊椎动物"
+
+#: LibraryExplorer/ddc.js
+msgid "Mollusca & Molluscoidea"
+msgstr "软体动物与类软体动物"
+
+#: LibraryExplorer/ddc.js
+msgid "Arthropoda"
+msgstr "节肢动物门"
+
+#: LibraryExplorer/ddc.js
+msgid "Chordata"
+msgstr "脊索动物门"
+
+#: LibraryExplorer/ddc.js
+msgid "Cold-blooded vertebrates"
+msgstr "冷血脊椎动物"
+
+#: LibraryExplorer/ddc.js
+msgid "Aves (Birds)"
+msgstr "鸟纲（鸟类）"
+
+#: LibraryExplorer/ddc.js
+msgid "Mammalia (Mammals)"
+msgstr "哺乳纲（哺乳动物）"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Technology"
+msgstr "技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology (Applied sciences)"
+msgstr "技术（应用科学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Technical drawing, hazardous materials technology; groups of people"
+msgstr "技术制图、危险材料技术；人群"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations"
+msgstr "组织"
+
+#: LibraryExplorer/ddc.js
+msgid "Patents"
+msgstr "专利"
+
+#: LibraryExplorer/ddc.js
+msgid "Medicine & health"
+msgstr "医学与健康"
+
+#: LibraryExplorer/ddc.js
+msgid "Human anatomy, cytology, histology"
+msgstr "人体解剖学、细胞学、组织学"
+
+#: LibraryExplorer/ddc.js
+msgid "Human physiology"
+msgstr "人体生理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Personal health & safety"
+msgstr "个人健康与安全"
+
+#: LibraryExplorer/ddc.js
+msgid "Forensic medicine; incidence of injuries, wounds, disease; public preventive medicine"
+msgstr "法医学；损伤、创伤、疾病发生率；公共预防医学"
+
+#: LibraryExplorer/ddc.js
+msgid "Pharmacology and therapeutics"
+msgstr "药理学与治疗学"
+
+#: LibraryExplorer/ddc.js
+msgid "Diseases"
+msgstr "疾病"
+
+#: LibraryExplorer/ddc.js
+msgid "Surgery, regional medicine, dentistry, ophthalmology, otology, audiology"
+msgstr "外科学、局部医学、牙科学、眼科学、耳科学、听力学"
+
+#: LibraryExplorer/ddc.js
+msgid "Gynecology, obstetrics, pediatrics, geriatrics"
+msgstr "妇科学、产科学、儿科学、老年医学"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Experimental medicine"
+msgstr "已停用——原为实验医学"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering & Applied operations"
+msgstr "工程学与应用作业"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied physics"
+msgstr "应用物理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Mining & related operations"
+msgstr "采矿及相关作业"
+
+#: LibraryExplorer/ddc.js
+msgid "Military & nautical engineering"
+msgstr "军事工程与航海工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil engineering"
+msgstr "土木工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering of railroads, roads"
+msgstr "铁路与道路工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Hydraulic engineering"
+msgstr "水利工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Sanitary engineering"
+msgstr "卫生工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Other branches of engineering"
+msgstr "其他工程学分支"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Agriculture"
+msgstr "农业"
+
+#: LibraryExplorer/ddc.js
+msgid "Agriculture & related technologies"
+msgstr "农业及相关技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific techniques; apparatus, equipment, materials"
+msgstr "特定技术；仪器、设备、材料"
+
+#: LibraryExplorer/ddc.js
+msgid "Plant injuries, diseases, pests"
+msgstr "植物损伤、病害与虫害"
+
+#: LibraryExplorer/ddc.js
+msgid "Field & plantation crops"
+msgstr "大田作物与种植园作物"
+
+#: LibraryExplorer/ddc.js
+msgid "Orchards, fruits, forestry"
+msgstr "果园、水果与林业"
+
+#: LibraryExplorer/ddc.js
+msgid "Garden crops (Horticulture)"
+msgstr "园艺作物（园艺学）"
+
+#: LibraryExplorer/ddc.js
+msgid "Animal husbandry"
+msgstr "畜牧业"
+
+#: LibraryExplorer/ddc.js
+msgid "Processing dairy & related products"
+msgstr "乳制品及相关产品加工"
+
+#: LibraryExplorer/ddc.js
+msgid "Insect culture"
+msgstr "昆虫养殖"
+
+#: LibraryExplorer/ddc.js
+msgid "Hunting, fishing, conservation, related technologies"
+msgstr "狩猎、渔业、资源保护及相关技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Home & family management"
+msgstr "家政与家庭管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Food & drink"
+msgstr "食品与饮料"
+
+#: LibraryExplorer/ddc.js
+msgid "Meals & table service"
+msgstr "膳食与餐桌服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Housing & household equipment"
+msgstr "住宅与家用设备"
+
+#: LibraryExplorer/ddc.js
+msgid "Household utilities"
+msgstr "家用设施"
+
+#: LibraryExplorer/ddc.js
+msgid "Household furnishings"
+msgstr "家居陈设"
+
+#: LibraryExplorer/ddc.js
+msgid "Sewing, clothing, management of personal and family life"
+msgstr "缝纫、服装与个人及家庭生活管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Management of public households (Institutional housekeeping)"
+msgstr "公共家政管理（机构内务管理）"
+
+#: LibraryExplorer/ddc.js
+msgid "Housekeeping"
+msgstr "家务管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Child rearing; home care of people with disabilities & illnesses"
+msgstr "育儿；残障人士与病患的居家照护"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & public relations"
+msgstr "管理与公共关系"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & auxiliary services"
+msgstr "管理与辅助服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Office services"
+msgstr "办公室服务"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes of written communication"
+msgstr "书面沟通流程"
+
+#: LibraryExplorer/ddc.js
+msgid "Shorthand"
+msgstr "速记"
+
+#: LibraryExplorer/ddc.js
+msgid "656 Not assigned or no longer used"
+msgstr "656 未分配或已停用"
+
+#: LibraryExplorer/ddc.js
+msgid "Accounting"
+msgstr "会计学"
+
+#: LibraryExplorer/ddc.js
+msgid "General management"
+msgstr "一般管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Advertising & public relations"
+msgstr "广告与公共关系"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering"
+msgstr "化学工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering & related technologies"
+msgstr "化学工程及相关技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial chemicals"
+msgstr "工业化学品技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of explosives, fuels, related products"
+msgstr "炸药、燃料及相关产品技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Beverage technology"
+msgstr "饮料技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Food technology"
+msgstr "食品技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial oils, fats, waxes, gases"
+msgstr "工业用油、脂、蜡、气体技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic & allied technologies"
+msgstr "陶瓷及相关技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Cleaning, color, coating, related technologies"
+msgstr "清洁、着色、涂层及相关技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of other organic products"
+msgstr "其他有机产品技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallurgy"
+msgstr "冶金学"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacturing"
+msgstr "制造业"
+
+#: LibraryExplorer/ddc.js
+msgid "Metalworking processes & primary metal products"
+msgstr "金属加工工艺与初级金属产品"
+
+#: LibraryExplorer/ddc.js
+msgid "Iron, steel, other iron alloys"
+msgstr "铁、钢及其他铁合金"
+
+#: LibraryExplorer/ddc.js
+msgid "Nonferrous metals"
+msgstr "有色金属"
+
+#: LibraryExplorer/ddc.js
+msgid "Lumber processing, wood products, cork"
+msgstr "木材加工、木制品与软木"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur processing"
+msgstr "皮革与毛皮加工"
+
+#: LibraryExplorer/ddc.js
+msgid "Pulp & paper technology"
+msgstr "纸浆与造纸技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Textiles"
+msgstr "纺织品"
+
+#: LibraryExplorer/ddc.js
+msgid "Elastomers & elastomer products"
+msgstr "弹性体与弹性体制品"
+
+#: LibraryExplorer/ddc.js
+msgid "Other products of specific kinds of materials"
+msgstr "其他特定材料制品"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture for specific uses"
+msgstr "特定用途制造"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture of products for specific uses"
+msgstr "特定用途产品制造"
+
+#: LibraryExplorer/ddc.js
+msgid "Precision instruments[disambiguation needed] & other devices"
+msgstr "精密仪器及其他装置"
+
+#: LibraryExplorer/ddc.js
+msgid "Small forge work (Blacksmithing)"
+msgstr "小型锻造工艺（锻铁工艺）"
+
+#: LibraryExplorer/ddc.js
+msgid "Hardware & household appliances"
+msgstr "五金与家用电器"
+
+#: LibraryExplorer/ddc.js
+msgid "Furnishings & home workshops"
+msgstr "家居陈设与家庭工场"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur goods, & related products"
+msgstr "皮革与毛皮制品及相关产品"
+
+#: LibraryExplorer/ddc.js
+msgid "Printing & related activities"
+msgstr "印刷及相关活动"
+
+#: LibraryExplorer/ddc.js
+msgid "Clothing & accessories"
+msgstr "服装与配饰"
+
+#: LibraryExplorer/ddc.js
+msgid "Other final products, & packaging technology"
+msgstr "其他最终产品与包装技术"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction of buildings"
+msgstr "建筑施工"
+
+#: LibraryExplorer/ddc.js
+msgid "Building materials"
+msgstr "建筑材料"
+
+#: LibraryExplorer/ddc.js
+msgid "Auxiliary construction practices"
+msgstr "辅助施工方法"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction in specific types of materials & for specific purposes"
+msgstr "特定材料及特定用途的建筑施工"
+
+#: LibraryExplorer/ddc.js
+msgid "Wood construction"
+msgstr "木结构建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Roof covering"
+msgstr "屋顶覆盖"
+
+#: LibraryExplorer/ddc.js
+msgid "Utilities"
+msgstr "公用设施"
+
+#: LibraryExplorer/ddc.js
+msgid "Heating, ventilating, air-conditioning engineering"
+msgstr "供暖、通风与空调工程"
+
+#: LibraryExplorer/ddc.js
+msgid "Detail finishing"
+msgstr "细部装修"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts & recreation"
+msgstr "艺术与娱乐"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts"
+msgstr "艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "The Arts"
+msgstr "艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of fine & decorative arts"
+msgstr "美术与装饰艺术的哲学与理论"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of fine & decorative arts"
+msgstr "美术与装饰艺术杂记"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of fine & decorative arts"
+msgstr "美术与装饰艺术词典、百科全书与语词索引"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics in fine & decorative arts"
+msgstr "美术与装饰艺术特殊主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of fine & decorative arts"
+msgstr "美术与装饰艺术连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of fine & decorative arts"
+msgstr "美术与装饰艺术的组织与管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of fine & decorative arts"
+msgstr "美术与装饰艺术教育、研究及相关主题"
+
+#: LibraryExplorer/ddc.js
+msgid "Galleries, museums, private collections of fine & decorative arts"
+msgstr "美术与装饰艺术的画廊、博物馆与私人收藏"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning & landscape architecture"
+msgstr "区域规划与景观建筑学"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning (Civic art)"
+msgstr "区域规划（市政艺术）"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture (Landscape design)"
+msgstr "景观建筑学（景观设计）"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture of trafficways"
+msgstr "交通道路景观建筑学"
+
+#: LibraryExplorer/ddc.js
+msgid "Water features in landscape architecture"
+msgstr "景观建筑学中的水景"
+
+#: LibraryExplorer/ddc.js
+msgid "Woody plants in landscape architecture"
+msgstr "景观建筑学中的木本植物"
+
+#: LibraryExplorer/ddc.js
+msgid "Herbaceous plants in landscape architecture"
+msgstr "景观建筑学中的草本植物"
+
+#: LibraryExplorer/ddc.js
+msgid "Structures in landscape architecture"
+msgstr "景观建筑学中的构筑物"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape design of cemeteries"
+msgstr "墓园景观设计"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural landscapes"
+msgstr "自然景观"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Architecture"
+msgstr "建筑学"
+
+#: LibraryExplorer/ddc.js
+msgid "Architectural materials & structural elements"
+msgstr "建筑材料与结构构件"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from earliest times to ca. 300"
+msgstr "上古至约公元300年的建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from ca. 300 to 1399"
+msgstr "约公元300年至1399年的建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from 1400"
+msgstr "1400年以来的建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Public structures"
+msgstr "公共建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for religious & related purposes"
+msgstr "宗教及相关用途建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for educational & research purposes"
+msgstr "教育与研究用途建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Residential & related buildings"
+msgstr "住宅及相关建筑"
+
+#: LibraryExplorer/ddc.js
+msgid "Design & decoration of structures & accessories"
+msgstr "建筑物及配件的设计与装饰"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture, ceramics, & metalwork"
+msgstr "雕塑、陶艺与金属工艺"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture & related arts"
+msgstr "雕塑及相关艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes, forms, subjects of sculpture"
+msgstr "雕塑的工艺、形式与题材"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from earliest times to ca. 500, sculpture of non-literate peoples"
+msgstr "上古至约公元500年的雕塑，无文字民族的雕塑"
+
+#: LibraryExplorer/ddc.js
+msgid "Greek, Etruscan, Roman sculpture"
+msgstr "希腊、伊特鲁里亚、罗马雕塑"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from ca. 500 to 1399"
+msgstr "约公元500年至1399年的雕塑"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from 1400"
+msgstr "1400年以来的雕塑"
+
+#: LibraryExplorer/ddc.js
+msgid "Carving & carvings"
+msgstr "雕刻与雕刻品"
+
+#: LibraryExplorer/ddc.js
+msgid "Numismatics & sigillography"
+msgstr "钱币学与印章学"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic arts"
+msgstr "陶艺"
+
+#: LibraryExplorer/ddc.js
+msgid "Art metalwork"
+msgstr "金属工艺美术"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts & decorative arts"
+msgstr "平面艺术与装饰艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts"
+msgstr "平面艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings"
+msgstr "素描与绘画作品"
+
+#: LibraryExplorer/ddc.js
+msgid "Perspective in drawing"
+msgstr "素描中的透视"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings by subject"
+msgstr "按题材分类的素描与绘画作品"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Decorative arts"
+msgstr "装饰艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Textile arts"
+msgstr "纺织艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Interior decoration"
+msgstr "室内装饰"
+
+#: LibraryExplorer/ddc.js
+msgid "Glass"
+msgstr "玻璃工艺"
+
+#: LibraryExplorer/ddc.js
+msgid "Furniture & accessories"
+msgstr "家具与配件"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Painting"
+msgstr "绘画"
+
+#: LibraryExplorer/ddc.js
+msgid "Painting & paintings"
+msgstr "绘画与画作"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials, forms"
+msgstr "技法、工序、器具、设备、材料与形式"
+
+#: LibraryExplorer/ddc.js
+msgid "Color"
+msgstr "色彩"
+
+#: LibraryExplorer/ddc.js
+msgid "Symbolism, allegory, mythology, legend"
+msgstr "象征、寓言、神话与传说"
+
+#: LibraryExplorer/ddc.js
+msgid "Genre paintings"
+msgstr "风俗画"
+
+#: LibraryExplorer/ddc.js
+msgid "Human figures"
+msgstr "人物画"
+
+#: LibraryExplorer/ddc.js
+msgid "Nature, architectural subjects & cityscapes, other specific subjects"
+msgstr "自然、建筑题材与城市景观及其他特定题材"
+
+#: LibraryExplorer/ddc.js
+msgid "Printmaking & prints"
+msgstr "版画制作与版画"
+
+#: LibraryExplorer/ddc.js
+msgid "Relief processes (Block printing)"
+msgstr "凸版工艺（木版印刷）"
+
+#: LibraryExplorer/ddc.js
+msgid "Lithographic processes (Planographic processes)"
+msgstr "石版工艺（平版工艺）"
+
+#: LibraryExplorer/ddc.js
+msgid "Chromolithography & serigraphy"
+msgstr "彩色石印术与丝网印刷"
+
+#: LibraryExplorer/ddc.js
+msgid "Metal engraving"
+msgstr "金属雕版"
+
+#: LibraryExplorer/ddc.js
+msgid "Mezzotinting, aquatinting, & related processes"
+msgstr "美柔汀与飞尘腐蚀法及相关工艺"
+
+#: LibraryExplorer/ddc.js
+msgid "Etching & drypoint"
+msgstr "蚀刻版画与干刻版画"
+
+#: LibraryExplorer/ddc.js
+msgid "Prints"
+msgstr "版画"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, film, video"
+msgstr "摄影、计算机艺术、电影与视频"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, cinematography, videography"
+msgstr "摄影、计算机艺术、电影摄制与视频摄制"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallic salt processes"
+msgstr "金属盐工艺"
+
+#: LibraryExplorer/ddc.js
+msgid "Pigment processes of printing"
+msgstr "颜料印相工艺"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Holography"
+msgstr "已停用——原为全息摄影术"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Digital photography"
+msgstr "已停用——原为数码摄影"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer art (Digital art)"
+msgstr "计算机艺术（数字艺术）"
+
+#: LibraryExplorer/ddc.js
+msgid "Cinematography & Videography"
+msgstr "电影摄制与视频摄制"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields & special kinds of photography"
+msgstr "特定领域与特殊类型摄影"
+
+#: LibraryExplorer/ddc.js
+msgid "Photographic images"
+msgstr "摄影图像"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Music"
+msgstr "音乐"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles & musical forms"
+msgstr "音乐总论与音乐形式"
+
+#: LibraryExplorer/ddc.js
+msgid "Vocal music"
+msgstr "声乐"
+
+#: LibraryExplorer/ddc.js
+msgid "Music for single voices"
+msgstr "独唱音乐"
+
+#: LibraryExplorer/ddc.js
+msgid "Instruments & Instrumental ensembles & their music"
+msgstr "乐器、器乐合奏及其音乐"
+
+#: LibraryExplorer/ddc.js
+msgid "Ensembles with only one instrument per part"
+msgstr "每声部一件乐器的合奏"
+
+#: LibraryExplorer/ddc.js
+msgid "Keyboard, mechanical, electrophonic, percussion instruments"
+msgstr "键盘乐器、机械乐器、电声乐器、打击乐器"
+
+#: LibraryExplorer/ddc.js
+msgid "Stringed instruments (Chordophones)"
+msgstr "弦乐器（弦鸣乐器）"
+
+#: LibraryExplorer/ddc.js
+msgid "Wind instruments (Aerophones)"
+msgstr "管乐器（气鸣乐器）"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned or no longer used"
+msgstr "未分配或已停用"
+
+#: LibraryExplorer/ddc.js
+msgid "Outline of sports, games & entertainment"
+msgstr "体育、游戏与娱乐概要"
+
+#: LibraryExplorer/ddc.js
+msgid "Recreational & performing arts"
+msgstr "休闲与表演艺术"
+
+#: LibraryExplorer/ddc.js
+msgid "Public performances"
+msgstr "公开演出"
+
+#: LibraryExplorer/ddc.js
+msgid "Stage presentations"
+msgstr "舞台表演"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games & amusements"
+msgstr "室内游戏与娱乐"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games of skill"
+msgstr "室内技巧游戏"
+
+#: LibraryExplorer/ddc.js
+msgid "Games of chance"
+msgstr "博彩游戏"
+
+#: LibraryExplorer/ddc.js
+msgid "Athletic & outdoor sports & games"
+msgstr "体育运动与户外运动游戏"
+
+#: LibraryExplorer/ddc.js
+msgid "Aquatic & air sports"
+msgstr "水上运动与航空运动"
+
+#: LibraryExplorer/ddc.js
+msgid "Equestrian sports & animal racing"
+msgstr "马术运动与动物竞速"
+
+#: LibraryExplorer/ddc.js
+msgid "Fishing, hunting, shooting"
+msgstr "钓鱼、狩猎与射击"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature"
+msgstr "文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature, rhetoric & criticism"
+msgstr "文学、修辞学与批评"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature (Belles-lettres) & rhetoric"
+msgstr "纯文学与修辞学"
+
+#: LibraryExplorer/ddc.js
+msgid "Rhetoric & collections of literary texts from more than two literatures"
+msgstr "修辞学与多种文学的文本合集"
+
+#: LibraryExplorer/ddc.js
+msgid "History, description, critical appraisal of more than two literatures"
+msgstr "多种文学的历史、概述与评论"
+
+#: LibraryExplorer/ddc.js
+msgid "American literature in English"
+msgstr "美国英语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "American poetry in English"
+msgstr "美国英语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "American drama in English"
+msgstr "美国英语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "American fiction in English"
+msgstr "美国英语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "American essays in English"
+msgstr "美国英语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "American speeches in English"
+msgstr "美国英语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "American letters in English"
+msgstr "美国英语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "American humor & satire in English"
+msgstr "美国英语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "American miscellaneous writings in English"
+msgstr "美国英语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Puzzle activities"
+msgstr "已停用——原为益智游戏活动"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English literatures"
+msgstr "英语与古英语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon) literatures"
+msgstr "英语与古英语（盎格鲁撒克逊语）文学"
+
+#: LibraryExplorer/ddc.js
+msgid "English Poetry"
+msgstr "英语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "English drama"
+msgstr "英语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "English fiction"
+msgstr "英语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "English essays"
+msgstr "英语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "English speeches"
+msgstr "英语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "English letters"
+msgstr "英语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "English humor & satire"
+msgstr "英语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "English miscellaneous writings"
+msgstr "英语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon) literature"
+msgstr "古英语（盎格鲁撒克逊语）文学"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related literatures"
+msgstr "德语及相关文学"
+
+#: LibraryExplorer/ddc.js
+msgid "German literature & literatures of related languages"
+msgstr "德语文学及相关语言文学"
+
+#: LibraryExplorer/ddc.js
+msgid "German poetry"
+msgstr "德语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "German drama"
+msgstr "德语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "German fiction"
+msgstr "德语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "German essays"
+msgstr "德语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "German speeches"
+msgstr "德语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "German letters"
+msgstr "德语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "German humor & satire"
+msgstr "德语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "German miscellaneous writings"
+msgstr "德语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic literatures"
+msgstr "其他日耳曼语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related literatures"
+msgstr "法语及相关文学"
+
+#: LibraryExplorer/ddc.js
+msgid "French literature & literatures of related Romance languages"
+msgstr "法语文学及相关罗曼语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "French poetry"
+msgstr "法语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "French drama"
+msgstr "法语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "French fiction"
+msgstr "法语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "French essays"
+msgstr "法语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "French speeches"
+msgstr "法语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "French letters"
+msgstr "法语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "French humor & satire"
+msgstr "法语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "French miscellaneous writings"
+msgstr "法语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan, Catalan, Franco-Provençal literatures"
+msgstr "奥克语、加泰罗尼亚语、法兰克-普罗旺斯语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related literatures"
+msgstr "意大利语、罗马尼亚语及相关文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "意大利语、达尔马提亚语、罗马尼亚语、拉丁-罗曼什语、撒丁语、科西嘉语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian poetry"
+msgstr "意大利语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian drama"
+msgstr "意大利语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian fiction"
+msgstr "意大利语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian essays"
+msgstr "意大利语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian speeches"
+msgstr "意大利语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian letters"
+msgstr "意大利语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian humor & satire"
+msgstr "意大利语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian miscellaneous writings"
+msgstr "意大利语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "罗马尼亚语、拉丁-罗曼什语、撒丁语、科西嘉语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician literatures"
+msgstr "西班牙语、葡萄牙语、加利西亚语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Spanish, Portuguese, Galician languages"
+msgstr "西班牙语、葡萄牙语、加利西亚语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish poetry"
+msgstr "西班牙语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish drama"
+msgstr "西班牙语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish fiction"
+msgstr "西班牙语小说"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish essays"
+msgstr "西班牙语散文"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish speeches"
+msgstr "西班牙语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish letters"
+msgstr "西班牙语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish humor & satire"
+msgstr "西班牙语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish miscellaneous writings"
+msgstr "西班牙语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Portuguese & Galician languages"
+msgstr "葡萄牙语与加利西亚语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic literatures"
+msgstr "拉丁语与意大利语族文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin literature & literatures of related Italic languages"
+msgstr "拉丁语文学及相关意大利语族文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin poetry"
+msgstr "拉丁语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin dramatic poetry & drama"
+msgstr "拉丁语戏剧诗与戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin epic poetry & fiction"
+msgstr "拉丁语史诗与小说"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin lyric poetry"
+msgstr "拉丁语抒情诗"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin speeches"
+msgstr "拉丁语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin letters"
+msgstr "拉丁语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin humor & satire"
+msgstr "拉丁语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin miscellaneous writings"
+msgstr "拉丁语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other Italic languages"
+msgstr "其他意大利语族文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek literatures"
+msgstr "古典希腊语与现代希腊语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek literature & literatures of related Hellenic languages"
+msgstr "古典希腊语文学及相关希腊语族文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek poetry"
+msgstr "古典希腊语诗歌"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek drama"
+msgstr "古典希腊语戏剧"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek epic poetry & fiction"
+msgstr "古典希腊语史诗与小说"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek lyric poetry"
+msgstr "古典希腊语抒情诗"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek speeches"
+msgstr "古典希腊语演讲集"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek letters"
+msgstr "古典希腊语书信"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek humor & satire"
+msgstr "古典希腊语幽默与讽刺作品"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek miscellaneous writings"
+msgstr "古典希腊语杂文"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Greek literature"
+msgstr "现代希腊语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Other literatures"
+msgstr "其他文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other specific languages and language families"
+msgstr "其他特定语言及语系文学"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic literatures"
+msgstr "东印欧语系与凯尔特语文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic literatures"
+msgstr "亚非语系文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic literatures"
+msgstr "非闪米特亚非语系文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Altaic, Uralic, Hyperborean, Dravidian languages; literatures of miscellaneous languages of South Asia"
+msgstr "阿尔泰语系、乌拉尔语系、极北语言、达罗毗荼语系文学及南亚其他语言文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of East & Southeast Asia"
+msgstr "东亚与东南亚文学"
+
+#: LibraryExplorer/ddc.js
+msgid "African literatures"
+msgstr "非洲文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of North American native languages"
+msgstr "北美原住民语言文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of South American native languages"
+msgstr "南美原住民语言文学"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of non-Austronesian languages of Oceania, of Austronesian languages, of miscellaneous languages"
+msgstr "大洋洲非南岛语言文学、南岛语系文学及其他语言文学"
+
+#: LibraryExplorer/ddc.js
+msgid "History & geography"
+msgstr "历史与地理"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geography, & auxiliary disciplines"
+msgstr "历史、地理及辅助学科"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of history"
+msgstr "历史哲学与理论"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of history"
+msgstr "历史杂记"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of history"
+msgstr "历史词典、百科全书与语词索引"
+
+#: LibraryExplorer/ddc.js
+msgid "Collected accounts of events"
+msgstr "事件合集"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of history"
+msgstr "历史连续出版物"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of history"
+msgstr "历史学组织与管理"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of history"
+msgstr "历史教育、研究及相关主题"
+
+#: LibraryExplorer/ddc.js
+msgid "History with respect to groups of people"
+msgstr "特定人群的历史"
+
+#: LibraryExplorer/ddc.js
+msgid "World history"
+msgstr "世界历史"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography & travel"
+msgstr "地理与旅行"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical geography"
+msgstr "历史地理学"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic representations of surface of earth and of extraterrestrial worlds"
+msgstr "地球表面及地外世界的图像表示"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in ancient world"
+msgstr "古代世界地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Europe"
+msgstr "欧洲地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Asia"
+msgstr "亚洲地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Africa"
+msgstr "非洲地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in North America"
+msgstr "北美洲地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in South America"
+msgstr "南美洲地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, & on extraterrestrial worlds"
+msgstr "澳大拉西亚、太平洋岛屿、大西洋岛屿、北极岛屿、南极洲及地外世界的地理与游记"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography & genealogy"
+msgstr "传记与家谱"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography, genealogy, insignia"
+msgstr "传记、家谱与徽志"
+
+#: LibraryExplorer/ddc.js
+msgid "928 This range is reserved as an optional location for biographies, which are shelved alphabetically by subject's last name."
+msgstr "928 此范围保留作为传记的可选位置，按传主姓氏字母顺序排架。"
+
+#: LibraryExplorer/ddc.js
+msgid "Genealogy, names, insignia"
+msgstr "家谱、姓名与徽志"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world (to ca. 499)"
+msgstr "古代世界历史（至约公元499年）"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world to ca. 499"
+msgstr "古代世界历史至约公元499年"
+
+#: LibraryExplorer/ddc.js
+msgid "China to 420"
+msgstr "中国史至420年"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt to 640"
+msgstr "埃及史至640年"
+
+#: LibraryExplorer/ddc.js
+msgid "Palestine to 70"
+msgstr "巴勒斯坦史至70年"
+
+#: LibraryExplorer/ddc.js
+msgid "South Asia to 647"
+msgstr "南亚史至647年"
+
+#: LibraryExplorer/ddc.js
+msgid "Mesopotamia to 637 & Iranian Plateau to 637"
+msgstr "美索不达米亚史至637年与伊朗高原史至637年"
+
+#: LibraryExplorer/ddc.js
+msgid "Europe north & west of Italian Peninsula to ca. 499"
+msgstr "意大利半岛以北及以西欧洲史至约公元499年"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian Peninsula to 476 & adjacent territories to 476"
+msgstr "意大利半岛史至476年及邻近地区史至476年"
+
+#: LibraryExplorer/ddc.js
+msgid "Greece to 323"
+msgstr "希腊史至公元前323年"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of ancient world"
+msgstr "古代世界其他地区"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Europe"
+msgstr "欧洲历史"
+
+#: LibraryExplorer/ddc.js
+msgid "British Isles"
+msgstr "不列颠群岛"
+
+#: LibraryExplorer/ddc.js
+msgid "England & Wales"
+msgstr "英格兰与威尔士"
+
+#: LibraryExplorer/ddc.js
+msgid "Germany & neighboring central European countries"
+msgstr "德国及邻近中欧国家"
+
+#: LibraryExplorer/ddc.js
+msgid "France & Monaco"
+msgstr "法国与摩纳哥"
+
+#: LibraryExplorer/ddc.js
+msgid "Italy, San Marino, Vatican City, Malta"
+msgstr "意大利、圣马力诺、梵蒂冈城、马耳他"
+
+#: LibraryExplorer/ddc.js
+msgid "Spain, Andorra, Gibraltar, Portugal"
+msgstr "西班牙、安道尔、直布罗陀、葡萄牙"
+
+#: LibraryExplorer/ddc.js
+msgid "Russia & neighboring east European countries"
+msgstr "俄罗斯及邻近东欧国家"
+
+#: LibraryExplorer/ddc.js
+msgid "Scandinavia"
+msgstr "斯堪的纳维亚"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of Europe"
+msgstr "欧洲其他地区"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Asia"
+msgstr "亚洲历史"
+
+#: LibraryExplorer/ddc.js
+msgid "China & adjacent areas"
+msgstr "中国及邻近地区"
+
+#: LibraryExplorer/ddc.js
+msgid "Japan"
+msgstr "日本"
+
+#: LibraryExplorer/ddc.js
+msgid "Arabian Peninsula & adjacent areas"
+msgstr "阿拉伯半岛及邻近地区"
+
+#: LibraryExplorer/ddc.js
+msgid "India & neighboring south Asian countries;"
+msgstr "印度及邻近南亚国家；"
+
+#: LibraryExplorer/ddc.js
+msgid "Iran"
+msgstr "伊朗"
+
+#: LibraryExplorer/ddc.js
+msgid "Middle East (Near East)"
+msgstr "中东（近东）"
+
+#: LibraryExplorer/ddc.js
+msgid "Siberia (Asiatic Russia)"
+msgstr "西伯利亚（亚洲俄罗斯）"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Asia"
+msgstr "中亚"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeast Asia"
+msgstr "东南亚"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Africa"
+msgstr "非洲历史"
+
+#: LibraryExplorer/ddc.js
+msgid "Tunisia & Libya"
+msgstr "突尼斯与利比亚"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt, Sudan, South Sudan"
+msgstr "埃及、苏丹、南苏丹"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethiopia & Eritrea"
+msgstr "埃塞俄比亚与厄立特里亚"
+
+#: LibraryExplorer/ddc.js
+msgid "Morocco, Ceuta, Melilla Western Sahara, Canary Islands"
+msgstr "摩洛哥、休达、梅利利亚、西撒哈拉、加那利群岛"
+
+#: LibraryExplorer/ddc.js
+msgid "Algeria"
+msgstr "阿尔及利亚"
+
+#: LibraryExplorer/ddc.js
+msgid "West Africa & offshore islands"
+msgstr "西非及近海岛屿"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Africa & offshore islands"
+msgstr "中非及近海岛屿"
+
+#: LibraryExplorer/ddc.js
+msgid "Republic of South Africa & neighboring southern African countries"
+msgstr "南非共和国及邻近南部非洲国家"
+
+#: LibraryExplorer/ddc.js
+msgid "South Indian Ocean islands"
+msgstr "南印度洋岛屿"
+
+#: LibraryExplorer/ddc.js
+msgid "History of North America"
+msgstr "北美洲历史"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Canada"
+msgstr "加拿大"
+
+#: LibraryExplorer/ddc.js
+msgid "Mexico, Central America, West Indies, Bermuda"
+msgstr "墨西哥、中美洲、西印度群岛、百慕大"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "United States"
+msgstr "美国"
+
+#: LibraryExplorer/ddc.js
+msgid "Northeastern United States (New England & Middle Atlantic states)"
+msgstr "美国东北部（新英格兰与中大西洋各州）"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeastern United States (South Atlantic states)"
+msgstr "美国东南部（南大西洋各州）"
+
+#: LibraryExplorer/ddc.js
+msgid "South central United States"
+msgstr "美国中南部"
+
+#: LibraryExplorer/ddc.js
+msgid "North central United States"
+msgstr "美国中北部"
+
+#: LibraryExplorer/ddc.js
+msgid "Western United States"
+msgstr "美国西部"
+
+#: LibraryExplorer/ddc.js
+msgid "Great Basin & Pacific Slope region of United States"
+msgstr "美国大盆地与太平洋斜坡地区"
+
+#: LibraryExplorer/ddc.js
+msgid "History of South America"
+msgstr "南美洲历史"
+
+#: LibraryExplorer/ddc.js
+msgid "Brazil"
+msgstr "巴西"
+
+#: LibraryExplorer/ddc.js
+msgid "Argentina"
+msgstr "阿根廷"
+
+#: LibraryExplorer/ddc.js
+msgid "Chile"
+msgstr "智利"
+
+#: LibraryExplorer/ddc.js
+msgid "Bolivia"
+msgstr "玻利维亚"
+
+#: LibraryExplorer/ddc.js
+msgid "Peru"
+msgstr "秘鲁"
+
+#: LibraryExplorer/ddc.js
+msgid "Colombia & Ecuador"
+msgstr "哥伦比亚与厄瓜多尔"
+
+#: LibraryExplorer/ddc.js
+msgid "Venezuela"
+msgstr "委内瑞拉"
+
+#: LibraryExplorer/ddc.js
+msgid "Guiana"
+msgstr "圭亚那"
+
+#: LibraryExplorer/ddc.js
+msgid "Paraguay & Uruguay"
+msgstr "巴拉圭与乌拉圭"
+
+#: LibraryExplorer/ddc.js
+msgid "History of other areas"
+msgstr "其他地区历史"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "澳大拉西亚、太平洋岛屿、大西洋岛屿、北极岛屿、南极洲及地外世界的历史"
+
+#: LibraryExplorer/ddc.js
+msgid "992 Not assigned or no longer used"
+msgstr "992 未分配或已停用"
+
+#: LibraryExplorer/ddc.js
+msgid "New Zealand"
+msgstr "新西兰"
+
+#: LibraryExplorer/ddc.js
+msgid "Australia"
+msgstr "澳大利亚"
+
+#: LibraryExplorer/ddc.js
+msgid "New Guinea & neighboring countries of Melanesia"
+msgstr "新几内亚及美拉尼西亚邻近国家"
+
+#: LibraryExplorer/ddc.js
+msgid "Polynesia & other Pacific Ocean islands"
+msgstr "波利尼西亚及其他太平洋岛屿"
+
+#: LibraryExplorer/ddc.js
+msgid "Atlantic Ocean islands"
+msgstr "大西洋岛屿"
+
+#: LibraryExplorer/ddc.js
+msgid "Arctic islands & Antarctica"
+msgstr "北极岛屿与南极洲"
+
+#: LibraryExplorer/ddc.js
+msgid "Extraterrestrial worlds"
+msgstr "地外世界"
+
+#: LibraryExplorer/lcc.js
+msgid "General Works"
+msgstr "总类著作"
+
+#: LibraryExplorer/lcc.js
+msgid "Collections. Series. Collected works"
+msgstr "文集、丛书、全集"
+
+#: LibraryExplorer/lcc.js
+msgid "Encyclopedias"
+msgstr "百科全书"
+
+#: LibraryExplorer/lcc.js
+msgid "Dictionaries and other general reference works"
+msgstr "词典及其他综合性参考著作"
+
+#: LibraryExplorer/lcc.js
+msgid "Indexes"
+msgstr "索引"
+
+#: LibraryExplorer/lcc.js
+msgid "Museums. Collectors and collecting"
+msgstr "博物馆；收藏家与收藏"
+
+#: LibraryExplorer/lcc.js
+msgid "Newspapers"
+msgstr "报纸"
+
+#: LibraryExplorer/lcc.js
+msgid "Periodicals"
+msgstr "期刊"
+
+#: LibraryExplorer/lcc.js
+msgid "Academies and learned societies"
+msgstr "学会与学术团体"
+
+#: LibraryExplorer/lcc.js
+msgid "Yearbooks. Almanacs. Directories"
+msgstr "年鉴、历书、名录"
+
+#: LibraryExplorer/lcc.js
+msgid "History of scholarship and learning. The humanities"
+msgstr "学术史；人文学科"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy. Psychology. Religion"
+msgstr "哲学、心理学、宗教"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy (General)"
+msgstr "哲学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Logic"
+msgstr "逻辑学"
+
+#: LibraryExplorer/lcc.js
+msgid "Speculative philosophy"
+msgstr "思辨哲学"
+
+#: LibraryExplorer/lcc.js
+msgid "Aesthetics"
+msgstr "美学"
+
+#: LibraryExplorer/lcc.js
+msgid "Religions. Mythology. Rationalism"
+msgstr "宗教、神话学、理性主义"
+
+#: LibraryExplorer/lcc.js
+msgid "Islam. Bahaism. Theosophy, etc."
+msgstr "伊斯兰教、巴哈伊教、通神论等"
+
+#: LibraryExplorer/lcc.js
+msgid "Buddhism"
+msgstr "佛教"
+
+#: LibraryExplorer/lcc.js
+msgid "Doctrinal theology"
+msgstr "教义神学"
+
+#: LibraryExplorer/lcc.js
+msgid "Practical Theology"
+msgstr "实践神学"
+
+#: LibraryExplorer/lcc.js
+msgid "Christian Denominations"
+msgstr "基督教教派"
+
+#: LibraryExplorer/lcc.js
+msgid "Auxiliary Sciences of History"
+msgstr "历史学辅助学科"
+
+#: LibraryExplorer/lcc.js
+msgid "History of Civilization"
+msgstr "文明史"
+
+#: LibraryExplorer/lcc.js
+msgid "Archaeology"
+msgstr "考古学"
+
+#: LibraryExplorer/lcc.js
+msgid "Diplomatics. Archives. Seals"
+msgstr "公文书学；档案；印章"
+
+#: LibraryExplorer/lcc.js
+msgid "Technical Chronology. Calendar"
+msgstr "历法学；历法"
+
+#: LibraryExplorer/lcc.js
+msgid "Numismatics"
+msgstr "钱币学"
+
+#: LibraryExplorer/lcc.js
+msgid "Inscriptions. Epigraphy"
+msgstr "铭文；金石学"
+
+#: LibraryExplorer/lcc.js
+msgid "Heraldry"
+msgstr "纹章学"
+
+#: LibraryExplorer/lcc.js
+msgid "Genealogy"
+msgstr "家谱学"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Biography"
+msgstr "传记"
+
+#: LibraryExplorer/lcc.js
+msgid "World History and History of Europe, Asia, Africa, Australia, New Zealand, etc."
+msgstr "世界历史及欧洲、亚洲、非洲、澳大利亚、新西兰等历史"
+
+#: LibraryExplorer/lcc.js
+msgid "History (General)"
+msgstr "历史（总类）"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Great Britain"
+msgstr "英国"
+
+#: LibraryExplorer/lcc.js
+msgid "Central Europe"
+msgstr "中欧"
+
+#: LibraryExplorer/lcc.js
+msgid "Austria – Liechtenstein – Hungary – Czechoslovakia"
+msgstr "奥地利－列支敦士登－匈牙利－捷克斯洛伐克"
+
+#: LibraryExplorer/lcc.js
+msgid "France – Andorra – Monaco"
+msgstr "法国－安道尔－摩纳哥"
+
+#: LibraryExplorer/lcc.js
+msgid "Germany"
+msgstr "德国"
+
+#: LibraryExplorer/lcc.js
+msgid "Greco-Roman World"
+msgstr "希腊罗马世界"
+
+#: LibraryExplorer/lcc.js
+msgid "Greece"
+msgstr "希腊"
+
+#: LibraryExplorer/lcc.js
+msgid "Italy – Malta"
+msgstr "意大利－马耳他"
+
+#: LibraryExplorer/lcc.js
+msgid "Low Countries – Benelux Countries"
+msgstr "低地国家－比荷卢国家"
+
+#: LibraryExplorer/lcc.js
+msgid "Netherlands (Holland)"
+msgstr "荷兰"
+
+#: LibraryExplorer/lcc.js
+msgid "Eastern Europe (General)"
+msgstr "东欧（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Russia. Soviet Union. Former Soviet Republics – Poland"
+msgstr "俄罗斯、苏联、原苏联加盟共和国－波兰"
+
+#: LibraryExplorer/lcc.js
+msgid "Northern Europe. Scandinavia"
+msgstr "北欧；斯堪的纳维亚"
+
+#: LibraryExplorer/lcc.js
+msgid "Spain – Portugal"
+msgstr "西班牙－葡萄牙"
+
+#: LibraryExplorer/lcc.js
+msgid "Switzerland"
+msgstr "瑞士"
+
+#: LibraryExplorer/lcc.js
+msgid "Balkan Peninsula"
+msgstr "巴尔干半岛"
+
+#: LibraryExplorer/lcc.js
+msgid "Asia"
+msgstr "亚洲"
+
+#: LibraryExplorer/lcc.js
+msgid "Africa"
+msgstr "非洲"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceania (South Seas)"
+msgstr "大洋洲（南海诸岛）"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanies"
+msgstr "罗姆人"
+
+#: LibraryExplorer/lcc.js
+msgid "History of America"
+msgstr "美洲历史"
+
+#: LibraryExplorer/lcc.js
+msgid "E does not have any subclasses"
+msgstr "E 类没有任何子类"
+
+#: LibraryExplorer/lcc.js
+msgid "Local History of the Americas"
+msgstr "美洲地方史"
+
+#: LibraryExplorer/lcc.js
+msgid "F does not have any official subclasses"
+msgstr "F 类没有任何官方子类"
+
+#: LibraryExplorer/lcc.js
+msgid "Canadian History (Unofficial)"
+msgstr "加拿大历史（非官方）"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography, Anthropology, Recreation"
+msgstr "地理学、人类学、娱乐"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography (General). Atlases. Maps"
+msgstr "地理学（总类）；地图集；地图"
+
+#: LibraryExplorer/lcc.js
+msgid "Mathematical geography. Cartography"
+msgstr "数理地理学；制图学"
+
+#: LibraryExplorer/lcc.js
+msgid "Physical geography"
+msgstr "自然地理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceanography"
+msgstr "海洋学"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental Sciences"
+msgstr "环境科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Human ecology. Anthropogeography"
+msgstr "人类生态学；人文地理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Anthropology"
+msgstr "人类学"
+
+#: LibraryExplorer/lcc.js
+msgid "Manners and customs (General)"
+msgstr "礼仪与习俗（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Recreation. Leisure"
+msgstr "娱乐；休闲"
+
+#: LibraryExplorer/lcc.js
+msgid "Social Sciences"
+msgstr "社会科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Social sciences (General)"
+msgstr "社会科学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic theory. Demography"
+msgstr "经济理论；人口学"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic history and conditions"
+msgstr "经济史与经济状况"
+
+#: LibraryExplorer/lcc.js
+msgid "Industries. Land use. Labor"
+msgstr "产业；土地利用；劳动"
+
+#: LibraryExplorer/lcc.js
+msgid "Transportation and communications"
+msgstr "交通运输与通信"
+
+#: LibraryExplorer/lcc.js
+msgid "Commerce"
+msgstr "商业"
+
+#: LibraryExplorer/lcc.js
+msgid "Finance"
+msgstr "金融"
+
+#: LibraryExplorer/lcc.js
+msgid "Sociology (General)"
+msgstr "社会学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Social history and conditions. Social problems. Social reform"
+msgstr "社会史与社会状况；社会问题；社会改革"
+
+#: LibraryExplorer/lcc.js
+msgid "The family. Marriage, Women and Sexuality"
+msgstr "家庭；婚姻、妇女与性"
+
+#: LibraryExplorer/lcc.js
+msgid "Societies: secret, benevolent, etc."
+msgstr "社团：秘密社团、慈善团体等"
+
+#: LibraryExplorer/lcc.js
+msgid "Communities. Classes. Races"
+msgstr "社区；阶级；种族"
+
+#: LibraryExplorer/lcc.js
+msgid "Social pathology. Social and public welfare. Criminology"
+msgstr "社会病理学；社会与公共福利；犯罪学"
+
+#: LibraryExplorer/lcc.js
+msgid "Socialism. Communism. Anarchism"
+msgstr "社会主义；共产主义；无政府主义"
+
+#: LibraryExplorer/lcc.js
+msgid "Political Science"
+msgstr "政治学"
+
+#: LibraryExplorer/lcc.js
+msgid "General legislative and executive papers"
+msgstr "综合性立法与行政文件"
+
+#: LibraryExplorer/lcc.js
+msgid "Political science (General)"
+msgstr "政治学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Political theory"
+msgstr "政治理论"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration"
+msgstr "政治制度与公共行政"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (North America)"
+msgstr "政治制度与公共行政（北美洲）"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (United States)"
+msgstr "政治制度与公共行政（美国）"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Canada, Latin America, etc.)"
+msgstr "政治制度与公共行政（加拿大、拉丁美洲等）"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Europe)"
+msgstr "政治制度与公共行政（欧洲）"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Asia, Africa, Australia, Pacific Area, etc.)"
+msgstr "政治制度与公共行政（亚洲、非洲、澳大利亚、太平洋地区等）"
+
+#: LibraryExplorer/lcc.js
+msgid "Local government. Municipal government"
+msgstr "地方政府；市政府"
+
+#: LibraryExplorer/lcc.js
+msgid "Colonies and colonization. Emigration and immigration. International migration"
+msgstr "殖民地与殖民；移民与移入；国际迁徙"
+
+#: LibraryExplorer/lcc.js
+msgid "International law, see JZ and KZ (obsolete)"
+msgstr "国际法，参见 JZ 与 KZ（已废弃）"
+
+#: LibraryExplorer/lcc.js
+msgid "Law in general. Comparative and uniform law. Jurisprudence"
+msgstr "法律总论；比较法与统一法；法理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Religious law in general. Comparative religious law. Jurisprudence"
+msgstr "宗教法总论；比较宗教法；法理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Jewish law"
+msgstr "犹太法"
+
+#: LibraryExplorer/lcc.js
+msgid "Islamic law"
+msgstr "伊斯兰法"
+
+#: LibraryExplorer/lcc.js
+msgid "History of canon law"
+msgstr "教会法史"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern churches"
+msgstr "东方教会教会法"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern Rite Churches in Communion with the Holy See of Rome"
+msgstr "与罗马教廷共融的东仪天主教会教会法"
+
+#: LibraryExplorer/lcc.js
+msgid "Law of the Roman Catholic Church. The Holy See"
+msgstr "罗马天主教会法；教廷"
+
+#: LibraryExplorer/lcc.js
+msgid "KD/KDK - United Kingdom and Ireland"
+msgstr "KD/KDK - 英国与爱尔兰"
+
+#: LibraryExplorer/lcc.js
+msgid "America. North America"
+msgstr "美洲；北美洲"
+
+#: LibraryExplorer/lcc.js
+msgid "Latin America – Mexico and Central America – West Indies. Caribbean area"
+msgstr "拉丁美洲－墨西哥与中美洲－西印度群岛；加勒比地区"
+
+#: LibraryExplorer/lcc.js
+msgid "South America"
+msgstr "南美洲"
+
+#: LibraryExplorer/lcc.js
+msgid "KJ-KKZ – Europe"
+msgstr "KJ-KKZ - 欧洲"
+
+#: LibraryExplorer/lcc.js
+msgid "KL-KWX – Asia and Eurasia, Africa, Pacific Area, and Antarctica"
+msgstr "KL-KWX - 亚洲与欧亚大陆、非洲、太平洋地区及南极洲"
+
+#: LibraryExplorer/lcc.js
+msgid "KU/KUQ – Law of Australia and New Zealand"
+msgstr "KU/KUQ - 澳大利亚与新西兰法律"
+
+#: LibraryExplorer/lcc.js
+msgid "Education (General)"
+msgstr "教育学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "History of education"
+msgstr "教育史"
+
+#: LibraryExplorer/lcc.js
+msgid "Theory and practice of education"
+msgstr "教育理论与实践"
+
+#: LibraryExplorer/lcc.js
+msgid "Special aspects of education"
+msgstr "教育特殊方面"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – United States"
+msgstr "个别院校－美国"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – America (except United States)"
+msgstr "个别院校－美洲（美国除外）"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Europe"
+msgstr "个别院校－欧洲"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Asia, Africa, Indian Ocean islands, Australia, New Zealand, Pacific islands"
+msgstr "个别院校－亚洲、非洲、印度洋岛屿、澳大利亚、新西兰、太平洋岛屿"
+
+#: LibraryExplorer/lcc.js
+msgid "College and school magazines and papers"
+msgstr "大学与学校刊物及报纸"
+
+#: LibraryExplorer/lcc.js
+msgid "Student fraternities and societies, United States"
+msgstr "美国学生联谊会与社团"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Textbooks"
+msgstr "教科书"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature on music"
+msgstr "音乐文献"
+
+#: LibraryExplorer/lcc.js
+msgid "Instruction and study"
+msgstr "教学与研究"
+
+#: LibraryExplorer/lcc.js
+msgid "Fine Arts"
+msgstr "美术"
+
+#: LibraryExplorer/lcc.js
+msgid "Visual arts"
+msgstr "视觉艺术"
+
+#: LibraryExplorer/lcc.js
+msgid "Sculpture"
+msgstr "雕塑"
+
+#: LibraryExplorer/lcc.js
+msgid "Drawing. Design. Illustration"
+msgstr "素描；设计；插图"
+
+#: LibraryExplorer/lcc.js
+msgid "Print media"
+msgstr "印刷媒介"
+
+#: LibraryExplorer/lcc.js
+msgid "Arts in general"
+msgstr "艺术总论"
+
+#: LibraryExplorer/lcc.js
+msgid "Language and Literature"
+msgstr "语言与文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Philology. Linguistics"
+msgstr "语文学；语言学"
+
+#: LibraryExplorer/lcc.js
+msgid "Greek language and literature. Latin language and literature"
+msgstr "希腊语与希腊文学；拉丁语与拉丁文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Modern languages. Celtic languages and literature"
+msgstr "现代语言；凯尔特语与凯尔特文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanic languages"
+msgstr "罗曼语"
+
+#: LibraryExplorer/lcc.js
+msgid "Germanic languages. Scandinavian languages"
+msgstr "日耳曼语；斯堪的纳维亚语"
+
+#: LibraryExplorer/lcc.js
+msgid "English language"
+msgstr "英语"
+
+#: LibraryExplorer/lcc.js
+msgid "West Germanic languages"
+msgstr "西日耳曼语"
+
+#: LibraryExplorer/lcc.js
+msgid "Slavic languages and literatures. Baltic languages. Albanian language"
+msgstr "斯拉夫语与斯拉夫文学；波罗的语；阿尔巴尼亚语"
+
+#: LibraryExplorer/lcc.js
+msgid "Uralic languages. Basque language"
+msgstr "乌拉尔语；巴斯克语"
+
+#: LibraryExplorer/lcc.js
+msgid "Oriental languages and literatures"
+msgstr "东方语言与文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Indo-Iranian languages and literatures"
+msgstr "印度－伊朗语与文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Languages and literatures of Eastern Asia, Africa, Oceania"
+msgstr "东亚、非洲、大洋洲语言与文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Hyperborean, Native American, and artificial languages"
+msgstr "极北语言、美洲原住民语言与人造语言"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature (General)"
+msgstr "文学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "French literature – Italian literature – Spanish literature – Portuguese literature"
+msgstr "法国文学－意大利文学－西班牙文学－葡萄牙文学"
+
+#: LibraryExplorer/lcc.js
+msgid "English literature"
+msgstr "英国文学"
+
+#: LibraryExplorer/lcc.js
+msgid "American literature"
+msgstr "美国文学"
+
+#: LibraryExplorer/lcc.js
+msgid "German literature – Dutch literature – Flemish literature since 1830 – Afrikaans literature -Scandinavian literature – Old Norse literature: Old Icelandic and Old Norwegian – Modern Icelandic literature – Faroese literature – Danish literature – Norwegian literature – Swedish literature"
+msgstr "德国文学－荷兰文学－1830年以来的佛兰芒文学－南非荷兰语文学－斯堪的纳维亚文学－古诺斯语文学：古冰岛语与古挪威语－现代冰岛语文学－法罗语文学－丹麦文学－挪威文学－瑞典文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Fiction and juvenile belles lettres"
+msgstr "小说与儿童纯文学"
+
+#: LibraryExplorer/lcc.js
+msgid "Science (General)"
+msgstr "科学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Geology"
+msgstr "地质学"
+
+#: LibraryExplorer/lcc.js
+msgid "Natural history – Biology"
+msgstr "自然史－生物学"
+
+#: LibraryExplorer/lcc.js
+msgid "Botany"
+msgstr "植物学"
+
+#: LibraryExplorer/lcc.js
+msgid "Zoology"
+msgstr "动物学"
+
+#: LibraryExplorer/lcc.js
+msgid "Human anatomy"
+msgstr "人体解剖学"
+
+#: LibraryExplorer/lcc.js
+msgid "Physiology"
+msgstr "生理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Microbiology"
+msgstr "微生物学"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Medicine"
+msgstr "医学"
+
+#: LibraryExplorer/lcc.js
+msgid "Medicine (General)"
+msgstr "医学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Public aspects of medicine"
+msgstr "医学的公共方面"
+
+#: LibraryExplorer/lcc.js
+msgid "Pathology"
+msgstr "病理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Internal medicine"
+msgstr "内科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Surgery"
+msgstr "外科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Ophthalmology"
+msgstr "眼科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Otorhinolaryngology"
+msgstr "耳鼻喉科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Gynecology and Obstetrics"
+msgstr "妇科学与产科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Pediatrics"
+msgstr "儿科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Dentistry"
+msgstr "牙科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Dermatology"
+msgstr "皮肤病学"
+
+#: LibraryExplorer/lcc.js
+msgid "Therapeutics. Pharmacology"
+msgstr "治疗学；药理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Pharmacy and materia medica"
+msgstr "药学与药物学"
+
+#: LibraryExplorer/lcc.js
+msgid "Nursing"
+msgstr "护理学"
+
+#: LibraryExplorer/lcc.js
+msgid "Botanic, Thomsonian, and Eclectic medicine"
+msgstr "植物医学、汤姆森医学与折衷医学"
+
+#: LibraryExplorer/lcc.js
+msgid "Homeopathy"
+msgstr "顺势疗法"
+
+#: LibraryExplorer/lcc.js
+msgid "Other systems of medicine"
+msgstr "其他医学体系"
+
+#: LibraryExplorer/lcc.js
+msgid "Agriculture (General)"
+msgstr "农业（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Horticulture. Plant propagation. Plant breeding"
+msgstr "园艺学；植物繁殖；植物育种"
+
+#: LibraryExplorer/lcc.js
+msgid "Forestry. Arboriculture. Silviculture"
+msgstr "林学；树木栽培；造林学"
+
+#: LibraryExplorer/lcc.js
+msgid "Animal husbandry. Animal science"
+msgstr "畜牧业；动物科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Aquaculture. Fisheries. Angling"
+msgstr "水产养殖；渔业；垂钓"
+
+#: LibraryExplorer/lcc.js
+msgid "Hunting"
+msgstr "狩猎"
+
+#: LibraryExplorer/lcc.js
+msgid "Technology (General)"
+msgstr "技术（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Engineering Civil engineering (General)."
+msgstr "工程学；土木工程（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Hydraulic engineering. Ocean engineering"
+msgstr "水利工程；海洋工程"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental technology. Sanitary engineering"
+msgstr "环境技术；卫生工程"
+
+#: LibraryExplorer/lcc.js
+msgid "Highway engineering. Roads and pavements"
+msgstr "公路工程；道路与路面"
+
+#: LibraryExplorer/lcc.js
+msgid "Railroad engineering and operation"
+msgstr "铁路工程与运营"
+
+#: LibraryExplorer/lcc.js
+msgid "Bridges"
+msgstr "桥梁"
+
+#: LibraryExplorer/lcc.js
+msgid "Building construction"
+msgstr "建筑施工"
+
+#: LibraryExplorer/lcc.js
+msgid "Mechanical engineering and machinery"
+msgstr "机械工程与机械"
+
+#: LibraryExplorer/lcc.js
+msgid "Electrical engineering. Electronics. Nuclear engineering"
+msgstr "电气工程；电子学；核工程"
+
+#: LibraryExplorer/lcc.js
+msgid "Motor vehicles. Aeronautics. Astronautics"
+msgstr "机动车辆；航空学；航天学"
+
+#: LibraryExplorer/lcc.js
+msgid "Mining engineering. Metallurgy"
+msgstr "采矿工程；冶金学"
+
+#: LibraryExplorer/lcc.js
+msgid "Chemical technology"
+msgstr "化学工艺学"
+
+#: LibraryExplorer/lcc.js
+msgid "Photography"
+msgstr "摄影"
+
+#: LibraryExplorer/lcc.js
+msgid "Manufacturing engineering. Mass production"
+msgstr "制造工程；批量生产"
+
+#: LibraryExplorer/lcc.js
+msgid "Handicrafts. Arts and crafts"
+msgstr "手工艺；工艺美术"
+
+#: LibraryExplorer/lcc.js
+msgid "Home economics"
+msgstr "家政学"
+
+#: LibraryExplorer/lcc.js
+msgid "Military Science"
+msgstr "军事科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Military science (General)"
+msgstr "军事科学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Armies: Organization, distribution, military situation"
+msgstr "陆军：编制、部署、军事态势"
+
+#: LibraryExplorer/lcc.js
+msgid "Military administration"
+msgstr "军事行政"
+
+#: LibraryExplorer/lcc.js
+msgid "Military maintenance and transportation"
+msgstr "军事维护与运输"
+
+#: LibraryExplorer/lcc.js
+msgid "Infantry"
+msgstr "步兵"
+
+#: LibraryExplorer/lcc.js
+msgid "Cavalry. Armor"
+msgstr "骑兵；装甲兵"
+
+#: LibraryExplorer/lcc.js
+msgid "Artillery"
+msgstr "炮兵"
+
+#: LibraryExplorer/lcc.js
+msgid "Military engineering. Air forces"
+msgstr "军事工程；空军"
+
+#: LibraryExplorer/lcc.js
+msgid "Other military services"
+msgstr "其他军事勤务"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval Science"
+msgstr "海军科学"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval science (General)"
+msgstr "海军科学（总类）"
+
+#: LibraryExplorer/lcc.js
+msgid "Navies: Organization, distribution, naval situation"
+msgstr "海军：编制、部署、海上态势"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval administration"
+msgstr "海军行政"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval maintenance"
+msgstr "海军维护"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval seamen"
+msgstr "海军水兵"
+
+#: LibraryExplorer/lcc.js
+msgid "Marines"
+msgstr "海军陆战队"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval ordnance"
+msgstr "海军军械"
+
+#: LibraryExplorer/lcc.js
+msgid "Minor services of navies"
+msgstr "海军辅助勤务"
+
+#: LibraryExplorer/lcc.js
+msgid "Navigation. Merchant marine"
+msgstr "航海；商船"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval architecture. Shipbuilding. Marine engineering"
+msgstr "造船学；造船；船舶工程"
+
+#: LibraryExplorer/lcc.js
+msgid "Bibliography, Library Science"
+msgstr "目录学、图书馆学"
+
+#: LibraryExplorer/lcc.js
+msgid "Books (General). Writing. Paleography. Book industries and trade. Libraries. Bibliography"
+msgstr "图书（总类）；写作；古文字学；图书产业与贸易；图书馆；目录学"
+
+#: LibraryExplorer/lcc.js
+msgid "Information resources/materials"
+msgstr "信息资源/资料"
 
 #: LibraryExplorer/components/BookRoom.vue
 msgid "Go up"
@@ -9823,6 +14605,11 @@ msgstr "来自一本书的精彩摘录"
 msgid "Delete snippet"
 msgstr "删除摘录"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "此作品 %(count)s 个版本中的一个"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "确认"
@@ -9918,6 +14705,49 @@ msgstr "要将所选账户标记为受信任吗？它们将从此队列中移除
 #, python-format
 msgid "%(count)s selected"
 msgstr "已选择 %(count)s 个"
+
+#: autocomplete-items.js
+msgid "Select this language"
+msgstr "选择此语言"
+
+#: autocomplete-items.js
+msgid "Select this subject"
+msgstr "选择此主题"
+
+#: autocomplete-items.js
+msgid "Add a new author"
+msgstr "添加新作者"
+
+#: autocomplete-items.js
+msgid "Add a new series"
+msgstr "添加新系列"
+
+#: autocomplete-items.js
+msgid "Create a new record for"
+msgstr "创建一份新的记录，用于"
+
+#: autocomplete-items.js
+msgid "Select this work"
+msgstr "选择此作品"
+
+#: autocomplete-items.js
+msgid "Select this author"
+msgstr "选择此作者"
+
+#: autocomplete-items.js
+#, python-format
+msgid "Subjects: %(subjects)s"
+msgstr "主题：%(subjects)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "No books associated with %(name)s"
+msgstr "没有与 %(name)s 相关的图书"
+
+#: autocomplete-items.js
+#, python-format
+msgid "titled <i>%(topwork)s</i>"
+msgstr "题为 <i>%(topwork)s</i>"
 
 #: autocomplete.js
 #, python-format
@@ -10036,6 +14866,10 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "请从建议中选择一个系列，或选择\"为此创建一份新的记录\"来添加。"
 
 #: edit.js
+msgid "-- Move to a new work"
+msgstr "-- 转移到新的作品"
+
+#: edit.js
 msgid "Please choose a book from the suggestions."
 msgstr "请从建议中选择一本书。"
 
@@ -10149,6 +14983,15 @@ msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "合并%(count)s位作者"
 
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "您是等候名单上的<strong>下一个</strong>"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "在这个有着%(wlsize)d位等候者的等候名单中，您排在第<strong>#%(spot)d</strong>位。"
+
 #: publishing_history.js
 #, python-format
 msgid "Published in %(year)s"
@@ -10158,6 +15001,12 @@ msgstr "出版于 %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "出版于 %(first)s 至 %(last)s 之间。"
+
+#: readinglog_stats.js
+#, python-format
+msgid "%(count)s work excluded due to missing data"
+msgid_plural "%(count)s works excluded due to missing data"
+msgstr[0] "由于数据缺失，排除了 %(count)s 部作品"
 
 #: series-enumerate.js
 #, python-format
@@ -10590,11 +15439,6 @@ msgid "Readable"
 msgstr "可阅读"
 
 #: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "可用 %(language)s 阅读"
-
-#: search-modal/constants.js
 msgid "Recent searches"
 msgstr "最近搜索"
 
@@ -10657,10 +15501,6 @@ msgstr "德语"
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Spanish"
 msgstr "西班牙语"
-
-#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
-msgid "Portuguese"
-msgstr "葡萄牙语"
 
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Italian"
@@ -10729,6 +15569,10 @@ msgstr "评分更新失败"
 #: stats/index.js
 msgid "<span class=\"login-counts\">0</span> patrons have logged in at least once over the past 30 days."
 msgstr "<span class=\"login-counts\">0</span>位读者在过去30天内至少登录过一次。"
+
+#: openlibrary/accounts/model.py
+msgid "Qualifying for Print Disability Special Access"
+msgstr "符合印刷障碍特殊访问资格"
 
 #: openlibrary/contribute/feed.py
 msgid "Edited this book"
@@ -11822,6 +16666,14 @@ msgstr "此电子邮件已存在Internet Archive账户"
 msgid "Forgot Your Email?"
 msgstr "忘记您的电子邮箱？"
 
+#: openlibrary/fastapi/account.py
+msgid "Sign Up to Open Library"
+msgstr "注册开放图使馆账号"
+
+#: openlibrary/fastapi/account.py
+msgid "Verification email sent"
+msgstr "已发送验证邮件"
+
 #: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "条形码扫描器 (Beta)"
@@ -12201,10 +17053,6 @@ msgstr "儿童"
 msgid "Thrillers"
 msgstr "惊悚小说"
 
-#: openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Textbooks"
-msgstr "教科书"
-
 #: openlibrary/plugins/openlibrary/code.py
 #, python-format
 msgid "Re-queued %(count)d failed item."
@@ -12272,6 +17120,10 @@ msgstr "乌克兰语"
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Marathi"
 msgstr "马拉地语"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Nepali"
+msgstr "尼泊尔语"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Assamese"
@@ -12510,11 +17362,6 @@ msgstr "已更新的清单"
 msgid "Lists Created"
 msgstr "已创建的列表"
 
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "欢迎回来，%(name)s"
-
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
 msgstr "艺术"
@@ -12540,40 +17387,12 @@ msgid "Children"
 msgstr "儿童"
 
 #: openlibrary/plugins/openlibrary/home.py
-msgid "Medicine"
-msgstr "医学"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Religion"
-msgstr "宗教"
-
-#: openlibrary/plugins/openlibrary/home.py
 msgid "Mystery and Detective Stories"
 msgstr "推理与侦探故事"
 
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Plays"
 msgstr "戏剧"
-
-#: openlibrary/plugins/openlibrary/home.py
-msgid "Music"
-msgstr "音乐"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Science"
-msgstr "科学"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Biography"
-msgstr "传记"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Philosophy"
-msgstr "哲学"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Psychology"
-msgstr "心理学"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Poetry"
@@ -12610,14 +17429,6 @@ msgstr "绘本"
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Humor"
 msgstr "幽默"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "United States"
-msgstr "美国"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Great Britain"
-msgstr "英国"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "World War II"
@@ -13220,6 +18031,17 @@ msgstr "最新的"
 #: openlibrary/plugins/worksearch/sort_menu.py
 msgid "Work Title (beta: Librarian only)"
 msgstr "作品标题（测试版：仅限馆员）"
+
+#: openlibrary/tests/core/test_i18n.py
+msgid "book"
+msgid_plural "books"
+msgstr[0] "书"
+
+#: openlibrary/tests/core/test_i18n.py
+#, python-format
+msgid "one book"
+msgid_plural "%(n)d books"
+msgstr[0] "%(n)d 本书"
 
 #: openlibrary/views/loanstats.py
 msgid "Changes people, not bots, saved to editions and works, from the Tasks page or anywhere else."
@@ -15505,4 +20327,22 @@ msgstr[0] "<b>%(count)s</b> 人提供了帮助"
 
 #~ msgid "Not found."
 #~ msgstr "未找到。"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "搜索solr耗时%(count)s秒"
+
+#~ msgid "1 edition"
+#~ msgstr "1 个版本"
+
+#~ msgid "editions"
+#~ msgstr "个版本"
+
+#~ msgid "Book %s"
+#~ msgstr "图书 %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "第%(position)s本书"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "推荐理由：大约 %(count)s 位读者将其加入书架。"
 
