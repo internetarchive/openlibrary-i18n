@@ -270,7 +270,7 @@ msgstr "Diff sa %s"
 msgid "Revision %d"
 msgstr "Rebisyon %d"
 
-#: books/check.html covers/book_cover.html diff.html jsdef/LazyWorkPreview.html
+#: books/check.html covers/book_cover.html diff.html
 msgid "by"
 msgstr "ni"
 
@@ -542,16 +542,16 @@ msgstr "password:"
 msgid "Log in to use your free Open Library card to borrow digital books from the nonprofit Internet Archive"
 msgstr "Mag-log in upang gamitin ang iyong libreng Open Library card upang manghiram ng mga digital na libro mula sa nonprofit na Internet Archive."
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "OR"
 msgstr "O"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 #, python-format
 msgid "You are already logged into Open Library as %(user)s."
 msgstr "Ikaw ay naka-log in na sa Open Library bilang %(user)s."
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "If you'd like to create a new, different Open Library account, you'll need to <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">log out</a> and start the signup process afresh."
 msgstr "Kung nais mong lumikha ng isang bagong, ibang Open Library account, kailangan mong <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">mag-log out</a> at simulan muli ang proseso ng pag-signup."
 
@@ -575,7 +575,7 @@ msgstr "Password"
 msgid "Forgot your Password?"
 msgstr "Nakalimutan mo ang iyong Password?"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "Toggle Password Visibility"
 msgstr "I-toggle ang Visibility ng Password"
 
@@ -874,7 +874,7 @@ msgstr "Mababasa Lamang"
 msgid "Filter by availability"
 msgstr "I-filter ayon sa availability"
 
-#: LibraryExplorer/components/LibraryToolbar.vue openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue LibraryExplorer/ddc.js openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
 msgid "Language"
 msgstr "Wika"
 
@@ -934,8 +934,8 @@ msgstr "Mga Aklat"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Ang paghahanap sa solr ay tumagal ng %(count)s segundo"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Ang paghahanap sa %(engine)s ay tumagal ng %(count)s segundo"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -973,7 +973,7 @@ msgstr "Mga Boluntaryo"
 msgid "Department:"
 msgstr "Kagawaran:"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Communications"
 msgstr "Komunikasyon"
 
@@ -981,7 +981,7 @@ msgstr "Komunikasyon"
 msgid "Design"
 msgstr "Disenyo"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Engineering"
 msgstr "Inhenyeriya"
 
@@ -997,59 +997,55 @@ msgstr "Taon:"
 msgid "If you volunteer with Open Library and would like to be listed as part of the team, then complete the <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library team information form</a>."
 msgstr "Kung ikaw ay magboboluntaryo sa Open Library at nais maging bahagi ng koponan, kumpletuhin ang <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">form ng impormasyon nOpen Library team</a>."
 
-#: account/create.html
-msgid "Sign Up to Open Library"
-msgstr "Mag-sign Up sa Open Library"
-
-#: account/create.html shell/header.html.jinja
-msgid "Sign Up"
-msgstr "Mag-sign Up"
-
-#: account/create.html
-msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
-msgstr "Kunin ang iyong libreng Open Library card at manghiram ng digital na libro mula sa nonprofit na Internet Archive"
-
-#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
+#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html.jinja librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
 msgid "Loading..."
 msgstr "Naglo-load..."
 
-#: account/create.html merge/authors.html
+#: account/create.html.jinja merge/authors.html
 msgid "Success!"
 msgstr "Tagumpay!"
 
-#: account/create.html
+#: account/create.html.jinja shell/header.html.jinja
+msgid "Sign Up"
+msgstr "Mag-sign Up"
+
+#: account/create.html.jinja
+msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
+msgstr "Kunin ang iyong libreng Open Library card at manghiram ng digital na libro mula sa nonprofit na Internet Archive"
+
+#: account/create.html.jinja
 msgid "Your URL"
 msgstr "Iyong URL"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "screenname"
 msgstr "pangalan ng screen"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to receive news, announcements, and resources from the <a href=\"https://archive.org/\">Internet Archive</a>, the non-profit that runs Open Library."
 msgstr "Gusto kong makatanggap ng balita, anunsyo, at mga mapagkukunang mula sa <a href=\"https://archive.org/\">Internet Archive</a>, ang non-profit na namamahala sa Open Library."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to apply* for <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">special print disability access</a> through a qualifying program."
 msgstr "Gusto kong mag-apply* para sa <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">espesyal na access para sa may kapansanan sa pagbabasa ng print</a> sa pamamagitan ng isang kwalipikadong programa."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Select qualifying program"
 msgstr "Piliin ang kwalipikadong programa"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "* Please use the email address associated with this qualifying program. You will receive an email after activation with next steps."
 msgstr "* Mangyaring gamitin ang email address na nakaugnay sa kwalipikadong programang ito. Makakatanggap ka ng email pagkatapos ng activation na may mga susunod na hakbang."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Sign Up with Email"
 msgstr "Mag-sign Up gamit ang Email"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "By signing up, you agree to the Internet Archive's <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>."
 msgstr "Sa pag-sign up, sumasang-ayon ka sa <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Mga Tuntunin ng Serbisyo</a> ng Internet Archive."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Already have an account? <a href=\"/account/login\">Log in</a>"
 msgstr "May account ka na? <a href=\"/account/login\">Mag-log in</a>"
 
@@ -1103,7 +1099,7 @@ msgstr "I-download ang kopya ng iyong %(link_start)smga star rating%(link_end)s.
 msgid "There is nothing to see here yet."
 msgstr "Walang nakikita rito sa ngayon."
 
-#: account/ia_thirdparty_logins.html
+#: account/ia_thirdparty_logins.html.jinja
 msgid "Sign in with a third-party account"
 msgstr "Mag-sign in gamit ang third-party na account"
 
@@ -1761,21 +1757,17 @@ msgstr "Menu ng mga libro"
 msgid "Menu"
 msgstr "Menu"
 
-#: account/verify.html
-msgid "Verification email sent"
-msgstr "Nakalagay na ang email para sa Beripikasyon"
-
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "Hi, %(user)s"
 msgstr "Kamusta, %(user)s"
 
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "We’ve sent an email to %(email)s containing a link to verify your account. Click/tap on the link to finish creating your Internet Archive account."
 msgstr "Nagpadala kami ng email sa %(email)s na naglalaman ng link para beripikahin ang iyong account. I-click/tap ang link upang tapusin ang paglikha ng iyong Internet Archive account."
 
-#: account/verify.html
+#: account/verify.html.jinja
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "Pagkatapos, bumalik sa Open Library at humanap ng mga magagandang aklat!"
 
@@ -2834,7 +2826,7 @@ msgstr "Pangalan:"
 msgid "view profile"
 msgstr "tingnan ang profile"
 
-#: admin/people/view.html
+#: LibraryExplorer/ddc.js admin/people/view.html
 msgid "Change"
 msgstr "Baguhin"
 
@@ -2912,7 +2904,7 @@ msgstr "Maghanap ng May-akda"
 msgid "about %(subjects)s"
 msgstr "tungkol sa %(subjects)s"
 
-#: authors/index.html.jinja search/authors.html.jinja
+#: authors/index.html.jinja autocomplete-items.js search/authors.html.jinja
 #, python-format
 msgid "including <i>%(topwork)s</i>"
 msgstr "kasama ang <i>%(topwork)s</i>"
@@ -3188,7 +3180,7 @@ msgstr "Gamitin ang <b><i>Pamagat: Subtitle</i></b> upang magdagdag ng subtitle.
 msgid "Required field"
 msgstr "Kinakailangang field"
 
-#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja
+#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Author"
 msgstr "May-akda"
 
@@ -3282,14 +3274,6 @@ msgid "Add this book now"
 msgstr "Idagdag ang librong ito ngayon"
 
 #: books/author-autocomplete.html
-msgid "Add a new author"
-msgstr "Magdagdag ng bagong may-akda"
-
-#: books/author-autocomplete.html books/series-autocomplete.html
-msgid "Create a new record for"
-msgstr "Lumikha ng bagong tala para sa"
-
-#: books/author-autocomplete.html
 msgid "Remove this author"
 msgstr "Tanggalin ang may-akdang ito"
 
@@ -3318,7 +3302,7 @@ msgstr "Pakisuyong kumpletuhin ang reCAPTCHA sa itaas bago pumili ng libro."
 msgid "Select this book"
 msgstr "Pumili ng librong ito"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja autocomplete-items.js books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3530,7 +3514,7 @@ msgstr "Alam mo ba ang anumang mga identifier para sa trabahong ito?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Ang mga identifier na ito ay nalalapat sa lahat ng edisyon ng trabahong ito, halimbawa ang mga identifier ng wikidata. Para sa mga espesyal na identifier para sa edisyon, tulad ng ISBN o LCCN, pumunta sa tab ng edisyon."
 
-#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja autocomplete-items.js books/edition-sort.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Pabalat ng: %(title)s"
@@ -3556,10 +3540,6 @@ msgid "translated by %(translator)s"
 msgstr "isinalin ni %(translator)s"
 
 #: books/series-autocomplete.html
-msgid "Add a new series"
-msgstr "Magdagdag ng bagong serye"
-
-#: books/series-autocomplete.html
 msgid "Series name"
 msgstr "Pangalan ng serye"
 
@@ -3574,10 +3554,6 @@ msgstr "Tanggalin ang seryeng ito"
 #: books/series-autocomplete.html
 msgid "Add another series?"
 msgstr "Magdagdag ng isa pang serye?"
-
-#: books/edit/about.html
-msgid "Select this subject"
-msgstr "Pumili ng paksang ito"
 
 #: books/edit/about.html
 msgid "How would you describe this book?"
@@ -3640,20 +3616,12 @@ msgid "For example: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subj
 msgstr "Halimbawa: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subjects/time:the_middle_ages\">Ang Gitnang Panahon</a>, <a href=\"/subjects/time:1810-1890\">1810-1890</a></i>"
 
 #: books/edit/edition.html
-msgid "Select this language"
-msgstr "Pumili ng wikang ito"
-
-#: books/edit/edition.html
 msgid "Remove this language"
 msgstr "Tanggalin ang wikang ito"
 
 #: books/edit/edition.html
 msgid "Remove this work"
 msgstr "Tanggalin ang trabahong ito"
-
-#: books/edit/edition.html edit.js
-msgid "-- Move to a new work"
-msgstr "-- Ilipat sa isang bagong trabaho"
 
 #: books/edit/edition.html
 msgid "This Edition"
@@ -4824,7 +4792,7 @@ msgstr "Petsa ng pagsisimula"
 msgid "The project runs from the start of its start date through the end of its end date, UTC. A future start date schedules it; no start date makes it a draft. Either takes a live project off the Tasks page."
 msgstr "Tumatakbo ang proyekto mula sa simula ng petsa ng pagsisimula hanggang sa katapusan ng petsa ng pagtatapos nito, UTC. Ang petsa ng pagsisimula na nasa hinaharap ay nag-iiskedyul dito; walang petsa ng pagsisimula ay gumagawa nitong draft. Alinman sa dalawa ay aalisin ang isang live na proyekto mula sa Tasks page."
 
-#: contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+#: LibraryExplorer/ddc.js contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "History"
 msgstr "Kasaysayan"
 
@@ -4901,10 +4869,6 @@ msgstr "Magdagdag ng Larawan ng Pabalat"
 msgid "Saved!"
 msgstr "Nai-save!"
 
-#: email/account/pd_request.html
-msgid "Qualifying for Print Disability Special Access"
-msgstr "Pagkuwalipika para sa Espesyal na Access ng Print Disability"
-
 #: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "Sundan"
@@ -4921,23 +4885,23 @@ msgstr "Ibang mga genre"
 msgid "Suggested by the subjects"
 msgstr "Iminungkahi ng mga paksa"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "Tungkol sa Proyekto"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Ang Open Library ay isang bukas at maaring i-edit na katalogo ng aklatan, nais na magkaroon ng isang web page para sa bawat aklat na nailathala."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Higit pa"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Tulad ng Wikipedia, maaari kang makapag-ambag ng bagong impormasyon o mga pagwawasto sa katalogo. Maaari kang mag-browse ayon sa <a href=\"/subjects\">mga paksa</a>, <a href=\"/authors\">mga may-akda</a> o <a href=\"/lists\">mga listahan</a> na nilikha ng mga miyembro. Kung mahilig ka sa mga aklat, Bakit hindi ka tumulong sa pagtatayo ng aklatan?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Pinakabagong Mga Post sa Blog"
 
@@ -4974,10 +4938,6 @@ msgstr "Pinakamataas ang rating"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Ayusin ayon sa"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Maligayang pagdating sa Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5074,6 +5034,11 @@ msgid "Your shelves"
 msgstr "Mga istante mo"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Maligayang pagbabalik, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Maligayang pagbabalik"
 
@@ -5081,73 +5046,69 @@ msgstr "Maligayang pagbabalik"
 msgid "Loading your books"
 msgstr "Nilo-load ang mga libro mo"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Maligayang pagdating sa Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Magbasa ng Libreng Mga Aklat ng Aklatan Online"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Milyon-milyong aklat ang magagamit sa pamamagitan ng Controlled Digital Lending"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Mag-set ng Taunang Layunin sa Pagbasa"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Alamin kung paano mag-set ng taunang layunin sa pagbasa at subaybayan ang iyong mga binasa"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Itala ang iyong Paboritong Mga Aklat"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Ayusin ang iyong mga Aklat gamit ang Mga Listahan at ang Reading Log"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Subukan ang virtual Library Explorer"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Digital na mga istante na nakasaystema tulad ng isang pisikal na aklatan"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Subukan ang Fulltext Search"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Hanapin ang mga tumutugmang resulta sa loob ng teksto ng milyon-milyong aklat"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Maging boluntaryo sa Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Tuklasin ang mga pagkakataon upang mapabuti ang aklatan"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Ipadala sa amin ang iyong feedback"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Makakatulong ang iyong feedback na mapabuti ang mga card na ito"
 
-#: jsdef/LazyWorkPreview.html
-msgid "Select this work"
-msgstr "Piliin ang gawaing ito"
-
-#: jsdef/LazyWorkPreview.html
-msgid "1 edition"
-msgstr "1 edisyon"
-
-#: jsdef/LazyWorkPreview.html
-msgid "editions"
-msgstr "mga edisyon"
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Hindi available sa ngayon ang bilang ng mga akda sa bawat wika."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -5460,7 +5421,7 @@ msgstr "Kam recent na Gawain"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "ni <a href=\"%(key)s\">Ikaw</a>"
 
-#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja autocomplete-items.js lists/preview.html.jinja lit/OlBookCover.js readinglog_stats.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "ni %(name)s"
@@ -6049,7 +6010,7 @@ msgstr "Lahat ng field"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: search/advancedsearch.html.jinja
+#: search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Subject"
 msgstr "Paksa"
 
@@ -6969,7 +6930,7 @@ msgstr "Wala nang ibang gawa sa pahinang ito. %(link_start)sBumalik sa pahina 1%
 msgid "Places"
 msgstr "Mga Lugar"
 
-#: Profile.html type/author/view.html
+#: LibraryExplorer/ddc.js Profile.html type/author/view.html
 msgid "Time"
 msgstr "Oras"
 
@@ -7061,11 +7022,6 @@ msgstr "Isang edisyon ng"
 #, python-format
 msgid "First published in %s"
 msgstr "Unang nailathala noong %s"
-
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Aklat %s"
 
 #: type/edition/view.html type/work/view.html
 #, python-format
@@ -7373,6 +7329,15 @@ msgstr "Tingnan ang listahan sa Open Library."
 msgid "Remove this item?"
 msgstr "Alisin ang item na ito?"
 
+#. Label under a list item saying it is a work, meaning a book or other creative work (not one edition of it). Not "job" or "labour".
+#: type/list/view_body.html
+msgid "Work"
+msgstr "Akda"
+
+#: type/list/view_body.html type/work/editions_datatable.html
+msgid "Edition"
+msgstr "Edisyon"
+
 #: type/list/view_body.html
 #, python-format
 msgid "Edited <span>%(date)s</span>"
@@ -7455,7 +7420,7 @@ msgstr "Komunidad"
 msgid "Collection"
 msgstr "Koleksyon"
 
-#: contribute.js openlibrary/contribute/initiatives.py type/page/view.html
+#: autocomplete-items.js contribute.js openlibrary/contribute/initiatives.py type/page/view.html
 #, python-format
 msgid "%(count)s book"
 msgid_plural "%(count)s books"
@@ -7667,7 +7632,7 @@ msgstr "Walang mga edit. Sa ngayon."
 msgid "Members:"
 msgstr "Mga Miyembro:"
 
-#: SearchResultsWork.html.jinja type/work/editions.html
+#: SearchResultsWork.html.jinja readinglog_stats.js type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Una nailimbag noong %(year)s"
@@ -7700,10 +7665,6 @@ msgstr "Tingnan ang lahat ng %(count)d edisyon?"
 #: type/work/editions_datatable.html
 msgid "Search:"
 msgstr "Maghanap:"
-
-#: type/work/editions_datatable.html
-msgid "Edition"
-msgstr "Edisyon"
 
 #: search-modal/constants.js type/work/editions_datatable.html
 msgid "Availability"
@@ -7867,7 +7828,7 @@ msgstr "Kaugnay na mga Aklat"
 msgid "Go to next section"
 msgstr "Pumunta sa susunod na bahagi"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Mag-e-expire"
 
@@ -7895,15 +7856,6 @@ msgstr "Hiram mula sa Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Tagapagpahiwatig ng Pag-load"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Ikaw ay <strong>susunod</strong> sa listahan ng naghihintay"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Ikaw ay <strong>#%(spot)d</strong> sa %(wlsize)d sa listahan ng naghihintay."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -8011,11 +7963,6 @@ msgid "added to"
 msgstr "idinagdag sa"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Aklat %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Ipakita ang higit pa"
 
@@ -8035,6 +7982,31 @@ msgstr "Ito ay nakikita lamang ng mga librarian."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Pamagat ng Akda"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Nababasa sa %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s ng %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s ng %(total)s sa %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s sa %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8251,24 +8223,6 @@ msgid "Buy this book"
 msgstr "Bumili ng aklat na ito"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "isa sa %(count)s na edisyon ng akdang ito"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "Bakit ang aklat na ito: nasa humigit-kumulang %(count)s na shelf ng mga mambabasa."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Pumunta sa pahina ng aklat"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Pumunta sa pahina ng pag-edit"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Katatapos lang ma-save"
 
@@ -8281,6 +8235,10 @@ msgstr "Naidagdag ang %(field)s: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "Naidagdag ang %(field)s"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Pumunta sa pahina ng aklat"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8360,6 +8318,10 @@ msgstr "Kung talagang pareho ang ISBN ng edisyong ito, i-save ulit."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Tingnan ang scan"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Pumunta sa pahina ng pag-edit"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -8644,6 +8606,4826 @@ msgstr "Di-wastong tagatukoy"
 #: IdentifiersInput/utils/utils.js
 msgid "That ID already exists for an identifier."
 msgstr "Umiiral na ang ID na iyon para sa isang tagatukoy."
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, information & general works"
+msgstr "Agham pang-kompyuter, impormasyon at pangkalahatang mga akda"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, knowledge & systems"
+msgstr "Agham pang-kompyuter, kaalaman at mga sistema"
+
+#: LibraryExplorer/ddc.js
+msgid "Knowledge"
+msgstr "Kaalaman"
+
+#: LibraryExplorer/ddc.js
+msgid "The book (writing, libraries, and book-related topics)"
+msgstr "Ang aklat (pagsulat, mga aklatan, at mga paksang may kaugnayan sa aklat)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems"
+msgstr "Mga Sistema"
+
+#: LibraryExplorer/ddc.js
+msgid "Data processing & computer science"
+msgstr "Pagproseso ng datos at agham pang-kompyuter"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer programming, programs & data"
+msgstr "Pagprograma sa kompyuter, mga programa at datos"
+
+#: LibraryExplorer/ddc.js
+msgid "Special computer methods"
+msgstr "Mga espesyal na pamamaraan sa kompyuter"
+
+#: LibraryExplorer/ddc.js
+msgid "009 [Unassigned]"
+msgstr "009 [Hindi Itinalaga]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies"
+msgstr "Mga Bibliograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliography"
+msgstr "Bibliograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of individuals"
+msgstr "Mga bibliograpiya ng mga indibidwal"
+
+#: LibraryExplorer/ddc.js
+msgid "[Unassigned]"
+msgstr "[Hindi Itinalaga]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of anonymous & pseudonymous works"
+msgstr "Mga bibliograpiya ng mga anonymo at pseudonymong akda"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works from specific places"
+msgstr "Mga bibliograpiya ng mga akda mula sa tiyak na mga lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works on specific subjects"
+msgstr "Mga bibliograpiya ng mga akda tungkol sa tiyak na mga paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "General subject catalogs"
+msgstr "Pangkalahatang mga katalogo ng paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "Catalogs arranged by author, date, etc."
+msgstr "Mga katalogong inayos ayon sa may-akda, petsa, atbp."
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionary catalogs"
+msgstr "Mga katalogong diksyunaryo"
+
+#: LibraryExplorer/ddc.js
+msgid "Library & information sciences"
+msgstr "Aklatan at agham ng impormasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Library relationships (with archives, information centers, etc.)"
+msgstr "Mga relasyon ng aklatan (sa mga archive, sentro ng impormasyon, atbp.)"
+
+#: LibraryExplorer/ddc.js
+msgid "Administration of physical plant"
+msgstr "Pangangasiwa ng pisikal na pasilidad"
+
+#: LibraryExplorer/ddc.js
+msgid "Personnel management"
+msgstr "Pamamahala ng tauhan"
+
+#: LibraryExplorer/ddc.js
+msgid "Library operations"
+msgstr "Mga operasyon ng aklatan"
+
+#: LibraryExplorer/ddc.js
+msgid "Libraries for specific subjects"
+msgstr "Mga aklatan para sa tiyak na mga paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "General libraries"
+msgstr "Pangkalahatang mga aklatan"
+
+#: LibraryExplorer/ddc.js
+msgid "Reading & use of other information media"
+msgstr "Pagbabasa at paggamit ng iba pang midyang pang-impormasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias & books of facts"
+msgstr "Mga ensiklopedya at aklat ng mga katotohanan"
+
+#: LibraryExplorer/ddc.js
+msgid "General encyclopedic works"
+msgstr "Pangkalahatang mga akdang ensiklopediko"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in American English"
+msgstr "Mga ensiklopedya sa American English"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in English"
+msgstr "Mga ensiklopedya sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other Germanic languages"
+msgstr "Mga ensiklopedya sa iba pang wikang Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in French, Occitan, and Catalan"
+msgstr "Mga ensiklopedya sa Pranses, Occitan, at Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Italian, Romanian, and related languages"
+msgstr "Mga ensiklopedya sa Italyano, Rumano, at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Spanish & Portuguese"
+msgstr "Mga ensiklopedya sa Espanyol at Portuges"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Slavic languages"
+msgstr "Mga ensiklopedya sa mga wikang Slaviko"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Scandinavian languages"
+msgstr "Mga ensiklopedya sa mga wikang Iskandinabyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other languages"
+msgstr "Mga ensiklopedya sa iba pang wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned (formerly Biographies)"
+msgstr "Hindi itinalaga (dating Mga Talambuhay)"
+
+#: LibraryExplorer/ddc.js
+msgid "Magazines, journals & serials"
+msgstr "Mga magasin, journal, at serye"
+
+#: LibraryExplorer/ddc.js
+msgid "General serial publications"
+msgstr "Pangkalahatang mga publikasyong serye"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in American English"
+msgstr "Mga serye sa American English"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in English"
+msgstr "Mga serye sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other Germanic languages"
+msgstr "Mga serye sa iba pang wikang Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in French, Occitan, and Catalan"
+msgstr "Mga serye sa Pranses, Occitan, at Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Italian, Romanian, and related languages"
+msgstr "Mga serye sa Italyano, Rumano, at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Spanish & Portuguese"
+msgstr "Mga serye sa Espanyol at Portuges"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Slavic languages"
+msgstr "Mga serye sa mga wikang Slaviko"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Scandinavian languages"
+msgstr "Mga serye sa mga wikang Iskandinabyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other languages"
+msgstr "Mga serye sa iba pang wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations, organizations & museums"
+msgstr "Mga asosasyon, organisasyon, at museo"
+
+#: LibraryExplorer/ddc.js
+msgid "General organizations & museum science"
+msgstr "Pangkalahatang mga organisasyon at agham ng museo"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in North America"
+msgstr "Mga organisasyon sa Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in British Isles; in England"
+msgstr "Mga organisasyon sa Mga Pulo ng Britanya; sa Inglatera"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in central Europe; in Germany"
+msgstr "Mga organisasyon sa gitnang Europa; sa Alemanya"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in France & Monaco"
+msgstr "Mga organisasyon sa Pransya at Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Italy & adjacent islands"
+msgstr "Mga organisasyon sa Italya at mga karatig-isla"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Iberian peninsula & adjacent islands"
+msgstr "Mga organisasyon sa Tangway ng Iberia at mga karatig-isla"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in eastern Europe; in Russia"
+msgstr "Mga organisasyon sa silangang Europa; sa Rusya"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in other geographic areas"
+msgstr "Mga organisasyon sa iba pang heograpikong lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Museum science"
+msgstr "Agham ng museo"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism & publishing"
+msgstr "Media ng balita, pamamahayag, at paglalathala"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism, and publishing"
+msgstr "Media ng balita, pamamahayag, at paglalathala"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in North America"
+msgstr "Mga pahayagan sa Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in British Isles; in England"
+msgstr "Mga pahayagan sa Mga Pulo ng Britanya; sa Inglatera"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in central Europe; in Germany"
+msgstr "Mga pahayagan sa gitnang Europa; sa Alemanya"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in France & Monaco"
+msgstr "Mga pahayagan sa Pransya at Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Italy & adjacent islands"
+msgstr "Mga pahayagan sa Italya at mga karatig-isla"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Iberian peninsula & adjacent islands"
+msgstr "Mga pahayagan sa Tangway ng Iberia at mga karatig-isla"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in eastern Europe; in Russia"
+msgstr "Mga pahayagan sa silangang Europa; sa Rusya"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Scandinavia"
+msgstr "Mga pahayagan sa Eskandinabya"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in other geographic areas"
+msgstr "Mga pahayagan sa iba pang heograpikong lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Quotations"
+msgstr "Mga Sipi"
+
+#: LibraryExplorer/ddc.js
+msgid "General collections"
+msgstr "Pangkalahatang mga koleksyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in American English"
+msgstr "Mga koleksyon sa American English"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in English"
+msgstr "Mga koleksyon sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other Germanic languages"
+msgstr "Mga koleksyon sa iba pang wikang Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in French, Occitan, Catalan"
+msgstr "Mga koleksyon sa Pranses, Occitan, Catalan"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Italian, Romanian, & related languages"
+msgstr "Mga koleksyon sa Italyano, Rumano, at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Spanish & Portuguese"
+msgstr "Mga koleksyon sa Espanyol at Portuges"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Slavic languages"
+msgstr "Mga koleksyon sa mga wikang Slaviko"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Scandinavian languages"
+msgstr "Mga koleksyon sa mga wikang Iskandinabyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other languages"
+msgstr "Mga koleksyon sa iba pang wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts & rare books"
+msgstr "Mga manuskrito at mga bihirang aklat"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts and rare books"
+msgstr "Mga manuskrito at mga bihirang aklat"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts"
+msgstr "Mga Manuskrito"
+
+#: LibraryExplorer/ddc.js
+msgid "Block books"
+msgstr "Mga Block Book"
+
+#: LibraryExplorer/ddc.js
+msgid "Incunabula"
+msgstr "Incunabula"
+
+#: LibraryExplorer/ddc.js
+msgid "Printed books"
+msgstr "Mga nakalimbag na aklat"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for bindings"
+msgstr "Mga aklat na kilala dahil sa binding"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for illustrations"
+msgstr "Mga aklat na kilala dahil sa mga ilustrasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for ownership or origin"
+msgstr "Mga aklat na kilala dahil sa pagmamay-ari o pinagmulan"
+
+#: LibraryExplorer/ddc.js
+msgid "Prohibited works, forgeries, and hoaxes"
+msgstr "Mga ipinagbabawal na akda, mga pekeng akda, at mga panloloko"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for format"
+msgstr "Mga aklat na kilala dahil sa format"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & psychology"
+msgstr "Pilosopiya at sikolohiya"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Philosophy"
+msgstr "Pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Theory of philosophy"
+msgstr "Teorya ng pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany"
+msgstr "Miselanya"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries & encyclopedias"
+msgstr "Mga diksyunaryo at ensiklopedya"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications"
+msgstr "Mga publikasyong serye"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management"
+msgstr "Mga organisasyon at pamamahala"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of philosophy"
+msgstr "Edukasyon, pananaliksik, at mga kaugnay na paksa ng pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Groups of people"
+msgstr "Mga grupo ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "History & collected biography"
+msgstr "Kasaysayan at mga koleksyon ng talambuhay"
+
+#: LibraryExplorer/ddc.js
+msgid "Metaphysics"
+msgstr "Metapisika"
+
+#: LibraryExplorer/ddc.js
+msgid "Ontology"
+msgstr "Ontolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Methodology"
+msgstr "Hindi na ginagamit—dating Metodolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Cosmology (Philosophy of nature)"
+msgstr "Kosmolohiya (Pilosopiya ng kalikasan)"
+
+#: LibraryExplorer/ddc.js
+msgid "Space"
+msgstr "Espasyo"
+
+#: LibraryExplorer/ddc.js
+msgid "Structure"
+msgstr "Istruktura"
+
+#: LibraryExplorer/ddc.js
+msgid "Force and energy"
+msgstr "Puwersa at enerhiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Number and quantity"
+msgstr "Bilang at dami"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology"
+msgstr "Epistemolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology, causation, and humankind"
+msgstr "Epistemolohiya, kausasyon, at sangkatauhan"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology (Theory of knowledge)"
+msgstr "Epistemolohiya (Teorya ng kaalaman)"
+
+#: LibraryExplorer/ddc.js
+msgid "Causation"
+msgstr "Kausasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Determinism and indeterminism"
+msgstr "Determinismo at indeterminismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Teleology"
+msgstr "Teleolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Infinity"
+msgstr "Hindi na ginagamit—dating Kawalang-hanggan"
+
+#: LibraryExplorer/ddc.js
+msgid "The self"
+msgstr "Ang sarili"
+
+#: LibraryExplorer/ddc.js
+msgid "The unconscious & the subconscious"
+msgstr "Ang walang-malay at ang subkonsyente"
+
+#: LibraryExplorer/ddc.js
+msgid "Humankind"
+msgstr "Sangkatauhan"
+
+#: LibraryExplorer/ddc.js
+msgid "Origin & destiny of individual souls"
+msgstr "Pinagmulan at kapalaran ng mga indibidwal na kaluluwa"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychology & occultism"
+msgstr "Parasikolohiya at okultismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychological and occult methods for achieving well-being, happiness, success"
+msgstr "Mga pamamaraang parasikolohikal at okultiko para sa pagkamit ng kagalingan, kaligayahan, at tagumpay"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental derangements"
+msgstr "Hindi na ginagamit—dating Mga Kaguluhan sa Pag-iisip"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in parapsychology & occultism"
+msgstr "Mga tiyak na paksa sa parasikolohiya at okultismo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mesmerism & Clairvoyance"
+msgstr "Hindi na ginagamit—dating Mesmerismo at Clairvoyance"
+
+#: LibraryExplorer/ddc.js
+msgid "Dreams & mysteries"
+msgstr "Mga panaginip at hiwaga"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental characteristics"
+msgstr "Hindi na ginagamit—dating Mga Katangiang Pangkaisipan"
+
+#: LibraryExplorer/ddc.js
+msgid "Divinatory graphology"
+msgstr "Grapolohiyang pang-hula"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiognomy"
+msgstr "Pisyognomiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Phrenology"
+msgstr "Prenolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical schools of thought"
+msgstr "Mga paaralan ng pag-iisip sa pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific philosophical schools and viewpoints"
+msgstr "Mga tiyak na paaralan at pananaw sa pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Idealism & related systems & doctrines"
+msgstr "Idealismo at mga kaugnay na sistema at doktrina"
+
+#: LibraryExplorer/ddc.js
+msgid "Critical philosophy"
+msgstr "Kritikal na pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Bergsonism & intuitionism"
+msgstr "Bergsonismo at intuwisyonismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Humanism & related systems & doctrines"
+msgstr "Humanismo at mga kaugnay na sistema at doktrina"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensationalism"
+msgstr "Sensasyonalismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Naturalism & related systems & doctrines"
+msgstr "Naturalismo at mga kaugnay na sistema at doktrina"
+
+#: LibraryExplorer/ddc.js
+msgid "Pantheism & related systems & doctrines"
+msgstr "Panteismo at mga kaugnay na sistema at doktrina"
+
+#: LibraryExplorer/ddc.js
+msgid "Dogmatism, eclecticism, liberalism, syncretism, & traditionalism"
+msgstr "Dogmatismo, eklektisismo, liberalismo, sinkretismo, at tradisyonalismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Other philosophical systems & doctrines"
+msgstr "Iba pang sistema at doktrinang pilosopikal"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Psychology"
+msgstr "Sikolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Intellect"
+msgstr "Hindi na ginagamit—dating Intelekto"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensory perception, movement, emotions, & physiological drives"
+msgstr "Pandamang persepsyon, galaw, emosyon, at mga pisyolohikal na udyok"
+
+#: LibraryExplorer/ddc.js
+msgid "Conscious mental processes & intelligence"
+msgstr "Malay na mga prosesong pangkaisipan at talino"
+
+#: LibraryExplorer/ddc.js
+msgid "Subconscious & altered states & processes"
+msgstr "Subkonsyente at mga binagong kalagayan at proseso"
+
+#: LibraryExplorer/ddc.js
+msgid "Differential & developmental psychology"
+msgstr "Sikolohiyang diperensyal at pangkaunlaran"
+
+#: LibraryExplorer/ddc.js
+msgid "Comparative psychology"
+msgstr "Sikolohiyang paghahambing"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Emotions"
+msgstr "Hindi na ginagamit—dating Mga Emosyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied psychology"
+msgstr "Aplikadong sikolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Will"
+msgstr "Hindi na ginagamit—dating Kalooban"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical logic"
+msgstr "Lohikang pilosopikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Induction"
+msgstr "Indukyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Deduction"
+msgstr "Dedukyon"
+
+#: LibraryExplorer/ddc.js
+msgid "164 Not assigned or no longer used"
+msgstr "164 Hindi itinalaga o hindi na ginagamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Fallacies & sources of error"
+msgstr "Mga palsong argumento at pinagmulan ng pagkakamali"
+
+#: LibraryExplorer/ddc.js
+msgid "Syllogisms"
+msgstr "Mga Silohismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Hypotheses"
+msgstr "Mga Hipotesis"
+
+#: LibraryExplorer/ddc.js
+msgid "Argument & persuasion"
+msgstr "Argumento at panghihikayat"
+
+#: LibraryExplorer/ddc.js
+msgid "Analogy"
+msgstr "Analohiya"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Ethics"
+msgstr "Etika"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics (Moral philosophy)"
+msgstr "Etika (Moral na pilosopiya)"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethical systems"
+msgstr "Mga sistemang etikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Political ethics"
+msgstr "Etikang pampulitika"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of family relationships"
+msgstr "Etika ng mga relasyon sa pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "Occupational ethics"
+msgstr "Etikang pangtrabaho"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of recreation, leisure, public performances, communication"
+msgstr "Etika ng libangan, oras-pahinga, pampublikong pagtatanghal, at komunikasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of sex & reproduction"
+msgstr "Etika ng sex at reproduksyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of social relations"
+msgstr "Etika ng mga relasyong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of consumption"
+msgstr "Etika ng pagkonsumo"
+
+#: LibraryExplorer/ddc.js
+msgid "Other ethical norms"
+msgstr "Iba pang pamantayang etikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, & Eastern philosophy"
+msgstr "Sinaunang, medieval, at Silanganing pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, eastern philosophy"
+msgstr "Sinaunang, medieval, silanganing pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Eastern philosophy"
+msgstr "Silanganing pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Pre-Socratic Greek philosophies"
+msgstr "Mga pilosopiyang Griyego bago si Socrates"
+
+#: LibraryExplorer/ddc.js
+msgid "Sophistic, Socratic, related Greek philosophies"
+msgstr "Sophistiko, Sokratiko, at mga kaugnay na pilosopiyang Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Platonic philosophy"
+msgstr "Pilosopiyang Platoniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Aristotelian philosophy"
+msgstr "Pilosopiyang Aristoteliko"
+
+#: LibraryExplorer/ddc.js
+msgid "Skeptic & Neoplatonic philosophies"
+msgstr "Mga pilosopiyang Skeptiko at Neoplatoniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Epicurean philosophy"
+msgstr "Pilosopiyang Epikureano"
+
+#: LibraryExplorer/ddc.js
+msgid "Stoic philosophy"
+msgstr "Pilosopiyang Stoiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Medieval Western philosophy"
+msgstr "Pilosopiyang Kanluranin sa Medyebal"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western philosophy (19th-century, 20th-century)"
+msgstr "Makabagong Pilosopiyang Kanluranin (ika-19 na siglo, ika-20 na siglo)"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western & other noneastern philosophy"
+msgstr "Makabagong Kanluranin at iba pang hindi-Silanganing pilosopiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the United States and Canada"
+msgstr "Pilosopiya ng Estados Unidos at Canada"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the British Isles"
+msgstr "Pilosopiya ng Mga Pulo ng Britanya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Germany and Austria"
+msgstr "Pilosopiya ng Alemanya at Austria"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of France"
+msgstr "Pilosopiya ng Pransya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Italy"
+msgstr "Pilosopiya ng Italya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Spain and Portugal"
+msgstr "Pilosopiya ng Espanya at Portugal"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Russia"
+msgstr "Pilosopiya ng Rusya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Scandinavia & Finland"
+msgstr "Pilosopiya ng Eskandinabya at Finland"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy in other geographic areas"
+msgstr "Pilosopiya sa iba pang heograpikong lugar"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Religion"
+msgstr "Relihiyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious mythology, general classes of religion, interreligious relations and attitudes, social theology"
+msgstr "Relihiyosong mitolohiya, pangkalahatang uri ng relihiyon, interrelihiyosong relasyon at saloobin, at panlipunang teolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrines"
+msgstr "Mga Doktrina"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship and other practices"
+msgstr "Pampublikong pagsamba at iba pang kaugalian"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious experience, life, practice"
+msgstr "Karanasang relihiyoso, buhay, at kaugalian"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious ethics"
+msgstr "Etikang relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "Leaders and organization"
+msgstr "Mga pinuno at organisasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions and religious education"
+msgstr "Mga misyon at edukasyong relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "Sources"
+msgstr "Mga Pinagmulan"
+
+#: LibraryExplorer/ddc.js
+msgid "Sects and reform movements"
+msgstr "Mga sekta at kilusang reporma"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of religion"
+msgstr "Pilosopiya at teorya ng relihiyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Concepts of God"
+msgstr "Mga konsepto ng Diyos"
+
+#: LibraryExplorer/ddc.js
+msgid "Existence, ways of knowing God, attributes of God"
+msgstr "Pag-iral, mga paraan ng pagkakilala sa Diyos, mga katangian ng Diyos"
+
+#: LibraryExplorer/ddc.js
+msgid "Creation"
+msgstr "Paglikha"
+
+#: LibraryExplorer/ddc.js
+msgid "Theodicy"
+msgstr "Teodisiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Science & religion"
+msgstr "Agham at relihiyon"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Evil"
+msgstr "Hindi na ginagamit—dating Kasamaan"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prayer"
+msgstr "Hindi na ginagamit—dating Panalangin"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Analogies"
+msgstr "Hindi na ginagamit—dating Mga Analohiya"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "The Bible"
+msgstr "Ang Bibliya"
+
+#: LibraryExplorer/ddc.js
+msgid "Bible"
+msgstr "Bibliya"
+
+#: LibraryExplorer/ddc.js
+msgid "Old Testament (Tanakh)"
+msgstr "Lumang Tipan (Tanakh)"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical books of Old Testament"
+msgstr "Mga makasaysayang aklat ng Lumang Tipan"
+
+#: LibraryExplorer/ddc.js
+msgid "Poetic books of Old Testament"
+msgstr "Mga patulang aklat ng Lumang Tipan"
+
+#: LibraryExplorer/ddc.js
+msgid "Prophetic books of Old Testament"
+msgstr "Mga makapropetang aklat ng Lumang Tipan"
+
+#: LibraryExplorer/ddc.js
+msgid "New Testament"
+msgstr "Bagong Tipan"
+
+#: LibraryExplorer/ddc.js
+msgid "Gospels & Acts"
+msgstr "Mga Ebanghelyo at Gawa"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistles"
+msgstr "Mga Sulat"
+
+#: LibraryExplorer/ddc.js
+msgid "Revelation (Apocalypse)"
+msgstr "Pahayag (Apocalypse)"
+
+#: LibraryExplorer/ddc.js
+msgid "Apocrypha, pseudepigrapha, & intertestamental works"
+msgstr "Apokripa, pseudepigrapa, at mga akdang intertestamental"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Christianity"
+msgstr "Kristiyanismo"
+
+#: LibraryExplorer/ddc.js
+msgid "God"
+msgstr "Diyos"
+
+#: LibraryExplorer/ddc.js
+msgid "Jesus Christ & his family"
+msgstr "Si Hesukristo at ang kanyang pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "Salvation & grace"
+msgstr "Kaligtasan at biyaya"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual beings"
+msgstr "Mga espiritwal na nilalang"
+
+#: LibraryExplorer/ddc.js
+msgid "Eschatology"
+msgstr "Eskatolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Future state"
+msgstr "Hindi na ginagamit—dating Kinabukasang Kalagayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Creeds, confessions of faith, covenants, & catechisms"
+msgstr "Mga Kredo, pagpapahayag ng pananampalataya, tipan, at katesismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Apologetics & polemics"
+msgstr "Apolohetika at polemika"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian practice & observance"
+msgstr "Kristiyanong gawain at pagdiriwang"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian moral and devotional theology"
+msgstr "Moral at debosyonal na teolohiyang Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian ethics"
+msgstr "Etikang Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Devotional literature"
+msgstr "Panitikang debosyonal"
+
+#: LibraryExplorer/ddc.js
+msgid "Evangelistic writings for individuals and families"
+msgstr "Mga akdang ebanghelistiko para sa mga indibidwal at pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious fiction"
+msgstr "Hindi na ginagamit—dating Katha na Relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Hymnology"
+msgstr "Hindi na ginagamit—dating Himnolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Use of art in Christianity"
+msgstr "Paggamit ng sining sa Kristiyanismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Church furnishings & related articles"
+msgstr "Mga kagamitan sa simbahan at mga kaugnay na bagay"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian experience, practice, life"
+msgstr "Karanasan, gawain, at buhay na Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian observances in family life"
+msgstr "Mga Kristiyanong pagdiriwang sa buhay-pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian orders & local church"
+msgstr "Mga orden ng Kristiyano at lokal na simbahan"
+
+#: LibraryExplorer/ddc.js
+msgid "Local Christian church and Christian religious orders"
+msgstr "Lokal na simbahang Kristiyano at mga ordeng relihiyosong Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Preaching (Homiletics)"
+msgstr "Pangangaral (Homiletika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Texts of sermons"
+msgstr "Mga teksto ng sermon"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral office and work (Pastoral theology)"
+msgstr "Tungkulin at gawaing pastoral (Teolohiyang pastoral)"
+
+#: LibraryExplorer/ddc.js
+msgid "Parish administration"
+msgstr "Pangangasiwa ng parokya"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations & orders"
+msgstr "Mga kongregasyon at orden na relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious societies"
+msgstr "Hindi na ginagamit—dating Mga Samahang Relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial schools, libraries, etc."
+msgstr "Hindi na ginagamit—dating Mga Paaralan, Aklatan, atbp. ng Parokya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial medicine"
+msgstr "Hindi na ginagamit—dating Medisina ng Parokya"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral care of families, of specific groups of people"
+msgstr "Pangangalagang pastoral ng mga pamilya, ng tiyak na mga grupo ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "Social & ecclesiastical theology"
+msgstr "Panlipunan at eklesiastikal na teolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian social and ecclesiastical theology"
+msgstr "Panlipunan at eklesiastikal na teolohiyang Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Social theology and interreligious relations and attitudes"
+msgstr "Panlipunang teolohiya at interrelihiyosong relasyon at saloobin"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecclesiology"
+msgstr "Eklesyolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Days, times, places of religious observance"
+msgstr "Mga araw, oras, at lugar ng pagdiriwang na relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship"
+msgstr "Pampublikong pagsamba"
+
+#: LibraryExplorer/ddc.js
+msgid "Sacraments, other rites & acts"
+msgstr "Mga sakramento, iba pang ritwal at gawain"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions"
+msgstr "Mga Misyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations for religious work"
+msgstr "Mga asosasyon para sa gawaing relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious education"
+msgstr "Edukasyong relihiyoso"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual renewal"
+msgstr "Espiritwal na pagbabago"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity"
+msgstr "Kasaysayan ng Kristiyanismo"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography of Christianity"
+msgstr "Kasaysayan, heograpikong pagtalakay, at talambuhay ng Kristiyanismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations and orders in church history"
+msgstr "Mga kongregasyon at orden na relihiyoso sa kasaysayan ng simbahan"
+
+#: LibraryExplorer/ddc.js
+msgid "Persecutions in church history"
+msgstr "Mga pag-uusig sa kasaysayan ng simbahan"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrinal controversies and heresies in general church history"
+msgstr "Mga kontrobersyang doktrinal at erehiya sa pangkalahatang kasaysayan ng simbahan"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Europe"
+msgstr "Kristiyanismo sa Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Asia"
+msgstr "Kristiyanismo sa Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Africa"
+msgstr "Kristiyanismo sa Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in North America"
+msgstr "Kristiyanismo sa Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in South America"
+msgstr "Kristiyanismo sa Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity in other areas"
+msgstr "Kasaysayan ng Kristiyanismo sa iba pang lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian denominations"
+msgstr "Mga denominasyong Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Denominations and sects of Christian church"
+msgstr "Mga denominasyon at sekta ng simbahang Kristiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Early church & Eastern churches"
+msgstr "Unang simbahan at mga simbahang Silangan"
+
+#: LibraryExplorer/ddc.js
+msgid "Roman Catholic Church"
+msgstr "Simbahang Romano Katoliko"
+
+#: LibraryExplorer/ddc.js
+msgid "Anglican churches"
+msgstr "Mga simbahang Anglikano"
+
+#: LibraryExplorer/ddc.js
+msgid "Protestant denominations of Continental origin & related body"
+msgstr "Mga denominasyong Protestante na may pinagmulang Kontinental at kaugnay na grupo"
+
+#: LibraryExplorer/ddc.js
+msgid "Presbyterian churches, Reformed churches centered in America, Congregational churches"
+msgstr "Mga simbahang Presbyterian, mga simbahang Repormado na nakasentro sa Amerika, mga simbahang Congregational"
+
+#: LibraryExplorer/ddc.js
+msgid "Baptist, Restoration Movement, Adventist churches"
+msgstr "Mga simbahang Baptist, Kilusang Restorasyon, at Adventist"
+
+#: LibraryExplorer/ddc.js
+msgid "Methodist churches; churches related to Methodism"
+msgstr "Mga simbahang Methodist; mga simbahang may kaugnayan sa Methodism"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Unitarian"
+msgstr "Hindi na ginagamit—dating Unitaryo"
+
+#: LibraryExplorer/ddc.js
+msgid "Other denominations & sects"
+msgstr "Iba pang denominasyon at sekta"
+
+#: LibraryExplorer/ddc.js
+msgid "Other religions"
+msgstr "Iba pang relihiyon"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Comparative religion"
+msgstr "Hindi na ginagamit—dating Paghahambing na Relihiyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical religion (Greek & Roman religion)"
+msgstr "Klasikal na relihiyon (relihiyong Griyego at Romano)"
+
+#: LibraryExplorer/ddc.js
+msgid "Germanic religion"
+msgstr "Relihiyong Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions of Indic origin"
+msgstr "Mga relihiyong may pinagmulang Indiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Zoroastrianism (Mazdaism, Parseeism)"
+msgstr "Zoroastrianismo (Mazdaismo, Parseeismo)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Judaism"
+msgstr "Hudaismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Islam, Bábism & Bahá'í Faith"
+msgstr "Islam, Babismo, at Pananampalatayang Bahá'í"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mormonism"
+msgstr "Hindi na ginagamit—dating Mormonismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions not provided for elsewhere"
+msgstr "Mga relihiyong hindi saklaw sa ibang lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences"
+msgstr "Mga agham panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences, sociology & anthropology"
+msgstr "Mga agham panlipunan, sosyolohiya, at antropolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Sociology & anthropology"
+msgstr "Sosyolohiya at antropolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Social interaction"
+msgstr "Interaksyong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Social processes"
+msgstr "Mga prosesong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Factors affecting social behavior"
+msgstr "Mga salik na nakaka-apekto sa asal panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Culture & institutions"
+msgstr "Kultura at mga institusyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Communities"
+msgstr "Mga Komunidad"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Polygraphy"
+msgstr "Hindi na ginagamit—dating Poligrapiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly History of sociology"
+msgstr "Hindi na ginagamit—dating Kasaysayan ng Sosyolohiya"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Statistics"
+msgstr "Estadistika"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections of general statistics"
+msgstr "Mga koleksyon ng pangkalahatang estadistika"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Theory and methods"
+msgstr "Hindi na ginagamit—dating Teorya at mga Pamamaraan"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Population"
+msgstr "Hindi na ginagamit—dating Populasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Special topics"
+msgstr "Hindi na ginagamit—dating Mga Espesyal na Paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Europe"
+msgstr "Pangkalahatang estadistika ng Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Asia"
+msgstr "Pangkalahatang estadistika ng Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Africa"
+msgstr "Pangkalahatang estadistika ng Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of North America"
+msgstr "Pangkalahatang estadistika ng Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of South America"
+msgstr "Pangkalahatang estadistika ng Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica"
+msgstr "Pangkalahatang estadistika ng Australasia, mga isla sa Karagatang Pasipiko, mga isla sa Karagatang Atlantiko, mga isla sa Arctic, at Antartika"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science"
+msgstr "Agham pampulitika"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science (Politics & government)"
+msgstr "Agham pampulitika (Pulitika at pamahalaan)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems of governments & states"
+msgstr "Mga sistema ng pamahalaan at estado"
+
+#: LibraryExplorer/ddc.js
+msgid "Relation of state to organized groups & their members"
+msgstr "Relasyon ng estado sa mga organisadong grupo at kanilang mga miyembro"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil & political rights"
+msgstr "Mga karapatang sibil at pampulitika"
+
+#: LibraryExplorer/ddc.js
+msgid "The political process"
+msgstr "Ang prosesong pampulitika"
+
+#: LibraryExplorer/ddc.js
+msgid "International migration & colonization"
+msgstr "Internasyonal na migrasyon at kolonisasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Slavery & emancipation"
+msgstr "Pang-aalipin at emansipasyon"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "International relations"
+msgstr "Internasyonal na relasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "The legislative process"
+msgstr "Ang prosesong lehislatibo"
+
+#: LibraryExplorer/ddc.js
+msgid "Not assigned or no longer used"
+msgstr "Hindi itinalaga o hindi na ginagamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics"
+msgstr "Ekonomiks"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor economics"
+msgstr "Ekonomiks ng paggawa"
+
+#: LibraryExplorer/ddc.js
+msgid "Financial economics"
+msgstr "Ekonomiks pampinansyal"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics of land & energy"
+msgstr "Ekonomiks ng lupa at enerhiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Cooperatives"
+msgstr "Mga Kooperatiba"
+
+#: LibraryExplorer/ddc.js
+msgid "Socialism & related systems"
+msgstr "Sosyalismo at mga kaugnay na sistema"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Public finance"
+msgstr "Pampublikong pananalapi"
+
+#: LibraryExplorer/ddc.js
+msgid "International economics"
+msgstr "Internasyonal na ekonomiks"
+
+#: LibraryExplorer/ddc.js
+msgid "Production"
+msgstr "Produksyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Macroeconomics & related topics"
+msgstr "Makroekonomiks at mga kaugnay na paksa"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law"
+msgstr "Batas"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law of nations"
+msgstr "Batas ng mga bansa"
+
+#: LibraryExplorer/ddc.js
+msgid "Constitutional & administrative law"
+msgstr "Batas konstitusyonal at administratibo"
+
+#: LibraryExplorer/ddc.js
+msgid "Military, defense, public property, public finance, tax, commerce (trade), industrial law"
+msgstr "Batas militar, depensa, ari-ariang pampubliko, pananalaping pampubliko, buwis, komersyo (kalakalan), at industriyal"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor, social service, education, cultural law"
+msgstr "Batas sa paggawa, serbisyong panlipunan, edukasyon, at kultura"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminal law"
+msgstr "Batas kriminal"
+
+#: LibraryExplorer/ddc.js
+msgid "Private law"
+msgstr "Batas pribado"
+
+#: LibraryExplorer/ddc.js
+msgid "Procedure & courts"
+msgstr "Pamamaraan at mga hukuman"
+
+#: LibraryExplorer/ddc.js
+msgid "Laws, regulations, cases"
+msgstr "Mga batas, regulasyon, at kaso"
+
+#: LibraryExplorer/ddc.js
+msgid "Law of specific jurisdictions, areas, socioeconomic regions, regional intergovernmental organizations"
+msgstr "Batas ng tiyak na hurisdiksyon, lugar, rehiyong sosyo-ekonomiko, at mga rehiyonal na organisasyong intergobyerno"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration & military science"
+msgstr "Pampublikong administrasyon at agham militar"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration"
+msgstr "Pampublikong administrasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "General considerations of public administration"
+msgstr "Pangkalahatang konsiderasyon ng pampublikong administrasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields of public administration"
+msgstr "Mga tiyak na larangan ng pampublikong administrasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration of economy & environment"
+msgstr "Pampublikong administrasyon ng ekonomiya at kapaligiran"
+
+#: LibraryExplorer/ddc.js
+msgid "Military science"
+msgstr "Agham militar"
+
+#: LibraryExplorer/ddc.js
+msgid "Foot forces & warfare"
+msgstr "Puwersang Infanterya at digmaan"
+
+#: LibraryExplorer/ddc.js
+msgid "Mounted forces & warfare"
+msgstr "Puwersang kabalyerya at digmaan"
+
+#: LibraryExplorer/ddc.js
+msgid "Air & other specialized forces & warfare; engineering & related services"
+msgstr "Puwersang himpapawid at iba pang espesyal na puwersa at digmaan; inhenyeriya at mga kaugnay na serbisyo"
+
+#: LibraryExplorer/ddc.js
+msgid "Sea forces & warfare"
+msgstr "Puwersang dagat at digmaan"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & social services"
+msgstr "Mga problemang panlipunan at serbisyong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services; associations"
+msgstr "Mga problema at serbisyong panlipunan; mga asosasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services"
+msgstr "Mga problema at serbisyong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems of & services to groups of people"
+msgstr "Mga problema at serbisyo para sa mga grupo ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "Other social problems & services"
+msgstr "Iba pang problema at serbisyong panlipunan"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminology"
+msgstr "Kriminolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Penal & related institutions"
+msgstr "Mga institusyong pangparusa at kaugnay"
+
+#: LibraryExplorer/ddc.js
+msgid "Secret associations & societies"
+msgstr "Mga lihim na asosasyon at samahan"
+
+#: LibraryExplorer/ddc.js
+msgid "General clubs"
+msgstr "Pangkalahatang mga klab"
+
+#: LibraryExplorer/ddc.js
+msgid "Insurance"
+msgstr "Seguro"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations"
+msgstr "Mga Asosasyon"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Education"
+msgstr "Edukasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Schools & their activities; special education"
+msgstr "Mga paaralan at ang kanilang mga aktibidad; edukasyong espesyal"
+
+#: LibraryExplorer/ddc.js
+msgid "Primary education (elementary education)"
+msgstr "Pangunahing edukasyon (elementarya)"
+
+#: LibraryExplorer/ddc.js
+msgid "Secondary education"
+msgstr "Sekondaryang edukasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Adult education"
+msgstr "Edukasyon para sa may edad"
+
+#: LibraryExplorer/ddc.js
+msgid "Curricula"
+msgstr "Mga Kurikulum"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Education of women"
+msgstr "Hindi na ginagamit—dating Edukasyon ng Kababaihan"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Ethical education"
+msgstr "Hindi na ginagamit—dating Edukasyong Etikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Higher education (Tertiary education)"
+msgstr "Mataas na edukasyon (Tersyarya)"
+
+#: LibraryExplorer/ddc.js
+msgid "Public policy issues in education"
+msgstr "Mga isyu sa patakarang pampubliko sa edukasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, & transportation"
+msgstr "Komersyo, komunikasyon, at transportasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, transportation"
+msgstr "Komersyo, komunikasyon, transportasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce (Trade)"
+msgstr "Komersyo (Kalakalan)"
+
+#: LibraryExplorer/ddc.js
+msgid "International commerce (Foreign trade)"
+msgstr "Internasyonal na komersyo (Dayuhang kalakalan)"
+
+#: LibraryExplorer/ddc.js
+msgid "Postal communication"
+msgstr "Komunikasyong pangkoreo"
+
+#: LibraryExplorer/ddc.js
+msgid "Railroad transportation"
+msgstr "Transportasyong riles"
+
+#: LibraryExplorer/ddc.js
+msgid "Inland waterway & ferry transportation"
+msgstr "Transportasyong ilog at pang-ferry"
+
+#: LibraryExplorer/ddc.js
+msgid "Water, air, space transportation"
+msgstr "Transportasyong tubig, himpapawid, at kalawakan"
+
+#: LibraryExplorer/ddc.js
+msgid "Transportation"
+msgstr "Transportasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Metrology & standardization"
+msgstr "Metrolohiya at pagpapasintandard"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, & folklore"
+msgstr "Mga kaugalian, kagandahang-asal, at alamat"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, folklore"
+msgstr "Mga kaugalian, kagandahang-asal, alamat"
+
+#: LibraryExplorer/ddc.js
+msgid "Costume & personal appearance"
+msgstr "Kasuotan at personal na anyo"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of life cycle & domestic life"
+msgstr "Mga kaugalian sa siklo ng buhay at buhay sa tahanan"
+
+#: LibraryExplorer/ddc.js
+msgid "Death customs"
+msgstr "Mga kaugalian sa kamatayan"
+
+#: LibraryExplorer/ddc.js
+msgid "General customs"
+msgstr "Pangkalahatang mga kaugalian"
+
+#: LibraryExplorer/ddc.js
+msgid "Etiquette (Manners)"
+msgstr "Kagandahang-asal (Asal)"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Women's position and treatment"
+msgstr "Hindi na ginagamit—dating Katayuan at Pagtrato sa Kababaihan"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly outcast studies"
+msgstr "Hindi na ginagamit—dating Pag-aaral ng mga Itinakwil"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Folklore"
+msgstr "Alamat"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of war & diplomacy"
+msgstr "Mga kaugalian sa digmaan at diplomasya"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory; international languages"
+msgstr "Pilosopiya at teorya; internasyonal na mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances"
+msgstr "Mga diksyunaryo, ensiklopedya, konkordans"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics of language"
+msgstr "Mga espesyal na paksa ng wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics"
+msgstr "Edukasyon, pananaliksik, mga kaugnay na paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "Geographic treatment & biography"
+msgstr "Heograpikong pagtalakay at talambuhay"
+
+#: LibraryExplorer/ddc.js
+msgid "Linguistics"
+msgstr "Linggwistika"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems of standard forms of languages"
+msgstr "Mga sistema ng pagsulat ng standard na anyo ng mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard forms of languages"
+msgstr "Etimolohiya ng standard na anyo ng mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard forms of languages"
+msgstr "Mga diksyunaryo ng standard na anyo ng mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Phonology & phonetics of standard forms of languages"
+msgstr "Ponolohiya at ponetika ng standard na anyo ng mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard forms of languages"
+msgstr "Gramatika ng standard na anyo ng mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prosody"
+msgstr "Hindi na ginagamit—dating Prosodiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Dialectology & historical linguistics"
+msgstr "Dayalektolohiya at makasaysayang linggwistika"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sign languages"
+msgstr "Mga wikang pasenyas"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English languages"
+msgstr "Ingles at Lumang Ingles na mga wika"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon)"
+msgstr "Ingles at Lumang Ingles (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing system, phonology, phonetics of standard English"
+msgstr "Sistema ng pagsulat, ponolohiya, ponetika ng standard na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard English"
+msgstr "Etimolohiya ng standard na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard English"
+msgstr "Mga diksyunaryo ng standard na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English thesauruses"
+msgstr "Hindi na ginagamit—dating Mga Tesawro ng Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard English"
+msgstr "Gramatika ng standard na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English prosodies"
+msgstr "Hindi na ginagamit—dating Mga Prosodiyang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographical variations, modern nongeographic variations of English"
+msgstr "Makasaysayan at heograpikal na pagkakaiba-iba, makabagong hindi-heograpikal na pagkakaiba-iba ng Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard English usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit ng Ingles (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon)"
+msgstr "Lumang Ingles (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related languages"
+msgstr "Aleman at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "German and related languages"
+msgstr "Aleman at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard German"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng standard na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard German"
+msgstr "Etimolohiya ng standard na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard German"
+msgstr "Mga diksyunaryo ng standard na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard German"
+msgstr "Gramatika ng standard na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of German"
+msgstr "Makasaysayan at heograpikong pagkakaiba-iba, makabagong hindi-heograpikal na pagkakaiba-iba ng Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard German usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit ng Aleman (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic languages"
+msgstr "Iba pang wikang Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related languages"
+msgstr "Pranses at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related Romance languages"
+msgstr "Pranses at mga kaugnay na wikang Romance"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard French"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng standard na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard French"
+msgstr "Etimolohiya ng standard na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard French"
+msgstr "Mga diksyunaryo ng standard na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard French"
+msgstr "Gramatika ng standard na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical and geographic variations, modern nongeographic variations of French"
+msgstr "Makasaysayan at heograpikong pagkakaiba-iba, makabagong hindi-heograpikal na pagkakaiba-iba ng Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard French usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit ng Pranses (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan Catalan, Franco-Provençal"
+msgstr "Occitan Catalan, Franco-Provençal"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related languages"
+msgstr "Italyano, Rumano, at mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Italyano, Dalmatian, Rumano, Rhaetian, Sardinian, Corsican"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Italian"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng standard na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Italian"
+msgstr "Etimolohiya ng standard na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Italian"
+msgstr "Mga diksyunaryo ng standard na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Italian"
+msgstr "Gramatika ng standard na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Italian"
+msgstr "Makasaysayan at heograpikong pagkakaiba-iba, makabagong hindi-heograpikal na pagkakaiba-iba ng Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Italian usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit ng Italyano (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Rumano, Rhaetian, Sardinian, Corsican"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician"
+msgstr "Espanyol, Portuges, Galician"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Spanish"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng standard na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Spanish"
+msgstr "Etimolohiya ng standard na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Spanish"
+msgstr "Mga diksyunaryo ng standard na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Spanish"
+msgstr "Gramatika ng standard na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Spanish"
+msgstr "Makasaysayan at heograpikong pagkakaiba-iba, makabagong hindi-heograpikal na pagkakaiba-iba ng Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Spanish usage (Prescriptive linguistics)"
+msgstr "Standard na paggamit ng Espanyol (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/code.py search-modal/constants.js
+msgid "Portuguese"
+msgstr "Portuges"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic languages"
+msgstr "Latin at mga wikang Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & related Italic languages"
+msgstr "Latin at mga kaugnay na wikang Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Latin"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng klasikal na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Latin"
+msgstr "Etimolohiya ng klasikal na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Latin"
+msgstr "Mga diksyunaryo ng klasikal na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Latin"
+msgstr "Gramatika ng klasikal na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Old, postclassical, Vulgar Latin"
+msgstr "Lumang Latin, post-klasikal na Latin, at Vulgar Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Latin usage (Prescriptive linguistics)"
+msgstr "Klasikal na paggamit ng Latin (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Italic languages"
+msgstr "Iba pang wikang Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek languages"
+msgstr "Klasikal at makabagong mga wikang Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek & related Hellenic languages"
+msgstr "Klasikal na Griyego at mga kaugnay na wikang Heleniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Greek"
+msgstr "Mga sistema ng pagsulat, ponolohiya, ponetika ng klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Greek"
+msgstr "Etimolohiya ng klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Greek"
+msgstr "Mga diksyunaryo ng klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Greek"
+msgstr "Gramatika ng klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Preclassical & postclassical Greek"
+msgstr "Pre-klasikal at post-klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek usage (Prescriptive linguistics)"
+msgstr "Klasikal na paggamit ng Griyego (Preskriptibong linggwistika)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Hellenic languages"
+msgstr "Iba pang wikang Heleniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Other languages"
+msgstr "Iba pang wika"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic languages"
+msgstr "Silangang Indo-European at mga wikang Celtic"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic languages"
+msgstr "Mga wikang Afro-Asiatic"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic languages"
+msgstr "Hindi-Semitikong mga wikang Afro-Asiatic"
+
+#: LibraryExplorer/ddc.js
+msgid "Altic, Uralic, Hyperborean, Dravidian languages, miscellaneous languages of south Asia"
+msgstr "Mga wikang Altic, Uralic, Hyperborean, Dravidian, at iba't ibang wika ng Timog Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Languages of East & Southeast Asia"
+msgstr "Mga wika ng Silangan at Timog-Silangang Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "African languages"
+msgstr "Mga wikang Aprikano"
+
+#: LibraryExplorer/ddc.js
+msgid "North American native languages"
+msgstr "Mga katutubong wika ng Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "South American native languages"
+msgstr "Mga katutubong wika ng Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Austronesian languages of Oceania, Austronesian languages, miscellaneous languages"
+msgstr "Hindi-Austronesyang mga wika ng Oceania, mga wikang Austronesyan, at iba't ibang wika"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Science"
+msgstr "Agham"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural sciences & mathematics"
+msgstr "Natural na agham at matematika"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory"
+msgstr "Pilosopiya at teorya"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history"
+msgstr "Natural na kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography"
+msgstr "Kasaysayan, heograpikong pagtalakay, talambuhay"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Mathematics"
+msgstr "Matematika"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles of mathematics"
+msgstr "Pangkalahatang prinsipyo ng matematika"
+
+#: LibraryExplorer/ddc.js
+msgid "Algebra"
+msgstr "Algebra"
+
+#: LibraryExplorer/ddc.js
+msgid "Arithmetic"
+msgstr "Aritmetika"
+
+#: LibraryExplorer/ddc.js
+msgid "Topology"
+msgstr "Topolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Analysis"
+msgstr "Analisis"
+
+#: LibraryExplorer/ddc.js
+msgid "Geometry"
+msgstr "Heometriya"
+
+#: LibraryExplorer/ddc.js
+msgid "Numerical analysis"
+msgstr "Analisis na numerikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Probabilities & applied mathematics"
+msgstr "Probabilidad at aplikadong matematika"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Astronomy"
+msgstr "Astronomiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Astronomy & allied sciences"
+msgstr "Astronomiya at mga kaugnay na agham"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial mechanics"
+msgstr "Mekanikang selestiyal"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials"
+msgstr "Mga teknik, pamamaraan, kagamitan, kasangkapan, at materyales"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific celestial bodies & phenomena"
+msgstr "Mga tiyak na katawang selestiyal at penomena"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth (Astronomical geography)"
+msgstr "Mundo (Heograpiyang astronomikal)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mathematical geography"
+msgstr "Heograpiyang matematikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial navigation"
+msgstr "Nabigasyong selestiyal"
+
+#: LibraryExplorer/ddc.js
+msgid "Ephemerides"
+msgstr "Efemeride"
+
+#: LibraryExplorer/ddc.js
+msgid "Chronology"
+msgstr "Kronolohiya"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Physics"
+msgstr "Pisika"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical mechanics"
+msgstr "Klasikal na mekanika"
+
+#: LibraryExplorer/ddc.js
+msgid "Fluid mechanics"
+msgstr "Mekanika ng likido"
+
+#: LibraryExplorer/ddc.js
+msgid "Pneumatics (Gas mechanics)"
+msgstr "Pneumatika (Mekanika ng gas)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sound & related vibrations"
+msgstr "Tunog at mga kaugnay na pagyanig"
+
+#: LibraryExplorer/ddc.js
+msgid "Light & related radiation"
+msgstr "Liwanag at mga kaugnay na radyasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Heat"
+msgstr "Init"
+
+#: LibraryExplorer/ddc.js
+msgid "Electricity & electronics"
+msgstr "Elektrisidad at elektronika"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnetism"
+msgstr "Magnetismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern physics"
+msgstr "Makabagong pisika"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Chemistry"
+msgstr "Kimika"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemistry & allied sciences"
+msgstr "Kimika at mga kaugnay na agham"
+
+#: LibraryExplorer/ddc.js
+msgid "Physical chemistry"
+msgstr "Kimikang pisikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Analytical chemistry"
+msgstr "Kimikang analitikal"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Qualitative analysis"
+msgstr "Hindi na ginagamit—dating Analisis na Kwalitatibo"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Quantitative analysis"
+msgstr "Hindi na ginagamit—dating Analisis na Kwantitatibo"
+
+#: LibraryExplorer/ddc.js
+msgid "Inorganic chemistry"
+msgstr "Kimikang inorganiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Organic chemistry"
+msgstr "Kimikang organiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Crystallography"
+msgstr "Kristalograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Mineralogy"
+msgstr "Mineralohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences & geology"
+msgstr "Mga agham pandaigdig at heolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences"
+msgstr "Mga agham pandaigdig"
+
+#: LibraryExplorer/ddc.js
+msgid "Geology, hydrology, meteorology"
+msgstr "Heolohiya, hidrolohiya, meteorolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Petrology"
+msgstr "Petrolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Economic geology"
+msgstr "Heolohiyang pang-ekonomiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Europe"
+msgstr "Mga agham pandaigdig ng Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Asia"
+msgstr "Mga agham pandaigdig ng Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Africa"
+msgstr "Mga agham pandaigdig ng Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of North America"
+msgstr "Mga agham pandaigdig ng Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of South America"
+msgstr "Mga agham pandaigdig ng Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Mga agham pandaigdig ng Australasia, mga isla sa Karagatang Pasipiko, mga isla sa Karagatang Atlantiko, mga isla sa Arctic, Antartika, at mga mundong extraterrestrial"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossils & prehistoric life"
+msgstr "Mga posil at prehistorikong buhay"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleontology"
+msgstr "Paleontolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleobotany; fossil microorganisms"
+msgstr "Paleobotani; mga posil na mikroorganismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil invertebrates"
+msgstr "Mga posil na invertebrate"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous fossil marine & seashore invertebrates"
+msgstr "Iba't ibang posil na invertebrate sa dagat at dalampasigan"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mollusca & Molluscoidea"
+msgstr "Posil na Mollusca at Molluscoidea"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Arthropoda"
+msgstr "Posil na Arthropoda"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Chordata"
+msgstr "Posil na Chordata"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil cold-blooded vertebrates"
+msgstr "Mga posil na vertebrate na malamig ang dugo"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Aves (birds)"
+msgstr "Posil na Aves (mga ibon)"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mammalia"
+msgstr "Posil na Mammalia"
+
+#: LibraryExplorer/ddc.js
+msgid "Biology"
+msgstr "Biyolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiology & related subjects"
+msgstr "Pisyolohiya at mga kaugnay na paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "Biochemistry"
+msgstr "Biyokimika"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific physiological systems in animals, regional histology & physiology in animals"
+msgstr "Mga tiyak na sistemang pisyolohikal sa hayop, rehiyonal na histolohiya at pisyolohiya sa hayop"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific parts of & physiological systems in plants"
+msgstr "Mga tiyak na bahagi at sistemang pisyolohikal sa halaman"
+
+#: LibraryExplorer/ddc.js
+msgid "Genetics and evolution"
+msgstr "Henetika at ebolusyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecology"
+msgstr "Ekolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of organisms & related subjects"
+msgstr "Natural na kasaysayan ng mga organismo at mga kaugnay na paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of microorganisms, fungi, algae"
+msgstr "Natural na kasaysayan ng mga mikroorganismo, fungi, at algae"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants"
+msgstr "Mga Halaman"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of plants"
+msgstr "Mga tiyak na paksa sa natural na kasaysayan ng mga halaman"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants noted for specific vegetative characteristics and flowers"
+msgstr "Mga halamang kilala sa tiyak na katangiang bejetatibo at bulaklak"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnoliopsida (Dicotyledones)"
+msgstr "Magnoliopsida (Dicotyledones)"
+
+#: LibraryExplorer/ddc.js
+msgid "Liliopsida (Monocotyledones)"
+msgstr "Liliopsida (Monocotyledones)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pinophyta (Gymnosperms)"
+msgstr "Pinophyta (Gymnosperms)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cryptogamia (Seedless plants)"
+msgstr "Cryptogamia (Mga halamang walang buto)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pteridophyta"
+msgstr "Pteridophyta"
+
+#: LibraryExplorer/ddc.js
+msgid "Bryophyta"
+msgstr "Bryophyta"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Forestry"
+msgstr "Hindi na ginagamit—dating Panggubat"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals (Zoology)"
+msgstr "Mga Hayop (Zoolohiya)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals"
+msgstr "Mga Hayop"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of animals"
+msgstr "Mga tiyak na paksa sa natural na kasaysayan ng mga hayop"
+
+#: LibraryExplorer/ddc.js
+msgid "Invertebrates"
+msgstr "Mga Invertebrate"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous marine & seashore invertebrates"
+msgstr "Iba't ibang invertebrate sa dagat at dalampasigan"
+
+#: LibraryExplorer/ddc.js
+msgid "Mollusca & Molluscoidea"
+msgstr "Mollusca at Molluscoidea"
+
+#: LibraryExplorer/ddc.js
+msgid "Arthropoda"
+msgstr "Arthropoda"
+
+#: LibraryExplorer/ddc.js
+msgid "Chordata"
+msgstr "Chordata"
+
+#: LibraryExplorer/ddc.js
+msgid "Cold-blooded vertebrates"
+msgstr "Mga vertebrate na malamig ang dugo"
+
+#: LibraryExplorer/ddc.js
+msgid "Aves (Birds)"
+msgstr "Aves (Mga Ibon)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mammalia (Mammals)"
+msgstr "Mammalia (Mga Mammal)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Technology"
+msgstr "Teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology (Applied sciences)"
+msgstr "Teknolohiya (Aplikadong agham)"
+
+#: LibraryExplorer/ddc.js
+msgid "Technical drawing, hazardous materials technology; groups of people"
+msgstr "Teknikal na pagguhit, teknolohiya ng mapanganib na materyales; mga grupo ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations"
+msgstr "Mga Organisasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Patents"
+msgstr "Mga Patent"
+
+#: LibraryExplorer/ddc.js
+msgid "Medicine & health"
+msgstr "Medisina at kalusugan"
+
+#: LibraryExplorer/ddc.js
+msgid "Human anatomy, cytology, histology"
+msgstr "Anatomiya ng tao, sitolohiya, histolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Human physiology"
+msgstr "Pisyolohiya ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "Personal health & safety"
+msgstr "Personal na kalusugan at kaligtasan"
+
+#: LibraryExplorer/ddc.js
+msgid "Forensic medicine; incidence of injuries, wounds, disease; public preventive medicine"
+msgstr "Medisinang forensiko; insidente ng pinsala, sugat, sakit; pampublikong preventibong medisina"
+
+#: LibraryExplorer/ddc.js
+msgid "Pharmacology and therapeutics"
+msgstr "Parmakolohiya at terapeutika"
+
+#: LibraryExplorer/ddc.js
+msgid "Diseases"
+msgstr "Mga Sakit"
+
+#: LibraryExplorer/ddc.js
+msgid "Surgery, regional medicine, dentistry, ophthalmology, otology, audiology"
+msgstr "Siruhiya, rehiyonal na medisina, dentistri, oftalmolohiya, otolohiya, audiolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Gynecology, obstetrics, pediatrics, geriatrics"
+msgstr "Hinekolohiya, obstetrika, pediatriks, heriyatriks"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Experimental medicine"
+msgstr "Hindi na ginagamit—dating Eksperimental na Medisina"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering & Applied operations"
+msgstr "Inhenyeriya at aplikadong operasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied physics"
+msgstr "Aplikadong pisika"
+
+#: LibraryExplorer/ddc.js
+msgid "Mining & related operations"
+msgstr "Pagmimina at mga kaugnay na operasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Military & nautical engineering"
+msgstr "Inhenyeriyang militar at pandagat"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil engineering"
+msgstr "Inhenyeriyang sibil"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering of railroads, roads"
+msgstr "Inhenyeriya ng riles, mga kalsada"
+
+#: LibraryExplorer/ddc.js
+msgid "Hydraulic engineering"
+msgstr "Inhenyeriyang haydroliko"
+
+#: LibraryExplorer/ddc.js
+msgid "Sanitary engineering"
+msgstr "Inhenyeriyang sanitaryo"
+
+#: LibraryExplorer/ddc.js
+msgid "Other branches of engineering"
+msgstr "Iba pang sangay ng inhenyeriya"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Agriculture"
+msgstr "Agrikultura"
+
+#: LibraryExplorer/ddc.js
+msgid "Agriculture & related technologies"
+msgstr "Agrikultura at mga kaugnay na teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific techniques; apparatus, equipment, materials"
+msgstr "Mga tiyak na teknik; kagamitan, kasangkapan, materyales"
+
+#: LibraryExplorer/ddc.js
+msgid "Plant injuries, diseases, pests"
+msgstr "Pinsala, sakit, at peste sa halaman"
+
+#: LibraryExplorer/ddc.js
+msgid "Field & plantation crops"
+msgstr "Mga pananim sa bukid at plantasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Orchards, fruits, forestry"
+msgstr "Mga taniman, prutas, panggubat"
+
+#: LibraryExplorer/ddc.js
+msgid "Garden crops (Horticulture)"
+msgstr "Mga pananim sa hardin (Hortikultura)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animal husbandry"
+msgstr "Pag-aalaga ng hayop"
+
+#: LibraryExplorer/ddc.js
+msgid "Processing dairy & related products"
+msgstr "Pagproseso ng dairy at mga kaugnay na produkto"
+
+#: LibraryExplorer/ddc.js
+msgid "Insect culture"
+msgstr "Pag-aalaga ng insekto"
+
+#: LibraryExplorer/ddc.js
+msgid "Hunting, fishing, conservation, related technologies"
+msgstr "Pangangaso, pangingisda, konserbasyon, at mga kaugnay na teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Home & family management"
+msgstr "Pamamahala ng tahanan at pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "Food & drink"
+msgstr "Pagkain at inumin"
+
+#: LibraryExplorer/ddc.js
+msgid "Meals & table service"
+msgstr "Mga pagkain at serbisyo sa hapag"
+
+#: LibraryExplorer/ddc.js
+msgid "Housing & household equipment"
+msgstr "Pabahay at kagamitan sa bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Household utilities"
+msgstr "Mga utility sa bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Household furnishings"
+msgstr "Mga kasangkapan sa bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Sewing, clothing, management of personal and family life"
+msgstr "Pananahi, kasuotan, pamamahala ng personal at buhay-pamilya"
+
+#: LibraryExplorer/ddc.js
+msgid "Management of public households (Institutional housekeeping)"
+msgstr "Pamamahala ng pampublikong sambahayan (Institusyonal na paglilinis-bahay)"
+
+#: LibraryExplorer/ddc.js
+msgid "Housekeeping"
+msgstr "Paglilinis ng Bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Child rearing; home care of people with disabilities & illnesses"
+msgstr "Pagpapalaki ng bata; pag-aalaga sa bahay ng mga taong may kapansanan at sakit"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & public relations"
+msgstr "Pamamahala at public relations"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & auxiliary services"
+msgstr "Pamamahala at mga serbisyong auxiliary"
+
+#: LibraryExplorer/ddc.js
+msgid "Office services"
+msgstr "Mga serbisyo sa opisina"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes of written communication"
+msgstr "Mga proseso ng pasulat na komunikasyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Shorthand"
+msgstr "Estenograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "656 Not assigned or no longer used"
+msgstr "656 Hindi itinalaga o hindi na ginagamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Accounting"
+msgstr "Accounting"
+
+#: LibraryExplorer/ddc.js
+msgid "General management"
+msgstr "Pangkalahatang pamamahala"
+
+#: LibraryExplorer/ddc.js
+msgid "Advertising & public relations"
+msgstr "Advertising at Public Relations"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering"
+msgstr "Inhenyeriyang kimikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering & related technologies"
+msgstr "Inhenyeriyang kimikal at mga kaugnay na teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial chemicals"
+msgstr "Teknolohiya ng mga kemikal na pang-industriya"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of explosives, fuels, related products"
+msgstr "Teknolohiya ng mga pampasabog, gasolina, at mga kaugnay na produkto"
+
+#: LibraryExplorer/ddc.js
+msgid "Beverage technology"
+msgstr "Teknolohiya ng inumin"
+
+#: LibraryExplorer/ddc.js
+msgid "Food technology"
+msgstr "Teknolohiya ng pagkain"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial oils, fats, waxes, gases"
+msgstr "Teknolohiya ng mga langis, taba, waks, at gas na pang-industriya"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic & allied technologies"
+msgstr "Seramika at mga kaugnay na teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Cleaning, color, coating, related technologies"
+msgstr "Paglilinis, kulay, pagbabalot, at mga kaugnay na teknolohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of other organic products"
+msgstr "Teknolohiya ng iba pang produktong organiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallurgy"
+msgstr "Metalurhiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacturing"
+msgstr "Pagmamanupaktura"
+
+#: LibraryExplorer/ddc.js
+msgid "Metalworking processes & primary metal products"
+msgstr "Mga proseso ng paggawa sa metal at pangunahing produktong metal"
+
+#: LibraryExplorer/ddc.js
+msgid "Iron, steel, other iron alloys"
+msgstr "Bakal, asero, at iba pang aliyasyon ng bakal"
+
+#: LibraryExplorer/ddc.js
+msgid "Nonferrous metals"
+msgstr "Mga metal na hindi bakal"
+
+#: LibraryExplorer/ddc.js
+msgid "Lumber processing, wood products, cork"
+msgstr "Pagproseso ng kahoy, mga produktong kahoy, at cork"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur processing"
+msgstr "Pagproseso ng balat at balahibo"
+
+#: LibraryExplorer/ddc.js
+msgid "Pulp & paper technology"
+msgstr "Teknolohiya ng pulp at papel"
+
+#: LibraryExplorer/ddc.js
+msgid "Textiles"
+msgstr "Mga Tela"
+
+#: LibraryExplorer/ddc.js
+msgid "Elastomers & elastomer products"
+msgstr "Mga Elastomer at produktong elastomer"
+
+#: LibraryExplorer/ddc.js
+msgid "Other products of specific kinds of materials"
+msgstr "Iba pang produkto ng tiyak na uri ng materyales"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture for specific uses"
+msgstr "Pagmamanupaktura para sa tiyak na gamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture of products for specific uses"
+msgstr "Pagmamanupaktura ng mga produkto para sa tiyak na gamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Precision instruments[disambiguation needed] & other devices"
+msgstr "Mga instrumentong presisyon at iba pang kagamitan"
+
+#: LibraryExplorer/ddc.js
+msgid "Small forge work (Blacksmithing)"
+msgstr "Maliit na gawaing panday (Panday-bakal)"
+
+#: LibraryExplorer/ddc.js
+msgid "Hardware & household appliances"
+msgstr "Hardware at mga appliance sa bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Furnishings & home workshops"
+msgstr "Mga kasangkapan at workshop sa bahay"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur goods, & related products"
+msgstr "Mga gamit na balat at balahibo, at mga kaugnay na produkto"
+
+#: LibraryExplorer/ddc.js
+msgid "Printing & related activities"
+msgstr "Pag-iimprenta at mga kaugnay na gawain"
+
+#: LibraryExplorer/ddc.js
+msgid "Clothing & accessories"
+msgstr "Kasuotan at mga accessories"
+
+#: LibraryExplorer/ddc.js
+msgid "Other final products, & packaging technology"
+msgstr "Iba pang pangwakas na produkto, at teknolohiya ng pagpapaket"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction of buildings"
+msgstr "Konstruksyon ng mga gusali"
+
+#: LibraryExplorer/ddc.js
+msgid "Building materials"
+msgstr "Mga materyales sa konstruksyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Auxiliary construction practices"
+msgstr "Mga auxiliary na kaugalian sa konstruksyon"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction in specific types of materials & for specific purposes"
+msgstr "Konstruksyon sa tiyak na uri ng materyales at para sa tiyak na layunin"
+
+#: LibraryExplorer/ddc.js
+msgid "Wood construction"
+msgstr "Konstruksyong kahoy"
+
+#: LibraryExplorer/ddc.js
+msgid "Roof covering"
+msgstr "Takip ng bubong"
+
+#: LibraryExplorer/ddc.js
+msgid "Utilities"
+msgstr "Mga Utility"
+
+#: LibraryExplorer/ddc.js
+msgid "Heating, ventilating, air-conditioning engineering"
+msgstr "Inhenyeriya ng pag-init, bentilasyon, at erkon"
+
+#: LibraryExplorer/ddc.js
+msgid "Detail finishing"
+msgstr "Detalyadong pagtatapos"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts & recreation"
+msgstr "Sining at libangan"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts"
+msgstr "Mga Sining"
+
+#: LibraryExplorer/ddc.js
+msgid "The Arts"
+msgstr "Ang Sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of fine & decorative arts"
+msgstr "Pilosopiya at teorya ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of fine & decorative arts"
+msgstr "Miselanya ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of fine & decorative arts"
+msgstr "Mga diksyunaryo, ensiklopedya, konkordans ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics in fine & decorative arts"
+msgstr "Mga espesyal na paksa sa pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of fine & decorative arts"
+msgstr "Mga publikasyong serye ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of fine & decorative arts"
+msgstr "Mga organisasyon at pamamahala ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of fine & decorative arts"
+msgstr "Edukasyon, pananaliksik, at mga kaugnay na paksa ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Galleries, museums, private collections of fine & decorative arts"
+msgstr "Mga galeriya, museo, pribadong koleksyon ng pinong sining at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning & landscape architecture"
+msgstr "Pagpaplano ng lugar at arkitekturang tanawin"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning (Civic art)"
+msgstr "Pagpaplano ng lugar (Sibikong sining)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture (Landscape design)"
+msgstr "Arkitekturang tanawin (Disenyong tanawin)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture of trafficways"
+msgstr "Arkitekturang tanawin ng mga daanan"
+
+#: LibraryExplorer/ddc.js
+msgid "Water features in landscape architecture"
+msgstr "Mga anyong-tubig sa arkitekturang tanawin"
+
+#: LibraryExplorer/ddc.js
+msgid "Woody plants in landscape architecture"
+msgstr "Mga punong-kahoy na halaman sa arkitekturang tanawin"
+
+#: LibraryExplorer/ddc.js
+msgid "Herbaceous plants in landscape architecture"
+msgstr "Mga halamang herbaceous sa arkitekturang tanawin"
+
+#: LibraryExplorer/ddc.js
+msgid "Structures in landscape architecture"
+msgstr "Mga istruktura sa arkitekturang tanawin"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape design of cemeteries"
+msgstr "Disenyong tanawin ng mga sementeryo"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural landscapes"
+msgstr "Mga natural na tanawin"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Architecture"
+msgstr "Arkitektura"
+
+#: LibraryExplorer/ddc.js
+msgid "Architectural materials & structural elements"
+msgstr "Mga materyales na arkitektural at mga elementong istruktural"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from earliest times to ca. 300"
+msgstr "Arkitektura mula sa unang panahon hanggang mga 300"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from ca. 300 to 1399"
+msgstr "Arkitektura mula mga 300 hanggang 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from 1400"
+msgstr "Arkitektura mula 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Public structures"
+msgstr "Mga pampublikong istruktura"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for religious & related purposes"
+msgstr "Mga gusali para sa relihiyoso at kaugnay na layunin"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for educational & research purposes"
+msgstr "Mga gusali para sa pang-edukasyon at pananaliksik na layunin"
+
+#: LibraryExplorer/ddc.js
+msgid "Residential & related buildings"
+msgstr "Mga gusaling pang-residensyal at kaugnay"
+
+#: LibraryExplorer/ddc.js
+msgid "Design & decoration of structures & accessories"
+msgstr "Disenyo at dekorasyon ng mga istruktura at accessories"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture, ceramics, & metalwork"
+msgstr "Eskultura, seramika, at metalwork"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture & related arts"
+msgstr "Eskultura at mga kaugnay na sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes, forms, subjects of sculpture"
+msgstr "Mga proseso, anyo, at paksa ng eskultura"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from earliest times to ca. 500, sculpture of non-literate peoples"
+msgstr "Eskultura mula sa unang panahon hanggang mga 500, eskultura ng mga di-marunong-sumulat na mamamayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Greek, Etruscan, Roman sculpture"
+msgstr "Eskulturang Griyego, Etruscan, at Romano"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from ca. 500 to 1399"
+msgstr "Eskultura mula mga 500 hanggang 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from 1400"
+msgstr "Eskultura mula 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Carving & carvings"
+msgstr "Pag-uukit at mga inukit"
+
+#: LibraryExplorer/ddc.js
+msgid "Numismatics & sigillography"
+msgstr "Numismatika at sigilograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic arts"
+msgstr "Sining ng seramika"
+
+#: LibraryExplorer/ddc.js
+msgid "Art metalwork"
+msgstr "Sining ng metalwork"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts & decorative arts"
+msgstr "Sining grapiko at dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts"
+msgstr "Sining grapiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings"
+msgstr "Pagguhit at mga guhit"
+
+#: LibraryExplorer/ddc.js
+msgid "Perspective in drawing"
+msgstr "Perspektibo sa pagguhit"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings by subject"
+msgstr "Pagguhit at mga guhit ayon sa paksa"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Decorative arts"
+msgstr "Dekoratibong sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Textile arts"
+msgstr "Sining ng tela"
+
+#: LibraryExplorer/ddc.js
+msgid "Interior decoration"
+msgstr "Dekorasyong panloob"
+
+#: LibraryExplorer/ddc.js
+msgid "Glass"
+msgstr "Salamin"
+
+#: LibraryExplorer/ddc.js
+msgid "Furniture & accessories"
+msgstr "Kasangkapan at mga accessories"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Painting"
+msgstr "Pagpipinta"
+
+#: LibraryExplorer/ddc.js
+msgid "Painting & paintings"
+msgstr "Pagpipinta at mga pintura"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials, forms"
+msgstr "Mga teknik, pamamaraan, kagamitan, kasangkapan, materyales, anyo"
+
+#: LibraryExplorer/ddc.js
+msgid "Color"
+msgstr "Kulay"
+
+#: LibraryExplorer/ddc.js
+msgid "Symbolism, allegory, mythology, legend"
+msgstr "Simbolismo, alegorya, mitolohiya, alamat"
+
+#: LibraryExplorer/ddc.js
+msgid "Genre paintings"
+msgstr "Mga pinturang genre"
+
+#: LibraryExplorer/ddc.js
+msgid "Human figures"
+msgstr "Mga pigurang tao"
+
+#: LibraryExplorer/ddc.js
+msgid "Nature, architectural subjects & cityscapes, other specific subjects"
+msgstr "Kalikasan, mga paksang arkitektural at tanawing-lungsod, at iba pang tiyak na paksa"
+
+#: LibraryExplorer/ddc.js
+msgid "Printmaking & prints"
+msgstr "Paglililok-limbag at mga print"
+
+#: LibraryExplorer/ddc.js
+msgid "Relief processes (Block printing)"
+msgstr "Mga prosesong relief (Pag-iimprentang block)"
+
+#: LibraryExplorer/ddc.js
+msgid "Lithographic processes (Planographic processes)"
+msgstr "Mga prosesong litograpiko (Mga prosesong planograpiko)"
+
+#: LibraryExplorer/ddc.js
+msgid "Chromolithography & serigraphy"
+msgstr "Kromolitograpiya at serigrapiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Metal engraving"
+msgstr "Pag-uukit sa metal"
+
+#: LibraryExplorer/ddc.js
+msgid "Mezzotinting, aquatinting, & related processes"
+msgstr "Mezzotint, aquatint, at mga kaugnay na proseso"
+
+#: LibraryExplorer/ddc.js
+msgid "Etching & drypoint"
+msgstr "Etching at drypoint"
+
+#: LibraryExplorer/ddc.js
+msgid "Prints"
+msgstr "Mga Print"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, film, video"
+msgstr "Potograpiya, sining sa kompyuter, pelikula, video"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, cinematography, videography"
+msgstr "Potograpiya, sining sa kompyuter, sinematograpiya, bidyograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallic salt processes"
+msgstr "Mga proseso ng asing metal"
+
+#: LibraryExplorer/ddc.js
+msgid "Pigment processes of printing"
+msgstr "Mga prosesong pigment ng pag-iimprenta"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Holography"
+msgstr "Hindi na ginagamit—dating Holograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Digital photography"
+msgstr "Hindi na ginagamit—dating Digital na Potograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer art (Digital art)"
+msgstr "Sining sa kompyuter (Digital na sining)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cinematography & Videography"
+msgstr "Sinematograpiya at Bidyograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields & special kinds of photography"
+msgstr "Mga tiyak na larangan at espesyal na uri ng potograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Photographic images"
+msgstr "Mga larawang potograpiko"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Music"
+msgstr "Musika"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles & musical forms"
+msgstr "Pangkalahatang prinsipyo at anyong musikal"
+
+#: LibraryExplorer/ddc.js
+msgid "Vocal music"
+msgstr "Musikang bokal"
+
+#: LibraryExplorer/ddc.js
+msgid "Music for single voices"
+msgstr "Musika para sa isahang tinig"
+
+#: LibraryExplorer/ddc.js
+msgid "Instruments & Instrumental ensembles & their music"
+msgstr "Mga instrumento at instrumental na ensemble at ang kanilang musika"
+
+#: LibraryExplorer/ddc.js
+msgid "Ensembles with only one instrument per part"
+msgstr "Mga ensemble na may isang instrumento lamang bawat bahagi"
+
+#: LibraryExplorer/ddc.js
+msgid "Keyboard, mechanical, electrophonic, percussion instruments"
+msgstr "Mga instrumentong keyboard, mekanikal, elektroponiko, at pangtugtog na pinapalo"
+
+#: LibraryExplorer/ddc.js
+msgid "Stringed instruments (Chordophones)"
+msgstr "Mga instrumentong may kwerdas (Chordophones)"
+
+#: LibraryExplorer/ddc.js
+msgid "Wind instruments (Aerophones)"
+msgstr "Mga instrumentong hinihipan (Aerophones)"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned or no longer used"
+msgstr "Hindi itinalaga o hindi na ginagamit"
+
+#: LibraryExplorer/ddc.js
+msgid "Outline of sports, games & entertainment"
+msgstr "Balangkas ng palakasan, laro, at libangan"
+
+#: LibraryExplorer/ddc.js
+msgid "Recreational & performing arts"
+msgstr "Rekreasyonal at pandulaang sining"
+
+#: LibraryExplorer/ddc.js
+msgid "Public performances"
+msgstr "Mga pampublikong pagtatanghal"
+
+#: LibraryExplorer/ddc.js
+msgid "Stage presentations"
+msgstr "Mga presentasyon sa entablado"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games & amusements"
+msgstr "Mga larong panloob at libangan"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games of skill"
+msgstr "Mga larong panloob na nangangailangan ng kasanayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Games of chance"
+msgstr "Mga larong pagsusugal"
+
+#: LibraryExplorer/ddc.js
+msgid "Athletic & outdoor sports & games"
+msgstr "Mga palakasang atletiko at panlabas na laro"
+
+#: LibraryExplorer/ddc.js
+msgid "Aquatic & air sports"
+msgstr "Mga palakasang pantubig at panghimpapawid"
+
+#: LibraryExplorer/ddc.js
+msgid "Equestrian sports & animal racing"
+msgstr "Mga palakasang pangkabayo at karera ng hayop"
+
+#: LibraryExplorer/ddc.js
+msgid "Fishing, hunting, shooting"
+msgstr "Pangingisda, pangangaso, at pagbabaril"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature"
+msgstr "Panitikan"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature, rhetoric & criticism"
+msgstr "Panitikan, retorika, at kritisismo"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature (Belles-lettres) & rhetoric"
+msgstr "Panitikan (Belles-lettres) at retorika"
+
+#: LibraryExplorer/ddc.js
+msgid "Rhetoric & collections of literary texts from more than two literatures"
+msgstr "Retorika at mga koleksyon ng tekstong pampanitikan mula sa higit sa dalawang panitikan"
+
+#: LibraryExplorer/ddc.js
+msgid "History, description, critical appraisal of more than two literatures"
+msgstr "Kasaysayan, paglalarawan, kritikal na pagsusuri ng higit sa dalawang panitikan"
+
+#: LibraryExplorer/ddc.js
+msgid "American literature in English"
+msgstr "Panitikang Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American poetry in English"
+msgstr "Tulang Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American drama in English"
+msgstr "Dulang Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American fiction in English"
+msgstr "Kathang-Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American essays in English"
+msgstr "Sanaysay na Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American speeches in English"
+msgstr "Talumpating Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American letters in English"
+msgstr "Sulat na Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American humor & satire in English"
+msgstr "Katatawanan at satirang Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "American miscellaneous writings in English"
+msgstr "Iba't ibang sulatin na Amerikano sa Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Puzzle activities"
+msgstr "Hindi na ginagamit—dating Mga Gawaing Palaisipan"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English literatures"
+msgstr "Panitikang Ingles at Lumang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon) literatures"
+msgstr "Panitikang Ingles at Lumang Ingles (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "English Poetry"
+msgstr "Tulang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English drama"
+msgstr "Dulang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English fiction"
+msgstr "Kathang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English essays"
+msgstr "Sanaysay na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English speeches"
+msgstr "Talumpating Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English letters"
+msgstr "Sulat na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English humor & satire"
+msgstr "Katatawanan at satirang Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "English miscellaneous writings"
+msgstr "Iba't ibang sulatin na Ingles"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon) literature"
+msgstr "Panitikang Lumang Ingles (Anglo-Saxon)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related literatures"
+msgstr "Panitikang Aleman at mga kaugnay"
+
+#: LibraryExplorer/ddc.js
+msgid "German literature & literatures of related languages"
+msgstr "Panitikang Aleman at panitikan ng mga kaugnay na wika"
+
+#: LibraryExplorer/ddc.js
+msgid "German poetry"
+msgstr "Tulang Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German drama"
+msgstr "Dulang Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German fiction"
+msgstr "Kathang Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German essays"
+msgstr "Sanaysay na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German speeches"
+msgstr "Talumpating Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German letters"
+msgstr "Sulat na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German humor & satire"
+msgstr "Katatawanan at satirang Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "German miscellaneous writings"
+msgstr "Iba't ibang sulatin na Aleman"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic literatures"
+msgstr "Iba pang panitikang Germaniko"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related literatures"
+msgstr "Panitikang Pranses at mga kaugnay"
+
+#: LibraryExplorer/ddc.js
+msgid "French literature & literatures of related Romance languages"
+msgstr "Panitikang Pranses at panitikan ng mga kaugnay na wikang Romance"
+
+#: LibraryExplorer/ddc.js
+msgid "French poetry"
+msgstr "Tulang Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French drama"
+msgstr "Dulang Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French fiction"
+msgstr "Kathang Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French essays"
+msgstr "Sanaysay na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French speeches"
+msgstr "Talumpating Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French letters"
+msgstr "Sulat na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French humor & satire"
+msgstr "Katatawanan at satirang Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "French miscellaneous writings"
+msgstr "Iba't ibang sulatin na Pranses"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan, Catalan, Franco-Provençal literatures"
+msgstr "Panitikang Occitan, Catalan, Franco-Provençal"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related literatures"
+msgstr "Panitikang Italyano, Rumano, at mga kaugnay"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Panitikan ng mga wikang Italyano, Dalmatian, Rumano, Rhaetian, Sardinian, Corsican"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian poetry"
+msgstr "Tulang Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian drama"
+msgstr "Dulang Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian fiction"
+msgstr "Kathang Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian essays"
+msgstr "Sanaysay na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian speeches"
+msgstr "Talumpating Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian letters"
+msgstr "Sulat na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian humor & satire"
+msgstr "Katatawanan at satirang Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian miscellaneous writings"
+msgstr "Iba't ibang sulatin na Italyano"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Panitikan ng mga wikang Rumano, Rhaetian, Sardinian, Corsican"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician literatures"
+msgstr "Panitikang Espanyol, Portuges, Galician"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Spanish, Portuguese, Galician languages"
+msgstr "Panitikan ng mga wikang Espanyol, Portuges, Galician"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish poetry"
+msgstr "Tulang Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish drama"
+msgstr "Dulang Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish fiction"
+msgstr "Kathang Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish essays"
+msgstr "Sanaysay na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish speeches"
+msgstr "Talumpating Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish letters"
+msgstr "Sulat na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish humor & satire"
+msgstr "Katatawanan at satirang Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish miscellaneous writings"
+msgstr "Iba't ibang sulatin na Espanyol"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Portuguese & Galician languages"
+msgstr "Panitikan ng mga wikang Portuges at Galician"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic literatures"
+msgstr "Panitikang Latin at Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin literature & literatures of related Italic languages"
+msgstr "Panitikang Latin at panitikan ng mga kaugnay na wikang Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin poetry"
+msgstr "Tulang Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin dramatic poetry & drama"
+msgstr "Tulang dramatiko at dulang Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin epic poetry & fiction"
+msgstr "Tulang epiko at kathang Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin lyric poetry"
+msgstr "Tulang liriko ng Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin speeches"
+msgstr "Talumpating Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin letters"
+msgstr "Sulat na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin humor & satire"
+msgstr "Katatawanan at satirang Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin miscellaneous writings"
+msgstr "Iba't ibang sulatin na Latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other Italic languages"
+msgstr "Panitikan ng iba pang wikang Italiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek literatures"
+msgstr "Klasikal at makabagong panitikang Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek literature & literatures of related Hellenic languages"
+msgstr "Klasikal na panitikang Griyego at panitikan ng mga kaugnay na wikang Heleniko"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek poetry"
+msgstr "Tulang klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek drama"
+msgstr "Dulang klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek epic poetry & fiction"
+msgstr "Tulang epiko at kathang klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek lyric poetry"
+msgstr "Tulang liriko ng klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek speeches"
+msgstr "Talumpating klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek letters"
+msgstr "Sulat na klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek humor & satire"
+msgstr "Katatawanan at satirang klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek miscellaneous writings"
+msgstr "Iba't ibang sulatin na klasikal na Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Greek literature"
+msgstr "Makabagong panitikang Griyego"
+
+#: LibraryExplorer/ddc.js
+msgid "Other literatures"
+msgstr "Iba pang panitikan"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other specific languages and language families"
+msgstr "Panitikan ng iba pang tiyak na wika at pamilya ng wika"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic literatures"
+msgstr "Panitikang Silangang Indo-European at Celtic"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic literatures"
+msgstr "Panitikang Afro-Asiatic"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic literatures"
+msgstr "Hindi-Semitikong panitikang Afro-Asiatic"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Altaic, Uralic, Hyperborean, Dravidian languages; literatures of miscellaneous languages of South Asia"
+msgstr "Panitikan ng mga wikang Altaic, Uralic, Hyperborean, Dravidian; panitikan ng iba't ibang wika ng Timog Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of East & Southeast Asia"
+msgstr "Panitikan ng Silangan at Timog-Silangang Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "African literatures"
+msgstr "Panitikang Aprikano"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of North American native languages"
+msgstr "Panitikan ng mga katutubong wika ng Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of South American native languages"
+msgstr "Panitikan ng mga katutubong wika ng Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of non-Austronesian languages of Oceania, of Austronesian languages, of miscellaneous languages"
+msgstr "Panitikan ng hindi-Austronesyang mga wika ng Oceania, ng mga wikang Austronesyan, at ng iba't ibang wika"
+
+#: LibraryExplorer/ddc.js
+msgid "History & geography"
+msgstr "Kasaysayan at heograpiya"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geography, & auxiliary disciplines"
+msgstr "Kasaysayan, heograpiya, at mga auxiliary na disiplina"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of history"
+msgstr "Pilosopiya at teorya ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of history"
+msgstr "Miselanya ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of history"
+msgstr "Mga diksyunaryo, ensiklopedya, konkordans ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Collected accounts of events"
+msgstr "Mga koleksyon ng salaysay ng mga pangyayari"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of history"
+msgstr "Mga publikasyong serye ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of history"
+msgstr "Mga organisasyon at pamamahala ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of history"
+msgstr "Edukasyon, pananaliksik, at mga kaugnay na paksa ng kasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "History with respect to groups of people"
+msgstr "Kasaysayan hinggil sa mga grupo ng tao"
+
+#: LibraryExplorer/ddc.js
+msgid "World history"
+msgstr "Kasaysayan ng daigdig"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography & travel"
+msgstr "Heograpiya at paglalakbay"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical geography"
+msgstr "Heograpiyang makasaysayan"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic representations of surface of earth and of extraterrestrial worlds"
+msgstr "Mga grapikong representasyon ng ibabaw ng daigdig at ng mga mundong extraterrestrial"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in ancient world"
+msgstr "Heograpiya at paglalakbay sa sinaunang daigdig"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Europe"
+msgstr "Heograpiya at paglalakbay sa Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Asia"
+msgstr "Heograpiya at paglalakbay sa Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Africa"
+msgstr "Heograpiya at paglalakbay sa Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in North America"
+msgstr "Heograpiya at paglalakbay sa Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in South America"
+msgstr "Heograpiya at paglalakbay sa Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, & on extraterrestrial worlds"
+msgstr "Heograpiya at paglalakbay sa Australasia, mga isla sa Karagatang Pasipiko, mga isla sa Karagatang Atlantiko, mga isla sa Arctic, Antartika, at sa mga mundong extraterrestrial"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography & genealogy"
+msgstr "Talambuhay at henealohiya"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography, genealogy, insignia"
+msgstr "Talambuhay, henealohiya, insignia"
+
+#: LibraryExplorer/ddc.js
+msgid "928 This range is reserved as an optional location for biographies, which are shelved alphabetically by subject's last name."
+msgstr "928 Ang saklaw na ito ay nakalaan bilang opsyonal na lokasyon para sa mga talambuhay, na inaayos nang alpabetikal batay sa apelyido ng paksa."
+
+#: LibraryExplorer/ddc.js
+msgid "Genealogy, names, insignia"
+msgstr "Henealohiya, mga pangalan, insignia"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world (to ca. 499)"
+msgstr "Kasaysayan ng sinaunang daigdig (hanggang mga 499)"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world to ca. 499"
+msgstr "Kasaysayan ng sinaunang daigdig hanggang mga 499"
+
+#: LibraryExplorer/ddc.js
+msgid "China to 420"
+msgstr "Tsina hanggang 420"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt to 640"
+msgstr "Ehipto hanggang 640"
+
+#: LibraryExplorer/ddc.js
+msgid "Palestine to 70"
+msgstr "Palestina hanggang 70"
+
+#: LibraryExplorer/ddc.js
+msgid "South Asia to 647"
+msgstr "Timog Asya hanggang 647"
+
+#: LibraryExplorer/ddc.js
+msgid "Mesopotamia to 637 & Iranian Plateau to 637"
+msgstr "Mesopotamia hanggang 637 at Talampas ng Iran hanggang 637"
+
+#: LibraryExplorer/ddc.js
+msgid "Europe north & west of Italian Peninsula to ca. 499"
+msgstr "Europa sa hilaga at kanluran ng Tangway ng Italya hanggang mga 499"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian Peninsula to 476 & adjacent territories to 476"
+msgstr "Tangway ng Italya hanggang 476 at mga karatig-teritoryo hanggang 476"
+
+#: LibraryExplorer/ddc.js
+msgid "Greece to 323"
+msgstr "Gresya hanggang 323"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of ancient world"
+msgstr "Iba pang bahagi ng sinaunang daigdig"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Europe"
+msgstr "Kasaysayan ng Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "British Isles"
+msgstr "Mga Pulo ng Britanya"
+
+#: LibraryExplorer/ddc.js
+msgid "England & Wales"
+msgstr "Inglatera at Wales"
+
+#: LibraryExplorer/ddc.js
+msgid "Germany & neighboring central European countries"
+msgstr "Alemanya at mga karatig-bansa sa gitnang Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "France & Monaco"
+msgstr "Pransya at Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Italy, San Marino, Vatican City, Malta"
+msgstr "Italya, San Marino, Lungsod ng Vatican, Malta"
+
+#: LibraryExplorer/ddc.js
+msgid "Spain, Andorra, Gibraltar, Portugal"
+msgstr "Espanya, Andorra, Gibraltar, Portugal"
+
+#: LibraryExplorer/ddc.js
+msgid "Russia & neighboring east European countries"
+msgstr "Rusya at mga karatig-bansa sa silangang Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Scandinavia"
+msgstr "Eskandinabya"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of Europe"
+msgstr "Iba pang bahagi ng Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Asia"
+msgstr "Kasaysayan ng Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "China & adjacent areas"
+msgstr "Tsina at mga karatig-lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "Japan"
+msgstr "Japan"
+
+#: LibraryExplorer/ddc.js
+msgid "Arabian Peninsula & adjacent areas"
+msgstr "Tangway ng Arabia at mga karatig-lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "India & neighboring south Asian countries;"
+msgstr "India at mga karatig-bansa sa timog Asya;"
+
+#: LibraryExplorer/ddc.js
+msgid "Iran"
+msgstr "Iran"
+
+#: LibraryExplorer/ddc.js
+msgid "Middle East (Near East)"
+msgstr "Gitnang Silangan (Malapit na Silangan)"
+
+#: LibraryExplorer/ddc.js
+msgid "Siberia (Asiatic Russia)"
+msgstr "Siberia (Asyatikong Rusya)"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Asia"
+msgstr "Gitnang Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeast Asia"
+msgstr "Timog-Silangang Asya"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Africa"
+msgstr "Kasaysayan ng Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "Tunisia & Libya"
+msgstr "Tunisia at Libya"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt, Sudan, South Sudan"
+msgstr "Ehipto, Sudan, Timog Sudan"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethiopia & Eritrea"
+msgstr "Ethiopia at Eritrea"
+
+#: LibraryExplorer/ddc.js
+msgid "Morocco, Ceuta, Melilla Western Sahara, Canary Islands"
+msgstr "Morocco, Ceuta, Melilla, Kanlurang Sahara, mga Isla ng Canary"
+
+#: LibraryExplorer/ddc.js
+msgid "Algeria"
+msgstr "Algeria"
+
+#: LibraryExplorer/ddc.js
+msgid "West Africa & offshore islands"
+msgstr "Kanlurang Aprika at mga isla sa karagatan nito"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Africa & offshore islands"
+msgstr "Gitnang Aprika at mga isla sa karagatan nito"
+
+#: LibraryExplorer/ddc.js
+msgid "Republic of South Africa & neighboring southern African countries"
+msgstr "Republika ng Timog Aprika at mga karatig-bansa sa katimugang Aprika"
+
+#: LibraryExplorer/ddc.js
+msgid "South Indian Ocean islands"
+msgstr "Mga isla sa Timog Karagatang Indiyano"
+
+#: LibraryExplorer/ddc.js
+msgid "History of North America"
+msgstr "Kasaysayan ng Hilagang Amerika"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Canada"
+msgstr "Canada"
+
+#: LibraryExplorer/ddc.js
+msgid "Mexico, Central America, West Indies, Bermuda"
+msgstr "Mexico, Gitnang Amerika, West Indies, Bermuda"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: LibraryExplorer/ddc.js
+msgid "Northeastern United States (New England & Middle Atlantic states)"
+msgstr "Hilagang-silangang Estados Unidos (New England at mga estadong Middle Atlantic)"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeastern United States (South Atlantic states)"
+msgstr "Timog-silangang Estados Unidos (mga estadong South Atlantic)"
+
+#: LibraryExplorer/ddc.js
+msgid "South central United States"
+msgstr "Timog-gitnang Estados Unidos"
+
+#: LibraryExplorer/ddc.js
+msgid "North central United States"
+msgstr "Hilagang-gitnang Estados Unidos"
+
+#: LibraryExplorer/ddc.js
+msgid "Western United States"
+msgstr "Kanlurang Estados Unidos"
+
+#: LibraryExplorer/ddc.js
+msgid "Great Basin & Pacific Slope region of United States"
+msgstr "Rehiyon ng Great Basin at Pacific Slope ng Estados Unidos"
+
+#: LibraryExplorer/ddc.js
+msgid "History of South America"
+msgstr "Kasaysayan ng Timog Amerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Brazil"
+msgstr "Brazil"
+
+#: LibraryExplorer/ddc.js
+msgid "Argentina"
+msgstr "Argentina"
+
+#: LibraryExplorer/ddc.js
+msgid "Chile"
+msgstr "Chile"
+
+#: LibraryExplorer/ddc.js
+msgid "Bolivia"
+msgstr "Bolivia"
+
+#: LibraryExplorer/ddc.js
+msgid "Peru"
+msgstr "Peru"
+
+#: LibraryExplorer/ddc.js
+msgid "Colombia & Ecuador"
+msgstr "Colombia at Ecuador"
+
+#: LibraryExplorer/ddc.js
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: LibraryExplorer/ddc.js
+msgid "Guiana"
+msgstr "Guiana"
+
+#: LibraryExplorer/ddc.js
+msgid "Paraguay & Uruguay"
+msgstr "Paraguay at Uruguay"
+
+#: LibraryExplorer/ddc.js
+msgid "History of other areas"
+msgstr "Kasaysayan ng iba pang lugar"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Kasaysayan ng Australasia, mga isla sa Karagatang Pasipiko, mga isla sa Karagatang Atlantiko, mga isla sa Arctic, Antartika, at mga mundong extraterrestrial"
+
+#: LibraryExplorer/ddc.js
+msgid "992 Not assigned or no longer used"
+msgstr "992 Hindi itinalaga o hindi na ginagamit"
+
+#: LibraryExplorer/ddc.js
+msgid "New Zealand"
+msgstr "New Zealand"
+
+#: LibraryExplorer/ddc.js
+msgid "Australia"
+msgstr "Australia"
+
+#: LibraryExplorer/ddc.js
+msgid "New Guinea & neighboring countries of Melanesia"
+msgstr "New Guinea at mga karatig-bansa ng Melanesia"
+
+#: LibraryExplorer/ddc.js
+msgid "Polynesia & other Pacific Ocean islands"
+msgstr "Polynesia at iba pang isla sa Karagatang Pasipiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Atlantic Ocean islands"
+msgstr "Mga isla sa Karagatang Atlantiko"
+
+#: LibraryExplorer/ddc.js
+msgid "Arctic islands & Antarctica"
+msgstr "Mga isla sa Arctic at Antartika"
+
+#: LibraryExplorer/ddc.js
+msgid "Extraterrestrial worlds"
+msgstr "Mga mundong extraterrestrial"
+
+#: LibraryExplorer/lcc.js
+msgid "General Works"
+msgstr "Pangkalahatang mga Akda"
+
+#: LibraryExplorer/lcc.js
+msgid "Collections. Series. Collected works"
+msgstr "Mga koleksyon. Serye. Mga nakolektang akda"
+
+#: LibraryExplorer/lcc.js
+msgid "Encyclopedias"
+msgstr "Mga Ensiklopedya"
+
+#: LibraryExplorer/lcc.js
+msgid "Dictionaries and other general reference works"
+msgstr "Mga diksyunaryo at iba pang pangkalahatang akdang sanggunian"
+
+#: LibraryExplorer/lcc.js
+msgid "Indexes"
+msgstr "Mga Indeks"
+
+#: LibraryExplorer/lcc.js
+msgid "Museums. Collectors and collecting"
+msgstr "Mga Museo. Mga kolektor at koleksyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Newspapers"
+msgstr "Mga Pahayagan"
+
+#: LibraryExplorer/lcc.js
+msgid "Periodicals"
+msgstr "Mga Peryodiko"
+
+#: LibraryExplorer/lcc.js
+msgid "Academies and learned societies"
+msgstr "Mga akademya at samahang pang-iskolar"
+
+#: LibraryExplorer/lcc.js
+msgid "Yearbooks. Almanacs. Directories"
+msgstr "Mga Taunang Aklat. Almanake. Direktoryo"
+
+#: LibraryExplorer/lcc.js
+msgid "History of scholarship and learning. The humanities"
+msgstr "Kasaysayan ng pag-aaral at karunungan. Ang Humanidades"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy. Psychology. Religion"
+msgstr "Pilosopiya. Sikolohiya. Relihiyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy (General)"
+msgstr "Pilosopiya (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Logic"
+msgstr "Lohika"
+
+#: LibraryExplorer/lcc.js
+msgid "Speculative philosophy"
+msgstr "Ispekulatibong pilosopiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Aesthetics"
+msgstr "Estetika"
+
+#: LibraryExplorer/lcc.js
+msgid "Religions. Mythology. Rationalism"
+msgstr "Mga Relihiyon. Mitolohiya. Rasyonalismo"
+
+#: LibraryExplorer/lcc.js
+msgid "Islam. Bahaism. Theosophy, etc."
+msgstr "Islam. Bahaismo. Teosopiya, atbp."
+
+#: LibraryExplorer/lcc.js
+msgid "Buddhism"
+msgstr "Budismo"
+
+#: LibraryExplorer/lcc.js
+msgid "Doctrinal theology"
+msgstr "Teolohiyang doktrinal"
+
+#: LibraryExplorer/lcc.js
+msgid "Practical Theology"
+msgstr "Praktikal na Teolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Christian Denominations"
+msgstr "Mga Denominasyong Kristiyano"
+
+#: LibraryExplorer/lcc.js
+msgid "Auxiliary Sciences of History"
+msgstr "Mga Auxiliary na Agham ng Kasaysayan"
+
+#: LibraryExplorer/lcc.js
+msgid "History of Civilization"
+msgstr "Kasaysayan ng Sibilisasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Archaeology"
+msgstr "Arkeolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Diplomatics. Archives. Seals"
+msgstr "Diplomatika. Mga Archive. Mga Selyo"
+
+#: LibraryExplorer/lcc.js
+msgid "Technical Chronology. Calendar"
+msgstr "Teknikal na Kronolohiya. Kalendaryo"
+
+#: LibraryExplorer/lcc.js
+msgid "Numismatics"
+msgstr "Numismatika"
+
+#: LibraryExplorer/lcc.js
+msgid "Inscriptions. Epigraphy"
+msgstr "Mga Inskripsyon. Epigrapiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Heraldry"
+msgstr "Heraldiko"
+
+#: LibraryExplorer/lcc.js
+msgid "Genealogy"
+msgstr "Henealohiya"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Biography"
+msgstr "Talambuhay"
+
+#: LibraryExplorer/lcc.js
+msgid "World History and History of Europe, Asia, Africa, Australia, New Zealand, etc."
+msgstr "Kasaysayan ng Daigdig at Kasaysayan ng Europa, Asya, Aprika, Australia, New Zealand, atbp."
+
+#: LibraryExplorer/lcc.js
+msgid "History (General)"
+msgstr "Kasaysayan (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Great Britain"
+msgstr "Great Britain"
+
+#: LibraryExplorer/lcc.js
+msgid "Central Europe"
+msgstr "Gitnang Europa"
+
+#: LibraryExplorer/lcc.js
+msgid "Austria – Liechtenstein – Hungary – Czechoslovakia"
+msgstr "Austria – Liechtenstein – Hungary – Czechoslovakia"
+
+#: LibraryExplorer/lcc.js
+msgid "France – Andorra – Monaco"
+msgstr "Pransya – Andorra – Monaco"
+
+#: LibraryExplorer/lcc.js
+msgid "Germany"
+msgstr "Alemanya"
+
+#: LibraryExplorer/lcc.js
+msgid "Greco-Roman World"
+msgstr "Daigdig Greco-Romano"
+
+#: LibraryExplorer/lcc.js
+msgid "Greece"
+msgstr "Gresya"
+
+#: LibraryExplorer/lcc.js
+msgid "Italy – Malta"
+msgstr "Italya – Malta"
+
+#: LibraryExplorer/lcc.js
+msgid "Low Countries – Benelux Countries"
+msgstr "Mga Bansang Mababa – Mga Bansang Benelux"
+
+#: LibraryExplorer/lcc.js
+msgid "Netherlands (Holland)"
+msgstr "Netherlands (Holland)"
+
+#: LibraryExplorer/lcc.js
+msgid "Eastern Europe (General)"
+msgstr "Silangang Europa (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Russia. Soviet Union. Former Soviet Republics – Poland"
+msgstr "Rusya. Unyong Sobyet. Dating mga Republikang Sobyet – Poland"
+
+#: LibraryExplorer/lcc.js
+msgid "Northern Europe. Scandinavia"
+msgstr "Hilagang Europa. Eskandinabya"
+
+#: LibraryExplorer/lcc.js
+msgid "Spain – Portugal"
+msgstr "Espanya – Portugal"
+
+#: LibraryExplorer/lcc.js
+msgid "Switzerland"
+msgstr "Switzerland"
+
+#: LibraryExplorer/lcc.js
+msgid "Balkan Peninsula"
+msgstr "Tangway ng Balkan"
+
+#: LibraryExplorer/lcc.js
+msgid "Asia"
+msgstr "Asya"
+
+#: LibraryExplorer/lcc.js
+msgid "Africa"
+msgstr "Aprika"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceania (South Seas)"
+msgstr "Oceania (Timog na Karagatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanies"
+msgstr "Mga Romani"
+
+#: LibraryExplorer/lcc.js
+msgid "History of America"
+msgstr "Kasaysayan ng Amerika"
+
+#: LibraryExplorer/lcc.js
+msgid "E does not have any subclasses"
+msgstr "Ang E ay walang anumang subclass"
+
+#: LibraryExplorer/lcc.js
+msgid "Local History of the Americas"
+msgstr "Lokal na Kasaysayan ng mga Amerika"
+
+#: LibraryExplorer/lcc.js
+msgid "F does not have any official subclasses"
+msgstr "Ang F ay walang opisyal na subclass"
+
+#: LibraryExplorer/lcc.js
+msgid "Canadian History (Unofficial)"
+msgstr "Kasaysayan ng Canada (Hindi Opisyal)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography, Anthropology, Recreation"
+msgstr "Heograpiya, Antropolohiya, Libangan"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography (General). Atlases. Maps"
+msgstr "Heograpiya (Pangkalahatan). Mga Atlas. Mga Mapa"
+
+#: LibraryExplorer/lcc.js
+msgid "Mathematical geography. Cartography"
+msgstr "Heograpiyang matematikal. Kartograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Physical geography"
+msgstr "Heograpiyang pisikal"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceanography"
+msgstr "Oseanograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental Sciences"
+msgstr "Mga Agham Pangkapaligiran"
+
+#: LibraryExplorer/lcc.js
+msgid "Human ecology. Anthropogeography"
+msgstr "Ekolohiya ng tao. Antropoheograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Anthropology"
+msgstr "Antropolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Manners and customs (General)"
+msgstr "Mga asal at kaugalian (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Recreation. Leisure"
+msgstr "Libangan. Oras-pahinga"
+
+#: LibraryExplorer/lcc.js
+msgid "Social Sciences"
+msgstr "Mga Agham Panlipunan"
+
+#: LibraryExplorer/lcc.js
+msgid "Social sciences (General)"
+msgstr "Mga agham panlipunan (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic theory. Demography"
+msgstr "Teoryang pang-ekonomiya. Demograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic history and conditions"
+msgstr "Kasaysayan at kalagayang pang-ekonomiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Industries. Land use. Labor"
+msgstr "Mga Industriya. Paggamit ng Lupa. Paggawa"
+
+#: LibraryExplorer/lcc.js
+msgid "Transportation and communications"
+msgstr "Transportasyon at komunikasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Commerce"
+msgstr "Komersyo"
+
+#: LibraryExplorer/lcc.js
+msgid "Finance"
+msgstr "Pananalapi"
+
+#: LibraryExplorer/lcc.js
+msgid "Sociology (General)"
+msgstr "Sosyolohiya (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Social history and conditions. Social problems. Social reform"
+msgstr "Kasaysayan at kalagayang panlipunan. Mga problemang panlipunan. Reporma panlipunan"
+
+#: LibraryExplorer/lcc.js
+msgid "The family. Marriage, Women and Sexuality"
+msgstr "Ang Pamilya. Kasal, Kababaihan, at Seksuwalidad"
+
+#: LibraryExplorer/lcc.js
+msgid "Societies: secret, benevolent, etc."
+msgstr "Mga Samahan: lihim, mapagkawanggawa, atbp."
+
+#: LibraryExplorer/lcc.js
+msgid "Communities. Classes. Races"
+msgstr "Mga Komunidad. Mga Uri. Mga Lahi"
+
+#: LibraryExplorer/lcc.js
+msgid "Social pathology. Social and public welfare. Criminology"
+msgstr "Patolohiyang panlipunan. Kapakanang panlipunan at pampubliko. Kriminolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Socialism. Communism. Anarchism"
+msgstr "Sosyalismo. Komunismo. Anarkismo"
+
+#: LibraryExplorer/lcc.js
+msgid "Political Science"
+msgstr "Agham Pampulitika"
+
+#: LibraryExplorer/lcc.js
+msgid "General legislative and executive papers"
+msgstr "Pangkalahatang papel na lehislatibo at ehekutibo"
+
+#: LibraryExplorer/lcc.js
+msgid "Political science (General)"
+msgstr "Agham pampulitika (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political theory"
+msgstr "Teoryang pampulitika"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (North America)"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon (Hilagang Amerika)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (United States)"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon (Estados Unidos)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Canada, Latin America, etc.)"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon (Canada, Latin America, atbp.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Europe)"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon (Europa)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Asia, Africa, Australia, Pacific Area, etc.)"
+msgstr "Mga institusyong pampulitika at pampublikong administrasyon (Asya, Aprika, Australia, Rehiyon ng Pasipiko, atbp.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Local government. Municipal government"
+msgstr "Lokal na pamahalaan. Pamahalaang munisipal"
+
+#: LibraryExplorer/lcc.js
+msgid "Colonies and colonization. Emigration and immigration. International migration"
+msgstr "Mga kolonya at kolonisasyon. Emigrasyon at imigrasyon. Internasyonal na migrasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "International law, see JZ and KZ (obsolete)"
+msgstr "Internasyonal na batas, tingnan ang JZ at KZ (luma na)"
+
+#: LibraryExplorer/lcc.js
+msgid "Law in general. Comparative and uniform law. Jurisprudence"
+msgstr "Batas sa pangkalahatan. Paghahambing at pare-parehong batas. Hurisprudensya"
+
+#: LibraryExplorer/lcc.js
+msgid "Religious law in general. Comparative religious law. Jurisprudence"
+msgstr "Batas relihiyoso sa pangkalahatan. Paghahambing na batas relihiyoso. Hurisprudensya"
+
+#: LibraryExplorer/lcc.js
+msgid "Jewish law"
+msgstr "Batas Hudyo"
+
+#: LibraryExplorer/lcc.js
+msgid "Islamic law"
+msgstr "Batas Islamiko"
+
+#: LibraryExplorer/lcc.js
+msgid "History of canon law"
+msgstr "Kasaysayan ng batas kanoniko"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern churches"
+msgstr "Batas kanoniko ng mga simbahang Silangan"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern Rite Churches in Communion with the Holy See of Rome"
+msgstr "Batas kanoniko ng mga Simbahang Eastern Rite na may Komunyon sa Banal na Trono ng Roma"
+
+#: LibraryExplorer/lcc.js
+msgid "Law of the Roman Catholic Church. The Holy See"
+msgstr "Batas ng Simbahang Romano Katoliko. Ang Banal na Trono"
+
+#: LibraryExplorer/lcc.js
+msgid "KD/KDK - United Kingdom and Ireland"
+msgstr "KD/KDK - United Kingdom at Ireland"
+
+#: LibraryExplorer/lcc.js
+msgid "America. North America"
+msgstr "Amerika. Hilagang Amerika"
+
+#: LibraryExplorer/lcc.js
+msgid "Latin America – Mexico and Central America – West Indies. Caribbean area"
+msgstr "Latin America – Mexico at Gitnang Amerika – West Indies. Rehiyon ng Caribbean"
+
+#: LibraryExplorer/lcc.js
+msgid "South America"
+msgstr "Timog Amerika"
+
+#: LibraryExplorer/lcc.js
+msgid "KJ-KKZ – Europe"
+msgstr "KJ-KKZ – Europa"
+
+#: LibraryExplorer/lcc.js
+msgid "KL-KWX – Asia and Eurasia, Africa, Pacific Area, and Antarctica"
+msgstr "KL-KWX – Asya at Eurasia, Aprika, Rehiyon ng Pasipiko, at Antartika"
+
+#: LibraryExplorer/lcc.js
+msgid "KU/KUQ – Law of Australia and New Zealand"
+msgstr "KU/KUQ – Batas ng Australia at New Zealand"
+
+#: LibraryExplorer/lcc.js
+msgid "Education (General)"
+msgstr "Edukasyon (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "History of education"
+msgstr "Kasaysayan ng edukasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Theory and practice of education"
+msgstr "Teorya at kasanayan sa edukasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Special aspects of education"
+msgstr "Mga espesyal na aspeto ng edukasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – United States"
+msgstr "Mga indibidwal na institusyon – Estados Unidos"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – America (except United States)"
+msgstr "Mga indibidwal na institusyon – Amerika (maliban sa Estados Unidos)"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Europe"
+msgstr "Mga indibidwal na institusyon – Europa"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Asia, Africa, Indian Ocean islands, Australia, New Zealand, Pacific islands"
+msgstr "Mga indibidwal na institusyon – Asya, Aprika, mga isla sa Karagatang Indiyano, Australia, New Zealand, mga isla sa Pasipiko"
+
+#: LibraryExplorer/lcc.js
+msgid "College and school magazines and papers"
+msgstr "Mga magasin at papel ng kolehiyo at paaralan"
+
+#: LibraryExplorer/lcc.js
+msgid "Student fraternities and societies, United States"
+msgstr "Mga prat at samahang pang-estudyante, Estados Unidos"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Textbooks"
+msgstr "Mga Aklat-Aralin"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature on music"
+msgstr "Panitikan tungkol sa musika"
+
+#: LibraryExplorer/lcc.js
+msgid "Instruction and study"
+msgstr "Pagtuturo at pag-aaral"
+
+#: LibraryExplorer/lcc.js
+msgid "Fine Arts"
+msgstr "Pinong Sining"
+
+#: LibraryExplorer/lcc.js
+msgid "Visual arts"
+msgstr "Biswal na sining"
+
+#: LibraryExplorer/lcc.js
+msgid "Sculpture"
+msgstr "Eskultura"
+
+#: LibraryExplorer/lcc.js
+msgid "Drawing. Design. Illustration"
+msgstr "Pagguhit. Disenyo. Ilustrasyon"
+
+#: LibraryExplorer/lcc.js
+msgid "Print media"
+msgstr "Media na Nakalimbag"
+
+#: LibraryExplorer/lcc.js
+msgid "Arts in general"
+msgstr "Sining sa pangkalahatan"
+
+#: LibraryExplorer/lcc.js
+msgid "Language and Literature"
+msgstr "Wika at Panitikan"
+
+#: LibraryExplorer/lcc.js
+msgid "Philology. Linguistics"
+msgstr "Pilolohiya. Linggwistika"
+
+#: LibraryExplorer/lcc.js
+msgid "Greek language and literature. Latin language and literature"
+msgstr "Wika at panitikang Griyego. Wika at panitikang Latin"
+
+#: LibraryExplorer/lcc.js
+msgid "Modern languages. Celtic languages and literature"
+msgstr "Makabagong mga wika. Wika at panitikang Celtic"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanic languages"
+msgstr "Mga wikang Romance"
+
+#: LibraryExplorer/lcc.js
+msgid "Germanic languages. Scandinavian languages"
+msgstr "Mga wikang Germaniko. Mga wikang Iskandinabyano"
+
+#: LibraryExplorer/lcc.js
+msgid "English language"
+msgstr "Wikang Ingles"
+
+#: LibraryExplorer/lcc.js
+msgid "West Germanic languages"
+msgstr "Mga wikang Kanlurang Germaniko"
+
+#: LibraryExplorer/lcc.js
+msgid "Slavic languages and literatures. Baltic languages. Albanian language"
+msgstr "Mga wika at panitikang Slaviko. Mga wikang Baltic. Wikang Albanian"
+
+#: LibraryExplorer/lcc.js
+msgid "Uralic languages. Basque language"
+msgstr "Mga wikang Uralic. Wikang Basque"
+
+#: LibraryExplorer/lcc.js
+msgid "Oriental languages and literatures"
+msgstr "Mga wika at panitikang Oriental"
+
+#: LibraryExplorer/lcc.js
+msgid "Indo-Iranian languages and literatures"
+msgstr "Mga wika at panitikang Indo-Iranian"
+
+#: LibraryExplorer/lcc.js
+msgid "Languages and literatures of Eastern Asia, Africa, Oceania"
+msgstr "Mga wika at panitikan ng Silangang Asya, Aprika, Oceania"
+
+#: LibraryExplorer/lcc.js
+msgid "Hyperborean, Native American, and artificial languages"
+msgstr "Mga wikang Hyperborean, katutubong Amerikano, at artipisyal"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature (General)"
+msgstr "Panitikan (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "French literature – Italian literature – Spanish literature – Portuguese literature"
+msgstr "Panitikang Pranses – Panitikang Italyano – Panitikang Espanyol – Panitikang Portuges"
+
+#: LibraryExplorer/lcc.js
+msgid "English literature"
+msgstr "Panitikang Ingles"
+
+#: LibraryExplorer/lcc.js
+msgid "American literature"
+msgstr "Panitikang Amerikano"
+
+#: LibraryExplorer/lcc.js
+msgid "German literature – Dutch literature – Flemish literature since 1830 – Afrikaans literature -Scandinavian literature – Old Norse literature: Old Icelandic and Old Norwegian – Modern Icelandic literature – Faroese literature – Danish literature – Norwegian literature – Swedish literature"
+msgstr "Panitikang Aleman – Panitikang Dutch – Panitikang Flemish mula 1830 – Panitikang Afrikaans – Panitikang Iskandinabyano – Lumang Panitikang Norse: Lumang Icelandic at Lumang Norwegian – Makabagong Panitikang Icelandic – Panitikang Faroese – Panitikang Danish – Panitikang Norwegian – Panitikang Swedish"
+
+#: LibraryExplorer/lcc.js
+msgid "Fiction and juvenile belles lettres"
+msgstr "Katha at belles lettres para sa kabataan"
+
+#: LibraryExplorer/lcc.js
+msgid "Science (General)"
+msgstr "Agham (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geology"
+msgstr "Heolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Natural history – Biology"
+msgstr "Natural na kasaysayan – Biyolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Botany"
+msgstr "Botanika"
+
+#: LibraryExplorer/lcc.js
+msgid "Zoology"
+msgstr "Zoolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Human anatomy"
+msgstr "Anatomiya ng tao"
+
+#: LibraryExplorer/lcc.js
+msgid "Physiology"
+msgstr "Pisyolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Microbiology"
+msgstr "Mikrobiyolohiya"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Medicine"
+msgstr "Medisina"
+
+#: LibraryExplorer/lcc.js
+msgid "Medicine (General)"
+msgstr "Medisina (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Public aspects of medicine"
+msgstr "Mga pampublikong aspeto ng medisina"
+
+#: LibraryExplorer/lcc.js
+msgid "Pathology"
+msgstr "Patolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Internal medicine"
+msgstr "Panloob na medisina"
+
+#: LibraryExplorer/lcc.js
+msgid "Surgery"
+msgstr "Siruhiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Ophthalmology"
+msgstr "Oftalmolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Otorhinolaryngology"
+msgstr "Otorhinolaryngolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Gynecology and Obstetrics"
+msgstr "Hinekolohiya at Obstetrika"
+
+#: LibraryExplorer/lcc.js
+msgid "Pediatrics"
+msgstr "Pediatriks"
+
+#: LibraryExplorer/lcc.js
+msgid "Dentistry"
+msgstr "Dentistri"
+
+#: LibraryExplorer/lcc.js
+msgid "Dermatology"
+msgstr "Dermatolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Therapeutics. Pharmacology"
+msgstr "Terapeutika. Parmakolohiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Pharmacy and materia medica"
+msgstr "Parmasya at materia medica"
+
+#: LibraryExplorer/lcc.js
+msgid "Nursing"
+msgstr "Nursing"
+
+#: LibraryExplorer/lcc.js
+msgid "Botanic, Thomsonian, and Eclectic medicine"
+msgstr "Medisinang Botaniko, Thomsonian, at Eclectic"
+
+#: LibraryExplorer/lcc.js
+msgid "Homeopathy"
+msgstr "Homeopatiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Other systems of medicine"
+msgstr "Iba pang sistema ng medisina"
+
+#: LibraryExplorer/lcc.js
+msgid "Agriculture (General)"
+msgstr "Agrikultura (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Horticulture. Plant propagation. Plant breeding"
+msgstr "Hortikultura. Pagpaparami ng halaman. Pagpapabuti ng lahi ng halaman"
+
+#: LibraryExplorer/lcc.js
+msgid "Forestry. Arboriculture. Silviculture"
+msgstr "Panggubat. Arborikultura. Silbikultura"
+
+#: LibraryExplorer/lcc.js
+msgid "Animal husbandry. Animal science"
+msgstr "Pag-aalaga ng hayop. Agham ng hayop"
+
+#: LibraryExplorer/lcc.js
+msgid "Aquaculture. Fisheries. Angling"
+msgstr "Akwakultura. Pangisdaan. Pamimingwit"
+
+#: LibraryExplorer/lcc.js
+msgid "Hunting"
+msgstr "Pangangaso"
+
+#: LibraryExplorer/lcc.js
+msgid "Technology (General)"
+msgstr "Teknolohiya (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Engineering Civil engineering (General)."
+msgstr "Inhenyeriya. Inhenyeriyang sibil (Pangkalahatan)."
+
+#: LibraryExplorer/lcc.js
+msgid "Hydraulic engineering. Ocean engineering"
+msgstr "Inhenyeriyang haydroliko. Inhenyeriyang pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental technology. Sanitary engineering"
+msgstr "Teknolohiyang pangkapaligiran. Inhenyeriyang sanitaryo"
+
+#: LibraryExplorer/lcc.js
+msgid "Highway engineering. Roads and pavements"
+msgstr "Inhenyeriya ng highway. Mga kalsada at pavement"
+
+#: LibraryExplorer/lcc.js
+msgid "Railroad engineering and operation"
+msgstr "Inhenyeriya at operasyon ng riles"
+
+#: LibraryExplorer/lcc.js
+msgid "Bridges"
+msgstr "Mga Tulay"
+
+#: LibraryExplorer/lcc.js
+msgid "Building construction"
+msgstr "Konstruksyon ng gusali"
+
+#: LibraryExplorer/lcc.js
+msgid "Mechanical engineering and machinery"
+msgstr "Inhenyeriyang mekanikal at makinarya"
+
+#: LibraryExplorer/lcc.js
+msgid "Electrical engineering. Electronics. Nuclear engineering"
+msgstr "Inhenyeriyang elektrikal. Elektronika. Inhenyeriyang nukleyar"
+
+#: LibraryExplorer/lcc.js
+msgid "Motor vehicles. Aeronautics. Astronautics"
+msgstr "Mga sasakyang de-motor. Aeronotika. Astronotika"
+
+#: LibraryExplorer/lcc.js
+msgid "Mining engineering. Metallurgy"
+msgstr "Inhenyeriya ng pagmimina. Metalurhiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Chemical technology"
+msgstr "Teknolohiyang kimikal"
+
+#: LibraryExplorer/lcc.js
+msgid "Photography"
+msgstr "Potograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Manufacturing engineering. Mass production"
+msgstr "Inhenyeriya ng pagmamanupaktura. Produksyong masa"
+
+#: LibraryExplorer/lcc.js
+msgid "Handicrafts. Arts and crafts"
+msgstr "Mga Gawaing-kamay. Sining at Craft"
+
+#: LibraryExplorer/lcc.js
+msgid "Home economics"
+msgstr "Ekonomiyang pantahanan"
+
+#: LibraryExplorer/lcc.js
+msgid "Military Science"
+msgstr "Agham Militar"
+
+#: LibraryExplorer/lcc.js
+msgid "Military science (General)"
+msgstr "Agham militar (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Armies: Organization, distribution, military situation"
+msgstr "Mga Hukbo: Organisasyon, distribusyon, sitwasyong militar"
+
+#: LibraryExplorer/lcc.js
+msgid "Military administration"
+msgstr "Administrasyong militar"
+
+#: LibraryExplorer/lcc.js
+msgid "Military maintenance and transportation"
+msgstr "Pagpapanatili at transportasyong militar"
+
+#: LibraryExplorer/lcc.js
+msgid "Infantry"
+msgstr "Infanterya"
+
+#: LibraryExplorer/lcc.js
+msgid "Cavalry. Armor"
+msgstr "Kabalyerya. Armor"
+
+#: LibraryExplorer/lcc.js
+msgid "Artillery"
+msgstr "Artilerya"
+
+#: LibraryExplorer/lcc.js
+msgid "Military engineering. Air forces"
+msgstr "Inhenyeriyang militar. Puwersang himpapawid"
+
+#: LibraryExplorer/lcc.js
+msgid "Other military services"
+msgstr "Iba pang serbisyong militar"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval Science"
+msgstr "Agham Pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval science (General)"
+msgstr "Agham pandagat (Pangkalahatan)"
+
+#: LibraryExplorer/lcc.js
+msgid "Navies: Organization, distribution, naval situation"
+msgstr "Mga Armada: Organisasyon, distribusyon, sitwasyong pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval administration"
+msgstr "Administrasyong pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval maintenance"
+msgstr "Pagpapanatiling pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval seamen"
+msgstr "Mga marino"
+
+#: LibraryExplorer/lcc.js
+msgid "Marines"
+msgstr "Mga Marine"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval ordnance"
+msgstr "Armas pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Minor services of navies"
+msgstr "Maliliit na serbisyo ng mga armada"
+
+#: LibraryExplorer/lcc.js
+msgid "Navigation. Merchant marine"
+msgstr "Nabigasyon. Merchant marine"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval architecture. Shipbuilding. Marine engineering"
+msgstr "Arkitekturang pandagat. Paggawa ng barko. Inhenyeriyang pandagat"
+
+#: LibraryExplorer/lcc.js
+msgid "Bibliography, Library Science"
+msgstr "Bibliograpiya, Agham ng Aklatan"
+
+#: LibraryExplorer/lcc.js
+msgid "Books (General). Writing. Paleography. Book industries and trade. Libraries. Bibliography"
+msgstr "Mga Aklat (Pangkalahatan). Pagsulat. Paleograpiya. Industriya at kalakalan ng aklat. Mga Aklatan. Bibliograpiya"
+
+#: LibraryExplorer/lcc.js
+msgid "Information resources/materials"
+msgstr "Mga mapagkukunang impormasyon/materyales"
 
 #: LibraryExplorer/components/BookRoom.vue
 msgid "Go up"
@@ -9888,6 +14670,11 @@ msgstr "Isang na-highlight na sipi mula sa isang aklat"
 msgid "Delete snippet"
 msgstr "Tanggalin ang sipi"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "isa sa %(count)s na edisyon ng akdang ito"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Kumpirmahin"
@@ -9983,6 +14770,49 @@ msgstr "Markahan bilang pinagkakatiwalaan ang mga napiling account? Aalisin sila
 #, python-format
 msgid "%(count)s selected"
 msgstr "%(count)s ang napili"
+
+#: autocomplete-items.js
+msgid "Select this language"
+msgstr "Pumili ng wikang ito"
+
+#: autocomplete-items.js
+msgid "Select this subject"
+msgstr "Pumili ng paksang ito"
+
+#: autocomplete-items.js
+msgid "Add a new author"
+msgstr "Magdagdag ng bagong may-akda"
+
+#: autocomplete-items.js
+msgid "Add a new series"
+msgstr "Magdagdag ng bagong serye"
+
+#: autocomplete-items.js
+msgid "Create a new record for"
+msgstr "Lumikha ng bagong tala para sa"
+
+#: autocomplete-items.js
+msgid "Select this work"
+msgstr "Piliin ang gawaing ito"
+
+#: autocomplete-items.js
+msgid "Select this author"
+msgstr "Piliin ang may-akdang ito"
+
+#: autocomplete-items.js
+#, python-format
+msgid "Subjects: %(subjects)s"
+msgstr "Mga Paksa: %(subjects)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "No books associated with %(name)s"
+msgstr "Walang aklat na nauugnay kay %(name)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "titled <i>%(topwork)s</i>"
+msgstr "na pinamagatang <i>%(topwork)s</i>"
 
 #: autocomplete.js
 #, python-format
@@ -10102,6 +14932,10 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "Mangyaring pumili ng serye mula sa mga mungkahi, o piliin ang \"Gumawa ng bagong record para sa\" upang idagdag ito."
 
 #: edit.js
+msgid "-- Move to a new work"
+msgstr "-- Ilipat sa isang bagong trabaho"
+
+#: edit.js
 msgid "Please choose a book from the suggestions."
 msgstr "Mangyaring pumili ng libro mula sa mga mungkahi."
 
@@ -10218,6 +15052,15 @@ msgid_plural "Merge %(count)s authors"
 msgstr[0] "Isama ang %(count)s awtor"
 msgstr[1] "Isama ang %(count)s mga awtor"
 
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Ikaw ay <strong>susunod</strong> sa listahan ng naghihintay"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Ikaw ay <strong>#%(spot)d</strong> sa %(wlsize)d sa listahan ng naghihintay."
+
 #: publishing_history.js
 #, python-format
 msgid "Published in %(year)s"
@@ -10227,6 +15070,13 @@ msgstr "Inilathala noong %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Inilathala sa pagitan ng %(first)s at %(last)s."
+
+#: readinglog_stats.js
+#, python-format
+msgid "%(count)s work excluded due to missing data"
+msgid_plural "%(count)s works excluded due to missing data"
+msgstr[0] "%(count)s gawa ang hindi isinama dahil sa kulang na datos"
+msgstr[1] "%(count)s mga gawa ang hindi isinama dahil sa kulang na datos"
 
 #: series-enumerate.js
 #, python-format
@@ -10664,11 +15514,6 @@ msgid "Readable"
 msgstr "Mababasa"
 
 #: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Nababasa sa %(language)s"
-
-#: search-modal/constants.js
 msgid "Recent searches"
 msgstr "Mga kamakailang paghahanap"
 
@@ -10732,10 +15577,6 @@ msgstr "Alemán"
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Spanish"
 msgstr "Espanyol"
-
-#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
-msgid "Portuguese"
-msgstr "Portuges"
 
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Italian"
@@ -10804,6 +15645,10 @@ msgstr "Nabigo ang pag-update ng mga rating"
 #: stats/index.js
 msgid "<span class=\"login-counts\">0</span> patrons have logged in at least once over the past 30 days."
 msgstr "<span class=\"login-counts\">0</span> patron ang nag-log in kahit isang beses sa nakaraang 30 araw."
+
+#: openlibrary/accounts/model.py
+msgid "Qualifying for Print Disability Special Access"
+msgstr "Pagkuwalipika para sa Espesyal na Access ng Print Disability"
 
 #: openlibrary/contribute/feed.py
 msgid "Edited this book"
@@ -11897,6 +16742,14 @@ msgstr "Mayroon nang Internet Archive account gamit ang email na ito"
 msgid "Forgot Your Email?"
 msgstr "Nakalimutan mo ang iyong Email?"
 
+#: openlibrary/fastapi/account.py
+msgid "Sign Up to Open Library"
+msgstr "Mag-sign Up sa Open Library"
+
+#: openlibrary/fastapi/account.py
+msgid "Verification email sent"
+msgstr "Nakalagay na ang email para sa Beripikasyon"
+
 #: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Barcode Scanner (Beta)"
@@ -12286,10 +17139,6 @@ msgstr "Mga Bata"
 msgid "Thrillers"
 msgstr "Mga Thriller"
 
-#: openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Textbooks"
-msgstr "Mga Aklat-Aralin"
-
 #: openlibrary/plugins/openlibrary/code.py
 #, python-format
 msgid "Re-queued %(count)d failed item."
@@ -12359,6 +17208,10 @@ msgstr "Ukrainiano"
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Marathi"
 msgstr "Marathi"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Nepali"
+msgstr "Nepales"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Assamese"
@@ -12601,11 +17454,6 @@ msgstr "Mga Listahang Na-update"
 msgid "Lists Created"
 msgstr "Mga Listahang Nilikha"
 
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Maligayang pagbabalik, %(name)s"
-
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
 msgstr "Sining"
@@ -12631,40 +17479,12 @@ msgid "Children"
 msgstr "Mga Bata"
 
 #: openlibrary/plugins/openlibrary/home.py
-msgid "Medicine"
-msgstr "Medisina"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Religion"
-msgstr "Relihiyon"
-
-#: openlibrary/plugins/openlibrary/home.py
 msgid "Mystery and Detective Stories"
 msgstr "Mga Kuwento ng Misteryo at Detektib"
 
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Plays"
 msgstr "Pagsasakatawan"
-
-#: openlibrary/plugins/openlibrary/home.py
-msgid "Music"
-msgstr "Musika"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Science"
-msgstr "Agham"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Biography"
-msgstr "Talambuhay"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Philosophy"
-msgstr "Pilosopiya"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Psychology"
-msgstr "Sikolohiya"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Poetry"
@@ -12701,14 +17521,6 @@ msgstr "Mga Aklat na may Larawan"
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Humor"
 msgstr "Katatawanan"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "United States"
-msgstr "Estados Unidos"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Great Britain"
-msgstr "Great Britain"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "World War II"
@@ -13314,6 +18126,19 @@ msgstr "Pinakabago"
 #: openlibrary/plugins/worksearch/sort_menu.py
 msgid "Work Title (beta: Librarian only)"
 msgstr "Pamagat ng Trabaho (beta: Para lamang sa Librarian)"
+
+#: openlibrary/tests/core/test_i18n.py
+msgid "book"
+msgid_plural "books"
+msgstr[0] "aklat"
+msgstr[1] "mga aklat"
+
+#: openlibrary/tests/core/test_i18n.py
+#, python-format
+msgid "one book"
+msgid_plural "%(n)d books"
+msgstr[0] "isang aklat"
+msgstr[1] "%(n)d na aklat"
 
 #: openlibrary/views/loanstats.py
 msgid "Changes people, not bots, saved to editions and works, from the Tasks page or anywhere else."
@@ -15644,4 +20469,22 @@ msgstr[1] "<b>%(count)s</b> tao ang tumulong"
 
 #~ msgid "Not found."
 #~ msgstr "Hindi natagpuan."
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Ang paghahanap sa solr ay tumagal ng %(count)s segundo"
+
+#~ msgid "1 edition"
+#~ msgstr "1 edisyon"
+
+#~ msgid "editions"
+#~ msgstr "mga edisyon"
+
+#~ msgid "Book %s"
+#~ msgstr "Aklat %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Aklat %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "Bakit ang aklat na ito: nasa humigit-kumulang %(count)s na shelf ng mga mambabasa."
 
