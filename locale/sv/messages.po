@@ -270,7 +270,7 @@ msgstr "Diff på %s"
 msgid "Revision %d"
 msgstr "Revision %d"
 
-#: books/check.html covers/book_cover.html diff.html jsdef/LazyWorkPreview.html
+#: books/check.html covers/book_cover.html diff.html
 msgid "by"
 msgstr "av"
 
@@ -542,16 +542,16 @@ msgstr "lösenord:"
 msgid "Log in to use your free Open Library card to borrow digital books from the nonprofit Internet Archive"
 msgstr "Logga in för att använda ditt kostnadsfria Open Library-kort för att låna digitala böcker från den ideella organisationen Internet Archive"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "OR"
 msgstr "ELLER"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 #, python-format
 msgid "You are already logged into Open Library as %(user)s."
 msgstr "Du är redan inloggad på Open Library som %(user)s."
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "If you'd like to create a new, different Open Library account, you'll need to <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">log out</a> and start the signup process afresh."
 msgstr "Om du vill skapa ett nytt, annat Open Library-konto behöver du <a href=\"javascript:;\" onclick=\"document.forms['hamburger-logout'].submit()\">logga ut</a> och börja registreringsprocessen på nytt."
 
@@ -575,7 +575,7 @@ msgstr "Lösenord"
 msgid "Forgot your Password?"
 msgstr "Har du glömt ditt lösenord?"
 
-#: account/create.html login.html
+#: account/create.html.jinja login.html
 msgid "Toggle Password Visibility"
 msgstr "Växla synlighet för lösenord"
 
@@ -874,7 +874,7 @@ msgstr "Endast läsbara"
 msgid "Filter by availability"
 msgstr "Filtrera efter tillgänglighet"
 
-#: LibraryExplorer/components/LibraryToolbar.vue openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
+#: LibraryExplorer/components/LibraryToolbar.vue LibraryExplorer/ddc.js openlibrary/contribute/field_guides.py openlibrary/plugins/openlibrary/contribute.py openlibrary/plugins/worksearch/code.py search-modal/constants.js search/inside.html.jinja type/edition/view.html type/work/view.html work_search.html.jinja
 msgid "Language"
 msgstr "Språk"
 
@@ -934,8 +934,8 @@ msgstr "Böcker"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Sökning i solr tog %(count)s sekunder"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Sökning med %(engine)s tog %(count)s sekunder"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -973,7 +973,7 @@ msgstr "Volontärer"
 msgid "Department:"
 msgstr "Avdelning:"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Communications"
 msgstr "Kommunikation"
 
@@ -981,7 +981,7 @@ msgstr "Kommunikation"
 msgid "Design"
 msgstr "Design"
 
-#: about/index.html.jinja
+#: LibraryExplorer/ddc.js about/index.html.jinja
 msgid "Engineering"
 msgstr "Teknik"
 
@@ -997,59 +997,55 @@ msgstr "År:"
 msgid "If you volunteer with Open Library and would like to be listed as part of the team, then complete the <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Library team information form</a>."
 msgstr "Om du är volontär hos Open Library och vill listas som en del av teamet, fyll i <a href=\"https://forms.gle/zPyuXGf4Bg6RzbDA7\">Open Librarys teaminformationsformulär</a>."
 
-#: account/create.html
-msgid "Sign Up to Open Library"
-msgstr "Registrera dig på Open Library"
-
-#: account/create.html shell/header.html.jinja
-msgid "Sign Up"
-msgstr "Registrera dig"
-
-#: account/create.html
-msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
-msgstr "Skaffa ditt kostnadsfria Open Library-kort och låna digitala böcker från den ideella organisationen Internet Archive"
-
-#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
+#: BulkSearch/components/BulkSearchControls.vue LibraryExplorer/components/OLCarousel.vue MergeUI.vue RelatedSubjects.html.jinja account/create.html.jinja librarian-dashboard/index.js librarian_dashboard/data_quality_table.html.jinja search/work_search_facets.html.jinja signup.js
 msgid "Loading..."
 msgstr "Laddar..."
 
-#: account/create.html merge/authors.html
+#: account/create.html.jinja merge/authors.html
 msgid "Success!"
 msgstr "Lyckades!"
 
-#: account/create.html
+#: account/create.html.jinja shell/header.html.jinja
+msgid "Sign Up"
+msgstr "Registrera dig"
+
+#: account/create.html.jinja
+msgid "Get your free Open Library card and borrow digital books from the nonprofit Internet Archive"
+msgstr "Skaffa ditt kostnadsfria Open Library-kort och låna digitala böcker från den ideella organisationen Internet Archive"
+
+#: account/create.html.jinja
 msgid "Your URL"
 msgstr "Din URL"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "screenname"
 msgstr "skärmnamn"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to receive news, announcements, and resources from the <a href=\"https://archive.org/\">Internet Archive</a>, the non-profit that runs Open Library."
 msgstr "Jag vill få nyheter, tillkännagivanden och resurser från <a href=\"https://archive.org/\">Internet Archive</a>, den ideella organisationen som driver Open Library."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "I want to apply* for <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">special print disability access</a> through a qualifying program."
 msgstr "Jag vill ansöka* om <a href=\"https://help.archive.org/help/program-overview/\" target=\"_blank\" rel=\"noopener noreferrer\">särskild åtkomst för läsnedsättning</a> genom ett kvalificerande program."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Select qualifying program"
 msgstr "Välj kvalificerande program"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "* Please use the email address associated with this qualifying program. You will receive an email after activation with next steps."
 msgstr "* Använd den e-postadress som är kopplad till detta kvalificerande program. Du kommer att få ett e-postmeddelande efter aktivering med nästa steg."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Sign Up with Email"
 msgstr "Registrera dig med e-post"
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "By signing up, you agree to the Internet Archive's <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">Terms of Service</a>."
 msgstr "Genom att registrera dig godkänner du Internet Archives <a class=\"ol-signup-form__link\" href=\"//archive.org/about/terms.php\" target=\"_blank\" rel=\"noopener noreferrer\">användarvillkor</a>."
 
-#: account/create.html
+#: account/create.html.jinja
 msgid "Already have an account? <a href=\"/account/login\">Log in</a>"
 msgstr "Har du redan ett konto? <a href=\"/account/login\">Logga in</a>"
 
@@ -1103,7 +1099,7 @@ msgstr "Ladda ner en kopia av dina %(link_start)sstjärnbetyg%(link_end)s."
 msgid "There is nothing to see here yet."
 msgstr "Det finns inget att se här ännu."
 
-#: account/ia_thirdparty_logins.html
+#: account/ia_thirdparty_logins.html.jinja
 msgid "Sign in with a third-party account"
 msgstr "Logga in med ett tredjepartskonto"
 
@@ -1761,21 +1757,17 @@ msgstr "Menyn Böcker"
 msgid "Menu"
 msgstr "Meny"
 
-#: account/verify.html
-msgid "Verification email sent"
-msgstr "Verifieringsmejl skickat"
-
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "Hi, %(user)s"
 msgstr "Hej, %(user)s"
 
-#: account/verify.html
+#: account/verify.html.jinja
 #, python-format
 msgid "We’ve sent an email to %(email)s containing a link to verify your account. Click/tap on the link to finish creating your Internet Archive account."
 msgstr "Vi har skickat ett e-postmeddelande till %(email)s med en länk för att verifiera ditt konto. Klicka/tryck på länken för att slutföra skapandet av ditt Internet Archive-konto."
 
-#: account/verify.html
+#: account/verify.html.jinja
 msgid "Then, come back to Open Library and find some great books!"
 msgstr "Kom sedan tillbaka till Open Library och hitta några bra böcker!"
 
@@ -2834,7 +2826,7 @@ msgstr "Namn:"
 msgid "view profile"
 msgstr "visa profil"
 
-#: admin/people/view.html
+#: LibraryExplorer/ddc.js admin/people/view.html
 msgid "Change"
 msgstr "Ändra"
 
@@ -2912,7 +2904,7 @@ msgstr "Sök efter en författare"
 msgid "about %(subjects)s"
 msgstr "om %(subjects)s"
 
-#: authors/index.html.jinja search/authors.html.jinja
+#: authors/index.html.jinja autocomplete-items.js search/authors.html.jinja
 #, python-format
 msgid "including <i>%(topwork)s</i>"
 msgstr "inklusive <i>%(topwork)s</i>"
@@ -3188,7 +3180,7 @@ msgstr "Använd <b><i>Titel: Undertitel</i></b> för att lägga till en undertit
 msgid "Required field"
 msgstr "Obligatoriskt fält"
 
-#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja
+#: BulkSearch/components/MatchTable.vue SearchAuthorSuggestion.html.jinja TestingEnvironment/utils.js books/add.html books/edit.html books/edit/edition.html openlibrary/plugins/worksearch/code.py openlibrary/plugins/worksearch/facets.py search-modal/constants.js search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Author"
 msgstr "Författare"
 
@@ -3282,14 +3274,6 @@ msgid "Add this book now"
 msgstr "Lägg till denna bok nu"
 
 #: books/author-autocomplete.html
-msgid "Add a new author"
-msgstr "Lägg till en ny författare"
-
-#: books/author-autocomplete.html books/series-autocomplete.html
-msgid "Create a new record for"
-msgstr "Skapa en ny post för"
-
-#: books/author-autocomplete.html
 msgid "Remove this author"
 msgstr "Ta bort denna författare"
 
@@ -3318,7 +3302,7 @@ msgstr "Slutför reCAPTCHA ovan innan du väljer en bok."
 msgid "Select this book"
 msgstr "Välj denna bok"
 
-#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
+#: BulkSearch/components/BookCard.vue LibraryExplorer/components/Shelf.vue MergeUI/MergeRowEditionField.vue SearchResultsWork.html.jinja autocomplete-items.js books/check.html ile/utils/SelectionManager/SelectionManager.js merge/authors.html openlibrary/contribute/manage.py
 #, python-format
 msgid "%(count)s edition"
 msgid_plural "%(count)s editions"
@@ -3530,7 +3514,7 @@ msgstr "Känner du till några identifierare för detta verk?"
 msgid "These identifiers apply to all editions of this work, for example Wikidata work identifiers. For edition-specific identifiers, like ISBN or LCCN, go to the edition tab."
 msgstr "Dessa identifierare gäller för alla utgåvor av detta verk, till exempel Wikidata-verkidentifierare. För utgåvospecifika identifierare, som ISBN eller LCCN, gå till utgåvefliken."
 
-#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja books/edition-sort.html jsdef/LazyWorkPreview.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
+#: FulltextHit.html.jinja IABook.html SearchResultsWork.html.jinja autocomplete-items.js books/edition-sort.html lists/preview.html.jinja lists/snippet.html type/work/editions.html
 #, python-format
 msgid "Cover of: %(title)s"
 msgstr "Omslag till: %(title)s"
@@ -3556,10 +3540,6 @@ msgid "translated by %(translator)s"
 msgstr "översatt av %(translator)s"
 
 #: books/series-autocomplete.html
-msgid "Add a new series"
-msgstr "Lägg till en ny serie"
-
-#: books/series-autocomplete.html
 msgid "Series name"
 msgstr "Serienamn"
 
@@ -3574,10 +3554,6 @@ msgstr "Ta bort denna serie"
 #: books/series-autocomplete.html
 msgid "Add another series?"
 msgstr "Lägg till en till serie?"
-
-#: books/edit/about.html
-msgid "Select this subject"
-msgstr "Välj detta ämne"
 
 #: books/edit/about.html
 msgid "How would you describe this book?"
@@ -3640,20 +3616,12 @@ msgid "For example: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subj
 msgstr "Till exempel: <i><a href=\"/subjects/time:1984\">1984</a>, <a href=\"/subjects/time:the_middle_ages\">Medeltiden</a>, <a href=\"/subjects/time:1810-1890\">1810-1890</a></i>"
 
 #: books/edit/edition.html
-msgid "Select this language"
-msgstr "Välj detta språk"
-
-#: books/edit/edition.html
 msgid "Remove this language"
 msgstr "Ta bort detta språk"
 
 #: books/edit/edition.html
 msgid "Remove this work"
 msgstr "Ta bort detta verk"
-
-#: books/edit/edition.html edit.js
-msgid "-- Move to a new work"
-msgstr "-- Flytta till ett nytt verk"
 
 #: books/edit/edition.html
 msgid "This Edition"
@@ -4824,7 +4792,7 @@ msgstr "Startdatum"
 msgid "The project runs from the start of its start date through the end of its end date, UTC. A future start date schedules it; no start date makes it a draft. Either takes a live project off the Tasks page."
 msgstr "Projektet pågår från början av startdatumet till slutet av slutdatumet, UTC. Ett framtida startdatum schemalägger det; inget startdatum gör det till ett utkast. Båda tar bort ett aktivt projekt från uppgiftssidan."
 
-#: contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+#: LibraryExplorer/ddc.js contribute/admin/project.html.jinja databarDiff.html databarEdit.html.jinja databarTemplate.html databarView.html lib/history.html openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "History"
 msgstr "Historik"
 
@@ -4901,10 +4869,6 @@ msgstr "Lägg till omslagsbild"
 msgid "Saved!"
 msgstr "Sparat!"
 
-#: email/account/pd_request.html
-msgid "Qualifying for Print Disability Special Access"
-msgstr "Kvalificering för särskild åtkomst vid läsnedsättning"
-
 #: follow/follow.html.jinja following.js lists/list_follow.html.jinja
 msgid "Follow"
 msgstr "Följ"
@@ -4921,23 +4885,23 @@ msgstr "Andra genrer"
 msgid "Suggested by the subjects"
 msgstr "Föreslaget utifrån ämnena"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "Om projektet"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library är en öppen, redigerbar bibliotekskatalog, som arbetar mot en webbsida för varje bok som någonsin publicerats."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Mer"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Precis som Wikipedia kan du bidra med ny information eller rättelser till katalogen. Du kan bläddra efter <a href=\"/subjects\">ämnen</a>, <a href=\"/authors\">författare</a> eller <a href=\"/lists\">listor</a> som medlemmar har skapat. Om du älskar böcker, varför inte hjälpa till att bygga ett bibliotek?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Senaste blogginläggen"
 
@@ -4974,10 +4938,6 @@ msgstr "Högst betygsatta"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Sortera efter"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Välkommen till Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5074,6 +5034,11 @@ msgid "Your shelves"
 msgstr "Dina hyllor"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Välkommen tillbaka, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Välkommen tillbaka"
 
@@ -5081,73 +5046,69 @@ msgstr "Välkommen tillbaka"
 msgid "Loading your books"
 msgstr "Laddar dina böcker"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Välkommen till Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Läs gratis biblioteksböcker online"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Miljontals böcker tillgängliga genom kontrollerad digital utlåning"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Ange ett årligt läsmål"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Lär dig hur du anger ett årligt läsmål och följer vad du läser"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Håll koll på dina favoritböcker"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Organisera dina böcker med listor och läsloggen"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Prova den virtuella biblioteksutforskaren"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Digitala hyllor organiserade som ett fysiskt bibliotek"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Prova fulltextsökning"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Hitta matchande resultat i texten av miljontals böcker"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Volontärarbeta hos Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Upptäck möjligheter att förbättra biblioteket"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Skicka feedback till oss"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Din feedback hjälper oss att förbättra dessa kort"
 
-#: jsdef/LazyWorkPreview.html
-msgid "Select this work"
-msgstr "Välj detta verk"
-
-#: jsdef/LazyWorkPreview.html
-msgid "1 edition"
-msgstr "1 utgåva"
-
-#: jsdef/LazyWorkPreview.html
-msgid "editions"
-msgstr "utgåvor"
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Antalet verk på varje språk är inte tillgängligt just nu."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -5460,7 +5421,7 @@ msgstr "Senaste aktivitet"
 msgid "by <a href=\"%(key)s\">You</a>"
 msgstr "av <a href=\"%(key)s\">Dig</a>"
 
-#: BookByline.html.jinja lists/preview.html.jinja lit/OlBookCover.js type/list/embed.html
+#: BookByline.html.jinja autocomplete-items.js lists/preview.html.jinja lit/OlBookCover.js readinglog_stats.js type/list/embed.html
 #, python-format
 msgid "by %(name)s"
 msgstr "av %(name)s"
@@ -6049,7 +6010,7 @@ msgstr "Alla fält"
 msgid "ISBN"
 msgstr "ISBN"
 
-#: search/advancedsearch.html.jinja
+#: search/advancedsearch.html.jinja type/list/view_body.html
 msgid "Subject"
 msgstr "Ämne"
 
@@ -6969,7 +6930,7 @@ msgstr "Det finns inga fler verk på denna sida. %(link_start)sTillbaka till sid
 msgid "Places"
 msgstr "Platser"
 
-#: Profile.html type/author/view.html
+#: LibraryExplorer/ddc.js Profile.html type/author/view.html
 msgid "Time"
 msgstr "Tid"
 
@@ -7061,11 +7022,6 @@ msgstr "En utgåva av"
 #, python-format
 msgid "First published in %s"
 msgstr "Först publicerad %s"
-
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Bok %s"
 
 #: type/edition/view.html type/work/view.html
 #, python-format
@@ -7373,6 +7329,15 @@ msgstr "Visa listan på Open Library."
 msgid "Remove this item?"
 msgstr "Ta bort detta objekt?"
 
+#. Label under a list item saying it is a work, meaning a book or other creative work (not one edition of it). Not "job" or "labour".
+#: type/list/view_body.html
+msgid "Work"
+msgstr "Verk"
+
+#: type/list/view_body.html type/work/editions_datatable.html
+msgid "Edition"
+msgstr "Utgåva"
+
 #: type/list/view_body.html
 #, python-format
 msgid "Edited <span>%(date)s</span>"
@@ -7455,7 +7420,7 @@ msgstr "Community"
 msgid "Collection"
 msgstr "Samling"
 
-#: contribute.js openlibrary/contribute/initiatives.py type/page/view.html
+#: autocomplete-items.js contribute.js openlibrary/contribute/initiatives.py type/page/view.html
 #, python-format
 msgid "%(count)s book"
 msgid_plural "%(count)s books"
@@ -7667,7 +7632,7 @@ msgstr "Inga redigeringar. Ännu."
 msgid "Members:"
 msgstr "Medlemmar:"
 
-#: SearchResultsWork.html.jinja type/work/editions.html
+#: SearchResultsWork.html.jinja readinglog_stats.js type/work/editions.html
 #, python-format
 msgid "First published in %(year)s"
 msgstr "Först publicerad %(year)s"
@@ -7700,10 +7665,6 @@ msgstr "Visa alla %(count)d utgåvor?"
 #: type/work/editions_datatable.html
 msgid "Search:"
 msgstr "Sök:"
-
-#: type/work/editions_datatable.html
-msgid "Edition"
-msgstr "Utgåva"
 
 #: search-modal/constants.js type/work/editions_datatable.html
 msgid "Availability"
@@ -7867,7 +7828,7 @@ msgstr "Relaterade böcker"
 msgid "Go to next section"
 msgstr "Gå till nästa avsnitt"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Upphör"
 
@@ -7895,15 +7856,6 @@ msgstr "Lånad från Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Laddningsindikator"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Du är <strong>näst på tur</strong> i väntelistan"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Du är <strong>#%(spot)d</strong> av %(wlsize)d i väntelistan."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -8011,11 +7963,6 @@ msgid "added to"
 msgstr "tillagd till"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Bok %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Visa mer"
 
@@ -8035,6 +7982,31 @@ msgstr "Detta är endast synligt för bibliotekarier."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Verktitel"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Läsbar på %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s av %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s av %(total)s i %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s i %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8251,24 +8223,6 @@ msgid "Buy this book"
 msgstr "Köp denna bok"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "en av %(count)s utgåvor av detta verk"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "Varför denna bok: på ungefär %(count)s läsares hyllor."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Gå till boksidan"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Gå till redigeringssidan"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Just sparad"
 
@@ -8281,6 +8235,10 @@ msgstr "%(field)s tillagt: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s tillagt"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Gå till boksidan"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8360,6 +8318,10 @@ msgstr "Om denna utgåva verkligen har samma ISBN, spara igen."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Visa skanning"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Gå till redigeringssidan"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -8644,6 +8606,4826 @@ msgstr "Ogiltig identifierare"
 #: IdentifiersInput/utils/utils.js
 msgid "That ID already exists for an identifier."
 msgstr "Detta ID finns redan för en identifierare."
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, information & general works"
+msgstr "Datavetenskap, information och allmänna verk"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer science, knowledge & systems"
+msgstr "Datavetenskap, kunskap och system"
+
+#: LibraryExplorer/ddc.js
+msgid "Knowledge"
+msgstr "Kunskap"
+
+#: LibraryExplorer/ddc.js
+msgid "The book (writing, libraries, and book-related topics)"
+msgstr "Boken (skrift, bibliotek och bokrelaterade ämnen)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems"
+msgstr "System"
+
+#: LibraryExplorer/ddc.js
+msgid "Data processing & computer science"
+msgstr "Databehandling och datavetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer programming, programs & data"
+msgstr "Datorprogrammering, program och data"
+
+#: LibraryExplorer/ddc.js
+msgid "Special computer methods"
+msgstr "Särskilda datormetoder"
+
+#: LibraryExplorer/ddc.js
+msgid "009 [Unassigned]"
+msgstr "009 [Ej tilldelad]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies"
+msgstr "Bibliografier"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliography"
+msgstr "Bibliografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of individuals"
+msgstr "Bibliografier över enskilda personer"
+
+#: LibraryExplorer/ddc.js
+msgid "[Unassigned]"
+msgstr "[Ej tilldelad]"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of anonymous & pseudonymous works"
+msgstr "Bibliografier över anonyma och pseudonyma verk"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works from specific places"
+msgstr "Bibliografier över verk från specifika platser"
+
+#: LibraryExplorer/ddc.js
+msgid "Bibliographies of works on specific subjects"
+msgstr "Bibliografier över verk om specifika ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "General subject catalogs"
+msgstr "Allmänna ämneskataloger"
+
+#: LibraryExplorer/ddc.js
+msgid "Catalogs arranged by author, date, etc."
+msgstr "Kataloger ordnade efter författare, datum, etc."
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionary catalogs"
+msgstr "Ordbokskataloger"
+
+#: LibraryExplorer/ddc.js
+msgid "Library & information sciences"
+msgstr "Biblioteks- och informationsvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Library relationships (with archives, information centers, etc.)"
+msgstr "Biblioteksrelationer (med arkiv, informationscentraler, etc.)"
+
+#: LibraryExplorer/ddc.js
+msgid "Administration of physical plant"
+msgstr "Förvaltning av fysiska anläggningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Personnel management"
+msgstr "Personaladministration"
+
+#: LibraryExplorer/ddc.js
+msgid "Library operations"
+msgstr "Biblioteksverksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Libraries for specific subjects"
+msgstr "Bibliotek för specifika ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "General libraries"
+msgstr "Allmänna bibliotek"
+
+#: LibraryExplorer/ddc.js
+msgid "Reading & use of other information media"
+msgstr "Läsning och användning av andra informationsmedier"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias & books of facts"
+msgstr "Uppslagsverk och faktaböcker"
+
+#: LibraryExplorer/ddc.js
+msgid "General encyclopedic works"
+msgstr "Allmänna uppslagsverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in American English"
+msgstr "Uppslagsverk på amerikansk engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in English"
+msgstr "Uppslagsverk på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other Germanic languages"
+msgstr "Uppslagsverk på andra germanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in French, Occitan, and Catalan"
+msgstr "Uppslagsverk på franska, occitanska och katalanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Italian, Romanian, and related languages"
+msgstr "Uppslagsverk på italienska, rumänska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Spanish & Portuguese"
+msgstr "Uppslagsverk på spanska och portugisiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Slavic languages"
+msgstr "Uppslagsverk på slaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in Scandinavian languages"
+msgstr "Uppslagsverk på skandinaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Encyclopedias in other languages"
+msgstr "Uppslagsverk på andra språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned (formerly Biographies)"
+msgstr "Ej tilldelad (tidigare Biografier)"
+
+#: LibraryExplorer/ddc.js
+msgid "Magazines, journals & serials"
+msgstr "Tidskrifter och periodika"
+
+#: LibraryExplorer/ddc.js
+msgid "General serial publications"
+msgstr "Allmänna periodiska publikationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in American English"
+msgstr "Periodika på amerikansk engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in English"
+msgstr "Periodika på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other Germanic languages"
+msgstr "Periodika på andra germanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in French, Occitan, and Catalan"
+msgstr "Periodika på franska, occitanska och katalanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Italian, Romanian, and related languages"
+msgstr "Periodika på italienska, rumänska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Spanish & Portuguese"
+msgstr "Periodika på spanska och portugisiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Slavic languages"
+msgstr "Periodika på slaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in Scandinavian languages"
+msgstr "Periodika på skandinaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Serials in other languages"
+msgstr "Periodika på andra språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations, organizations & museums"
+msgstr "Föreningar, organisationer och museer"
+
+#: LibraryExplorer/ddc.js
+msgid "General organizations & museum science"
+msgstr "Allmänna organisationer och museivetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in North America"
+msgstr "Organisationer i Nordamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in British Isles; in England"
+msgstr "Organisationer på Brittiska öarna; i England"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in central Europe; in Germany"
+msgstr "Organisationer i centrala Europa; i Tyskland"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in France & Monaco"
+msgstr "Organisationer i Frankrike och Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Italy & adjacent islands"
+msgstr "Organisationer i Italien och angränsande öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in Iberian peninsula & adjacent islands"
+msgstr "Organisationer på Iberiska halvön och angränsande öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in eastern Europe; in Russia"
+msgstr "Organisationer i östra Europa; i Ryssland"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations in other geographic areas"
+msgstr "Organisationer i andra geografiska områden"
+
+#: LibraryExplorer/ddc.js
+msgid "Museum science"
+msgstr "Museivetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism & publishing"
+msgstr "Nyhetsmedier, journalistik och förlagsverksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "News media, journalism, and publishing"
+msgstr "Nyhetsmedier, journalistik och förlagsverksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in North America"
+msgstr "Tidningar i Nordamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in British Isles; in England"
+msgstr "Tidningar på Brittiska öarna; i England"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in central Europe; in Germany"
+msgstr "Tidningar i centrala Europa; i Tyskland"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in France & Monaco"
+msgstr "Tidningar i Frankrike och Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Italy & adjacent islands"
+msgstr "Tidningar i Italien och angränsande öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Iberian peninsula & adjacent islands"
+msgstr "Tidningar på Iberiska halvön och angränsande öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in eastern Europe; in Russia"
+msgstr "Tidningar i östra Europa; i Ryssland"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in Scandinavia"
+msgstr "Tidningar i Skandinavien"
+
+#: LibraryExplorer/ddc.js
+msgid "Newspapers in other geographic areas"
+msgstr "Tidningar i andra geografiska områden"
+
+#: LibraryExplorer/ddc.js
+msgid "Quotations"
+msgstr "Citat"
+
+#: LibraryExplorer/ddc.js
+msgid "General collections"
+msgstr "Allmänna samlingar"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in American English"
+msgstr "Samlingar på amerikansk engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in English"
+msgstr "Samlingar på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other Germanic languages"
+msgstr "Samlingar på andra germanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in French, Occitan, Catalan"
+msgstr "Samlingar på franska, occitanska, katalanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Italian, Romanian, & related languages"
+msgstr "Samlingar på italienska, rumänska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Spanish & Portuguese"
+msgstr "Samlingar på spanska och portugisiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Slavic languages"
+msgstr "Samlingar på slaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in Scandinavian languages"
+msgstr "Samlingar på skandinaviska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections in other languages"
+msgstr "Samlingar på andra språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts & rare books"
+msgstr "Manuskript och sällsynta böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts and rare books"
+msgstr "Manuskript och sällsynta böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Manuscripts"
+msgstr "Manuskript"
+
+#: LibraryExplorer/ddc.js
+msgid "Block books"
+msgstr "Blockböcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Incunabula"
+msgstr "Inkunabler"
+
+#: LibraryExplorer/ddc.js
+msgid "Printed books"
+msgstr "Tryckta böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for bindings"
+msgstr "Böcker kända för sina bokband"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for illustrations"
+msgstr "Böcker kända för sina illustrationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for ownership or origin"
+msgstr "Böcker kända för sitt ägarskap eller ursprung"
+
+#: LibraryExplorer/ddc.js
+msgid "Prohibited works, forgeries, and hoaxes"
+msgstr "Förbjudna verk, förfalskningar och bluffar"
+
+#: LibraryExplorer/ddc.js
+msgid "Books notable for format"
+msgstr "Böcker kända för sitt format"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & psychology"
+msgstr "Filosofi och psykologi"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Philosophy"
+msgstr "Filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Theory of philosophy"
+msgstr "Filosofins teori"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany"
+msgstr "Diverse"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries & encyclopedias"
+msgstr "Ordböcker och uppslagsverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications"
+msgstr "Periodiska publikationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management"
+msgstr "Organisationer och ledning"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of philosophy"
+msgstr "Utbildning, forskning och relaterade ämnen inom filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Groups of people"
+msgstr "Grupper av människor"
+
+#: LibraryExplorer/ddc.js
+msgid "History & collected biography"
+msgstr "Historia och samlade biografier"
+
+#: LibraryExplorer/ddc.js
+msgid "Metaphysics"
+msgstr "Metafysik"
+
+#: LibraryExplorer/ddc.js
+msgid "Ontology"
+msgstr "Ontologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Methodology"
+msgstr "Används inte längre – tidigare Metodologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Cosmology (Philosophy of nature)"
+msgstr "Kosmologi (Naturfilosofi)"
+
+#: LibraryExplorer/ddc.js
+msgid "Space"
+msgstr "Rum"
+
+#: LibraryExplorer/ddc.js
+msgid "Structure"
+msgstr "Struktur"
+
+#: LibraryExplorer/ddc.js
+msgid "Force and energy"
+msgstr "Kraft och energi"
+
+#: LibraryExplorer/ddc.js
+msgid "Number and quantity"
+msgstr "Tal och kvantitet"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology"
+msgstr "Epistemologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology, causation, and humankind"
+msgstr "Epistemologi, kausalitet och mänskligheten"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistemology (Theory of knowledge)"
+msgstr "Epistemologi (kunskapsteori)"
+
+#: LibraryExplorer/ddc.js
+msgid "Causation"
+msgstr "Kausalitet"
+
+#: LibraryExplorer/ddc.js
+msgid "Determinism and indeterminism"
+msgstr "Determinism och indeterminism"
+
+#: LibraryExplorer/ddc.js
+msgid "Teleology"
+msgstr "Teleologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Infinity"
+msgstr "Används inte längre – tidigare Oändlighet"
+
+#: LibraryExplorer/ddc.js
+msgid "The self"
+msgstr "Jaget"
+
+#: LibraryExplorer/ddc.js
+msgid "The unconscious & the subconscious"
+msgstr "Det omedvetna och det undermedvetna"
+
+#: LibraryExplorer/ddc.js
+msgid "Humankind"
+msgstr "Mänskligheten"
+
+#: LibraryExplorer/ddc.js
+msgid "Origin & destiny of individual souls"
+msgstr "Ursprung och öde för enskilda själar"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychology & occultism"
+msgstr "Parapsykologi och ockultism"
+
+#: LibraryExplorer/ddc.js
+msgid "Parapsychological and occult methods for achieving well-being, happiness, success"
+msgstr "Parapsykologiska och ockulta metoder för att uppnå välbefinnande, lycka och framgång"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental derangements"
+msgstr "Används inte längre – tidigare Mentala rubbningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in parapsychology & occultism"
+msgstr "Specifika ämnen inom parapsykologi och ockultism"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mesmerism & Clairvoyance"
+msgstr "Används inte längre – tidigare Mesmerism och klärvoajans"
+
+#: LibraryExplorer/ddc.js
+msgid "Dreams & mysteries"
+msgstr "Drömmar och mysterier"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mental characteristics"
+msgstr "Används inte längre – tidigare Mentala egenskaper"
+
+#: LibraryExplorer/ddc.js
+msgid "Divinatory graphology"
+msgstr "Divinatorisk grafologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiognomy"
+msgstr "Fysiognomik"
+
+#: LibraryExplorer/ddc.js
+msgid "Phrenology"
+msgstr "Frenologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical schools of thought"
+msgstr "Filosofiska skolor"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific philosophical schools and viewpoints"
+msgstr "Specifika filosofiska skolor och ståndpunkter"
+
+#: LibraryExplorer/ddc.js
+msgid "Idealism & related systems & doctrines"
+msgstr "Idealism och besläktade system och doktriner"
+
+#: LibraryExplorer/ddc.js
+msgid "Critical philosophy"
+msgstr "Kritisk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Bergsonism & intuitionism"
+msgstr "Bergsonism och intuitionism"
+
+#: LibraryExplorer/ddc.js
+msgid "Humanism & related systems & doctrines"
+msgstr "Humanism och besläktade system och doktriner"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensationalism"
+msgstr "Sensualism"
+
+#: LibraryExplorer/ddc.js
+msgid "Naturalism & related systems & doctrines"
+msgstr "Naturalism och besläktade system och doktriner"
+
+#: LibraryExplorer/ddc.js
+msgid "Pantheism & related systems & doctrines"
+msgstr "Panteism och besläktade system och doktriner"
+
+#: LibraryExplorer/ddc.js
+msgid "Dogmatism, eclecticism, liberalism, syncretism, & traditionalism"
+msgstr "Dogmatism, eklekticism, liberalism, synkretism och traditionalism"
+
+#: LibraryExplorer/ddc.js
+msgid "Other philosophical systems & doctrines"
+msgstr "Andra filosofiska system och doktriner"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Psychology"
+msgstr "Psykologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Intellect"
+msgstr "Används inte längre – tidigare Intellekt"
+
+#: LibraryExplorer/ddc.js
+msgid "Sensory perception, movement, emotions, & physiological drives"
+msgstr "Sinnesförnimmelse, rörelse, känslor och fysiologiska drifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Conscious mental processes & intelligence"
+msgstr "Medvetna mentala processer och intelligens"
+
+#: LibraryExplorer/ddc.js
+msgid "Subconscious & altered states & processes"
+msgstr "Undermedvetna och förändrade tillstånd och processer"
+
+#: LibraryExplorer/ddc.js
+msgid "Differential & developmental psychology"
+msgstr "Differentiell och utvecklingspsykologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Comparative psychology"
+msgstr "Jämförande psykologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Emotions"
+msgstr "Används inte längre – tidigare Känslor"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied psychology"
+msgstr "Tillämpad psykologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Will"
+msgstr "Används inte längre – tidigare Vilja"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophical logic"
+msgstr "Filosofisk logik"
+
+#: LibraryExplorer/ddc.js
+msgid "Induction"
+msgstr "Induktion"
+
+#: LibraryExplorer/ddc.js
+msgid "Deduction"
+msgstr "Deduktion"
+
+#: LibraryExplorer/ddc.js
+msgid "164 Not assigned or no longer used"
+msgstr "164 Ej tilldelad eller används inte längre"
+
+#: LibraryExplorer/ddc.js
+msgid "Fallacies & sources of error"
+msgstr "Felslut och felkällor"
+
+#: LibraryExplorer/ddc.js
+msgid "Syllogisms"
+msgstr "Syllogismer"
+
+#: LibraryExplorer/ddc.js
+msgid "Hypotheses"
+msgstr "Hypoteser"
+
+#: LibraryExplorer/ddc.js
+msgid "Argument & persuasion"
+msgstr "Argumentation och övertalning"
+
+#: LibraryExplorer/ddc.js
+msgid "Analogy"
+msgstr "Analogi"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Ethics"
+msgstr "Etik"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics (Moral philosophy)"
+msgstr "Etik (Moralfilosofi)"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethical systems"
+msgstr "Etiska system"
+
+#: LibraryExplorer/ddc.js
+msgid "Political ethics"
+msgstr "Politisk etik"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of family relationships"
+msgstr "Etik för familjerelationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Occupational ethics"
+msgstr "Yrkesetik"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of recreation, leisure, public performances, communication"
+msgstr "Etik för rekreation, fritid, offentliga framträdanden och kommunikation"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of sex & reproduction"
+msgstr "Etik för sexualitet och reproduktion"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of social relations"
+msgstr "Etik för sociala relationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethics of consumption"
+msgstr "Konsumtionsetik"
+
+#: LibraryExplorer/ddc.js
+msgid "Other ethical norms"
+msgstr "Andra etiska normer"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, & Eastern philosophy"
+msgstr "Antik, medeltida och österländsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Ancient, medieval, eastern philosophy"
+msgstr "Antik, medeltida, österländsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Eastern philosophy"
+msgstr "Österländsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Pre-Socratic Greek philosophies"
+msgstr "Försokratiska grekiska filosofier"
+
+#: LibraryExplorer/ddc.js
+msgid "Sophistic, Socratic, related Greek philosophies"
+msgstr "Sofistiska, sokratiska och besläktade grekiska filosofier"
+
+#: LibraryExplorer/ddc.js
+msgid "Platonic philosophy"
+msgstr "Platonsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Aristotelian philosophy"
+msgstr "Aristotelisk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Skeptic & Neoplatonic philosophies"
+msgstr "Skeptiska och nyplatonska filosofier"
+
+#: LibraryExplorer/ddc.js
+msgid "Epicurean philosophy"
+msgstr "Epikureisk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Stoic philosophy"
+msgstr "Stoisk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Medieval Western philosophy"
+msgstr "Medeltida västerländsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western philosophy (19th-century, 20th-century)"
+msgstr "Modern västerländsk filosofi (1800-tal, 1900-tal)"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Western & other noneastern philosophy"
+msgstr "Modern västerländsk och annan icke-österländsk filosofi"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the United States and Canada"
+msgstr "Filosofi i USA och Kanada"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of the British Isles"
+msgstr "Filosofi på Brittiska öarna"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Germany and Austria"
+msgstr "Filosofi i Tyskland och Österrike"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of France"
+msgstr "Filosofi i Frankrike"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Italy"
+msgstr "Filosofi i Italien"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Spain and Portugal"
+msgstr "Filosofi i Spanien och Portugal"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Russia"
+msgstr "Filosofi i Ryssland"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy of Scandinavia & Finland"
+msgstr "Filosofi i Skandinavien och Finland"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy in other geographic areas"
+msgstr "Filosofi i andra geografiska områden"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Religion"
+msgstr "Religion"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious mythology, general classes of religion, interreligious relations and attitudes, social theology"
+msgstr "Religiös mytologi, allmänna religionsklasser, interreligiösa relationer och attityder, socialteologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrines"
+msgstr "Läror"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship and other practices"
+msgstr "Offentlig gudstjänst och andra bruk"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious experience, life, practice"
+msgstr "Religiös erfarenhet, liv och utövning"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious ethics"
+msgstr "Religiös etik"
+
+#: LibraryExplorer/ddc.js
+msgid "Leaders and organization"
+msgstr "Ledare och organisation"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions and religious education"
+msgstr "Mission och religionsundervisning"
+
+#: LibraryExplorer/ddc.js
+msgid "Sources"
+msgstr "Källor"
+
+#: LibraryExplorer/ddc.js
+msgid "Sects and reform movements"
+msgstr "Sekter och reformrörelser"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of religion"
+msgstr "Religionsfilosofi och religionsteori"
+
+#: LibraryExplorer/ddc.js
+msgid "Concepts of God"
+msgstr "Gudsbegrepp"
+
+#: LibraryExplorer/ddc.js
+msgid "Existence, ways of knowing God, attributes of God"
+msgstr "Existens, sätt att känna Gud, Guds egenskaper"
+
+#: LibraryExplorer/ddc.js
+msgid "Creation"
+msgstr "Skapelsen"
+
+#: LibraryExplorer/ddc.js
+msgid "Theodicy"
+msgstr "Teodicé"
+
+#: LibraryExplorer/ddc.js
+msgid "Science & religion"
+msgstr "Vetenskap och religion"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Evil"
+msgstr "Används inte längre – tidigare Ondska"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prayer"
+msgstr "Används inte längre – tidigare Bön"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Analogies"
+msgstr "Används inte längre – tidigare Analogier"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "The Bible"
+msgstr "Bibeln"
+
+#: LibraryExplorer/ddc.js
+msgid "Bible"
+msgstr "Bibeln"
+
+#: LibraryExplorer/ddc.js
+msgid "Old Testament (Tanakh)"
+msgstr "Gamla testamentet (Tanak)"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical books of Old Testament"
+msgstr "Gamla testamentets historiska böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Poetic books of Old Testament"
+msgstr "Gamla testamentets poetiska böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Prophetic books of Old Testament"
+msgstr "Gamla testamentets profetiska böcker"
+
+#: LibraryExplorer/ddc.js
+msgid "New Testament"
+msgstr "Nya testamentet"
+
+#: LibraryExplorer/ddc.js
+msgid "Gospels & Acts"
+msgstr "Evangelierna och Apostlagärningarna"
+
+#: LibraryExplorer/ddc.js
+msgid "Epistles"
+msgstr "Breven"
+
+#: LibraryExplorer/ddc.js
+msgid "Revelation (Apocalypse)"
+msgstr "Uppenbarelseboken (Apokalypsen)"
+
+#: LibraryExplorer/ddc.js
+msgid "Apocrypha, pseudepigrapha, & intertestamental works"
+msgstr "Apokryfer, pseudepigrafer och mellantestamentliga verk"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Christianity"
+msgstr "Kristendom"
+
+#: LibraryExplorer/ddc.js
+msgid "God"
+msgstr "Gud"
+
+#: LibraryExplorer/ddc.js
+msgid "Jesus Christ & his family"
+msgstr "Jesus Kristus och hans familj"
+
+#: LibraryExplorer/ddc.js
+msgid "Salvation & grace"
+msgstr "Frälsning och nåd"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual beings"
+msgstr "Andliga väsen"
+
+#: LibraryExplorer/ddc.js
+msgid "Eschatology"
+msgstr "Eskatologi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Future state"
+msgstr "Används inte längre – tidigare Framtida tillstånd"
+
+#: LibraryExplorer/ddc.js
+msgid "Creeds, confessions of faith, covenants, & catechisms"
+msgstr "Trosbekännelser, trosförklaringar, förbund och katekeser"
+
+#: LibraryExplorer/ddc.js
+msgid "Apologetics & polemics"
+msgstr "Apologetik och polemik"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian practice & observance"
+msgstr "Kristen praxis och utövning"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian moral and devotional theology"
+msgstr "Kristen moral- och andaktsteologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian ethics"
+msgstr "Kristen etik"
+
+#: LibraryExplorer/ddc.js
+msgid "Devotional literature"
+msgstr "Andaktslitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Evangelistic writings for individuals and families"
+msgstr "Evangeliserande skrifter för individer och familjer"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious fiction"
+msgstr "Används inte längre – tidigare Religiös skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Hymnology"
+msgstr "Används inte längre – tidigare Hymnologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Use of art in Christianity"
+msgstr "Konstens användning inom kristendomen"
+
+#: LibraryExplorer/ddc.js
+msgid "Church furnishings & related articles"
+msgstr "Kyrkoinredning och relaterade föremål"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian experience, practice, life"
+msgstr "Kristen erfarenhet, utövning och liv"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian observances in family life"
+msgstr "Kristna bruk i familjelivet"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian orders & local church"
+msgstr "Kristna ordnar och lokalförsamlingen"
+
+#: LibraryExplorer/ddc.js
+msgid "Local Christian church and Christian religious orders"
+msgstr "Den lokala kristna församlingen och kristna ordnar"
+
+#: LibraryExplorer/ddc.js
+msgid "Preaching (Homiletics)"
+msgstr "Predikan (Homiletik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Texts of sermons"
+msgstr "Predikotexter"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral office and work (Pastoral theology)"
+msgstr "Pastoralt ämbete och arbete (Pastoralteologi)"
+
+#: LibraryExplorer/ddc.js
+msgid "Parish administration"
+msgstr "Församlingsadministration"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations & orders"
+msgstr "Religiösa kongregationer och ordnar"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Religious societies"
+msgstr "Används inte längre – tidigare Religiösa sällskap"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial schools, libraries, etc."
+msgstr "Används inte längre – tidigare Församlingsskolor, bibliotek, etc."
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Parochial medicine"
+msgstr "Används inte längre – tidigare Församlingsmedicin"
+
+#: LibraryExplorer/ddc.js
+msgid "Pastoral care of families, of specific groups of people"
+msgstr "Själavård för familjer och specifika grupper av människor"
+
+#: LibraryExplorer/ddc.js
+msgid "Social & ecclesiastical theology"
+msgstr "Social- och kyrkoteologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian social and ecclesiastical theology"
+msgstr "Kristen social- och kyrkoteologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Social theology and interreligious relations and attitudes"
+msgstr "Socialteologi samt interreligiösa relationer och attityder"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecclesiology"
+msgstr "Ecklesiologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Days, times, places of religious observance"
+msgstr "Dagar, tider och platser för religiös utövning"
+
+#: LibraryExplorer/ddc.js
+msgid "Public worship"
+msgstr "Offentlig gudstjänst"
+
+#: LibraryExplorer/ddc.js
+msgid "Sacraments, other rites & acts"
+msgstr "Sakrament och andra riter och handlingar"
+
+#: LibraryExplorer/ddc.js
+msgid "Missions"
+msgstr "Mission"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations for religious work"
+msgstr "Sammanslutningar för religiöst arbete"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious education"
+msgstr "Religionsundervisning"
+
+#: LibraryExplorer/ddc.js
+msgid "Spiritual renewal"
+msgstr "Andlig förnyelse"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity"
+msgstr "Kristendomens historia"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography of Christianity"
+msgstr "Historia, geografisk behandling och biografi inom kristendomen"
+
+#: LibraryExplorer/ddc.js
+msgid "Religious congregations and orders in church history"
+msgstr "Religiösa kongregationer och ordnar i kyrkohistorien"
+
+#: LibraryExplorer/ddc.js
+msgid "Persecutions in church history"
+msgstr "Förföljelser i kyrkohistorien"
+
+#: LibraryExplorer/ddc.js
+msgid "Doctrinal controversies and heresies in general church history"
+msgstr "Lärostrider och kätterier i den allmänna kyrkohistorien"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Europe"
+msgstr "Kristendom i Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Asia"
+msgstr "Kristendom i Asien"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in Africa"
+msgstr "Kristendom i Afrika"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in North America"
+msgstr "Kristendom i Nordamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Christianity in South America"
+msgstr "Kristendom i Sydamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Christianity in other areas"
+msgstr "Kristendomens historia i andra områden"
+
+#: LibraryExplorer/ddc.js
+msgid "Christian denominations"
+msgstr "Kristna samfund"
+
+#: LibraryExplorer/ddc.js
+msgid "Denominations and sects of Christian church"
+msgstr "Samfund och sekter inom den kristna kyrkan"
+
+#: LibraryExplorer/ddc.js
+msgid "Early church & Eastern churches"
+msgstr "Fornkyrkan och österländska kyrkor"
+
+#: LibraryExplorer/ddc.js
+msgid "Roman Catholic Church"
+msgstr "Romersk-katolska kyrkan"
+
+#: LibraryExplorer/ddc.js
+msgid "Anglican churches"
+msgstr "Anglikanska kyrkor"
+
+#: LibraryExplorer/ddc.js
+msgid "Protestant denominations of Continental origin & related body"
+msgstr "Protestantiska samfund av kontinentalt ursprung och besläktade samfund"
+
+#: LibraryExplorer/ddc.js
+msgid "Presbyterian churches, Reformed churches centered in America, Congregational churches"
+msgstr "Presbyterianska kyrkor, reformerta kyrkor med centrum i Amerika, kongregationalistiska kyrkor"
+
+#: LibraryExplorer/ddc.js
+msgid "Baptist, Restoration Movement, Adventist churches"
+msgstr "Baptistiska kyrkor, restaurationsrörelsen, adventistiska kyrkor"
+
+#: LibraryExplorer/ddc.js
+msgid "Methodist churches; churches related to Methodism"
+msgstr "Metodistiska kyrkor; kyrkor besläktade med metodismen"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Unitarian"
+msgstr "Används inte längre – tidigare Unitarisk"
+
+#: LibraryExplorer/ddc.js
+msgid "Other denominations & sects"
+msgstr "Andra samfund och sekter"
+
+#: LibraryExplorer/ddc.js
+msgid "Other religions"
+msgstr "Andra religioner"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Comparative religion"
+msgstr "Används inte längre – tidigare Jämförande religionsvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical religion (Greek & Roman religion)"
+msgstr "Klassisk religion (Grekisk och romersk religion)"
+
+#: LibraryExplorer/ddc.js
+msgid "Germanic religion"
+msgstr "Germansk religion"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions of Indic origin"
+msgstr "Religioner av indiskt ursprung"
+
+#: LibraryExplorer/ddc.js
+msgid "Zoroastrianism (Mazdaism, Parseeism)"
+msgstr "Zoroastrism (Mazdaism, Parsism)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Judaism"
+msgstr "Judendom"
+
+#: LibraryExplorer/ddc.js
+msgid "Islam, Bábism & Bahá'í Faith"
+msgstr "Islam, babism och bahá'í-tro"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Mormonism"
+msgstr "Används inte längre – tidigare Mormonism"
+
+#: LibraryExplorer/ddc.js
+msgid "Religions not provided for elsewhere"
+msgstr "Religioner som inte behandlas någon annanstans"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences"
+msgstr "Samhällsvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Social sciences, sociology & anthropology"
+msgstr "Samhällsvetenskap, sociologi och antropologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Sociology & anthropology"
+msgstr "Sociologi och antropologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Social interaction"
+msgstr "Social interaktion"
+
+#: LibraryExplorer/ddc.js
+msgid "Social processes"
+msgstr "Sociala processer"
+
+#: LibraryExplorer/ddc.js
+msgid "Factors affecting social behavior"
+msgstr "Faktorer som påverkar socialt beteende"
+
+#: LibraryExplorer/ddc.js
+msgid "Culture & institutions"
+msgstr "Kultur och institutioner"
+
+#: LibraryExplorer/ddc.js
+msgid "Communities"
+msgstr "Samhällen"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Polygraphy"
+msgstr "Används inte längre – tidigare Polygrafi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly History of sociology"
+msgstr "Används inte längre – tidigare Sociologins historia"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Statistics"
+msgstr "Statistik"
+
+#: LibraryExplorer/ddc.js
+msgid "Collections of general statistics"
+msgstr "Samlingar av allmän statistik"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Theory and methods"
+msgstr "Används inte längre – tidigare Teori och metoder"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Population"
+msgstr "Används inte längre – tidigare Befolkning"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Special topics"
+msgstr "Används inte längre – tidigare Specifika ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Europe"
+msgstr "Allmän statistik för Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Asia"
+msgstr "Allmän statistik för Asien"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Africa"
+msgstr "Allmän statistik för Afrika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of North America"
+msgstr "Allmän statistik för Nordamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of South America"
+msgstr "Allmän statistik för Sydamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "General statistics of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica"
+msgstr "Allmän statistik för Australasien, Stilla havets öar, Atlantens öar, Arktis öar, Antarktis"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science"
+msgstr "Statsvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Political science (Politics & government)"
+msgstr "Statsvetenskap (Politik och förvaltning)"
+
+#: LibraryExplorer/ddc.js
+msgid "Systems of governments & states"
+msgstr "Styrelseskick och statssystem"
+
+#: LibraryExplorer/ddc.js
+msgid "Relation of state to organized groups & their members"
+msgstr "Statens förhållande till organiserade grupper och deras medlemmar"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil & political rights"
+msgstr "Medborgerliga och politiska rättigheter"
+
+#: LibraryExplorer/ddc.js
+msgid "The political process"
+msgstr "Den politiska processen"
+
+#: LibraryExplorer/ddc.js
+msgid "International migration & colonization"
+msgstr "Internationell migration och kolonisation"
+
+#: LibraryExplorer/ddc.js
+msgid "Slavery & emancipation"
+msgstr "Slaveri och frigörelse"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "International relations"
+msgstr "Internationella relationer"
+
+#: LibraryExplorer/ddc.js
+msgid "The legislative process"
+msgstr "Lagstiftningsprocessen"
+
+#: LibraryExplorer/ddc.js
+msgid "Not assigned or no longer used"
+msgstr "Ej tilldelad eller används inte längre"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics"
+msgstr "Nationalekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor economics"
+msgstr "Arbetsmarknadsekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Financial economics"
+msgstr "Finansiell ekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Economics of land & energy"
+msgstr "Mark- och energiekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Cooperatives"
+msgstr "Kooperativ"
+
+#: LibraryExplorer/ddc.js
+msgid "Socialism & related systems"
+msgstr "Socialism och besläktade system"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Public finance"
+msgstr "Offentliga finanser"
+
+#: LibraryExplorer/ddc.js
+msgid "International economics"
+msgstr "Internationell ekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Production"
+msgstr "Produktion"
+
+#: LibraryExplorer/ddc.js
+msgid "Macroeconomics & related topics"
+msgstr "Makroekonomi och relaterade ämnen"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law"
+msgstr "Juridik"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Law of nations"
+msgstr "Folkrätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Constitutional & administrative law"
+msgstr "Författnings- och förvaltningsrätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Military, defense, public property, public finance, tax, commerce (trade), industrial law"
+msgstr "Militär-, försvars-, allmän egendoms-, offentlig finans-, skatte-, handels- och industrirätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Labor, social service, education, cultural law"
+msgstr "Arbets-, socialtjänst-, utbildnings- och kulturrätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminal law"
+msgstr "Straffrätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Private law"
+msgstr "Civilrätt"
+
+#: LibraryExplorer/ddc.js
+msgid "Procedure & courts"
+msgstr "Processrätt och domstolar"
+
+#: LibraryExplorer/ddc.js
+msgid "Laws, regulations, cases"
+msgstr "Lagar, förordningar och rättsfall"
+
+#: LibraryExplorer/ddc.js
+msgid "Law of specific jurisdictions, areas, socioeconomic regions, regional intergovernmental organizations"
+msgstr "Rätt för specifika jurisdiktioner, områden, socioekonomiska regioner och regionala mellanstatliga organisationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration & military science"
+msgstr "Offentlig förvaltning och militärvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration"
+msgstr "Offentlig förvaltning"
+
+#: LibraryExplorer/ddc.js
+msgid "General considerations of public administration"
+msgstr "Allmänna överväganden inom offentlig förvaltning"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields of public administration"
+msgstr "Specifika områden inom offentlig förvaltning"
+
+#: LibraryExplorer/ddc.js
+msgid "Public administration of economy & environment"
+msgstr "Offentlig förvaltning av ekonomi och miljö"
+
+#: LibraryExplorer/ddc.js
+msgid "Military science"
+msgstr "Militärvetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Foot forces & warfare"
+msgstr "Infanteri och krigföring"
+
+#: LibraryExplorer/ddc.js
+msgid "Mounted forces & warfare"
+msgstr "Kavalleri och krigföring"
+
+#: LibraryExplorer/ddc.js
+msgid "Air & other specialized forces & warfare; engineering & related services"
+msgstr "Flygstridskrafter och andra specialiserade styrkor och krigföring; ingenjörstjänst och relaterade tjänster"
+
+#: LibraryExplorer/ddc.js
+msgid "Sea forces & warfare"
+msgstr "Sjöstridskrafter och krigföring"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & social services"
+msgstr "Sociala problem och socialtjänst"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services; associations"
+msgstr "Sociala problem och tjänster; föreningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems & services"
+msgstr "Sociala problem och tjänster"
+
+#: LibraryExplorer/ddc.js
+msgid "Social problems of & services to groups of people"
+msgstr "Sociala problem och tjänster för grupper av människor"
+
+#: LibraryExplorer/ddc.js
+msgid "Other social problems & services"
+msgstr "Andra sociala problem och tjänster"
+
+#: LibraryExplorer/ddc.js
+msgid "Criminology"
+msgstr "Kriminologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Penal & related institutions"
+msgstr "Kriminalvård och relaterade institutioner"
+
+#: LibraryExplorer/ddc.js
+msgid "Secret associations & societies"
+msgstr "Hemliga sällskap och föreningar"
+
+#: LibraryExplorer/ddc.js
+msgid "General clubs"
+msgstr "Allmänna klubbar"
+
+#: LibraryExplorer/ddc.js
+msgid "Insurance"
+msgstr "Försäkring"
+
+#: LibraryExplorer/ddc.js
+msgid "Associations"
+msgstr "Sammanslutningar"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Education"
+msgstr "Utbildning"
+
+#: LibraryExplorer/ddc.js
+msgid "Schools & their activities; special education"
+msgstr "Skolor och deras verksamhet; specialpedagogik"
+
+#: LibraryExplorer/ddc.js
+msgid "Primary education (elementary education)"
+msgstr "Primärutbildning (grundskoleutbildning)"
+
+#: LibraryExplorer/ddc.js
+msgid "Secondary education"
+msgstr "Sekundärutbildning"
+
+#: LibraryExplorer/ddc.js
+msgid "Adult education"
+msgstr "Vuxenutbildning"
+
+#: LibraryExplorer/ddc.js
+msgid "Curricula"
+msgstr "Läroplaner"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Education of women"
+msgstr "Används inte längre – tidigare Kvinnors utbildning"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Ethical education"
+msgstr "Används inte längre – tidigare Etisk fostran"
+
+#: LibraryExplorer/ddc.js
+msgid "Higher education (Tertiary education)"
+msgstr "Högre utbildning (Tertiär utbildning)"
+
+#: LibraryExplorer/ddc.js
+msgid "Public policy issues in education"
+msgstr "Utbildningspolitiska frågor"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, & transportation"
+msgstr "Handel, kommunikation och transport"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce, communications, transportation"
+msgstr "Handel, kommunikation, transport"
+
+#: LibraryExplorer/ddc.js
+msgid "Commerce (Trade)"
+msgstr "Handel"
+
+#: LibraryExplorer/ddc.js
+msgid "International commerce (Foreign trade)"
+msgstr "Internationell handel (Utrikeshandel)"
+
+#: LibraryExplorer/ddc.js
+msgid "Postal communication"
+msgstr "Postkommunikation"
+
+#: LibraryExplorer/ddc.js
+msgid "Railroad transportation"
+msgstr "Järnvägstransport"
+
+#: LibraryExplorer/ddc.js
+msgid "Inland waterway & ferry transportation"
+msgstr "Inlandssjöfart och färjetransport"
+
+#: LibraryExplorer/ddc.js
+msgid "Water, air, space transportation"
+msgstr "Sjö-, luft- och rymdtransport"
+
+#: LibraryExplorer/ddc.js
+msgid "Transportation"
+msgstr "Transport"
+
+#: LibraryExplorer/ddc.js
+msgid "Metrology & standardization"
+msgstr "Metrologi och standardisering"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, & folklore"
+msgstr "Seder, etikett och folklore"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs, etiquette, folklore"
+msgstr "Seder, etikett, folklore"
+
+#: LibraryExplorer/ddc.js
+msgid "Costume & personal appearance"
+msgstr "Dräkt och personligt utseende"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of life cycle & domestic life"
+msgstr "Seder kring livscykeln och hemlivet"
+
+#: LibraryExplorer/ddc.js
+msgid "Death customs"
+msgstr "Dödsseder"
+
+#: LibraryExplorer/ddc.js
+msgid "General customs"
+msgstr "Allmänna seder"
+
+#: LibraryExplorer/ddc.js
+msgid "Etiquette (Manners)"
+msgstr "Etikett (Umgängesvett)"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Women's position and treatment"
+msgstr "Används inte längre – tidigare Kvinnors ställning och behandling"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly outcast studies"
+msgstr "Används inte längre – tidigare Studier av utstötta"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Folklore"
+msgstr "Folklore"
+
+#: LibraryExplorer/ddc.js
+msgid "Customs of war & diplomacy"
+msgstr "Seder kring krig och diplomati"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory; international languages"
+msgstr "Filosofi och teori; internationella språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances"
+msgstr "Ordböcker, uppslagsverk, konkordanser"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics of language"
+msgstr "Särskilda språkämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics"
+msgstr "Utbildning, forskning och relaterade ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "Geographic treatment & biography"
+msgstr "Geografisk behandling och biografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Linguistics"
+msgstr "Lingvistik"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems of standard forms of languages"
+msgstr "Skriftsystem för standardspråkformer"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard forms of languages"
+msgstr "Etymologi för standardspråkformer"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard forms of languages"
+msgstr "Ordböcker för standardspråkformer"
+
+#: LibraryExplorer/ddc.js
+msgid "Phonology & phonetics of standard forms of languages"
+msgstr "Fonologi och fonetik för standardspråkformer"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard forms of languages"
+msgstr "Grammatik för standardspråkformer"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Prosody"
+msgstr "Används inte längre – tidigare Prosodi"
+
+#: LibraryExplorer/ddc.js
+msgid "Dialectology & historical linguistics"
+msgstr "Dialektologi och historisk lingvistik"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard usage (Prescriptive linguistics)"
+msgstr "Standardspråkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sign languages"
+msgstr "Teckenspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English languages"
+msgstr "Engelska och fornengelska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon)"
+msgstr "Engelska och fornengelska (anglosaxiska)"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing system, phonology, phonetics of standard English"
+msgstr "Skriftsystem, fonologi och fonetik för standardengelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard English"
+msgstr "Etymologi för standardengelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard English"
+msgstr "Ordböcker för standardengelska"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English thesauruses"
+msgstr "Används inte längre – tidigare Engelska synonymordböcker"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard English"
+msgstr "Grammatik för standardengelska"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly English prosodies"
+msgstr "Används inte längre – tidigare Engelsk prosodi"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographical variations, modern nongeographic variations of English"
+msgstr "Historiska och geografiska variationer samt moderna icke-geografiska variationer av engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard English usage (Prescriptive linguistics)"
+msgstr "Standardengelskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon)"
+msgstr "Fornengelska (anglosaxiska)"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related languages"
+msgstr "Tyska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "German and related languages"
+msgstr "Tyska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard German"
+msgstr "Skriftsystem, fonologi och fonetik för standardtyska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard German"
+msgstr "Etymologi för standardtyska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard German"
+msgstr "Ordböcker för standardtyska"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard German"
+msgstr "Grammatik för standardtyska"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of German"
+msgstr "Historiska och geografiska variationer samt moderna icke-geografiska variationer av tyska"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard German usage (Prescriptive linguistics)"
+msgstr "Standardtyskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic languages"
+msgstr "Andra germanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related languages"
+msgstr "Franska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related Romance languages"
+msgstr "Franska och besläktade romanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard French"
+msgstr "Skriftsystem, fonologi och fonetik för standardfranska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard French"
+msgstr "Etymologi för standardfranska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard French"
+msgstr "Ordböcker för standardfranska"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard French"
+msgstr "Grammatik för standardfranska"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical and geographic variations, modern nongeographic variations of French"
+msgstr "Historiska och geografiska variationer samt moderna icke-geografiska variationer av franska"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard French usage (Prescriptive linguistics)"
+msgstr "Standardfranskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan Catalan, Franco-Provençal"
+msgstr "Occitanska, katalanska, francoprovensalska"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related languages"
+msgstr "Italienska, rumänska och besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Italienska, dalmatiska, rumänska, rätoromanska, sardiska, korsikanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Italian"
+msgstr "Skriftsystem, fonologi och fonetik för standarditalienska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Italian"
+msgstr "Etymologi för standarditalienska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Italian"
+msgstr "Ordböcker för standarditalienska"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Italian"
+msgstr "Grammatik för standarditalienska"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Italian"
+msgstr "Historiska och geografiska variationer samt moderna icke-geografiska variationer av italienska"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Italian usage (Prescriptive linguistics)"
+msgstr "Standarditalienskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Romanian, Rhaetian, Sardinian, Corsican"
+msgstr "Rumänska, rätoromanska, sardiska, korsikanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician"
+msgstr "Spanska, portugisiska, galiciska"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of standard Spanish"
+msgstr "Skriftsystem, fonologi och fonetik för standardspanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of standard Spanish"
+msgstr "Etymologi för standardspanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of standard Spanish"
+msgstr "Ordböcker för standardspanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of standard Spanish"
+msgstr "Grammatik för standardspanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical & geographic variations, modern nongeographic variations of Spanish"
+msgstr "Historiska och geografiska variationer samt moderna icke-geografiska variationer av spanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Standard Spanish usage (Prescriptive linguistics)"
+msgstr "Standardspanskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js openlibrary/plugins/openlibrary/code.py search-modal/constants.js
+msgid "Portuguese"
+msgstr "Portugisiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic languages"
+msgstr "Latin och italiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & related Italic languages"
+msgstr "Latin och besläktade italiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Latin"
+msgstr "Skriftsystem, fonologi och fonetik för klassisk latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Latin"
+msgstr "Etymologi för klassisk latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Latin"
+msgstr "Ordböcker för klassisk latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Latin"
+msgstr "Grammatik för klassisk latin"
+
+#: LibraryExplorer/ddc.js
+msgid "Old, postclassical, Vulgar Latin"
+msgstr "Fornlatin, senlatin, vulgärlatin"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Latin usage (Prescriptive linguistics)"
+msgstr "Klassiskt latinskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Italic languages"
+msgstr "Andra italiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek languages"
+msgstr "Klassisk och modern grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek & related Hellenic languages"
+msgstr "Klassisk grekiska och besläktade helleniska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Writing systems, phonology, phonetics of classical Greek"
+msgstr "Skriftsystem, fonologi och fonetik för klassisk grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Etymology of classical Greek"
+msgstr "Etymologi för klassisk grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries of classical Greek"
+msgstr "Ordböcker för klassisk grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Grammar of classical Greek"
+msgstr "Grammatik för klassisk grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Preclassical & postclassical Greek"
+msgstr "Förklassisk och efterklassisk grekiska"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek usage (Prescriptive linguistics)"
+msgstr "Klassiskt grekiskt språkbruk (Preskriptiv lingvistik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Hellenic languages"
+msgstr "Andra helleniska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Other languages"
+msgstr "Andra språk"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic languages"
+msgstr "Östindoeuropeiska och keltiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic languages"
+msgstr "Afroasiatiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic languages"
+msgstr "Icke-semitiska afroasiatiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Altic, Uralic, Hyperborean, Dravidian languages, miscellaneous languages of south Asia"
+msgstr "Altaiska, uraliska, hyperboreiska, dravidiska språk samt diverse sydasiatiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Languages of East & Southeast Asia"
+msgstr "Öst- och sydostasiatiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "African languages"
+msgstr "Afrikanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "North American native languages"
+msgstr "Nordamerikanska urfolksspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "South American native languages"
+msgstr "Sydamerikanska urfolksspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Austronesian languages of Oceania, Austronesian languages, miscellaneous languages"
+msgstr "Icke-austronesiska oceaniska språk, austronesiska språk samt diverse språk"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Science"
+msgstr "Vetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural sciences & mathematics"
+msgstr "Naturvetenskap och matematik"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory"
+msgstr "Filosofi och teori"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history"
+msgstr "Naturhistoria"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geographic treatment, biography"
+msgstr "Historia, geografisk behandling och biografi"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Mathematics"
+msgstr "Matematik"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles of mathematics"
+msgstr "Matematikens allmänna principer"
+
+#: LibraryExplorer/ddc.js
+msgid "Algebra"
+msgstr "Algebra"
+
+#: LibraryExplorer/ddc.js
+msgid "Arithmetic"
+msgstr "Aritmetik"
+
+#: LibraryExplorer/ddc.js
+msgid "Topology"
+msgstr "Topologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Analysis"
+msgstr "Analys"
+
+#: LibraryExplorer/ddc.js
+msgid "Geometry"
+msgstr "Geometri"
+
+#: LibraryExplorer/ddc.js
+msgid "Numerical analysis"
+msgstr "Numerisk analys"
+
+#: LibraryExplorer/ddc.js
+msgid "Probabilities & applied mathematics"
+msgstr "Sannolikhetslära och tillämpad matematik"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Astronomy"
+msgstr "Astronomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Astronomy & allied sciences"
+msgstr "Astronomi och närliggande vetenskaper"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial mechanics"
+msgstr "Himlamekanik"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials"
+msgstr "Tekniker, metoder, apparatur, utrustning och material"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific celestial bodies & phenomena"
+msgstr "Specifika himlakroppar och fenomen"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth (Astronomical geography)"
+msgstr "Jorden (Astronomisk geografi)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mathematical geography"
+msgstr "Matematisk geografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Celestial navigation"
+msgstr "Astronomisk navigation"
+
+#: LibraryExplorer/ddc.js
+msgid "Ephemerides"
+msgstr "Efemerider"
+
+#: LibraryExplorer/ddc.js
+msgid "Chronology"
+msgstr "Kronologi"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Physics"
+msgstr "Fysik"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical mechanics"
+msgstr "Klassisk mekanik"
+
+#: LibraryExplorer/ddc.js
+msgid "Fluid mechanics"
+msgstr "Strömningsmekanik"
+
+#: LibraryExplorer/ddc.js
+msgid "Pneumatics (Gas mechanics)"
+msgstr "Pneumatik (Gasmekanik)"
+
+#: LibraryExplorer/ddc.js
+msgid "Sound & related vibrations"
+msgstr "Ljud och relaterade vibrationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Light & related radiation"
+msgstr "Ljus och relaterad strålning"
+
+#: LibraryExplorer/ddc.js
+msgid "Heat"
+msgstr "Värme"
+
+#: LibraryExplorer/ddc.js
+msgid "Electricity & electronics"
+msgstr "Elektricitet och elektronik"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnetism"
+msgstr "Magnetism"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern physics"
+msgstr "Modern fysik"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Chemistry"
+msgstr "Kemi"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemistry & allied sciences"
+msgstr "Kemi och närliggande vetenskaper"
+
+#: LibraryExplorer/ddc.js
+msgid "Physical chemistry"
+msgstr "Fysikalisk kemi"
+
+#: LibraryExplorer/ddc.js
+msgid "Analytical chemistry"
+msgstr "Analytisk kemi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Qualitative analysis"
+msgstr "Används inte längre – tidigare Kvalitativ analys"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Quantitative analysis"
+msgstr "Används inte längre – tidigare Kvantitativ analys"
+
+#: LibraryExplorer/ddc.js
+msgid "Inorganic chemistry"
+msgstr "Oorganisk kemi"
+
+#: LibraryExplorer/ddc.js
+msgid "Organic chemistry"
+msgstr "Organisk kemi"
+
+#: LibraryExplorer/ddc.js
+msgid "Crystallography"
+msgstr "Kristallografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Mineralogy"
+msgstr "Mineralogi"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences & geology"
+msgstr "Geovetenskap och geologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences"
+msgstr "Geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Geology, hydrology, meteorology"
+msgstr "Geologi, hydrologi, meteorologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Petrology"
+msgstr "Petrologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Economic geology"
+msgstr "Ekonomisk geologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Europe"
+msgstr "Europas geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Asia"
+msgstr "Asiens geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Africa"
+msgstr "Afrikas geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of North America"
+msgstr "Nordamerikas geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of South America"
+msgstr "Sydamerikas geovetenskap"
+
+#: LibraryExplorer/ddc.js
+msgid "Earth sciences of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Geovetenskap för Australasien, Stilla havets öar, Atlantens öar, Arktis öar, Antarktis och utomjordiska världar"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossils & prehistoric life"
+msgstr "Fossiler och förhistoriskt liv"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleontology"
+msgstr "Paleontologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Paleobotany; fossil microorganisms"
+msgstr "Paleobotanik; fossila mikroorganismer"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil invertebrates"
+msgstr "Fossila ryggradslösa djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous fossil marine & seashore invertebrates"
+msgstr "Diverse fossila marina ryggradslösa djur och strandlevande djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mollusca & Molluscoidea"
+msgstr "Fossila blötdjur och molluskoider"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Arthropoda"
+msgstr "Fossila leddjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Chordata"
+msgstr "Fossila ryggsträngsdjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil cold-blooded vertebrates"
+msgstr "Fossila växelvarma ryggradsdjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Aves (birds)"
+msgstr "Fossila fåglar"
+
+#: LibraryExplorer/ddc.js
+msgid "Fossil Mammalia"
+msgstr "Fossila däggdjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Biology"
+msgstr "Biologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Physiology & related subjects"
+msgstr "Fysiologi och relaterade ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "Biochemistry"
+msgstr "Biokemi"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific physiological systems in animals, regional histology & physiology in animals"
+msgstr "Specifika fysiologiska system hos djur, regional histologi och fysiologi hos djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific parts of & physiological systems in plants"
+msgstr "Specifika delar av och fysiologiska system hos växter"
+
+#: LibraryExplorer/ddc.js
+msgid "Genetics and evolution"
+msgstr "Genetik och evolution"
+
+#: LibraryExplorer/ddc.js
+msgid "Ecology"
+msgstr "Ekologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of organisms & related subjects"
+msgstr "Organismers naturhistoria och relaterade ämnen"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural history of microorganisms, fungi, algae"
+msgstr "Naturhistoria för mikroorganismer, svampar och alger"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants"
+msgstr "Växter"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of plants"
+msgstr "Specifika ämnen inom växternas naturhistoria"
+
+#: LibraryExplorer/ddc.js
+msgid "Plants noted for specific vegetative characteristics and flowers"
+msgstr "Växter kända för specifika vegetativa egenskaper och blommor"
+
+#: LibraryExplorer/ddc.js
+msgid "Magnoliopsida (Dicotyledones)"
+msgstr "Magnoliopsida (Dikotyledoner)"
+
+#: LibraryExplorer/ddc.js
+msgid "Liliopsida (Monocotyledones)"
+msgstr "Liliopsida (Monokotyledoner)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pinophyta (Gymnosperms)"
+msgstr "Pinophyta (Gymnospermer)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cryptogamia (Seedless plants)"
+msgstr "Kryptogamer (Fröfria växter)"
+
+#: LibraryExplorer/ddc.js
+msgid "Pteridophyta"
+msgstr "Pteridophyta (Ormbunksväxter)"
+
+#: LibraryExplorer/ddc.js
+msgid "Bryophyta"
+msgstr "Bryophyta (Mossor)"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Forestry"
+msgstr "Används inte längre – tidigare Skogsbruk"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals (Zoology)"
+msgstr "Djur (Zoologi)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animals"
+msgstr "Djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific topics in natural history of animals"
+msgstr "Specifika ämnen inom djurens naturhistoria"
+
+#: LibraryExplorer/ddc.js
+msgid "Invertebrates"
+msgstr "Ryggradslösa djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellaneous marine & seashore invertebrates"
+msgstr "Diverse marina ryggradslösa djur och strandlevande djur"
+
+#: LibraryExplorer/ddc.js
+msgid "Mollusca & Molluscoidea"
+msgstr "Blötdjur och molluskoider"
+
+#: LibraryExplorer/ddc.js
+msgid "Arthropoda"
+msgstr "Leddjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Chordata"
+msgstr "Ryggsträngsdjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Cold-blooded vertebrates"
+msgstr "Växelvarma ryggradsdjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Aves (Birds)"
+msgstr "Aves (Fåglar)"
+
+#: LibraryExplorer/ddc.js
+msgid "Mammalia (Mammals)"
+msgstr "Mammalia (Däggdjur)"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Technology"
+msgstr "Teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology (Applied sciences)"
+msgstr "Teknik (Tillämpad vetenskap)"
+
+#: LibraryExplorer/ddc.js
+msgid "Technical drawing, hazardous materials technology; groups of people"
+msgstr "Teknisk ritning, teknik för farligt material; grupper av människor"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations"
+msgstr "Organisationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Patents"
+msgstr "Patent"
+
+#: LibraryExplorer/ddc.js
+msgid "Medicine & health"
+msgstr "Medicin och hälsa"
+
+#: LibraryExplorer/ddc.js
+msgid "Human anatomy, cytology, histology"
+msgstr "Människans anatomi, cytologi, histologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Human physiology"
+msgstr "Människans fysiologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Personal health & safety"
+msgstr "Personlig hälsa och säkerhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Forensic medicine; incidence of injuries, wounds, disease; public preventive medicine"
+msgstr "Rättsmedicin; förekomst av skador, sår och sjukdomar; offentlig förebyggande medicin"
+
+#: LibraryExplorer/ddc.js
+msgid "Pharmacology and therapeutics"
+msgstr "Farmakologi och terapi"
+
+#: LibraryExplorer/ddc.js
+msgid "Diseases"
+msgstr "Sjukdomar"
+
+#: LibraryExplorer/ddc.js
+msgid "Surgery, regional medicine, dentistry, ophthalmology, otology, audiology"
+msgstr "Kirurgi, regional medicin, odontologi, oftalmologi, otologi, audiologi"
+
+#: LibraryExplorer/ddc.js
+msgid "Gynecology, obstetrics, pediatrics, geriatrics"
+msgstr "Gynekologi, obstetrik, pediatrik, geriatrik"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Experimental medicine"
+msgstr "Används inte längre – tidigare Experimentell medicin"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering & Applied operations"
+msgstr "Ingenjörsvetenskap och tillämpad verksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Applied physics"
+msgstr "Tillämpad fysik"
+
+#: LibraryExplorer/ddc.js
+msgid "Mining & related operations"
+msgstr "Gruvdrift och relaterad verksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Military & nautical engineering"
+msgstr "Militär- och sjöfartsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Civil engineering"
+msgstr "Väg- och vattenbyggnad"
+
+#: LibraryExplorer/ddc.js
+msgid "Engineering of railroads, roads"
+msgstr "Järnvägs- och vägbyggnadsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Hydraulic engineering"
+msgstr "Vattenbyggnadsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Sanitary engineering"
+msgstr "Sanitetsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Other branches of engineering"
+msgstr "Andra grenar av ingenjörsvetenskapen"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Agriculture"
+msgstr "Jordbruk"
+
+#: LibraryExplorer/ddc.js
+msgid "Agriculture & related technologies"
+msgstr "Jordbruk och relaterad teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific techniques; apparatus, equipment, materials"
+msgstr "Specifika tekniker; apparatur, utrustning och material"
+
+#: LibraryExplorer/ddc.js
+msgid "Plant injuries, diseases, pests"
+msgstr "Växtskador, växtsjukdomar och skadedjur"
+
+#: LibraryExplorer/ddc.js
+msgid "Field & plantation crops"
+msgstr "Åker- och plantagegrödor"
+
+#: LibraryExplorer/ddc.js
+msgid "Orchards, fruits, forestry"
+msgstr "Fruktodlingar, frukt och skogsbruk"
+
+#: LibraryExplorer/ddc.js
+msgid "Garden crops (Horticulture)"
+msgstr "Trädgårdsgrödor (Trädgårdsodling)"
+
+#: LibraryExplorer/ddc.js
+msgid "Animal husbandry"
+msgstr "Djuruppfödning"
+
+#: LibraryExplorer/ddc.js
+msgid "Processing dairy & related products"
+msgstr "Bearbetning av mejeri- och relaterade produkter"
+
+#: LibraryExplorer/ddc.js
+msgid "Insect culture"
+msgstr "Insektsodling"
+
+#: LibraryExplorer/ddc.js
+msgid "Hunting, fishing, conservation, related technologies"
+msgstr "Jakt, fiske, naturvård och relaterad teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Home & family management"
+msgstr "Hem- och familjeekonomi"
+
+#: LibraryExplorer/ddc.js
+msgid "Food & drink"
+msgstr "Mat och dryck"
+
+#: LibraryExplorer/ddc.js
+msgid "Meals & table service"
+msgstr "Måltider och bordsservering"
+
+#: LibraryExplorer/ddc.js
+msgid "Housing & household equipment"
+msgstr "Bostad och hushållsutrustning"
+
+#: LibraryExplorer/ddc.js
+msgid "Household utilities"
+msgstr "Hushållsinstallationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Household furnishings"
+msgstr "Hemmets inredning"
+
+#: LibraryExplorer/ddc.js
+msgid "Sewing, clothing, management of personal and family life"
+msgstr "Sömnad, kläder, personlig och familjelivets förvaltning"
+
+#: LibraryExplorer/ddc.js
+msgid "Management of public households (Institutional housekeeping)"
+msgstr "Förvaltning av offentliga hushåll (Institutionell hushållning)"
+
+#: LibraryExplorer/ddc.js
+msgid "Housekeeping"
+msgstr "Hushållning"
+
+#: LibraryExplorer/ddc.js
+msgid "Child rearing; home care of people with disabilities & illnesses"
+msgstr "Barnuppfostran; hemvård av personer med funktionsnedsättning och sjukdomar"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & public relations"
+msgstr "Ledning och PR"
+
+#: LibraryExplorer/ddc.js
+msgid "Management & auxiliary services"
+msgstr "Ledning och stödtjänster"
+
+#: LibraryExplorer/ddc.js
+msgid "Office services"
+msgstr "Kontorstjänster"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes of written communication"
+msgstr "Processer för skriftlig kommunikation"
+
+#: LibraryExplorer/ddc.js
+msgid "Shorthand"
+msgstr "Stenografi"
+
+#: LibraryExplorer/ddc.js
+msgid "656 Not assigned or no longer used"
+msgstr "656 Ej tilldelad eller används inte längre"
+
+#: LibraryExplorer/ddc.js
+msgid "Accounting"
+msgstr "Redovisning"
+
+#: LibraryExplorer/ddc.js
+msgid "General management"
+msgstr "Allmän ledning"
+
+#: LibraryExplorer/ddc.js
+msgid "Advertising & public relations"
+msgstr "Reklam och PR"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering"
+msgstr "Kemiteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Chemical engineering & related technologies"
+msgstr "Kemiteknik och relaterad teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial chemicals"
+msgstr "Teknik för industrikemikalier"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of explosives, fuels, related products"
+msgstr "Teknik för sprängämnen, bränslen och relaterade produkter"
+
+#: LibraryExplorer/ddc.js
+msgid "Beverage technology"
+msgstr "Dryckesteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Food technology"
+msgstr "Livsmedelsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of industrial oils, fats, waxes, gases"
+msgstr "Teknik för industriella oljor, fetter, vaxer och gaser"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic & allied technologies"
+msgstr "Keramik och närliggande teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Cleaning, color, coating, related technologies"
+msgstr "Rengöring, färg, beläggning och relaterad teknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Technology of other organic products"
+msgstr "Teknik för andra organiska produkter"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallurgy"
+msgstr "Metallurgi"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacturing"
+msgstr "Tillverkning"
+
+#: LibraryExplorer/ddc.js
+msgid "Metalworking processes & primary metal products"
+msgstr "Metallbearbetningsprocesser och primära metallprodukter"
+
+#: LibraryExplorer/ddc.js
+msgid "Iron, steel, other iron alloys"
+msgstr "Järn, stål och andra järnlegeringar"
+
+#: LibraryExplorer/ddc.js
+msgid "Nonferrous metals"
+msgstr "Icke-järnmetaller"
+
+#: LibraryExplorer/ddc.js
+msgid "Lumber processing, wood products, cork"
+msgstr "Timmerbearbetning, träprodukter, kork"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur processing"
+msgstr "Läder- och pälsbearbetning"
+
+#: LibraryExplorer/ddc.js
+msgid "Pulp & paper technology"
+msgstr "Massa- och pappersteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Textiles"
+msgstr "Textilier"
+
+#: LibraryExplorer/ddc.js
+msgid "Elastomers & elastomer products"
+msgstr "Elastomerer och elastomerprodukter"
+
+#: LibraryExplorer/ddc.js
+msgid "Other products of specific kinds of materials"
+msgstr "Andra produkter av specifika materialtyper"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture for specific uses"
+msgstr "Tillverkning för specifika ändamål"
+
+#: LibraryExplorer/ddc.js
+msgid "Manufacture of products for specific uses"
+msgstr "Tillverkning av produkter för specifika ändamål"
+
+#: LibraryExplorer/ddc.js
+msgid "Precision instruments[disambiguation needed] & other devices"
+msgstr "Precisionsinstrument[förtydligande behövs] och andra anordningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Small forge work (Blacksmithing)"
+msgstr "Mindre smidesarbete (Smide)"
+
+#: LibraryExplorer/ddc.js
+msgid "Hardware & household appliances"
+msgstr "Järnvaror och hushållsapparater"
+
+#: LibraryExplorer/ddc.js
+msgid "Furnishings & home workshops"
+msgstr "Inredning och hemverkstäder"
+
+#: LibraryExplorer/ddc.js
+msgid "Leather & fur goods, & related products"
+msgstr "Läder- och pälsvaror samt relaterade produkter"
+
+#: LibraryExplorer/ddc.js
+msgid "Printing & related activities"
+msgstr "Tryckning och relaterad verksamhet"
+
+#: LibraryExplorer/ddc.js
+msgid "Clothing & accessories"
+msgstr "Kläder och accessoarer"
+
+#: LibraryExplorer/ddc.js
+msgid "Other final products, & packaging technology"
+msgstr "Andra slutprodukter och förpackningsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction of buildings"
+msgstr "Byggnadskonstruktion"
+
+#: LibraryExplorer/ddc.js
+msgid "Building materials"
+msgstr "Byggmaterial"
+
+#: LibraryExplorer/ddc.js
+msgid "Auxiliary construction practices"
+msgstr "Kompletterande byggmetoder"
+
+#: LibraryExplorer/ddc.js
+msgid "Construction in specific types of materials & for specific purposes"
+msgstr "Konstruktion i specifika materialtyper och för specifika ändamål"
+
+#: LibraryExplorer/ddc.js
+msgid "Wood construction"
+msgstr "Träbyggnad"
+
+#: LibraryExplorer/ddc.js
+msgid "Roof covering"
+msgstr "Takbeläggning"
+
+#: LibraryExplorer/ddc.js
+msgid "Utilities"
+msgstr "Installationer"
+
+#: LibraryExplorer/ddc.js
+msgid "Heating, ventilating, air-conditioning engineering"
+msgstr "Värme-, ventilations- och luftkonditioneringsteknik"
+
+#: LibraryExplorer/ddc.js
+msgid "Detail finishing"
+msgstr "Detaljutförande"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts & recreation"
+msgstr "Konst och rekreation"
+
+#: LibraryExplorer/ddc.js
+msgid "Arts"
+msgstr "Konst"
+
+#: LibraryExplorer/ddc.js
+msgid "The Arts"
+msgstr "Konsten"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of fine & decorative arts"
+msgstr "Filosofi och teori inom konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of fine & decorative arts"
+msgstr "Diverse inom konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of fine & decorative arts"
+msgstr "Ordböcker, uppslagsverk och konkordanser för konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Special topics in fine & decorative arts"
+msgstr "Särskilda ämnen inom konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of fine & decorative arts"
+msgstr "Periodiska publikationer om konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of fine & decorative arts"
+msgstr "Organisationer och förvaltning inom konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of fine & decorative arts"
+msgstr "Utbildning, forskning och relaterade ämnen inom konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Galleries, museums, private collections of fine & decorative arts"
+msgstr "Gallerier, museer och privata samlingar av konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning & landscape architecture"
+msgstr "Områdesplanering och landskapsarkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Area planning (Civic art)"
+msgstr "Områdesplanering (Stadsbyggnadskonst)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture (Landscape design)"
+msgstr "Landskapsarkitektur (Landskapsdesign)"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape architecture of trafficways"
+msgstr "Landskapsarkitektur för trafikleder"
+
+#: LibraryExplorer/ddc.js
+msgid "Water features in landscape architecture"
+msgstr "Vattenelement inom landskapsarkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Woody plants in landscape architecture"
+msgstr "Vedartade växter inom landskapsarkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Herbaceous plants in landscape architecture"
+msgstr "Örtartade växter inom landskapsarkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Structures in landscape architecture"
+msgstr "Konstruktioner inom landskapsarkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Landscape design of cemeteries"
+msgstr "Landskapsdesign för kyrkogårdar"
+
+#: LibraryExplorer/ddc.js
+msgid "Natural landscapes"
+msgstr "Naturlandskap"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Architecture"
+msgstr "Arkitektur"
+
+#: LibraryExplorer/ddc.js
+msgid "Architectural materials & structural elements"
+msgstr "Arkitektoniska material och konstruktionselement"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from earliest times to ca. 300"
+msgstr "Arkitektur från äldsta tid till ca 300"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from ca. 300 to 1399"
+msgstr "Arkitektur från ca 300 till 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Architecture from 1400"
+msgstr "Arkitektur från 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Public structures"
+msgstr "Offentliga byggnadsverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for religious & related purposes"
+msgstr "Byggnader för religiösa och relaterade ändamål"
+
+#: LibraryExplorer/ddc.js
+msgid "Buildings for educational & research purposes"
+msgstr "Byggnader för utbildnings- och forskningsändamål"
+
+#: LibraryExplorer/ddc.js
+msgid "Residential & related buildings"
+msgstr "Bostäder och relaterade byggnader"
+
+#: LibraryExplorer/ddc.js
+msgid "Design & decoration of structures & accessories"
+msgstr "Design och dekoration av byggnadsverk och tillbehör"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture, ceramics, & metalwork"
+msgstr "Skulptur, keramik och metallhantverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture & related arts"
+msgstr "Skulptur och besläktade konstarter"
+
+#: LibraryExplorer/ddc.js
+msgid "Processes, forms, subjects of sculpture"
+msgstr "Processer, former och motiv inom skulptur"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from earliest times to ca. 500, sculpture of non-literate peoples"
+msgstr "Skulptur från äldsta tid till ca 500, skulptur hos folk utan skriftspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "Greek, Etruscan, Roman sculpture"
+msgstr "Grekisk, etruskisk och romersk skulptur"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from ca. 500 to 1399"
+msgstr "Skulptur från ca 500 till 1399"
+
+#: LibraryExplorer/ddc.js
+msgid "Sculpture from 1400"
+msgstr "Skulptur från 1400"
+
+#: LibraryExplorer/ddc.js
+msgid "Carving & carvings"
+msgstr "Snideri och snidverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Numismatics & sigillography"
+msgstr "Numismatik och sigillografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Ceramic arts"
+msgstr "Keramikkonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Art metalwork"
+msgstr "Konstnärligt metallhantverk"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts & decorative arts"
+msgstr "Grafisk konst och dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic arts"
+msgstr "Grafisk konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings"
+msgstr "Teckning och teckningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Perspective in drawing"
+msgstr "Perspektiv i teckning"
+
+#: LibraryExplorer/ddc.js
+msgid "Drawing & drawings by subject"
+msgstr "Teckning och teckningar efter motiv"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Decorative arts"
+msgstr "Dekorativ konst"
+
+#: LibraryExplorer/ddc.js
+msgid "Textile arts"
+msgstr "Textilkonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Interior decoration"
+msgstr "Inredning"
+
+#: LibraryExplorer/ddc.js
+msgid "Glass"
+msgstr "Glas"
+
+#: LibraryExplorer/ddc.js
+msgid "Furniture & accessories"
+msgstr "Möbler och tillbehör"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Painting"
+msgstr "Målarkonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Painting & paintings"
+msgstr "Målarkonst och målningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Techniques, procedures, apparatus, equipment, materials, forms"
+msgstr "Tekniker, metoder, apparatur, utrustning, material och former"
+
+#: LibraryExplorer/ddc.js
+msgid "Color"
+msgstr "Färg"
+
+#: LibraryExplorer/ddc.js
+msgid "Symbolism, allegory, mythology, legend"
+msgstr "Symbolik, allegori, mytologi, legend"
+
+#: LibraryExplorer/ddc.js
+msgid "Genre paintings"
+msgstr "Genremålningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Human figures"
+msgstr "Människofigurer"
+
+#: LibraryExplorer/ddc.js
+msgid "Nature, architectural subjects & cityscapes, other specific subjects"
+msgstr "Natur, arkitektoniska motiv och stadsvyer, andra specifika motiv"
+
+#: LibraryExplorer/ddc.js
+msgid "Printmaking & prints"
+msgstr "Tryckgrafik och grafiska blad"
+
+#: LibraryExplorer/ddc.js
+msgid "Relief processes (Block printing)"
+msgstr "Höjdtryck (Blocktryck)"
+
+#: LibraryExplorer/ddc.js
+msgid "Lithographic processes (Planographic processes)"
+msgstr "Litografiska processer (Planografiska processer)"
+
+#: LibraryExplorer/ddc.js
+msgid "Chromolithography & serigraphy"
+msgstr "Kromolitografi och serigrafi"
+
+#: LibraryExplorer/ddc.js
+msgid "Metal engraving"
+msgstr "Metallgravyr"
+
+#: LibraryExplorer/ddc.js
+msgid "Mezzotinting, aquatinting, & related processes"
+msgstr "Mezzotint, akvatint och besläktade tekniker"
+
+#: LibraryExplorer/ddc.js
+msgid "Etching & drypoint"
+msgstr "Etsning och torrnål"
+
+#: LibraryExplorer/ddc.js
+msgid "Prints"
+msgstr "Grafiska blad"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, film, video"
+msgstr "Fotografi, datorkonst, film, video"
+
+#: LibraryExplorer/ddc.js
+msgid "Photography, computer art, cinematography, videography"
+msgstr "Fotografi, datorkonst, filmkonst, videokonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Metallic salt processes"
+msgstr "Metallsaltprocesser"
+
+#: LibraryExplorer/ddc.js
+msgid "Pigment processes of printing"
+msgstr "Pigmentprocesser för tryck"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Holography"
+msgstr "Används inte längre – tidigare Holografi"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Digital photography"
+msgstr "Används inte längre – tidigare Digital fotografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Computer art (Digital art)"
+msgstr "Datorkonst (Digital konst)"
+
+#: LibraryExplorer/ddc.js
+msgid "Cinematography & Videography"
+msgstr "Filmkonst och videokonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Specific fields & special kinds of photography"
+msgstr "Specifika områden och särskilda typer av fotografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Photographic images"
+msgstr "Fotografiska bilder"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Music"
+msgstr "Musik"
+
+#: LibraryExplorer/ddc.js
+msgid "General principles & musical forms"
+msgstr "Allmänna principer och musikaliska former"
+
+#: LibraryExplorer/ddc.js
+msgid "Vocal music"
+msgstr "Vokalmusik"
+
+#: LibraryExplorer/ddc.js
+msgid "Music for single voices"
+msgstr "Musik för enskild röst"
+
+#: LibraryExplorer/ddc.js
+msgid "Instruments & Instrumental ensembles & their music"
+msgstr "Instrument, instrumentalensembler och deras musik"
+
+#: LibraryExplorer/ddc.js
+msgid "Ensembles with only one instrument per part"
+msgstr "Ensembler med endast ett instrument per stämma"
+
+#: LibraryExplorer/ddc.js
+msgid "Keyboard, mechanical, electrophonic, percussion instruments"
+msgstr "Tangent-, mekaniska, elektrofoniska och slaginstrument"
+
+#: LibraryExplorer/ddc.js
+msgid "Stringed instruments (Chordophones)"
+msgstr "Stränginstrument (Kordofoner)"
+
+#: LibraryExplorer/ddc.js
+msgid "Wind instruments (Aerophones)"
+msgstr "Blåsinstrument (Aerofoner)"
+
+#: LibraryExplorer/ddc.js
+msgid "Unassigned or no longer used"
+msgstr "Ej tilldelad eller används inte längre"
+
+#: LibraryExplorer/ddc.js
+msgid "Outline of sports, games & entertainment"
+msgstr "Översikt över sport, spel och underhållning"
+
+#: LibraryExplorer/ddc.js
+msgid "Recreational & performing arts"
+msgstr "Rekreation och scenkonst"
+
+#: LibraryExplorer/ddc.js
+msgid "Public performances"
+msgstr "Offentliga framträdanden"
+
+#: LibraryExplorer/ddc.js
+msgid "Stage presentations"
+msgstr "Scenframställningar"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games & amusements"
+msgstr "Inomhusspel och nöjen"
+
+#: LibraryExplorer/ddc.js
+msgid "Indoor games of skill"
+msgstr "Inomhusspel som kräver skicklighet"
+
+#: LibraryExplorer/ddc.js
+msgid "Games of chance"
+msgstr "Hasardspel"
+
+#: LibraryExplorer/ddc.js
+msgid "Athletic & outdoor sports & games"
+msgstr "Idrott och utomhussporter och spel"
+
+#: LibraryExplorer/ddc.js
+msgid "Aquatic & air sports"
+msgstr "Vatten- och luftsporter"
+
+#: LibraryExplorer/ddc.js
+msgid "Equestrian sports & animal racing"
+msgstr "Ridsport och djurkapplöpning"
+
+#: LibraryExplorer/ddc.js
+msgid "Fishing, hunting, shooting"
+msgstr "Fiske, jakt, skytte"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature"
+msgstr "Litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature, rhetoric & criticism"
+msgstr "Litteratur, retorik och kritik"
+
+#: LibraryExplorer/ddc.js
+msgid "Literature (Belles-lettres) & rhetoric"
+msgstr "Litteratur (Skönlitteratur) och retorik"
+
+#: LibraryExplorer/ddc.js
+msgid "Rhetoric & collections of literary texts from more than two literatures"
+msgstr "Retorik samt samlingar av litterära texter från mer än två litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "History, description, critical appraisal of more than two literatures"
+msgstr "Historia, beskrivning och kritisk bedömning av mer än två litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "American literature in English"
+msgstr "Amerikansk litteratur på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American poetry in English"
+msgstr "Amerikansk poesi på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American drama in English"
+msgstr "Amerikansk dramatik på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American fiction in English"
+msgstr "Amerikansk skönlitteratur på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American essays in English"
+msgstr "Amerikanska essäer på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American speeches in English"
+msgstr "Amerikanska tal på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American letters in English"
+msgstr "Amerikanska brev på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American humor & satire in English"
+msgstr "Amerikansk humor och satir på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "American miscellaneous writings in English"
+msgstr "Amerikanska diverse skrifter på engelska"
+
+#: LibraryExplorer/ddc.js
+msgid "No longer used—formerly Puzzle activities"
+msgstr "Används inte längre – tidigare Pusselaktiviteter"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English literatures"
+msgstr "Engelsk och fornengelsk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "English & Old English (Anglo-Saxon) literatures"
+msgstr "Engelsk och fornengelsk (anglosaxisk) litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "English Poetry"
+msgstr "Engelsk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "English drama"
+msgstr "Engelsk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "English fiction"
+msgstr "Engelsk skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "English essays"
+msgstr "Engelska essäer"
+
+#: LibraryExplorer/ddc.js
+msgid "English speeches"
+msgstr "Engelska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "English letters"
+msgstr "Engelska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "English humor & satire"
+msgstr "Engelsk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "English miscellaneous writings"
+msgstr "Engelska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Old English (Anglo-Saxon) literature"
+msgstr "Fornengelsk (anglosaxisk) litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "German & related literatures"
+msgstr "Tysk litteratur och besläktade litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "German literature & literatures of related languages"
+msgstr "Tysk litteratur och litteraturer på besläktade språk"
+
+#: LibraryExplorer/ddc.js
+msgid "German poetry"
+msgstr "Tysk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "German drama"
+msgstr "Tysk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "German fiction"
+msgstr "Tysk skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "German essays"
+msgstr "Tyska essäer"
+
+#: LibraryExplorer/ddc.js
+msgid "German speeches"
+msgstr "Tyska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "German letters"
+msgstr "Tyska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "German humor & satire"
+msgstr "Tysk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "German miscellaneous writings"
+msgstr "Tyska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Other Germanic literatures"
+msgstr "Andra germanska litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "French & related literatures"
+msgstr "Fransk litteratur och besläktade litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "French literature & literatures of related Romance languages"
+msgstr "Fransk litteratur och litteraturer på besläktade romanska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "French poetry"
+msgstr "Fransk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "French drama"
+msgstr "Fransk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "French fiction"
+msgstr "Fransk skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "French essays"
+msgstr "Franska essäer"
+
+#: LibraryExplorer/ddc.js
+msgid "French speeches"
+msgstr "Franska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "French letters"
+msgstr "Franska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "French humor & satire"
+msgstr "Fransk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "French miscellaneous writings"
+msgstr "Franska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Occitan, Catalan, Franco-Provençal literatures"
+msgstr "Occitansk, katalansk och francoprovensalsk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian, Romanian, & related literatures"
+msgstr "Italiensk, rumänsk och besläktad litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Italian, Dalmatian, Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Litteraturer på italienska, dalmatiska, rumänska, rätoromanska, sardiska och korsikanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian poetry"
+msgstr "Italiensk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian drama"
+msgstr "Italiensk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian fiction"
+msgstr "Italiensk skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian essays"
+msgstr "Italienska essäer"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian speeches"
+msgstr "Italienska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian letters"
+msgstr "Italienska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian humor & satire"
+msgstr "Italiensk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian miscellaneous writings"
+msgstr "Italienska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Romanian, Rhaetian, Sardinian, Corsican languages"
+msgstr "Litteraturer på rumänska, rätoromanska, sardiska och korsikanska"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish, Portuguese, Galician literatures"
+msgstr "Spansk, portugisisk och galicisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Spanish, Portuguese, Galician languages"
+msgstr "Litteraturer på spanska, portugisiska och galiciska"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish poetry"
+msgstr "Spansk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish drama"
+msgstr "Spansk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish fiction"
+msgstr "Spansk skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish essays"
+msgstr "Spanska essäer"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish speeches"
+msgstr "Spanska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish letters"
+msgstr "Spanska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish humor & satire"
+msgstr "Spansk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "Spanish miscellaneous writings"
+msgstr "Spanska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Portuguese & Galician languages"
+msgstr "Litteraturer på portugisiska och galiciska"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin & Italic literatures"
+msgstr "Latinsk och italisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin literature & literatures of related Italic languages"
+msgstr "Latinsk litteratur och litteraturer på besläktade italiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin poetry"
+msgstr "Latinsk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin dramatic poetry & drama"
+msgstr "Latinsk dramatisk poesi och dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin epic poetry & fiction"
+msgstr "Latinsk episk poesi och skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin lyric poetry"
+msgstr "Latinsk lyrisk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin speeches"
+msgstr "Latinska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin letters"
+msgstr "Latinska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin humor & satire"
+msgstr "Latinsk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "Latin miscellaneous writings"
+msgstr "Latinska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other Italic languages"
+msgstr "Litteraturer på andra italiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical & modern Greek literatures"
+msgstr "Klassisk och modern grekisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek literature & literatures of related Hellenic languages"
+msgstr "Klassisk grekisk litteratur och litteraturer på besläktade helleniska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek poetry"
+msgstr "Klassisk grekisk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek drama"
+msgstr "Klassisk grekisk dramatik"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek epic poetry & fiction"
+msgstr "Klassisk grekisk episk poesi och skönlitteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek lyric poetry"
+msgstr "Klassisk grekisk lyrisk poesi"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek speeches"
+msgstr "Klassiska grekiska tal"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek letters"
+msgstr "Klassiska grekiska brev"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek humor & satire"
+msgstr "Klassisk grekisk humor och satir"
+
+#: LibraryExplorer/ddc.js
+msgid "Classical Greek miscellaneous writings"
+msgstr "Klassiska grekiska diverse skrifter"
+
+#: LibraryExplorer/ddc.js
+msgid "Modern Greek literature"
+msgstr "Modern grekisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Other literatures"
+msgstr "Andra litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of other specific languages and language families"
+msgstr "Litteraturer på andra specifika språk och språkfamiljer"
+
+#: LibraryExplorer/ddc.js
+msgid "East Indo-European & Celtic literatures"
+msgstr "Östindoeuropeisk och keltisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Afro-Asiatic literatures"
+msgstr "Afroasiatisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Non-Semitic Afro-Asiatic literatures"
+msgstr "Icke-semitisk afroasiatisk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of Altaic, Uralic, Hyperborean, Dravidian languages; literatures of miscellaneous languages of South Asia"
+msgstr "Litteraturer på altaiska, uraliska, hyperboreiska och dravidiska språk samt litteraturer på diverse sydasiatiska språk"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of East & Southeast Asia"
+msgstr "Öst- och sydostasiatiska litteraturer"
+
+#: LibraryExplorer/ddc.js
+msgid "African literatures"
+msgstr "Afrikansk litteratur"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of North American native languages"
+msgstr "Litteraturer på nordamerikanska urfolksspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of South American native languages"
+msgstr "Litteraturer på sydamerikanska urfolksspråk"
+
+#: LibraryExplorer/ddc.js
+msgid "Literatures of non-Austronesian languages of Oceania, of Austronesian languages, of miscellaneous languages"
+msgstr "Litteraturer på icke-austronesiska oceaniska språk, på austronesiska språk och på diverse språk"
+
+#: LibraryExplorer/ddc.js
+msgid "History & geography"
+msgstr "Historia och geografi"
+
+#: LibraryExplorer/ddc.js
+msgid "History, geography, & auxiliary disciplines"
+msgstr "Historia, geografi och hjälpvetenskaper"
+
+#: LibraryExplorer/ddc.js
+msgid "Philosophy & theory of history"
+msgstr "Historiefilosofi och historieteori"
+
+#: LibraryExplorer/ddc.js
+msgid "Miscellany of history"
+msgstr "Diverse inom historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Dictionaries, encyclopedias, concordances of history"
+msgstr "Ordböcker, uppslagsverk och konkordanser för historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Collected accounts of events"
+msgstr "Samlade skildringar av händelser"
+
+#: LibraryExplorer/ddc.js
+msgid "Serial publications of history"
+msgstr "Periodiska publikationer om historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Organizations & management of history"
+msgstr "Organisationer och förvaltning inom historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Education, research, related topics of history"
+msgstr "Utbildning, forskning och relaterade ämnen inom historia"
+
+#: LibraryExplorer/ddc.js
+msgid "History with respect to groups of people"
+msgstr "Historia med avseende på grupper av människor"
+
+#: LibraryExplorer/ddc.js
+msgid "World history"
+msgstr "Världshistoria"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography & travel"
+msgstr "Geografi och resor"
+
+#: LibraryExplorer/ddc.js
+msgid "Historical geography"
+msgstr "Historisk geografi"
+
+#: LibraryExplorer/ddc.js
+msgid "Graphic representations of surface of earth and of extraterrestrial worlds"
+msgstr "Grafiska framställningar av jordens yta och utomjordiska världar"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in ancient world"
+msgstr "Geografi om och resor i antikens värld"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Europe"
+msgstr "Geografi om och resor i Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Asia"
+msgstr "Geografi om och resor i Asien"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Africa"
+msgstr "Geografi om och resor i Afrika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in North America"
+msgstr "Geografi om och resor i Nordamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in South America"
+msgstr "Geografi om och resor i Sydamerika"
+
+#: LibraryExplorer/ddc.js
+msgid "Geography of & travel in Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, & on extraterrestrial worlds"
+msgstr "Geografi om och resor i Australasien, Stilla havets öar, Atlantens öar, Arktis öar, Antarktis och på utomjordiska världar"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography & genealogy"
+msgstr "Biografi och genealogi"
+
+#: LibraryExplorer/ddc.js
+msgid "Biography, genealogy, insignia"
+msgstr "Biografi, genealogi, insignier"
+
+#: LibraryExplorer/ddc.js
+msgid "928 This range is reserved as an optional location for biographies, which are shelved alphabetically by subject's last name."
+msgstr "928 Detta intervall är reserverat som en valfri placering för biografier, vilka hyllplaceras alfabetiskt efter personens efternamn."
+
+#: LibraryExplorer/ddc.js
+msgid "Genealogy, names, insignia"
+msgstr "Genealogi, namn, insignier"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world (to ca. 499)"
+msgstr "Antikens historia (till ca 499)"
+
+#: LibraryExplorer/ddc.js
+msgid "History of ancient world to ca. 499"
+msgstr "Antikens historia till ca 499"
+
+#: LibraryExplorer/ddc.js
+msgid "China to 420"
+msgstr "Kina till 420"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt to 640"
+msgstr "Egypten till 640"
+
+#: LibraryExplorer/ddc.js
+msgid "Palestine to 70"
+msgstr "Palestina till 70"
+
+#: LibraryExplorer/ddc.js
+msgid "South Asia to 647"
+msgstr "Sydasien till 647"
+
+#: LibraryExplorer/ddc.js
+msgid "Mesopotamia to 637 & Iranian Plateau to 637"
+msgstr "Mesopotamien till 637 och Iranska högplatån till 637"
+
+#: LibraryExplorer/ddc.js
+msgid "Europe north & west of Italian Peninsula to ca. 499"
+msgstr "Europa norr och väster om Italienska halvön till ca 499"
+
+#: LibraryExplorer/ddc.js
+msgid "Italian Peninsula to 476 & adjacent territories to 476"
+msgstr "Italienska halvön till 476 och angränsande områden till 476"
+
+#: LibraryExplorer/ddc.js
+msgid "Greece to 323"
+msgstr "Grekland till 323"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of ancient world"
+msgstr "Andra delar av antikens värld"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Europe"
+msgstr "Europas historia"
+
+#: LibraryExplorer/ddc.js
+msgid "British Isles"
+msgstr "Brittiska öarna"
+
+#: LibraryExplorer/ddc.js
+msgid "England & Wales"
+msgstr "England och Wales"
+
+#: LibraryExplorer/ddc.js
+msgid "Germany & neighboring central European countries"
+msgstr "Tyskland och angränsande centraleuropeiska länder"
+
+#: LibraryExplorer/ddc.js
+msgid "France & Monaco"
+msgstr "Frankrike och Monaco"
+
+#: LibraryExplorer/ddc.js
+msgid "Italy, San Marino, Vatican City, Malta"
+msgstr "Italien, San Marino, Vatikanstaten, Malta"
+
+#: LibraryExplorer/ddc.js
+msgid "Spain, Andorra, Gibraltar, Portugal"
+msgstr "Spanien, Andorra, Gibraltar, Portugal"
+
+#: LibraryExplorer/ddc.js
+msgid "Russia & neighboring east European countries"
+msgstr "Ryssland och angränsande östeuropeiska länder"
+
+#: LibraryExplorer/ddc.js
+msgid "Scandinavia"
+msgstr "Skandinavien"
+
+#: LibraryExplorer/ddc.js
+msgid "Other parts of Europe"
+msgstr "Andra delar av Europa"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Asia"
+msgstr "Asiens historia"
+
+#: LibraryExplorer/ddc.js
+msgid "China & adjacent areas"
+msgstr "Kina och angränsande områden"
+
+#: LibraryExplorer/ddc.js
+msgid "Japan"
+msgstr "Japan"
+
+#: LibraryExplorer/ddc.js
+msgid "Arabian Peninsula & adjacent areas"
+msgstr "Arabiska halvön och angränsande områden"
+
+#: LibraryExplorer/ddc.js
+msgid "India & neighboring south Asian countries;"
+msgstr "Indien och angränsande sydasiatiska länder;"
+
+#: LibraryExplorer/ddc.js
+msgid "Iran"
+msgstr "Iran"
+
+#: LibraryExplorer/ddc.js
+msgid "Middle East (Near East)"
+msgstr "Mellanöstern (Främre Orienten)"
+
+#: LibraryExplorer/ddc.js
+msgid "Siberia (Asiatic Russia)"
+msgstr "Sibirien (Asiatiska Ryssland)"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Asia"
+msgstr "Centralasien"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeast Asia"
+msgstr "Sydostasien"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Africa"
+msgstr "Afrikas historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Tunisia & Libya"
+msgstr "Tunisien och Libyen"
+
+#: LibraryExplorer/ddc.js
+msgid "Egypt, Sudan, South Sudan"
+msgstr "Egypten, Sudan, Sydsudan"
+
+#: LibraryExplorer/ddc.js
+msgid "Ethiopia & Eritrea"
+msgstr "Etiopien och Eritrea"
+
+#: LibraryExplorer/ddc.js
+msgid "Morocco, Ceuta, Melilla Western Sahara, Canary Islands"
+msgstr "Marocko, Ceuta, Melilla, Västsahara, Kanarieöarna"
+
+#: LibraryExplorer/ddc.js
+msgid "Algeria"
+msgstr "Algeriet"
+
+#: LibraryExplorer/ddc.js
+msgid "West Africa & offshore islands"
+msgstr "Västafrika och kustnära öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Central Africa & offshore islands"
+msgstr "Centralafrika och kustnära öar"
+
+#: LibraryExplorer/ddc.js
+msgid "Republic of South Africa & neighboring southern African countries"
+msgstr "Republiken Sydafrika och angränsande sydafrikanska länder"
+
+#: LibraryExplorer/ddc.js
+msgid "South Indian Ocean islands"
+msgstr "Öar i södra Indiska oceanen"
+
+#: LibraryExplorer/ddc.js
+msgid "History of North America"
+msgstr "Nordamerikas historia"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js
+msgid "Canada"
+msgstr "Kanada"
+
+#: LibraryExplorer/ddc.js
+msgid "Mexico, Central America, West Indies, Bermuda"
+msgstr "Mexiko, Centralamerika, Västindien, Bermuda"
+
+#: LibraryExplorer/ddc.js LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "United States"
+msgstr "USA"
+
+#: LibraryExplorer/ddc.js
+msgid "Northeastern United States (New England & Middle Atlantic states)"
+msgstr "Nordöstra USA (New England och Mellanatlantiska delstaterna)"
+
+#: LibraryExplorer/ddc.js
+msgid "Southeastern United States (South Atlantic states)"
+msgstr "Sydöstra USA (Sydatlantiska delstaterna)"
+
+#: LibraryExplorer/ddc.js
+msgid "South central United States"
+msgstr "Syd-centrala USA"
+
+#: LibraryExplorer/ddc.js
+msgid "North central United States"
+msgstr "Nord-centrala USA"
+
+#: LibraryExplorer/ddc.js
+msgid "Western United States"
+msgstr "Västra USA"
+
+#: LibraryExplorer/ddc.js
+msgid "Great Basin & Pacific Slope region of United States"
+msgstr "Great Basin och Stillahavssluttningen i USA"
+
+#: LibraryExplorer/ddc.js
+msgid "History of South America"
+msgstr "Sydamerikas historia"
+
+#: LibraryExplorer/ddc.js
+msgid "Brazil"
+msgstr "Brasilien"
+
+#: LibraryExplorer/ddc.js
+msgid "Argentina"
+msgstr "Argentina"
+
+#: LibraryExplorer/ddc.js
+msgid "Chile"
+msgstr "Chile"
+
+#: LibraryExplorer/ddc.js
+msgid "Bolivia"
+msgstr "Bolivia"
+
+#: LibraryExplorer/ddc.js
+msgid "Peru"
+msgstr "Peru"
+
+#: LibraryExplorer/ddc.js
+msgid "Colombia & Ecuador"
+msgstr "Colombia och Ecuador"
+
+#: LibraryExplorer/ddc.js
+msgid "Venezuela"
+msgstr "Venezuela"
+
+#: LibraryExplorer/ddc.js
+msgid "Guiana"
+msgstr "Guyana"
+
+#: LibraryExplorer/ddc.js
+msgid "Paraguay & Uruguay"
+msgstr "Paraguay och Uruguay"
+
+#: LibraryExplorer/ddc.js
+msgid "History of other areas"
+msgstr "Andra områdens historia"
+
+#: LibraryExplorer/ddc.js
+msgid "History of Australasia, Pacific Ocean islands, Atlantic Ocean islands, Arctic islands, Antarctica, extraterrestrial worlds"
+msgstr "Historia för Australasien, Stilla havets öar, Atlantens öar, Arktis öar, Antarktis, utomjordiska världar"
+
+#: LibraryExplorer/ddc.js
+msgid "992 Not assigned or no longer used"
+msgstr "992 Ej tilldelad eller används inte längre"
+
+#: LibraryExplorer/ddc.js
+msgid "New Zealand"
+msgstr "Nya Zeeland"
+
+#: LibraryExplorer/ddc.js
+msgid "Australia"
+msgstr "Australien"
+
+#: LibraryExplorer/ddc.js
+msgid "New Guinea & neighboring countries of Melanesia"
+msgstr "Nya Guinea och angränsande länder i Melanesien"
+
+#: LibraryExplorer/ddc.js
+msgid "Polynesia & other Pacific Ocean islands"
+msgstr "Polynesien och andra öar i Stilla havet"
+
+#: LibraryExplorer/ddc.js
+msgid "Atlantic Ocean islands"
+msgstr "Öar i Atlanten"
+
+#: LibraryExplorer/ddc.js
+msgid "Arctic islands & Antarctica"
+msgstr "Arktis öar och Antarktis"
+
+#: LibraryExplorer/ddc.js
+msgid "Extraterrestrial worlds"
+msgstr "Utomjordiska världar"
+
+#: LibraryExplorer/lcc.js
+msgid "General Works"
+msgstr "Allmänna verk"
+
+#: LibraryExplorer/lcc.js
+msgid "Collections. Series. Collected works"
+msgstr "Samlingar. Serier. Samlade verk"
+
+#: LibraryExplorer/lcc.js
+msgid "Encyclopedias"
+msgstr "Uppslagsverk"
+
+#: LibraryExplorer/lcc.js
+msgid "Dictionaries and other general reference works"
+msgstr "Ordböcker och andra allmänna referensverk"
+
+#: LibraryExplorer/lcc.js
+msgid "Indexes"
+msgstr "Register"
+
+#: LibraryExplorer/lcc.js
+msgid "Museums. Collectors and collecting"
+msgstr "Museer. Samlare och samlande"
+
+#: LibraryExplorer/lcc.js
+msgid "Newspapers"
+msgstr "Tidningar"
+
+#: LibraryExplorer/lcc.js
+msgid "Periodicals"
+msgstr "Periodika"
+
+#: LibraryExplorer/lcc.js
+msgid "Academies and learned societies"
+msgstr "Akademier och lärda sällskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Yearbooks. Almanacs. Directories"
+msgstr "Årsböcker. Almanackor. Kataloger"
+
+#: LibraryExplorer/lcc.js
+msgid "History of scholarship and learning. The humanities"
+msgstr "Vetenskapens och lärdomens historia. Humaniora"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy. Psychology. Religion"
+msgstr "Filosofi. Psykologi. Religion"
+
+#: LibraryExplorer/lcc.js
+msgid "Philosophy (General)"
+msgstr "Filosofi (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Logic"
+msgstr "Logik"
+
+#: LibraryExplorer/lcc.js
+msgid "Speculative philosophy"
+msgstr "Spekulativ filosofi"
+
+#: LibraryExplorer/lcc.js
+msgid "Aesthetics"
+msgstr "Estetik"
+
+#: LibraryExplorer/lcc.js
+msgid "Religions. Mythology. Rationalism"
+msgstr "Religioner. Mytologi. Rationalism"
+
+#: LibraryExplorer/lcc.js
+msgid "Islam. Bahaism. Theosophy, etc."
+msgstr "Islam. Bahaism. Teosofi, etc."
+
+#: LibraryExplorer/lcc.js
+msgid "Buddhism"
+msgstr "Buddhism"
+
+#: LibraryExplorer/lcc.js
+msgid "Doctrinal theology"
+msgstr "Dogmatisk teologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Practical Theology"
+msgstr "Praktisk teologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Christian Denominations"
+msgstr "Kristna samfund"
+
+#: LibraryExplorer/lcc.js
+msgid "Auxiliary Sciences of History"
+msgstr "Historiens hjälpvetenskaper"
+
+#: LibraryExplorer/lcc.js
+msgid "History of Civilization"
+msgstr "Civilisationens historia"
+
+#: LibraryExplorer/lcc.js
+msgid "Archaeology"
+msgstr "Arkeologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Diplomatics. Archives. Seals"
+msgstr "Diplomatik. Arkiv. Sigill"
+
+#: LibraryExplorer/lcc.js
+msgid "Technical Chronology. Calendar"
+msgstr "Teknisk kronologi. Kalender"
+
+#: LibraryExplorer/lcc.js
+msgid "Numismatics"
+msgstr "Numismatik"
+
+#: LibraryExplorer/lcc.js
+msgid "Inscriptions. Epigraphy"
+msgstr "Inskriptioner. Epigrafik"
+
+#: LibraryExplorer/lcc.js
+msgid "Heraldry"
+msgstr "Heraldik"
+
+#: LibraryExplorer/lcc.js
+msgid "Genealogy"
+msgstr "Genealogi"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Biography"
+msgstr "Biografi"
+
+#: LibraryExplorer/lcc.js
+msgid "World History and History of Europe, Asia, Africa, Australia, New Zealand, etc."
+msgstr "Världshistoria samt Europas, Asiens, Afrikas, Australiens, Nya Zeelands historia, etc."
+
+#: LibraryExplorer/lcc.js
+msgid "History (General)"
+msgstr "Historia (Allmänt)"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home_genres.py
+msgid "Great Britain"
+msgstr "Storbritannien"
+
+#: LibraryExplorer/lcc.js
+msgid "Central Europe"
+msgstr "Centraleuropa"
+
+#: LibraryExplorer/lcc.js
+msgid "Austria – Liechtenstein – Hungary – Czechoslovakia"
+msgstr "Österrike – Liechtenstein – Ungern – Tjeckoslovakien"
+
+#: LibraryExplorer/lcc.js
+msgid "France – Andorra – Monaco"
+msgstr "Frankrike – Andorra – Monaco"
+
+#: LibraryExplorer/lcc.js
+msgid "Germany"
+msgstr "Tyskland"
+
+#: LibraryExplorer/lcc.js
+msgid "Greco-Roman World"
+msgstr "Den grekisk-romerska världen"
+
+#: LibraryExplorer/lcc.js
+msgid "Greece"
+msgstr "Grekland"
+
+#: LibraryExplorer/lcc.js
+msgid "Italy – Malta"
+msgstr "Italien – Malta"
+
+#: LibraryExplorer/lcc.js
+msgid "Low Countries – Benelux Countries"
+msgstr "Låglanden – Beneluxländerna"
+
+#: LibraryExplorer/lcc.js
+msgid "Netherlands (Holland)"
+msgstr "Nederländerna (Holland)"
+
+#: LibraryExplorer/lcc.js
+msgid "Eastern Europe (General)"
+msgstr "Östeuropa (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Russia. Soviet Union. Former Soviet Republics – Poland"
+msgstr "Ryssland. Sovjetunionen. F.d. sovjetrepubliker – Polen"
+
+#: LibraryExplorer/lcc.js
+msgid "Northern Europe. Scandinavia"
+msgstr "Nordeuropa. Skandinavien"
+
+#: LibraryExplorer/lcc.js
+msgid "Spain – Portugal"
+msgstr "Spanien – Portugal"
+
+#: LibraryExplorer/lcc.js
+msgid "Switzerland"
+msgstr "Schweiz"
+
+#: LibraryExplorer/lcc.js
+msgid "Balkan Peninsula"
+msgstr "Balkanhalvön"
+
+#: LibraryExplorer/lcc.js
+msgid "Asia"
+msgstr "Asien"
+
+#: LibraryExplorer/lcc.js
+msgid "Africa"
+msgstr "Afrika"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceania (South Seas)"
+msgstr "Oceanien (Söderhavet)"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanies"
+msgstr "Romer"
+
+#: LibraryExplorer/lcc.js
+msgid "History of America"
+msgstr "Amerikas historia"
+
+#: LibraryExplorer/lcc.js
+msgid "E does not have any subclasses"
+msgstr "E har inga underklasser"
+
+#: LibraryExplorer/lcc.js
+msgid "Local History of the Americas"
+msgstr "Amerikas lokalhistoria"
+
+#: LibraryExplorer/lcc.js
+msgid "F does not have any official subclasses"
+msgstr "F har inga officiella underklasser"
+
+#: LibraryExplorer/lcc.js
+msgid "Canadian History (Unofficial)"
+msgstr "Kanadas historia (Inofficiell)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography, Anthropology, Recreation"
+msgstr "Geografi, antropologi, rekreation"
+
+#: LibraryExplorer/lcc.js
+msgid "Geography (General). Atlases. Maps"
+msgstr "Geografi (Allmänt). Atlaser. Kartor"
+
+#: LibraryExplorer/lcc.js
+msgid "Mathematical geography. Cartography"
+msgstr "Matematisk geografi. Kartografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Physical geography"
+msgstr "Fysisk geografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Oceanography"
+msgstr "Oceanografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental Sciences"
+msgstr "Miljövetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Human ecology. Anthropogeography"
+msgstr "Humanekologi. Antropogeografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Anthropology"
+msgstr "Antropologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Manners and customs (General)"
+msgstr "Seder och bruk (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Recreation. Leisure"
+msgstr "Rekreation. Fritid"
+
+#: LibraryExplorer/lcc.js
+msgid "Social Sciences"
+msgstr "Samhällsvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Social sciences (General)"
+msgstr "Samhällsvetenskap (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic theory. Demography"
+msgstr "Ekonomisk teori. Demografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Economic history and conditions"
+msgstr "Ekonomisk historia och ekonomiska förhållanden"
+
+#: LibraryExplorer/lcc.js
+msgid "Industries. Land use. Labor"
+msgstr "Industrier. Markanvändning. Arbete"
+
+#: LibraryExplorer/lcc.js
+msgid "Transportation and communications"
+msgstr "Transport och kommunikationer"
+
+#: LibraryExplorer/lcc.js
+msgid "Commerce"
+msgstr "Handel"
+
+#: LibraryExplorer/lcc.js
+msgid "Finance"
+msgstr "Finans"
+
+#: LibraryExplorer/lcc.js
+msgid "Sociology (General)"
+msgstr "Sociologi (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Social history and conditions. Social problems. Social reform"
+msgstr "Social historia och sociala förhållanden. Sociala problem. Social reform"
+
+#: LibraryExplorer/lcc.js
+msgid "The family. Marriage, Women and Sexuality"
+msgstr "Familjen. Äktenskap, kvinnor och sexualitet"
+
+#: LibraryExplorer/lcc.js
+msgid "Societies: secret, benevolent, etc."
+msgstr "Sällskap: hemliga, välgörande, etc."
+
+#: LibraryExplorer/lcc.js
+msgid "Communities. Classes. Races"
+msgstr "Samhällen. Klasser. Folkgrupper"
+
+#: LibraryExplorer/lcc.js
+msgid "Social pathology. Social and public welfare. Criminology"
+msgstr "Social patologi. Socialt och offentligt välfärdsarbete. Kriminologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Socialism. Communism. Anarchism"
+msgstr "Socialism. Kommunism. Anarkism"
+
+#: LibraryExplorer/lcc.js
+msgid "Political Science"
+msgstr "Statsvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "General legislative and executive papers"
+msgstr "Allmänna lagstiftande och verkställande dokument"
+
+#: LibraryExplorer/lcc.js
+msgid "Political science (General)"
+msgstr "Statsvetenskap (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political theory"
+msgstr "Politisk teori"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration"
+msgstr "Politiska institutioner och offentlig förvaltning"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (North America)"
+msgstr "Politiska institutioner och offentlig förvaltning (Nordamerika)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (United States)"
+msgstr "Politiska institutioner och offentlig förvaltning (USA)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Canada, Latin America, etc.)"
+msgstr "Politiska institutioner och offentlig förvaltning (Kanada, Latinamerika, etc.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Europe)"
+msgstr "Politiska institutioner och offentlig förvaltning (Europa)"
+
+#: LibraryExplorer/lcc.js
+msgid "Political institutions and public administration (Asia, Africa, Australia, Pacific Area, etc.)"
+msgstr "Politiska institutioner och offentlig förvaltning (Asien, Afrika, Australien, Stillahavsområdet, etc.)"
+
+#: LibraryExplorer/lcc.js
+msgid "Local government. Municipal government"
+msgstr "Lokalstyre. Kommunalt styre"
+
+#: LibraryExplorer/lcc.js
+msgid "Colonies and colonization. Emigration and immigration. International migration"
+msgstr "Kolonier och kolonisation. Emigration och immigration. Internationell migration"
+
+#: LibraryExplorer/lcc.js
+msgid "International law, see JZ and KZ (obsolete)"
+msgstr "Folkrätt, se JZ och KZ (föråldrad)"
+
+#: LibraryExplorer/lcc.js
+msgid "Law in general. Comparative and uniform law. Jurisprudence"
+msgstr "Juridik i allmänhet. Jämförande och enhetlig rätt. Rättsvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Religious law in general. Comparative religious law. Jurisprudence"
+msgstr "Religiös rätt i allmänhet. Jämförande religiös rätt. Rättsvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Jewish law"
+msgstr "Judisk rätt"
+
+#: LibraryExplorer/lcc.js
+msgid "Islamic law"
+msgstr "Islamisk rätt"
+
+#: LibraryExplorer/lcc.js
+msgid "History of canon law"
+msgstr "Kanonisk rätts historia"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern churches"
+msgstr "Kanonisk rätt för österländska kyrkor"
+
+#: LibraryExplorer/lcc.js
+msgid "Canon law of Eastern Rite Churches in Communion with the Holy See of Rome"
+msgstr "Kanonisk rätt för österländska rituskyrkor i gemenskap med Heliga stolen i Rom"
+
+#: LibraryExplorer/lcc.js
+msgid "Law of the Roman Catholic Church. The Holy See"
+msgstr "Romersk-katolska kyrkans rätt. Heliga stolen"
+
+#: LibraryExplorer/lcc.js
+msgid "KD/KDK - United Kingdom and Ireland"
+msgstr "KD/KDK – Storbritannien och Irland"
+
+#: LibraryExplorer/lcc.js
+msgid "America. North America"
+msgstr "Amerika. Nordamerika"
+
+#: LibraryExplorer/lcc.js
+msgid "Latin America – Mexico and Central America – West Indies. Caribbean area"
+msgstr "Latinamerika – Mexiko och Centralamerika – Västindien. Karibiska området"
+
+#: LibraryExplorer/lcc.js
+msgid "South America"
+msgstr "Sydamerika"
+
+#: LibraryExplorer/lcc.js
+msgid "KJ-KKZ – Europe"
+msgstr "KJ-KKZ – Europa"
+
+#: LibraryExplorer/lcc.js
+msgid "KL-KWX – Asia and Eurasia, Africa, Pacific Area, and Antarctica"
+msgstr "KL-KWX – Asien och Eurasien, Afrika, Stillahavsområdet och Antarktis"
+
+#: LibraryExplorer/lcc.js
+msgid "KU/KUQ – Law of Australia and New Zealand"
+msgstr "KU/KUQ – Australiens och Nya Zeelands rätt"
+
+#: LibraryExplorer/lcc.js
+msgid "Education (General)"
+msgstr "Utbildning (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "History of education"
+msgstr "Utbildningens historia"
+
+#: LibraryExplorer/lcc.js
+msgid "Theory and practice of education"
+msgstr "Utbildningens teori och praktik"
+
+#: LibraryExplorer/lcc.js
+msgid "Special aspects of education"
+msgstr "Särskilda aspekter av utbildning"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – United States"
+msgstr "Enskilda institutioner – USA"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – America (except United States)"
+msgstr "Enskilda institutioner – Amerika (utom USA)"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Europe"
+msgstr "Enskilda institutioner – Europa"
+
+#: LibraryExplorer/lcc.js
+msgid "Individual institutions – Asia, Africa, Indian Ocean islands, Australia, New Zealand, Pacific islands"
+msgstr "Enskilda institutioner – Asien, Afrika, öar i Indiska oceanen, Australien, Nya Zeeland, Stillahavsöar"
+
+#: LibraryExplorer/lcc.js
+msgid "College and school magazines and papers"
+msgstr "Högskole- och skoltidskrifter och -tidningar"
+
+#: LibraryExplorer/lcc.js
+msgid "Student fraternities and societies, United States"
+msgstr "Studentföreningar och -sällskap, USA"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
+msgid "Textbooks"
+msgstr "Läroböcker"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature on music"
+msgstr "Litteratur om musik"
+
+#: LibraryExplorer/lcc.js
+msgid "Instruction and study"
+msgstr "Undervisning och studier"
+
+#: LibraryExplorer/lcc.js
+msgid "Fine Arts"
+msgstr "Konst"
+
+#: LibraryExplorer/lcc.js
+msgid "Visual arts"
+msgstr "Visuell konst"
+
+#: LibraryExplorer/lcc.js
+msgid "Sculpture"
+msgstr "Skulptur"
+
+#: LibraryExplorer/lcc.js
+msgid "Drawing. Design. Illustration"
+msgstr "Teckning. Design. Illustration"
+
+#: LibraryExplorer/lcc.js
+msgid "Print media"
+msgstr "Tryckta medier"
+
+#: LibraryExplorer/lcc.js
+msgid "Arts in general"
+msgstr "Konst i allmänhet"
+
+#: LibraryExplorer/lcc.js
+msgid "Language and Literature"
+msgstr "Språk och litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Philology. Linguistics"
+msgstr "Filologi. Lingvistik"
+
+#: LibraryExplorer/lcc.js
+msgid "Greek language and literature. Latin language and literature"
+msgstr "Grekiskt språk och grekisk litteratur. Latinskt språk och latinsk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Modern languages. Celtic languages and literature"
+msgstr "Moderna språk. Keltiska språk och keltisk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Romanic languages"
+msgstr "Romanska språk"
+
+#: LibraryExplorer/lcc.js
+msgid "Germanic languages. Scandinavian languages"
+msgstr "Germanska språk. Skandinaviska språk"
+
+#: LibraryExplorer/lcc.js
+msgid "English language"
+msgstr "Engelska språket"
+
+#: LibraryExplorer/lcc.js
+msgid "West Germanic languages"
+msgstr "Västgermanska språk"
+
+#: LibraryExplorer/lcc.js
+msgid "Slavic languages and literatures. Baltic languages. Albanian language"
+msgstr "Slaviska språk och slavisk litteratur. Baltiska språk. Albanska språket"
+
+#: LibraryExplorer/lcc.js
+msgid "Uralic languages. Basque language"
+msgstr "Uraliska språk. Baskiska språket"
+
+#: LibraryExplorer/lcc.js
+msgid "Oriental languages and literatures"
+msgstr "Orientaliska språk och orientalisk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Indo-Iranian languages and literatures"
+msgstr "Indoiranska språk och indoiransk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Languages and literatures of Eastern Asia, Africa, Oceania"
+msgstr "Språk och litteraturer i Östasien, Afrika, Oceanien"
+
+#: LibraryExplorer/lcc.js
+msgid "Hyperborean, Native American, and artificial languages"
+msgstr "Hyperboreiska språk, urfolksspråk i Amerika och konstgjorda språk"
+
+#: LibraryExplorer/lcc.js
+msgid "Literature (General)"
+msgstr "Litteratur (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "French literature – Italian literature – Spanish literature – Portuguese literature"
+msgstr "Fransk litteratur – Italiensk litteratur – Spansk litteratur – Portugisisk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "English literature"
+msgstr "Engelsk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "American literature"
+msgstr "Amerikansk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "German literature – Dutch literature – Flemish literature since 1830 – Afrikaans literature -Scandinavian literature – Old Norse literature: Old Icelandic and Old Norwegian – Modern Icelandic literature – Faroese literature – Danish literature – Norwegian literature – Swedish literature"
+msgstr "Tysk litteratur – Nederländsk litteratur – Flamländsk litteratur sedan 1830 – Afrikaans litteratur – Skandinavisk litteratur – Fornnordisk litteratur: fornisländska och fornnorska – Modern isländsk litteratur – Färöisk litteratur – Dansk litteratur – Norsk litteratur – Svensk litteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Fiction and juvenile belles lettres"
+msgstr "Skönlitteratur och barn- och ungdomslitteratur"
+
+#: LibraryExplorer/lcc.js
+msgid "Science (General)"
+msgstr "Naturvetenskap (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Geology"
+msgstr "Geologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Natural history – Biology"
+msgstr "Naturhistoria – Biologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Botany"
+msgstr "Botanik"
+
+#: LibraryExplorer/lcc.js
+msgid "Zoology"
+msgstr "Zoologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Human anatomy"
+msgstr "Människans anatomi"
+
+#: LibraryExplorer/lcc.js
+msgid "Physiology"
+msgstr "Fysiologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Microbiology"
+msgstr "Mikrobiologi"
+
+#: LibraryExplorer/lcc.js openlibrary/plugins/openlibrary/home.py
+msgid "Medicine"
+msgstr "Medicin"
+
+#: LibraryExplorer/lcc.js
+msgid "Medicine (General)"
+msgstr "Medicin (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Public aspects of medicine"
+msgstr "Medicinens samhälleliga aspekter"
+
+#: LibraryExplorer/lcc.js
+msgid "Pathology"
+msgstr "Patologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Internal medicine"
+msgstr "Invärtesmedicin"
+
+#: LibraryExplorer/lcc.js
+msgid "Surgery"
+msgstr "Kirurgi"
+
+#: LibraryExplorer/lcc.js
+msgid "Ophthalmology"
+msgstr "Oftalmologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Otorhinolaryngology"
+msgstr "Otorhinolaryngologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Gynecology and Obstetrics"
+msgstr "Gynekologi och obstetrik"
+
+#: LibraryExplorer/lcc.js
+msgid "Pediatrics"
+msgstr "Pediatrik"
+
+#: LibraryExplorer/lcc.js
+msgid "Dentistry"
+msgstr "Odontologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Dermatology"
+msgstr "Dermatologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Therapeutics. Pharmacology"
+msgstr "Terapi. Farmakologi"
+
+#: LibraryExplorer/lcc.js
+msgid "Pharmacy and materia medica"
+msgstr "Farmaci och materia medica"
+
+#: LibraryExplorer/lcc.js
+msgid "Nursing"
+msgstr "Omvårdnad"
+
+#: LibraryExplorer/lcc.js
+msgid "Botanic, Thomsonian, and Eclectic medicine"
+msgstr "Botanisk, thomsoniansk och eklektisk medicin"
+
+#: LibraryExplorer/lcc.js
+msgid "Homeopathy"
+msgstr "Homeopati"
+
+#: LibraryExplorer/lcc.js
+msgid "Other systems of medicine"
+msgstr "Andra medicinska system"
+
+#: LibraryExplorer/lcc.js
+msgid "Agriculture (General)"
+msgstr "Jordbruk (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Horticulture. Plant propagation. Plant breeding"
+msgstr "Trädgårdsodling. Växtförökning. Växtförädling"
+
+#: LibraryExplorer/lcc.js
+msgid "Forestry. Arboriculture. Silviculture"
+msgstr "Skogsbruk. Trädodling. Skogsskötsel"
+
+#: LibraryExplorer/lcc.js
+msgid "Animal husbandry. Animal science"
+msgstr "Djuruppfödning. Husdjursvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Aquaculture. Fisheries. Angling"
+msgstr "Vattenbruk. Fiskerinäring. Sportfiske"
+
+#: LibraryExplorer/lcc.js
+msgid "Hunting"
+msgstr "Jakt"
+
+#: LibraryExplorer/lcc.js
+msgid "Technology (General)"
+msgstr "Teknik (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Engineering Civil engineering (General)."
+msgstr "Ingenjörsvetenskap. Väg- och vattenbyggnad (Allmänt)."
+
+#: LibraryExplorer/lcc.js
+msgid "Hydraulic engineering. Ocean engineering"
+msgstr "Vattenbyggnadsteknik. Havsteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Environmental technology. Sanitary engineering"
+msgstr "Miljöteknik. Sanitetsteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Highway engineering. Roads and pavements"
+msgstr "Vägteknik. Vägar och beläggningar"
+
+#: LibraryExplorer/lcc.js
+msgid "Railroad engineering and operation"
+msgstr "Järnvägsteknik och järnvägsdrift"
+
+#: LibraryExplorer/lcc.js
+msgid "Bridges"
+msgstr "Broar"
+
+#: LibraryExplorer/lcc.js
+msgid "Building construction"
+msgstr "Byggnadskonstruktion"
+
+#: LibraryExplorer/lcc.js
+msgid "Mechanical engineering and machinery"
+msgstr "Maskinteknik och maskiner"
+
+#: LibraryExplorer/lcc.js
+msgid "Electrical engineering. Electronics. Nuclear engineering"
+msgstr "Elektroteknik. Elektronik. Kärnteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Motor vehicles. Aeronautics. Astronautics"
+msgstr "Motorfordon. Flygteknik. Rymdteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Mining engineering. Metallurgy"
+msgstr "Gruvteknik. Metallurgi"
+
+#: LibraryExplorer/lcc.js
+msgid "Chemical technology"
+msgstr "Kemiteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Photography"
+msgstr "Fotografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Manufacturing engineering. Mass production"
+msgstr "Tillverkningsteknik. Massproduktion"
+
+#: LibraryExplorer/lcc.js
+msgid "Handicrafts. Arts and crafts"
+msgstr "Hantverk. Konsthantverk"
+
+#: LibraryExplorer/lcc.js
+msgid "Home economics"
+msgstr "Hushållsekonomi"
+
+#: LibraryExplorer/lcc.js
+msgid "Military Science"
+msgstr "Militärvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Military science (General)"
+msgstr "Militärvetenskap (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Armies: Organization, distribution, military situation"
+msgstr "Arméer: organisation, fördelning, militärt läge"
+
+#: LibraryExplorer/lcc.js
+msgid "Military administration"
+msgstr "Militärförvaltning"
+
+#: LibraryExplorer/lcc.js
+msgid "Military maintenance and transportation"
+msgstr "Militärt underhåll och transport"
+
+#: LibraryExplorer/lcc.js
+msgid "Infantry"
+msgstr "Infanteri"
+
+#: LibraryExplorer/lcc.js
+msgid "Cavalry. Armor"
+msgstr "Kavalleri. Pansartrupper"
+
+#: LibraryExplorer/lcc.js
+msgid "Artillery"
+msgstr "Artilleri"
+
+#: LibraryExplorer/lcc.js
+msgid "Military engineering. Air forces"
+msgstr "Fälttekniska trupper. Flygvapen"
+
+#: LibraryExplorer/lcc.js
+msgid "Other military services"
+msgstr "Andra militära försvarsgrenar"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval Science"
+msgstr "Marinvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval science (General)"
+msgstr "Marinvetenskap (Allmänt)"
+
+#: LibraryExplorer/lcc.js
+msgid "Navies: Organization, distribution, naval situation"
+msgstr "Flottor: organisation, fördelning, marint läge"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval administration"
+msgstr "Marinförvaltning"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval maintenance"
+msgstr "Marint underhåll"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval seamen"
+msgstr "Sjömän i flottan"
+
+#: LibraryExplorer/lcc.js
+msgid "Marines"
+msgstr "Marinkårer"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval ordnance"
+msgstr "Flottans artilleri"
+
+#: LibraryExplorer/lcc.js
+msgid "Minor services of navies"
+msgstr "Flottornas mindre tjänstegrenar"
+
+#: LibraryExplorer/lcc.js
+msgid "Navigation. Merchant marine"
+msgstr "Navigation. Handelsflotta"
+
+#: LibraryExplorer/lcc.js
+msgid "Naval architecture. Shipbuilding. Marine engineering"
+msgstr "Skeppsbyggnadskonst. Skeppsbyggnad. Marinteknik"
+
+#: LibraryExplorer/lcc.js
+msgid "Bibliography, Library Science"
+msgstr "Bibliografi, biblioteksvetenskap"
+
+#: LibraryExplorer/lcc.js
+msgid "Books (General). Writing. Paleography. Book industries and trade. Libraries. Bibliography"
+msgstr "Böcker (Allmänt). Skrift. Paleografi. Bokindustri och bokhandel. Bibliotek. Bibliografi"
+
+#: LibraryExplorer/lcc.js
+msgid "Information resources/materials"
+msgstr "Informationsresurser/material"
 
 #: LibraryExplorer/components/BookRoom.vue
 msgid "Go up"
@@ -9888,6 +14670,11 @@ msgstr "Ett markerat utdrag från en bok"
 msgid "Delete snippet"
 msgstr "Ta bort utdrag"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "en av %(count)s utgåvor av detta verk"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Bekräfta"
@@ -9983,6 +14770,49 @@ msgstr "Markera de valda kontona som betrodda? De lämnar denna kö och slipper 
 #, python-format
 msgid "%(count)s selected"
 msgstr "%(count)s valda"
+
+#: autocomplete-items.js
+msgid "Select this language"
+msgstr "Välj detta språk"
+
+#: autocomplete-items.js
+msgid "Select this subject"
+msgstr "Välj detta ämne"
+
+#: autocomplete-items.js
+msgid "Add a new author"
+msgstr "Lägg till en ny författare"
+
+#: autocomplete-items.js
+msgid "Add a new series"
+msgstr "Lägg till en ny serie"
+
+#: autocomplete-items.js
+msgid "Create a new record for"
+msgstr "Skapa en ny post för"
+
+#: autocomplete-items.js
+msgid "Select this work"
+msgstr "Välj detta verk"
+
+#: autocomplete-items.js
+msgid "Select this author"
+msgstr "Välj denna författare"
+
+#: autocomplete-items.js
+#, python-format
+msgid "Subjects: %(subjects)s"
+msgstr "Ämnen: %(subjects)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "No books associated with %(name)s"
+msgstr "Inga böcker kopplade till %(name)s"
+
+#: autocomplete-items.js
+#, python-format
+msgid "titled <i>%(topwork)s</i>"
+msgstr "med titeln <i>%(topwork)s</i>"
 
 #: autocomplete.js
 #, python-format
@@ -10102,6 +14932,10 @@ msgid "Please choose a series from the suggestions, or choose \"Create a new rec
 msgstr "Välj en serie bland förslagen, eller välj \"Skapa en ny post för\" för att lägga till den."
 
 #: edit.js
+msgid "-- Move to a new work"
+msgstr "-- Flytta till ett nytt verk"
+
+#: edit.js
 msgid "Please choose a book from the suggestions."
 msgstr "Välj en bok bland förslagen."
 
@@ -10218,6 +15052,15 @@ msgid_plural "Merge %(count)s authors"
 msgstr[0] "Sammanfoga %(count)s författare"
 msgstr[1] "Sammanfoga %(count)s författare"
 
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Du är <strong>näst på tur</strong> i väntelistan"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Du är <strong>#%(spot)d</strong> av %(wlsize)d i väntelistan."
+
 #: publishing_history.js
 #, python-format
 msgid "Published in %(year)s"
@@ -10227,6 +15070,13 @@ msgstr "Publicerad %(year)s"
 #, python-format
 msgid "Published between %(first)s & %(last)s."
 msgstr "Publicerad mellan %(first)s och %(last)s."
+
+#: readinglog_stats.js
+#, python-format
+msgid "%(count)s work excluded due to missing data"
+msgid_plural "%(count)s works excluded due to missing data"
+msgstr[0] "%(count)s verk uteslutet på grund av saknade data"
+msgstr[1] "%(count)s verk uteslutna på grund av saknade data"
 
 #: series-enumerate.js
 #, python-format
@@ -10664,11 +15514,6 @@ msgid "Readable"
 msgstr "Läsbar"
 
 #: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Läsbar på %(language)s"
-
-#: search-modal/constants.js
 msgid "Recent searches"
 msgstr "Senaste sökningar"
 
@@ -10732,10 +15577,6 @@ msgstr "Tyska"
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Spanish"
 msgstr "Spanska"
-
-#: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
-msgid "Portuguese"
-msgstr "Portugisiska"
 
 #: openlibrary/plugins/openlibrary/code.py search-modal/constants.js
 msgid "Italian"
@@ -10804,6 +15645,10 @@ msgstr "Betygsuppdatering misslyckades"
 #: stats/index.js
 msgid "<span class=\"login-counts\">0</span> patrons have logged in at least once over the past 30 days."
 msgstr "<span class=\"login-counts\">0</span> användare har loggat in minst en gång under de senaste 30 dagarna."
+
+#: openlibrary/accounts/model.py
+msgid "Qualifying for Print Disability Special Access"
+msgstr "Kvalificering för särskild åtkomst vid läsnedsättning"
 
 #: openlibrary/contribute/feed.py
 msgid "Edited this book"
@@ -11897,6 +16742,14 @@ msgstr "Ett Internet Archive-konto finns redan med denna e-postadress"
 msgid "Forgot Your Email?"
 msgstr "Har du glömt din e-post?"
 
+#: openlibrary/fastapi/account.py
+msgid "Sign Up to Open Library"
+msgstr "Registrera dig på Open Library"
+
+#: openlibrary/fastapi/account.py
+msgid "Verification email sent"
+msgstr "Verifieringsmejl skickat"
+
 #: openlibrary/fastapi/barcodescanner.py
 msgid "Barcode Scanner (Beta)"
 msgstr "Streckkodsläsare (Beta)"
@@ -12286,10 +17139,6 @@ msgstr "Barn"
 msgid "Thrillers"
 msgstr "Thrillers"
 
-#: openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Textbooks"
-msgstr "Läroböcker"
-
 #: openlibrary/plugins/openlibrary/code.py
 #, python-format
 msgid "Re-queued %(count)d failed item."
@@ -12359,6 +17208,10 @@ msgstr "Ukrainska"
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Marathi"
 msgstr "Marathi"
+
+#: openlibrary/plugins/openlibrary/code.py
+msgid "Nepali"
+msgstr "Nepalesiska"
 
 #: openlibrary/plugins/openlibrary/code.py
 msgid "Assamese"
@@ -12601,11 +17454,6 @@ msgstr "Uppdaterade listor"
 msgid "Lists Created"
 msgstr "Skapade listor"
 
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Välkommen tillbaka, %(name)s"
-
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
 msgstr "Konst"
@@ -12631,40 +17479,12 @@ msgid "Children"
 msgstr "Barn"
 
 #: openlibrary/plugins/openlibrary/home.py
-msgid "Medicine"
-msgstr "Medicin"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Religion"
-msgstr "Religion"
-
-#: openlibrary/plugins/openlibrary/home.py
 msgid "Mystery and Detective Stories"
 msgstr "Mysterier och deckare"
 
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Plays"
 msgstr "Pjäser"
-
-#: openlibrary/plugins/openlibrary/home.py
-msgid "Music"
-msgstr "Musik"
-
-#: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
-msgid "Science"
-msgstr "Vetenskap"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Biography"
-msgstr "Biografi"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Philosophy"
-msgstr "Filosofi"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Psychology"
-msgstr "Psykologi"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Poetry"
@@ -12701,14 +17521,6 @@ msgstr "Bilderböcker"
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "Humor"
 msgstr "Humor"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "United States"
-msgstr "USA"
-
-#: openlibrary/plugins/openlibrary/home_genres.py
-msgid "Great Britain"
-msgstr "Storbritannien"
 
 #: openlibrary/plugins/openlibrary/home_genres.py
 msgid "World War II"
@@ -13315,6 +18127,19 @@ msgstr "Senaste"
 msgid "Work Title (beta: Librarian only)"
 msgstr "Verktitel (beta: endast bibliotekarie)"
 
+#: openlibrary/tests/core/test_i18n.py
+msgid "book"
+msgid_plural "books"
+msgstr[0] "bok"
+msgstr[1] "böcker"
+
+#: openlibrary/tests/core/test_i18n.py
+#, python-format
+msgid "one book"
+msgid_plural "%(n)d books"
+msgstr[0] "en bok"
+msgstr[1] "%(n)d böcker"
+
 #: openlibrary/views/loanstats.py
 msgid "Changes people, not bots, saved to editions and works, from the Tasks page or anywhere else."
 msgstr "Ändringar som personer, inte bottar, sparat till utgåvor och verk, från sidan Uppgifter eller någon annanstans."
@@ -13715,4 +18540,22 @@ msgstr[1] "<b>%(count)s</b> personer har hjälpt till"
 
 #~ msgid "Not found."
 #~ msgstr "Hittades inte."
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Sökning i solr tog %(count)s sekunder"
+
+#~ msgid "1 edition"
+#~ msgstr "1 utgåva"
+
+#~ msgid "editions"
+#~ msgstr "utgåvor"
+
+#~ msgid "Book %s"
+#~ msgstr "Bok %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Bok %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "Varför denna bok: på ungefär %(count)s läsares hyllor."
 
