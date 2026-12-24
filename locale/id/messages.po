@@ -930,8 +930,8 @@ msgstr "Buku"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Pencarian solr membutuhkan %(count)s detik"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Pencarian di %(engine)s memakan waktu %(count)s detik"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4858,23 +4858,23 @@ msgstr "Genre lainnya"
 msgid "Suggested by the subjects"
 msgstr "Disarankan oleh subjek"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "Tentang Proyek"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library adalah katalog perpustakaan terbuka yang dapat diedit, membangun halaman web untuk setiap buku yang pernah diterbitkan."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Lebih banyak"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Seperti Wikipedia, Anda dapat berkontribusi informasi baru atau koreksi ke katalog. Anda dapat menelusuri berdasarkan <a href=\"/subjects\">subjek</a>, <a href=\"/authors\">penulis</a> atau <a href=\"/lists\">daftar</a> yang dibuat anggota. Jika Anda menyukai buku, mengapa tidak membantu membangun perpustakaan?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Posting Blog Terbaru"
 
@@ -4911,10 +4911,6 @@ msgstr "Peringkat teratas"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Urutkan berdasarkan"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Selamat Datang di Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5011,6 +5007,11 @@ msgid "Your shelves"
 msgstr "Rak Anda"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Selamat datang kembali, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Selamat datang kembali"
 
@@ -5018,61 +5019,69 @@ msgstr "Selamat datang kembali"
 msgid "Loading your books"
 msgstr "Memuat buku Anda"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Selamat Datang di Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Baca Buku Perpustakaan Gratis Secara Online"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Jutaan buku tersedia melalui Peminjaman Digital Terkontrol"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Tetapkan Target Membaca Tahunan"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Pelajari cara menetapkan target membaca tahunan dan melacak apa yang Anda baca"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Lacak Buku Favorit Anda"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Atur buku Anda menggunakan Daftar & Log Membaca"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Coba Penjelajah Perpustakaan Virtual"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Rak digital yang diorganisir seperti perpustakaan fisik"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Coba Pencarian Teks Penuh"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Temukan hasil yang cocok dalam teks jutaan buku"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Jadi Relawan di Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Temukan kesempatan untuk meningkatkan perpustakaan"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Kirim umpan balik kepada kami"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Umpan balik Anda akan membantu kami meningkatkan kartu-kartu ini"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Jumlah karya dalam setiap bahasa belum tersedia saat ini."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -6970,11 +6979,6 @@ msgstr "Edisi dari"
 msgid "First published in %s"
 msgstr "Pertama kali diterbitkan pada %s"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Buku %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7773,7 +7777,7 @@ msgstr "Buku Terkait"
 msgid "Go to next section"
 msgstr "Pergi ke bagian berikutnya"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Kedaluwarsa"
 
@@ -7800,15 +7804,6 @@ msgstr "Dipinjam dari Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Indikator memuat"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Anda adalah <strong>berikutnya</strong> dalam daftar tunggu"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Anda adalah <strong>#%(spot)d</strong> dari %(wlsize)d dalam daftar tunggu."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7915,11 +7910,6 @@ msgid "added to"
 msgstr "ditambahkan ke"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Buku %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Tampilkan lebih banyak"
 
@@ -7939,6 +7929,31 @@ msgstr "Ini hanya terlihat oleh pustakawan."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Judul Karya"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Dapat dibaca dalam %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s dari %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s dari %(total)s dalam %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s dalam %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8154,24 +8169,6 @@ msgid "Buy this book"
 msgstr "Beli buku ini"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "['salah satu dari %(count)s edisi karya ini']"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "['Mengapa buku ini: ada di sekitar %(count)s rak pembaca.']"
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Pergi ke halaman buku"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Pergi ke halaman sunting"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Baru saja disimpan"
 
@@ -8184,6 +8181,10 @@ msgstr "%(field)s ditambahkan: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s ditambahkan"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Pergi ke halaman buku"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8260,6 +8261,10 @@ msgstr "Jika edisi ini benar-benar memiliki ISBN yang sama, simpan lagi."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Lihat hasil pindai"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Pergi ke halaman sunting"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14600,6 +14605,11 @@ msgstr "Cuplikan yang disorot dari sebuah buku"
 msgid "Delete snippet"
 msgstr "Hapus cuplikan"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "['salah satu dari %(count)s edisi karya ini']"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Konfirmasi"
@@ -14972,6 +14982,15 @@ msgstr[0] "Gabungkan %(count)s penulis ke %(name)s?"
 msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "Gabungkan %(count)s penulis"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Anda adalah <strong>berikutnya</strong> dalam daftar tunggu"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Anda adalah <strong>#%(spot)d</strong> dari %(wlsize)d dalam daftar tunggu."
 
 #: publishing_history.js
 #, python-format
@@ -15418,11 +15437,6 @@ msgstr "Menampilkan %(shown)s dari %(total)s hasil"
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "Dapat Dibaca"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Dapat dibaca dalam %(language)s"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17347,11 +17361,6 @@ msgstr "Daftar Diperbarui"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "Daftar Dibuat"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Selamat datang kembali, %(name)s"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20504,4 +20513,16 @@ msgstr[0] "<b>%(count)s</b> orang telah membantu"
 
 #~ msgid "editions"
 #~ msgstr "edisi"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Pencarian solr membutuhkan %(count)s detik"
+
+#~ msgid "Book %s"
+#~ msgstr "Buku %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Buku %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "['Mengapa buku ini: ada di sekitar %(count)s rak pembaca.']"
 

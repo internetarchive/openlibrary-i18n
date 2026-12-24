@@ -938,8 +938,8 @@ msgstr "Knihy"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Vyhledávání v Solr trvalo %(count)s sekund"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Hledání v %(engine)s trvalo %(count)s sekund"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4912,23 +4912,23 @@ msgstr "Jiné žánry"
 msgid "Suggested by the subjects"
 msgstr "Navrženo podle témat"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "O projektu"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library je otevřený, editovatelný knihovní katalog, který se buduje směrem k webové stránce pro každou kdy vydanou knihu."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Další"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Stejně jako Wikipedia, můžete přispívat novými informacemi nebo opravami do katalogu. Můžete procházet dle <a href=\"/subjects\">témat</a>, <a href=\"/authors\">autorů</a> nebo <a href=\"/lists\">seznamů</a> vytvořených členy. Pokud milujete knihy, proč nepomoci vybudovat knihovnu?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Nejnovější příspěvky na blogu"
 
@@ -4965,10 +4965,6 @@ msgstr "Nejlépe hodnocené"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Řadit podle"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Vítejte v Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5065,6 +5061,11 @@ msgid "Your shelves"
 msgstr "Vaše police"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Vítejte zpět, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Vítejte zpět"
 
@@ -5072,61 +5073,69 @@ msgstr "Vítejte zpět"
 msgid "Loading your books"
 msgstr "Načítání vašich knih"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Vítejte v Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Čtěte knihy z bezplatné knihovny online"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Miliony knih dostupných prostřednictvím řízeného digitálního půjčování"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Nastavte si roční čtenářský cíl"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Naučte se, jak si nastavit roční čtenářský cíl a sledovat, co čtete"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Sledujte své oblíbené knihy"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Organizujte své knihy pomocí Seznamů a Deníku čtení"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Vyzkoušejte virtuální průzkumník knihovny"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Digitální police uspořádané jako fyzická knihovna"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Vyzkoušejte fulltextové vyhledávání"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Najděte odpovídající výsledky v textu milionů knih"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Staňte se dobrovolníkem v Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Objevte příležitosti ke zlepšení knihovny"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Pošlete nám zpětnou vazbu"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Vaše zpětná vazba nám pomůže zlepšit tyto kartičky"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Počet děl v jednotlivých jazycích momentálně není k dispozici."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -7058,11 +7067,6 @@ msgstr "Vydání díla"
 msgid "First published in %s"
 msgstr "Poprvé vydáno v %s"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Kniha %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7875,7 +7879,7 @@ msgstr "Související knihy"
 msgid "Go to next section"
 msgstr "Přejít na další sekci"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Vyprší"
 
@@ -7904,15 +7908,6 @@ msgstr "Vypůjčeno z Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Indikátor načítání"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Jste <strong>další</strong> na čekacím listině"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Jste <strong>#%(spot)d</strong> z %(wlsize)d na čekacím listině."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -8021,11 +8016,6 @@ msgid "added to"
 msgstr "přidáno do"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Kniha %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Zobrazit více"
 
@@ -8045,6 +8035,31 @@ msgstr "Toto je viditelné pouze knihovníkům."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Název díla"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Čitelné v jazyce %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s z %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s z %(total)s v řadě %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s v řadě %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8262,24 +8277,6 @@ msgid "Buy this book"
 msgstr "Koupit tuto knihu"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "jedno z %(count)s vydání tohoto díla"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "Proč tato kniha: je přibližně na %(count)s policích čtenářů."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Přejít na stránku knihy"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Přejít na stránku úprav"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Právě uloženo"
 
@@ -8292,6 +8289,10 @@ msgstr "%(field)s přidáno: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s přidáno"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Přejít na stránku knihy"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8374,6 +8375,10 @@ msgstr "Pokud toto vydání opravdu má stejné ISBN, uložte znovu."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Zobrazit sken"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Přejít na stránku úprav"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14730,6 +14735,11 @@ msgstr "Zvýrazněný úryvek z knihy"
 msgid "Delete snippet"
 msgstr "Smazat úryvek"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "jedno z %(count)s vydání tohoto díla"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Potvrdit"
@@ -15110,6 +15120,15 @@ msgid_plural "Merge %(count)s authors"
 msgstr[0] "Sloučit %(count)s autora"
 msgstr[1] "Sloučit %(count)s autory"
 msgstr[2] "Sloučit %(count)s autorů"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Jste <strong>další</strong> na čekacím listině"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Jste <strong>#%(spot)d</strong> z %(wlsize)d na čekacím listině."
 
 #: publishing_history.js
 #, python-format
@@ -15568,11 +15587,6 @@ msgstr "Zobrazeno %(shown)s z %(total)s výsledků"
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "Čitelné"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Čitelné v jazyce %(language)s"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17531,11 +17545,6 @@ msgstr "Aktualizované seznamy"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "Vytvořené seznamy"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Vítejte zpět, %(name)s"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20552,4 +20561,16 @@ msgstr[2] "<b>%(count)s</b> osob pomohlo"
 
 #~ msgid "editions"
 #~ msgstr "vydání"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Vyhledávání v Solr trvalo %(count)s sekund"
+
+#~ msgid "Book %s"
+#~ msgstr "Kniha %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Kniha %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "Proč tato kniha: je přibližně na %(count)s policích čtenářů."
 

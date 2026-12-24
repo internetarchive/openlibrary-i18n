@@ -930,8 +930,8 @@ msgstr "本"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Solrの検索に%(count)s秒かかりました"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "%(engine)s での検索に%(count)s秒かかりました"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4858,23 +4858,23 @@ msgstr "その他のジャンル"
 msgid "Suggested by the subjects"
 msgstr "件名からの提案"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "プロジェクトについて"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Libraryは、これまでに出版されたすべての本のウェブページを目指して構築している、オープンで編集可能な図書館カタログです。"
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "もっと見る"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Wikipediaと同様に、カタログに新しい情報や修正を追加できます。<a href=\"/subjects\">サブジェクト</a>、<a href=\"/authors\">著者</a>、またはメンバーが作成した<a href=\"/lists\">リスト</a>で閲覧できます。本が好きなら、図書館づくりを手伝いませんか？"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "最新のブログ記事"
 
@@ -4911,10 +4911,6 @@ msgstr "評価の高い"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "並び替え基準"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Open Libraryへようこそ"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5011,6 +5007,11 @@ msgid "Your shelves"
 msgstr "あなたの本棚"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "おかえりなさい、%(name)sさん"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "おかえりなさい"
 
@@ -5018,61 +5019,69 @@ msgstr "おかえりなさい"
 msgid "Loading your books"
 msgstr "本を読み込んでいます"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Open Libraryへようこそ"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "図書館の本を無料でオンラインで読む"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Controlled Digital Lendingで利用可能な数百万冊"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "年間読書目標を設定"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "年間読書目標の設定と読書記録の方法を学ぶ"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "お気に入りの本を管理"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "リストと読書ログを使って本を整理"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "バーチャル図書館エクスプローラーを試す"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "物理図書館のように整理されたデジタル棚"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "全文検索を試す"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "数百万冊のテキスト内から一致する結果を見つける"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Open Libraryでボランティア"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "図書館を改善する機会を見つける"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "フィードバックを送る"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "あなたのフィードバックはこれらのカードの改善に役立ちます"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "各言語の作品数は現在利用できません。"
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -6970,11 +6979,6 @@ msgstr "の版："
 msgid "First published in %s"
 msgstr "%sに初出版"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "書籍 %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7773,7 +7777,7 @@ msgstr "関連書籍"
 msgid "Go to next section"
 msgstr "次のセクションへ"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "有効期限"
 
@@ -7800,15 +7804,6 @@ msgstr "Internet Archiveから借用：%(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "読み込みインジケーター"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "あなたは順番待ちリストで<strong>次</strong>です"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "あなたは順番待ちリストで%(wlsize)d人中<strong>%(spot)d番目</strong>です。"
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7915,11 +7910,6 @@ msgid "added to"
 msgstr "に追加"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "本 %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "もっと表示"
 
@@ -7939,6 +7929,31 @@ msgstr "これは司書にのみ表示されます。"
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "作品タイトル"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "%(language)sで読めます"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "%(total)s件中#%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "%(series)sの%(total)s件中#%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "%(series)sの#%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8154,24 +8169,6 @@ msgid "Buy this book"
 msgstr "この本を購入"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "この作品の%(count)s版のうちの1つ"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "この本が選ばれた理由：約%(count)s人の読者の本棚に登録されています。"
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "本のページへ移動"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "編集ページへ移動"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "たった今保存しました"
 
@@ -8184,6 +8181,10 @@ msgstr "%(field)s を追加しました: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s を追加しました"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "本のページへ移動"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8260,6 +8261,10 @@ msgstr "この版が本当に同じISBNを持っている場合は、もう一�
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "スキャンを見る"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "編集ページへ移動"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14600,6 +14605,11 @@ msgstr "本からのハイライトされたスニペット"
 msgid "Delete snippet"
 msgstr "スニペットを削除"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "この作品の%(count)s版のうちの1つ"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "確認"
@@ -14972,6 +14982,15 @@ msgstr[0] "%(count)s人の著者を%(name)sに統合しますか？"
 msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "%(count)s人の著者を統合"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "あなたは順番待ちリストで<strong>次</strong>です"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "あなたは順番待ちリストで%(wlsize)d人中<strong>%(spot)d番目</strong>です。"
 
 #: publishing_history.js
 #, python-format
@@ -15418,11 +15437,6 @@ msgstr "%(total)s 件中 %(shown)s 件を表示中"
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "読める"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "%(language)sで読めます"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17347,11 +17361,6 @@ msgstr "更新されたリスト"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "作成されたリスト"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "おかえりなさい、%(name)sさん"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20436,4 +20445,16 @@ msgstr[0] "<b>%(count)s</b>人が協力しました"
 
 #~ msgid "editions"
 #~ msgstr "版"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Solrの検索に%(count)s秒かかりました"
+
+#~ msgid "Book %s"
+#~ msgstr "書籍 %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "本 %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "この本が選ばれた理由：約%(count)s人の読者の本棚に登録されています。"
 

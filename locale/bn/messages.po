@@ -937,8 +937,8 @@ msgstr "বই"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Solr অনুসন্ধানে %(count)s সেকেন্ড লেগেছে"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "%(engine)s এ অনুসন্ধান করতে %(count)s সেকেন্ড সময় লেগেছে"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4888,23 +4888,23 @@ msgstr "অন্যান্য ধরন"
 msgid "Suggested by the subjects"
 msgstr "বিষয় দ্বারা প্রস্তাবিত"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "প্রকল্প সম্পর্কে"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library একটি উন্মুক্ত, সম্পাদনযোগ্য লাইব্রেরি ক্যাটালগ, যা প্রকাশিত প্রতিটি বইয়ের জন্য একটি ওয়েব পৃষ্ঠা তৈরির লক্ষ্যে কাজ করছে।"
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "আরও"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "Wikipedia-র মতোই, আপনি ক্যাটালগে নতুন তথ্য বা সংশোধনী অবদান রাখতে পারেন। আপনি <a href=\"/subjects\">বিষয়</a>, <a href=\"/authors\">লেখক</a> বা সদস্যদের তৈরি <a href=\"/lists\">তালিকা</a> অনুযায়ী ব্রাউজ করতে পারেন। আপনি যদি বই ভালোবাসেন, তাহলে একটি লাইব্রেরি গড়তে সাহায্য করবেন না কেন?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "সাম্প্রতিক ব্লগ পোস্ট"
 
@@ -4941,10 +4941,6 @@ msgstr "সর্বোচ্চ রেটেড"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "সাজান"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Open Library-তে স্বাগতম"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5041,6 +5037,11 @@ msgid "Your shelves"
 msgstr "আপনার শেলফ"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "আবার স্বাগতম, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "আবার স্বাগতম"
 
@@ -5048,61 +5049,69 @@ msgstr "আবার স্বাগতম"
 msgid "Loading your books"
 msgstr "আপনার বই লোড হচ্ছে"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Open Library-তে স্বাগতম"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "অনলাইনে বিনামূল্যে লাইব্রেরি বই পড়ুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "নিয়ন্ত্রিত ডিজিটাল ঋণদানের মাধ্যমে লক্ষ লক্ষ বই পাওয়া যায়"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "একটি বার্ষিক পাঠ লক্ষ্য নির্ধারণ করুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "বার্ষিক পাঠ লক্ষ্য নির্ধারণ এবং পড়া ট্র্যাক করার পদ্ধতি জানুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "আপনার প্রিয় বইয়ের হিসাব রাখুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "তালিকা ও রিডিং লগ ব্যবহার করে আপনার বই গুছিয়ে রাখুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "ভার্চুয়াল লাইব্রেরি এক্সপ্লোরার ব্যবহার করে দেখুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "ভৌত লাইব্রেরির মতো সাজানো ডিজিটাল তাক"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "ফুলটেক্সট সার্চ ব্যবহার করে দেখুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "লক্ষ লক্ষ বইয়ের টেক্সটের মধ্যে মিলযুক্ত ফলাফল খুঁজুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Open Library-তে স্বেচ্ছাসেবক হন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "লাইব্রেরি উন্নত করার সুযোগ খুঁজুন"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "আমাদের মতামত পাঠান"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "আপনার মতামত আমাদের এই কার্ডগুলো উন্নত করতে সাহায্য করবে"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "প্রতিটি ভাষায় রচনার সংখ্যা এই মুহূর্তে উপলব্ধ নেই।"
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -7017,11 +7026,6 @@ msgstr "যার একটি সংস্করণ"
 msgid "First published in %s"
 msgstr "%s-এ প্রথম প্রকাশিত"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "বই %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7827,7 +7831,7 @@ msgstr "সম্পর্কিত বই"
 msgid "Go to next section"
 msgstr "পরবর্তী বিভাগে যান"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "মেয়াদ শেষ হয়"
 
@@ -7855,15 +7859,6 @@ msgstr "Internet Archive থেকে ধার করা হয়েছে: %(
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "লোডিং নির্দেশক"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "আপনি অপেক্ষমাণ তালিকায় <strong>পরবর্তী</strong>"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "আপনি অপেক্ষমাণ তালিকায় %(wlsize)d-এর মধ্যে <strong>#%(spot)d</strong> নম্বরে আছেন।"
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7971,11 +7966,6 @@ msgid "added to"
 msgstr "এ যোগ করা হয়েছে"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "বই %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "আরও দেখান"
 
@@ -7995,6 +7985,31 @@ msgstr "এটি শুধুমাত্র লাইব্রেরিয়�
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "রচনার শিরোনাম"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "%(language)s ভাষায় পড়া যায়"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s, মোট %(total)s এর"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "%(series)s-এ #%(position)s, মোট %(total)s এর"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "%(series)s-এ #%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8211,24 +8226,6 @@ msgid "Buy this book"
 msgstr "এই বইটি কিনুন"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "এই রচনার %(count)s সংস্করণের মধ্যে একটি"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "কেন এই বই: প্রায় %(count)s জন পাঠকের তাকে রয়েছে।"
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "বইয়ের পাতায় যান"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "সম্পাদনার পাতায় যান"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "এইমাত্র সংরক্ষিত হয়েছে"
 
@@ -8241,6 +8238,10 @@ msgstr "%(field)s যোগ করা হয়েছে: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s যোগ করা হয়েছে"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "বইয়ের পাতায় যান"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8320,6 +8321,10 @@ msgstr "যদি এই সংস্করণের সত্যিই এক�
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "স্ক্যান দেখুন"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "সম্পাদনার পাতায় যান"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14668,6 +14673,11 @@ msgstr "একটি বই থেকে হাইলাইট করা স্�
 msgid "Delete snippet"
 msgstr "স্নিপেট মুছুন"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "এই রচনার %(count)s সংস্করণের মধ্যে একটি"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
@@ -15044,6 +15054,15 @@ msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "%(count)s জন লেখককে একত্র করুন"
 msgstr[1] "%(count)s জন লেখককে একত্র করুন"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "আপনি অপেক্ষমাণ তালিকায় <strong>পরবর্তী</strong>"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "আপনি অপেক্ষমাণ তালিকায় %(wlsize)d-এর মধ্যে <strong>#%(spot)d</strong> নম্বরে আছেন।"
 
 #: publishing_history.js
 #, python-format
@@ -15496,11 +15515,6 @@ msgstr "%(total)s টি ফলাফলের মধ্যে %(shown)s টি 
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "পাঠযোগ্য"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "%(language)s ভাষায় পড়া যায়"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17442,11 +17456,6 @@ msgstr "আপডেট করা তালিকা"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "তৈরি করা তালিকা"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "আবার স্বাগতম, %(name)s"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20525,4 +20534,16 @@ msgstr[1] "<b>%(count)s</b> জন সাহায্য করেছেন"
 
 #~ msgid "editions"
 #~ msgstr "সংস্করণ"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Solr অনুসন্ধানে %(count)s সেকেন্ড লেগেছে"
+
+#~ msgid "Book %s"
+#~ msgstr "বই %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "বই %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "কেন এই বই: প্রায় %(count)s জন পাঠকের তাকে রয়েছে।"
 

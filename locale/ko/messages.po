@@ -929,8 +929,8 @@ msgstr "책"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Solr 검색에 %(count)s초 걸렸습니다"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "%(engine)s 검색에 %(count)s초가 걸렸습니다"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4857,23 +4857,23 @@ msgstr "기타 장르"
 msgid "Suggested by the subjects"
 msgstr "주제별 제안"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "프로젝트 소개"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library는 출판된 모든 책에 대한 웹 페이지를 목표로 하는 오픈 소스 도서관 라이브러리입니다. "
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "더 보기"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "위키백과처럼 누구나 도서관 목록에 새로운 정보를 추가하거나 잘못된 정보를 수정할 수 있습니다. <a href=\"/subjects\">주제</a>, <a href=\"/authors\">저자</a>, 또는 회원들이 만든 <a href=\"/lists\">목록</a>을 둘러볼 수 있습니다. 책을 좋아한다면 함께 도서관을 만들어 보세요."
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "최신 블로그 글"
 
@@ -4910,10 +4910,6 @@ msgstr "평점 높은"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "정렬 기준"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Open Library에 오신 것을 환영합니다"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5010,6 +5006,11 @@ msgid "Your shelves"
 msgstr "내 책장"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "다시 오신 것을 환영합니다, %(name)s님"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "다시 오신 것을 환영합니다"
 
@@ -5017,61 +5018,69 @@ msgstr "다시 오신 것을 환영합니다"
 msgid "Loading your books"
 msgstr "책을 불러오는 중"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Open Library에 오신 것을 환영합니다"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "무료 도서관 책을 온라인으로 읽기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Controlled Digital Lending을 통해 수백만 권의 책을 이용할 수 있습니다"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "연간 독서 목표 설정"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "연간 독서 목표를 설정하고 읽은 책을 기록하는 방법을 알아보세요"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "좋아하는 책 기록하기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "목록과 독서 기록을 사용해 책을 정리하세요"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "가상 라이브러리 탐색기 사용해 보기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "실제 도서관처럼 정리된 디지털 서가"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "전문 검색 사용해 보기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "수백만 권의 책 본문에서 일치하는 결과를 찾아보세요"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Open Library에서 자원봉사하기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "도서관을 개선할 기회 찾아보기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "피드백 보내기"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "여러분의 피드백은 이 카드를 개선하는 데 도움이 됩니다"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "각 언어별 작품 수는 현재 이용할 수 없습니다."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -6969,11 +6978,6 @@ msgstr "판:"
 msgid "First published in %s"
 msgstr "%s년 초판"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "책 %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7772,7 +7776,7 @@ msgstr "관련 도서"
 msgid "Go to next section"
 msgstr "다음 섹션으로 이동"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "만료"
 
@@ -7799,15 +7803,6 @@ msgstr "Internet Archive에서 대출: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "로딩 표시기"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "대기자 명단에서 <strong>다음</strong> 순서입니다"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "대기자 명단 %(wlsize)d명 중 <strong>%(spot)d번째</strong>입니다."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -7914,11 +7909,6 @@ msgid "added to"
 msgstr "추가됨:"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "책 %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "더 보기"
 
@@ -7938,6 +7928,31 @@ msgstr "사서에게만 표시됩니다."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "작품 제목"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "%(language)s로 읽을 수 있음"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "%(total)s개 중 #%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "%(series)s의 %(total)s개 중 #%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "%(series)s의 #%(position)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8153,24 +8168,6 @@ msgid "Buy this book"
 msgstr "이 책 구매"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "이 작품의 %(count)s개 판 중 하나"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "이 책을 추천하는 이유: 약 %(count)s명의 독자가 서재에 담았습니다."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "책 페이지로 이동"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "편집 페이지로 이동"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "방금 저장되었습니다"
 
@@ -8183,6 +8180,10 @@ msgstr "%(field)s 추가됨: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s 추가됨"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "책 페이지로 이동"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8259,6 +8260,10 @@ msgstr "이 판이 정말로 동일한 ISBN을 가지고 있다면 다시 저장
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "스캔 보기"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "편집 페이지로 이동"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14599,6 +14604,11 @@ msgstr "책에서 강조 표시된 스니펫"
 msgid "Delete snippet"
 msgstr "스니펫 삭제"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "이 작품의 %(count)s개 판 중 하나"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "확인"
@@ -14971,6 +14981,15 @@ msgstr[0] "%(count)s명의 저자를 %(name)s로 병합하시겠습니까?"
 msgid "Merge %(count)s author"
 msgid_plural "Merge %(count)s authors"
 msgstr[0] "%(count)s명의 저자 병합"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "대기자 명단에서 <strong>다음</strong> 순서입니다"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "대기자 명단 %(wlsize)d명 중 <strong>%(spot)d번째</strong>입니다."
 
 #: publishing_history.js
 #, python-format
@@ -15417,11 +15436,6 @@ msgstr "%(total)s개 중 %(shown)s개 결과 표시 중"
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "읽기 가능"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "%(language)s로 읽을 수 있음"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17346,11 +17360,6 @@ msgstr "업데이트된 목록"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "생성된 목록"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "다시 오신 것을 환영합니다, %(name)s님"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20109,4 +20118,16 @@ msgstr[0] "<b>%(count)s</b>명이 도왔습니다"
 
 #~ msgid "editions"
 #~ msgstr "판본"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Solr 검색에 %(count)s초 걸렸습니다"
+
+#~ msgid "Book %s"
+#~ msgstr "책 %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "책 %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "이 책을 추천하는 이유: 약 %(count)s명의 독자가 서재에 담았습니다."
 

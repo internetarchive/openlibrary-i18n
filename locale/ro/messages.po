@@ -938,8 +938,8 @@ msgstr "Cărți"
 
 #: work_search.html.jinja
 #, python-format
-msgid "Searching solr took %(count)s seconds"
-msgstr "Căutarea în Solr a durat %(count)s secunde"
+msgid "Searching %(engine)s took %(count)s seconds"
+msgstr "Căutarea pe %(engine)s a durat %(count)s secunde"
 
 #: about/index.html.jinja openlibrary/fastapi/about.py
 msgid "The Open Library Team"
@@ -4912,23 +4912,23 @@ msgstr "Alte genuri"
 msgid "Suggested by the subjects"
 msgstr "Sugerat de subiecte"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "About the Project"
 msgstr "Despre proiect"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library este un catalog de bibliotecă deschis și editabil, care își propune să creeze o pagină web pentru fiecare carte publicată vreodată."
 
-#: home/about.html lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
 msgid "More"
 msgstr "Mai mult"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Just like Wikipedia, you can contribute new information or corrections to the catalog. You can browse by <a href=\"/subjects\">subjects</a>, <a href=\"/authors\">authors</a> or <a href=\"/lists\">lists</a> members have created. If you love books, why not help build a library?"
 msgstr "La fel ca Wikipedia, puteți contribui cu informații noi sau corecturi la catalog. Puteți naviga după <a href=\"/subjects\">subiecte</a>, <a href=\"/authors\">autori</a> sau <a href=\"/lists\">liste</a> create de membri. Dacă vă plac cărțile, de ce nu ajuți la construirea unei biblioteci?"
 
-#: home/about.html
+#: home/about.html.jinja
 msgid "Latest Blog Posts"
 msgstr "Ultimele postări pe blog"
 
@@ -4965,10 +4965,6 @@ msgstr "Cele mai apreciate"
 #: home/genre_shelf.html.jinja search/sort_options.html.jinja
 msgid "Sort by"
 msgstr "Sortează după"
-
-#: home/index.html home/welcome.html
-msgid "Welcome to Open Library"
-msgstr "Bun venit la Open Library"
 
 #: home/library_row.html.jinja
 msgid "A library made by the people who use it."
@@ -5065,6 +5061,11 @@ msgid "Your shelves"
 msgstr "Rafturile tale"
 
 #: home/member_skeleton.html.jinja
+#, python-format
+msgid "Welcome back, %(name)s"
+msgstr "Bine ai revenit, %(name)s"
+
+#: home/member_skeleton.html.jinja
 msgid "Welcome back"
 msgstr "Bine ai revenit"
 
@@ -5072,61 +5073,69 @@ msgstr "Bine ai revenit"
 msgid "Loading your books"
 msgstr "Se încarcă cărțile tale"
 
-#: home/welcome.html
+#: home/welcome.html.jinja openlibrary/fastapi/home.py
+msgid "Welcome to Open Library"
+msgstr "Bun venit la Open Library"
+
+#: home/welcome.html.jinja
 msgid "Read Free Library Books Online"
 msgstr "Citiți online gratuit cărți din bibliotecă"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Millions of books available through Controlled Digital Lending"
 msgstr "Milioane de cărți disponibile prin împrumut digital controlat"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Set a Yearly Reading Goal"
 msgstr "Stabiliți un obiectiv anual de lectură"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Learn how to set a yearly reading goal and track what you read"
 msgstr "Aflați cum să setați un obiectiv anual de lectură și să urmăriți ceea ce citiți"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Keep Track of your Favorite Books"
 msgstr "Urmărește cărțile tale preferate"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Organize your Books using Lists & the Reading Log"
 msgstr "Organizați-vă cărțile folosind liste și jurnalul de citire"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try the virtual Library Explorer"
 msgstr "Încercați exploratorul biblioteci virtuale"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Digital shelves organized like a physical library"
 msgstr "Rafturi digitale organizate ca o bibliotecă fizică"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Try Fulltext Search"
 msgstr "Încercați căutarea în text integral"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Find matching results within the text of millions of books"
 msgstr "Găsiți rezultate potrivite în textul a milioane de cărți"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Volunteer at Open Library"
 msgstr "Voluntar la Open Library"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Discover opportunities to improve the library"
 msgstr "Descoperiți oportunități de îmbunătățire a bibliotecii"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Send us feedback"
 msgstr "Trimiteți-ne feedback"
 
-#: home/welcome.html
+#: home/welcome.html.jinja
 msgid "Your feedback will help us improve these cards"
 msgstr "Feedbackul dumneavoastră ne va ajuta să îmbunătățim aceste carduri"
+
+#: languages/index.html.jinja
+msgid "The number of works in each language isn't available right now."
+msgstr "Numărul de opere din fiecare limbă nu este disponibil momentan."
 
 #: ile/utils/SelectionManager/SelectionManager.js languages/index.html.jinja openlibrary/contribute/manage.py
 #, python-format
@@ -7058,11 +7067,6 @@ msgstr "O ediție a"
 msgid "First published in %s"
 msgstr "Prima publicare în %s"
 
-#: type/edition/title_and_author.html
-#, python-format
-msgid "Book %s"
-msgstr "Cartea %s"
-
 #: type/edition/view.html type/work/view.html
 #, python-format
 msgid "Edition published in %(year)s by %(publishers)s"
@@ -7875,7 +7879,7 @@ msgstr "Cărți similare"
 msgid "Go to next section"
 msgstr "Mergeți la secțiunea următoare"
 
-#: FormatExpiry.html.jinja
+#: FormatExpiry.html.jinja my-loan.js
 msgid "Expires"
 msgstr "Expiră"
 
@@ -7904,15 +7908,6 @@ msgstr "Împrumutat de la Internet Archive: %(title)s"
 #: LoadingIndicator.html.jinja
 msgid "Loading indicator"
 msgstr "Indicator de încărcare"
-
-#: LoanStatus.html.jinja
-msgid "You are <strong>next</strong> on the waiting list"
-msgstr "Ești <strong>următorul</strong> pe lista de așteptare"
-
-#: LoanStatus.html.jinja
-#, python-format
-msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
-msgstr "Ești <strong>#%(spot)d</strong> din %(wlsize)d pe lista de așteptare."
 
 #: LoanStatus.html.jinja waitlist.js
 msgid "Leave waiting list"
@@ -8021,11 +8016,6 @@ msgid "added to"
 msgstr "adăugat la"
 
 #: SearchResultsWork.html.jinja
-#, python-format
-msgid "Book %(position)s"
-msgstr "Cartea %(position)s"
-
-#: SearchResultsWork.html.jinja
 msgid "Show more"
 msgstr "Arată mai mult"
 
@@ -8045,6 +8035,31 @@ msgstr "Acesta este vizibil doar pentru bibliotecari."
 #: SearchResultsWork.html.jinja
 msgid "Work Title"
 msgstr "Titlul operei"
+
+#: SearchResultsWork.html.jinja search-modal/constants.js
+#, python-format
+msgid "Readable in %(language)s"
+msgstr "Lizibil în %(language)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s"
+msgstr "#%(position)s din %(total)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s of %(total)s in %(series)s"
+msgstr "#%(position)s din %(total)s în seria %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "#%(position)s in %(series)s"
+msgstr "#%(position)s în seria %(series)s"
+
+#: SeriesChip.html.jinja
+#, python-format
+msgid "%(series)s: %(position)s"
+msgstr "%(series)s: %(position)s"
 
 #: ShareModal.html
 msgid "Embed this book in your website"
@@ -8262,24 +8277,6 @@ msgid "Buy this book"
 msgstr "Cumpărați această carte"
 
 #: contribute/parts.html.jinja
-#, python-format
-msgid "one of %(count)s editions of this work"
-msgstr "una dintre cele %(count)s ediții ale acestei lucrări"
-
-#: contribute/parts.html.jinja
-#, python-format
-msgid "Why this book: on about %(count)s readers' shelves."
-msgstr "De ce această carte: pe rafturile a aproximativ %(count)s cititori."
-
-#: contribute/parts.html.jinja
-msgid "Go to book page"
-msgstr "Mergi la pagina cărții"
-
-#: contribute/parts.html.jinja
-msgid "Go to edit page"
-msgstr "Mergi la pagina de editare"
-
-#: contribute/parts.html.jinja
 msgid "Just saved"
 msgstr "Tocmai salvat"
 
@@ -8292,6 +8289,10 @@ msgstr "%(field)s adăugat: %(value)s"
 #, python-format
 msgid "%(field)s added"
 msgstr "%(field)s adăugat"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to book page"
+msgstr "Mergi la pagina cărții"
 
 #: contribute/parts.html.jinja
 msgid "How this edit goes wrong"
@@ -8374,6 +8375,10 @@ msgstr "Dacă această ediție chiar are același ISBN, salvează din nou."
 #: contribute/parts.html.jinja
 msgid "View scan"
 msgstr "Vezi scanarea"
+
+#: contribute/parts.html.jinja lit/OlTaskBook.js
+msgid "Go to edit page"
+msgstr "Mergi la pagina de editare"
 
 #: contribute/parts.html.jinja
 msgid "Save and next"
@@ -14730,6 +14735,11 @@ msgstr "Un fragment evidențiat dintr-o carte"
 msgid "Delete snippet"
 msgstr "Șterge fragmentul"
 
+#: lit/OlTaskBook.js
+#, python-format
+msgid "one of %(count)s editions of this work"
+msgstr "una dintre cele %(count)s ediții ale acestei lucrări"
+
 #: lit/alert-dialog.js
 msgid "Confirm"
 msgstr "Confirmă"
@@ -15110,6 +15120,15 @@ msgid_plural "Merge %(count)s authors"
 msgstr[0] "Îmbinați %(count)s autor"
 msgstr[1] "Îmbinați %(count)s autori"
 msgstr[2] "Îmbinați %(count)s de autori"
+
+#: my-loan.js
+msgid "You are <strong>next</strong> on the waiting list"
+msgstr "Ești <strong>următorul</strong> pe lista de așteptare"
+
+#: my-loan.js
+#, python-format
+msgid "You are <strong>#%(spot)d</strong> of %(wlsize)d on the waiting list."
+msgstr "Ești <strong>#%(spot)d</strong> din %(wlsize)d pe lista de așteptare."
 
 #: publishing_history.js
 #, python-format
@@ -15568,11 +15587,6 @@ msgstr "Se afișează %(shown)s din %(total)s rezultate"
 #: search-modal/constants.js
 msgid "Readable"
 msgstr "Lizibil"
-
-#: search-modal/constants.js
-#, python-format
-msgid "Readable in %(language)s"
-msgstr "Lizibil în %(language)s"
 
 #: search-modal/constants.js
 msgid "Recent searches"
@@ -17531,11 +17545,6 @@ msgstr "Liste actualizate"
 #: openlibrary/plugins/openlibrary/home.py
 msgid "Lists Created"
 msgstr "Liste create"
-
-#: openlibrary/plugins/openlibrary/home.py
-#, python-format
-msgid "Welcome back, %(name)s"
-msgstr "Bine ai revenit, %(name)s"
 
 #: openlibrary/plugins/openlibrary/home.py openlibrary/plugins/openlibrary/home_genres.py
 msgid "Art"
@@ -20408,4 +20417,16 @@ msgstr[2] "<b>%(count)s</b> de persoane au ajutat"
 
 #~ msgid "editions"
 #~ msgstr "ediții"
+
+#~ msgid "Searching solr took %(count)s seconds"
+#~ msgstr "Căutarea în Solr a durat %(count)s secunde"
+
+#~ msgid "Book %s"
+#~ msgstr "Cartea %s"
+
+#~ msgid "Book %(position)s"
+#~ msgstr "Cartea %(position)s"
+
+#~ msgid "Why this book: on about %(count)s readers' shelves."
+#~ msgstr "De ce această carte: pe rafturile a aproximativ %(count)s cititori."
 
