@@ -4029,7 +4029,7 @@ msgstr "ဤတွင် ဤအရာကို နောက်ထပ် ပြန
 msgid "Borrowed"
 msgstr "ငှားယူပြီး"
 
-#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py shell/footer.html.jinja shell/head.html.jinja
+#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/partials.py shell/footer.html.jinja shell/head.html.jinja
 msgid "Open Library"
 msgstr "Open Library"
 
@@ -4865,7 +4865,7 @@ msgstr "ပရောဂျက်အကြောင်း"
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library သည် ထုတ်ဝေခဲ့သမျှ စာအုပ်တိုင်းအတွက် ဝက်ဘ်စာမျက်နှာတစ်ခု ဖန်တီးရန် တည်ဆောက်နေသော ပွင့်လင်း၍ တည်းဖြတ်နိုင်သည့် စာကြည့်တိုက် စာရင်းတစ်ခု ဖြစ်သည်။"
 
-#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facet.html.jinja
 msgid "More"
 msgstr "ပိုမိုကြည့်ရန်"
 
@@ -6109,6 +6109,18 @@ msgstr "အကြောင်းအရာများကို ရှာဖွ�
 msgid "No <strong>subjects</strong> directly matched your search"
 msgstr "သင့်ရှာဖွေမှုနှင့် တိုက်ရိုက်ကိုက်ညီသော <strong>အကြောင်းအရာများ</strong> မရှိပါ"
 
+#: search/work_search_facet.html.jinja
+msgid "Merge duplicate authors from this search"
+msgstr "ဤရှာဖွေမှုမှ တူညီသော စာရေးသူများကို ပေါင်းစပ်ရန်"
+
+#: search/work_search_facet.html.jinja type/work/editions.html
+msgid "Merge duplicates"
+msgstr "တူညီမှုများကို ပေါင်းစပ်ရန်"
+
+#: search/work_search_facet.html.jinja
+msgid "Less"
+msgstr "လျော့ရန်"
+
 #: search/work_search_facets.html.jinja
 msgid "Zoom In"
 msgstr "ချဲ့ကြည့်ရန်"
@@ -6117,21 +6129,13 @@ msgstr "ချဲ့ကြည့်ရန်"
 msgid "Focus your results using these <a href=\"/search/howto\">filters</a>"
 msgstr "ဤ<a href=\"/search/howto\">filter များ</a>ကို အသုံးပြု၍ သင့်ရလဒ်များကို ဦးတည်ပါ"
 
-#: search/work_search_facets.html.jinja
-msgid "Search filters are temporarily unavailable. Please try again later."
-msgstr "ရှာဖွေရေး filter များကို ယာယီ မရရှိနိုင်ပါ။ နောက်မှ ထပ်မံကြိုးစားပါ။"
+#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Something went wrong."
+msgstr "တစ်ခုခု မှားယွင်းသွားပါသည်။"
 
-#: search/work_search_facets.html.jinja
-msgid "Merge duplicate authors from this search"
-msgstr "ဤရှာဖွေမှုမှ တူညီသော စာရေးသူများကို ပေါင်းစပ်ရန်"
-
-#: search/work_search_facets.html.jinja type/work/editions.html
-msgid "Merge duplicates"
-msgstr "တူညီမှုများကို ပေါင်းစပ်ရန်"
-
-#: search/work_search_facets.html.jinja
-msgid "Less"
-msgstr "လျော့ရန်"
+#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Retry"
+msgstr "ထပ်ကြိုးစားရန်"
 
 #: shell/alert.html.jinja
 msgid "Internet Archive logo"
@@ -7844,14 +7848,6 @@ msgstr "ဤသည်မှာ ဤအကြောင်းအရာအကြေ�
 #: PublishingHistory.html PublishingHistory.html.jinja
 msgid "This graph charts editions published on this subject."
 msgstr "ဤဂရပ်သည် ဤအကြောင်းအရာအပေါ် ထုတ်ဝေထားသော ထုတ်ဝေမှုများကို ပြသသည်။"
-
-#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Something went wrong."
-msgstr "တစ်ခုခု မှားယွင်းသွားပါသည်။"
-
-#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Retry"
-msgstr "ထပ်ကြိုးစားရန်"
 
 #: RawQueryCarousel.html.jinja
 msgid "Search collection"
@@ -17926,6 +17922,15 @@ msgid "Filter results for %(facet)s"
 msgstr "%(facet)s အတွက် ရလဒ်များကို စစ်ထုတ်ပါ"
 
 #: openlibrary/plugins/worksearch/facets.py
+#, python-format
+msgid "%(query)s - Book search"
+msgstr "%(query)s − စာအုပ်ရှာဖွေခြင်း"
+
+#: openlibrary/plugins/worksearch/facets.py
+msgid "Book search"
+msgstr "စာအုပ်ရှာဖွေခြင်း"
+
+#: openlibrary/plugins/worksearch/facets.py
 msgid "Published by"
 msgstr "ထုတ်ဝေသူ"
 
@@ -17936,11 +17941,6 @@ msgstr "ဂန္တဝင် အီးဘွတ်ခ်များသာ"
 #: openlibrary/plugins/worksearch/facets.py
 msgid "Classic eBooks hidden"
 msgstr "ဂန္တဝင် အီးဘွတ်ခ်များကို ဖျောက်ထားသည်"
-
-#: openlibrary/plugins/worksearch/facets.py
-#, python-format
-msgid "%(title)s - search"
-msgstr "%(title)s - ရှာဖွေခြင်း"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
 msgid "Relevance"
@@ -18131,4 +18131,10 @@ msgstr[0] "<b>%(count)s</b> ဦး ကူညီခဲ့သည်"
 
 #~ msgid "Show my requests"
 #~ msgstr "ကျွန်ုပ်၏ တောင်းဆိုချက်များကို ပြရန်"
+
+#~ msgid "Search filters are temporarily unavailable. Please try again later."
+#~ msgstr "ရှာဖွေရေး filter များကို ယာယီ မရရှိနိုင်ပါ။ နောက်မှ ထပ်မံကြိုးစားပါ။"
+
+#~ msgid "%(title)s - search"
+#~ msgstr "%(title)s - ရှာဖွေခြင်း"
 
