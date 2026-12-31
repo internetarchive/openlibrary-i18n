@@ -4055,7 +4055,7 @@ msgstr "దీన్ని ఇకపై ఇక్కడ రద్దు చే�
 msgid "Borrowed"
 msgstr "అరువు తీసుకున్నారు"
 
-#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py shell/footer.html.jinja shell/head.html.jinja
+#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/partials.py shell/footer.html.jinja shell/head.html.jinja
 msgid "Open Library"
 msgstr "ఓపెన్ లైబ్రరీ"
 
@@ -4893,7 +4893,7 @@ msgstr "ప్రాజెక్ట్ గురించి"
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "ఓపెన్ లైబ్రరీ ఒక తెరచిన, సవరించదగిన గ్రంథాలయ కేటలాగ్, ప్రతి పుస్తకానికి ఒక వెబ్ పేజీ నిర్మించడానికి కృషి చేస్తోంది."
 
-#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facet.html.jinja
 msgid "More"
 msgstr "మరిన్ని"
 
@@ -6154,6 +6154,18 @@ msgstr "విషయాలను శోధించండి"
 msgid "No <strong>subjects</strong> directly matched your search"
 msgstr "మీ శోధనకు నేరుగా <strong>అంశాలు</strong> సరిపోలలేదు"
 
+#: search/work_search_facet.html.jinja
+msgid "Merge duplicate authors from this search"
+msgstr "ఈ శోధన నుండి నకలు రచయితలు విలీనం చేయండి"
+
+#: search/work_search_facet.html.jinja type/work/editions.html
+msgid "Merge duplicates"
+msgstr "నకళ్ళు విలీనం చేయండి"
+
+#: search/work_search_facet.html.jinja
+msgid "Less"
+msgstr "తక్కువ"
+
 #: search/work_search_facets.html.jinja
 msgid "Zoom In"
 msgstr "జూమ్ ఇన్"
@@ -6162,21 +6174,13 @@ msgstr "జూమ్ ఇన్"
 msgid "Focus your results using these <a href=\"/search/howto\">filters</a>"
 msgstr "ఈ <a href=\"/search/howto\">ఫిల్టర్లు</a> ఉపయోగించి మీ ఫలితాలు సంకుచితం చేయండి"
 
-#: search/work_search_facets.html.jinja
-msgid "Search filters are temporarily unavailable. Please try again later."
-msgstr "శోధన ఫిల్టర్‌లు తాత్కాలికంగా అందుబాటులో లేవు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి."
+#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Something went wrong."
+msgstr "ఏదో తప్పు జరిగింది."
 
-#: search/work_search_facets.html.jinja
-msgid "Merge duplicate authors from this search"
-msgstr "ఈ శోధన నుండి నకలు రచయితలు విలీనం చేయండి"
-
-#: search/work_search_facets.html.jinja type/work/editions.html
-msgid "Merge duplicates"
-msgstr "నకళ్ళు విలీనం చేయండి"
-
-#: search/work_search_facets.html.jinja
-msgid "Less"
-msgstr "తక్కువ"
+#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Retry"
+msgstr "మళ్లీ ప్రయత్నించండి"
 
 #: shell/alert.html.jinja
 msgid "Internet Archive logo"
@@ -7897,14 +7901,6 @@ msgstr "ఈ చార్ట్ ఈ అంశానికి సంబంధి�
 #: PublishingHistory.html PublishingHistory.html.jinja
 msgid "This graph charts editions published on this subject."
 msgstr "ఈ గ్రాఫ్ ఈ విషయంపై ప్రచురించిన ఎడిషన్లను చూపిస్తుంది."
-
-#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Something went wrong."
-msgstr "ఏదో తప్పు జరిగింది."
-
-#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Retry"
-msgstr "మళ్లీ ప్రయత్నించండి"
 
 #: RawQueryCarousel.html.jinja
 msgid "Search collection"
@@ -18022,6 +18018,15 @@ msgid "Filter results for %(facet)s"
 msgstr "%(facet)s కోసం ఫలితాలు ఫిల్టర్ చేయండి"
 
 #: openlibrary/plugins/worksearch/facets.py
+#, python-format
+msgid "%(query)s - Book search"
+msgstr "%(query)s - పుస్తక శోధన"
+
+#: openlibrary/plugins/worksearch/facets.py
+msgid "Book search"
+msgstr "పుస్తక శోధన"
+
+#: openlibrary/plugins/worksearch/facets.py
 msgid "Published by"
 msgstr "దీని ద్వారా ప్రచురించబడింది"
 
@@ -18032,11 +18037,6 @@ msgstr "క్లాసిక్ ఈబుక్‌లు మాత్రమే"
 #: openlibrary/plugins/worksearch/facets.py
 msgid "Classic eBooks hidden"
 msgstr "క్లాసిక్ ఈబుక్‌లు దాచబడ్డాయి"
-
-#: openlibrary/plugins/worksearch/facets.py
-#, python-format
-msgid "%(title)s - search"
-msgstr "%(title)s - శోధన"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
 msgid "Relevance"
@@ -20343,4 +20343,10 @@ msgstr[1] "<b>%(count)s</b> మంది సహాయం చేశారు"
 
 #~ msgid "Show my requests"
 #~ msgstr "నా అభ్యర్థనలు చూపించు"
+
+#~ msgid "Search filters are temporarily unavailable. Please try again later."
+#~ msgstr "శోధన ఫిల్టర్‌లు తాత్కాలికంగా అందుబాటులో లేవు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి."
+
+#~ msgid "%(title)s - search"
+#~ msgstr "%(title)s - శోధన"
 
