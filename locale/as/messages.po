@@ -4063,7 +4063,7 @@ msgstr "ইয়াত ইয়াক আৰু বাতিল কৰিব �
 msgid "Borrowed"
 msgstr "ধাৰ লোৱা হৈছে"
 
-#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py shell/footer.html.jinja shell/head.html.jinja
+#: borrow/provider_popup_result.html.jinja openlibrary/plugins/openlibrary/api.py openlibrary/plugins/openlibrary/partials.py shell/footer.html.jinja shell/head.html.jinja
 msgid "Open Library"
 msgstr "Open Library"
 
@@ -4901,7 +4901,7 @@ msgstr "প্ৰকল্পটোৰ বিষয়ে"
 msgid "Open Library is an open, editable library catalog, building towards a web page for every book ever published."
 msgstr "Open Library হৈছে এটা মুক্ত, সম্পাদনাযোগ্য পুথিভঁৰাল সূচী, প্ৰকাশিত প্ৰতিখন কিতাপৰ বাবে এটা ৱেব পৃষ্ঠা নিৰ্মাণৰ লক্ষ্যে।"
 
-#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facets.html.jinja
+#: home/about.html.jinja lit/OLMarkdownEditor.js search/work_search_facet.html.jinja
 msgid "More"
 msgstr "আৰু বেছি"
 
@@ -6162,6 +6162,18 @@ msgstr "বিষয় সন্ধান কৰক"
 msgid "No <strong>subjects</strong> directly matched your search"
 msgstr "কোনো <strong>বিষয়</strong> সিদ্ধান্তমূলকভাৱে আপোনাৰ সন্ধানৰ সৈতে মিলা নাই"
 
+#: search/work_search_facet.html.jinja
+msgid "Merge duplicate authors from this search"
+msgstr "এই সন্ধানৰ পৰা ডুপ্লিকেট লেখক একত্ৰিত কৰক"
+
+#: search/work_search_facet.html.jinja type/work/editions.html
+msgid "Merge duplicates"
+msgstr "ডুপ্লিকেট একত্ৰিত কৰক"
+
+#: search/work_search_facet.html.jinja
+msgid "Less"
+msgstr "কম"
+
 #: search/work_search_facets.html.jinja
 msgid "Zoom In"
 msgstr "জুম ইন"
@@ -6170,21 +6182,13 @@ msgstr "জুম ইন"
 msgid "Focus your results using these <a href=\"/search/howto\">filters</a>"
 msgstr "এই <a href=\"/search/howto\">ফিল্টাৰসমূহ</a> ব্যৱহাৰ কৰি আপোনাৰ ফলাফল কেন্দ্ৰীভূত কৰক"
 
-#: search/work_search_facets.html.jinja
-msgid "Search filters are temporarily unavailable. Please try again later."
-msgstr "বিচাৰ ফিল্টাৰসমূহ অস্থায়ীভাৱে উপলব্ধ নাই। অনুগ্ৰহ কৰি পিছত পুনরায় চেষ্টা কৰক।"
+#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Something went wrong."
+msgstr "কিবা ভুল হ'ল।"
 
-#: search/work_search_facets.html.jinja
-msgid "Merge duplicate authors from this search"
-msgstr "এই সন্ধানৰ পৰা ডুপ্লিকেট লেখক একত্ৰিত কৰক"
-
-#: search/work_search_facets.html.jinja type/work/editions.html
-msgid "Merge duplicates"
-msgstr "ডুপ্লিকেট একত্ৰিত কৰক"
-
-#: search/work_search_facets.html.jinja
-msgid "Less"
-msgstr "কম"
+#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja search/work_search_facets.html.jinja
+msgid "Retry"
+msgstr "পুনৰ চেষ্টা কৰক"
 
 #: shell/alert.html.jinja
 msgid "Internet Archive logo"
@@ -7907,14 +7911,6 @@ msgstr "এইটো এই বিষয়ৰ ৰচনাৰ সংস্ক�
 #: PublishingHistory.html PublishingHistory.html.jinja
 msgid "This graph charts editions published on this subject."
 msgstr "এই গ্ৰাফ এই বিষয়ত প্ৰকাশিত সংস্কৰণসমূহ চাৰ্ট কৰে।"
-
-#: PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Something went wrong."
-msgstr "কিবা ভুল হ'ল।"
-
-#: LibraryExplorer/components/OLCarousel.vue PublishingHistory.html PublishingHistory.html.jinja RelatedSubjects.html.jinja
-msgid "Retry"
-msgstr "পুনৰ চেষ্টা কৰক"
 
 #: RawQueryCarousel.html.jinja
 msgid "Search collection"
@@ -18032,6 +18028,15 @@ msgid "Filter results for %(facet)s"
 msgstr "%(facet)s-ৰ বাবে ফলাফল ফিল্টাৰ কৰক"
 
 #: openlibrary/plugins/worksearch/facets.py
+#, python-format
+msgid "%(query)s - Book search"
+msgstr "%(query)s - বই সন্ধান"
+
+#: openlibrary/plugins/worksearch/facets.py
+msgid "Book search"
+msgstr "বই সন্ধান"
+
+#: openlibrary/plugins/worksearch/facets.py
 msgid "Published by"
 msgstr "প্ৰকাশিত"
 
@@ -18042,11 +18047,6 @@ msgstr "কেৱল ক্লাছিক ই-কিতাপ"
 #: openlibrary/plugins/worksearch/facets.py
 msgid "Classic eBooks hidden"
 msgstr "ক্লাছিক ই-কিতাপ লুকুৱাই ৰখা হৈছে"
-
-#: openlibrary/plugins/worksearch/facets.py
-#, python-format
-msgid "%(title)s - search"
-msgstr "%(title)s - সন্ধান"
 
 #: openlibrary/plugins/worksearch/sort_menu.py
 msgid "Relevance"
@@ -20354,4 +20354,10 @@ msgstr[1] "<b>%(count)s</b> জনে সহায় কৰিছে"
 
 #~ msgid "Show my requests"
 #~ msgstr "মোৰ অনুৰোধসমূহ দেখুৱাওক"
+
+#~ msgid "Search filters are temporarily unavailable. Please try again later."
+#~ msgstr "বিচাৰ ফিল্টাৰসমূহ অস্থায়ীভাৱে উপলব্ধ নাই। অনুগ্ৰহ কৰি পিছত পুনরায় চেষ্টা কৰক।"
+
+#~ msgid "%(title)s - search"
+#~ msgstr "%(title)s - সন্ধান"
 
